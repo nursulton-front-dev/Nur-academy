@@ -11,7 +11,7 @@ import { enrollmentService } from '../lib/enrollmentService';
 import { learningEngineService } from '../lib/learningEngine';
 import { domainLabel } from '../lib/domains';
 import { coursePath } from '../lib/courses';
-import { getCompletedExams } from '../lib/examHistory';
+import { fetchServerCompletedExams, getCompletedExams, mergeCompletedExams, type CompletedExams } from '../lib/examHistory';
 import { mockTopicTests } from '../data/attestatsiyaMocks';
 import { useXpProfile } from '../hooks/useXpProfile';
 import { primaryAction, secondaryAction } from '../components/app/actionStyles';
@@ -26,13 +26,17 @@ interface DiagnosticData {
   score: number | null;
   goal: number | null;
   domains: DomainResult[];
+  /** Graded attempts stored on the server (survive sign-out / another device). */
+  serverExams: CompletedExams;
 }
+
+const NO_EXAMS: CompletedExams = { topicTestIds: [], mockExamIds: [] };
 
 /** Latest diagnostic + goal for this course. Lesson counts come from CourseContext. */
 function useDiagnosticData(courseId: string) {
   const { user, loading: authLoading } = useAuth();
   const [status, setStatus] = useState<LoadStatus>('loading');
-  const [data, setData] = useState<DiagnosticData>({ score: null, goal: null, domains: [] });
+  const [data, setData] = useState<DiagnosticData>({ score: null, goal: null, domains: [], serverExams: NO_EXAMS });
   const requestId = useRef(0);
 
   const load = useCallback(async () => {
@@ -41,7 +45,7 @@ function useDiagnosticData(courseId: string) {
     const id = ++requestId.current;
     if (authLoading) return;
     if (!user) {
-      setData({ score: null, goal: null, domains: [] });
+      setData({ score: null, goal: null, domains: [], serverExams: NO_EXAMS });
       setStatus('guest');
       return;
     }
@@ -52,10 +56,16 @@ function useDiagnosticData(courseId: string) {
       const timeout = new Promise<never>((_, reject) => {
         timer = window.setTimeout(() => reject(new Error('timeout')), FETCH_TIMEOUT_MS);
       });
-      const [attempt, enrollment] = await Promise.race([
+      const [attempt, enrollment, serverExams] = await Promise.race([
         Promise.all([
           diagnosticService.getLatestFinishedAttempt(user.id, courseId),
           enrollmentService.getEnrollment(user.id, courseId),
+          // Auxiliary: if the server history cannot be read, keep this device's results
+          // instead of failing the whole page.
+          fetchServerCompletedExams(user.id, courseId).catch((err: unknown) => {
+            console.error('[Natija] server exam history unavailable:', err);
+            return NO_EXAMS;
+          }),
         ]),
         timeout,
       ]);
@@ -64,6 +74,7 @@ function useDiagnosticData(courseId: string) {
         score: attempt?.total_score ?? null,
         goal: enrollment?.goal_score ?? null,
         domains: attempt ? attemptToDomainResults(attempt) : [],
+        serverExams,
       });
       setStatus('ready');
     } catch (err) {
@@ -114,7 +125,7 @@ export default function AttestatsiyaResults() {
   }
 
   const summary = course.summary;
-  const exams = getCompletedExams();
+  const exams = mergeCompletedExams(getCompletedExams(), data.serverExams);
   const errorsCount = learningEngineService.getErrors().length;
   const reviewCount = learningEngineService.getReviewQueue().length;
   const streak = profile?.streak_days ?? 0;

@@ -327,6 +327,42 @@ const headerState = (page) =>
     await page.waitForFunction(() => location.pathname === '/login', { timeout: 15000 });
     check('after sign-out a protected page sends to sign-in with a return address', (await path(page)) === '/login?next=%2Fcertificates', await path(page));
     await page.closeAll();
+
+    // ── 6. Clean browser session (new context, empty storage), same learner → saved result from the server
+    const fresh = await open({ backend });
+    await go(fresh, `/login?next=${encodeURIComponent(NATIJA)}`, 'Tizimga kirish');
+    check('clean session starts with no local test results', (await fresh.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('result_')).length)) === 0);
+    await fresh.type('#login-email', SEED.email);
+    await fresh.type('#login-password', SEED.password);
+    await fresh.click('button[type="submit"]');
+    await fresh.waitForFunction((p) => location.pathname === p, { timeout: 15000 }, NATIJA);
+    await fresh.waitForSelector('section[aria-label="Asosiy koʻrsatkichlar"]', { timeout: 20000 });
+    const freshTests = await fresh.evaluate(() => {
+      const tile = [...document.querySelectorAll('section[aria-label="Asosiy koʻrsatkichlar"] div')].find((d) => d.textContent.startsWith('Mavzu testlari'));
+      return tile?.textContent ?? '';
+    });
+    check('clean session, same learner: analytics shows the server-saved topic-test result (1/8)', freshTests.includes('1/8'), freshTests);
+    await fresh.screenshot({ path: join(OUT, 'natija-clean-session-1440.png'), fullPage: true });
+    await fresh.closeAll();
+  }
+
+  // ── 7. Google: guest starts from the catalog course → Google → back in that same course
+  {
+    const backend = createBackend({ seedUsers: [SEED] });
+    backend.oauthEmail = SEED.email;
+    const page = await open({ backend });
+    await go(page, '/courses', 'Kirish va boshlash');
+    await clickByText(page, 'main button', 'Kirish va boshlash');
+    await waitPath(page, () => location.pathname === '/login');
+    const loginPath = await path(page);
+    await waitText(page, 'Google bilan kirish'); // rendered once /auth/v1/settings confirms the provider
+    await clickByText(page, 'main button', 'Google bilan kirish');
+    await page.waitForFunction(() => location.pathname === '/kurs/attestatsiya' && !location.hash.includes('access_token'), { timeout: 20000 });
+    const authorize = backend.log.find((l) => l.startsWith('GET /authorize')) ?? '';
+    const redirectTo = new URL(`http://x${authorize.replace(/^GET /, '')}`).searchParams.get('redirect_to');
+    check('Google: redirect_to is the original course, not the site root', redirectTo === `${new URL(BASE).origin}/kurs/attestatsiya`, redirectTo ?? 'none');
+    check('Google: returns to the course the learner started from, signed in', (await headerState(page)).avatar, `${loginPath} → ${await path(page)}`);
+    await page.closeAll();
   }
 
   await browser.close();

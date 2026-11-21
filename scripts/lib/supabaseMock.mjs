@@ -51,7 +51,8 @@ export function createBackend({ seedUsers = [], completedLessons = [] } = {}) {
       user: users.get(email).user,
     };
   };
-  return { users, tokens, log, sessionFor, completedLessons, examResults: [], enrolled: false };
+  // examAttempts plays the server table: shared by every browser context using this backend.
+  return { users, tokens, log, sessionFor, completedLessons, examAttempts: [], enrolled: false, oauthEmail: null };
 }
 
 function respond(req, status, body) {
@@ -68,6 +69,15 @@ async function handleAuth(req, url, backend) {
   const body = req.postData() ? JSON.parse(req.postData()) : {};
   backend.log.push(`${req.method()} ${path}${url.search}`);
 
+  if (path === '/authorize') {
+    // Emulates Supabase + Google: the provider round-trip ends on redirect_to with a session in the hash.
+    const redirectTo = url.searchParams.get('redirect_to');
+    const email = backend.oauthEmail;
+    if (!redirectTo || !email || !backend.users.has(email)) return respond(req, 400, { msg: 'mock: oauth not configured' });
+    const s = backend.sessionFor(email);
+    const hash = `access_token=${s.access_token}&refresh_token=${s.refresh_token}&expires_in=3600&expires_at=${s.expires_at}&token_type=bearer&provider_token=g`;
+    return req.respond({ status: 302, headers: { Location: `${redirectTo}#${hash}` }, body: '' });
+  }
   if (path === '/settings') return respond(req, 200, { external: { email: true, google: true, phone: false }, mailer_autoconfirm: true });
   if (path === '/token' && url.searchParams.get('grant_type') === 'password') {
     const entry = backend.users.get(String(body.email).toLowerCase());
@@ -135,9 +145,20 @@ async function handleRest(req, url, backend, anon) {
     case 'diagnostic_attempts':
     case 'campaigns':
       return respond(req, 200, one([]));
-    case 'exam_attempts':
-      if (req.method() !== 'GET') backend.examResults.push(JSON.parse(req.postData() || '{}'));
-      return respond(req, 201, one([]));
+    case 'exam_attempts': {
+      if (req.method() === 'POST' && user) {
+        const row = JSON.parse(req.postData() || '{}');
+        backend.examAttempts.push({ ...row, user_id: user.id, finished_at: null, total_score: null });
+        return respond(req, 201, one([]));
+      }
+      if (req.method() !== 'GET' || !user) return respond(req, 200, one([]));
+      const id = (url.searchParams.get('id') || '').replace(/^eq\./, '');
+      const finished = url.searchParams.getAll('finished_at').includes('not.is.null');
+      const rows = backend.examAttempts.filter(
+        (r) => r.user_id === user.id && (!id || r.id === id) && (!finished || (r.finished_at && r.total_score !== null))
+      );
+      return respond(req, 200, one(rows));
+    }
     default:
       if (req.method() === 'GET') return req.continue({ headers: { ...req.headers(), authorization: `Bearer ${anon}`, apikey: anon } });
       return respond(req, 200, one([]));
@@ -150,8 +171,18 @@ async function handleFunctions(req, url, backend) {
     const body = JSON.parse(req.postData() || '{}');
     const results = {};
     // Deterministic grading for the mock: option index 0 counts as correct.
-    for (const item of body.batch ?? []) results[item.question_id] = { is_correct: item.user_answer === 0, correct_answer: 0, explanation: '' };
+    let correct = 0;
+    for (const item of body.batch ?? []) {
+      results[item.question_id] = { is_correct: item.user_answer === 0, correct_answer: 0, explanation: '' };
+      if (item.user_answer === 0) correct += 1;
+    }
     backend.log.push(`grade ${Object.keys(results).length}`);
+    // Like check-answer: the graded attempt is closed with a score on the server.
+    const attempt = backend.examAttempts.find((r) => r.id === body.exam_attempt_id && !r.finished_at);
+    if (attempt) {
+      attempt.finished_at = new Date().toISOString();
+      attempt.total_score = Math.round((correct / Math.max(1, (body.batch ?? []).length)) * 100);
+    }
     return respond(req, 200, { results });
   }
   return respond(req, 200, { locked: true });
