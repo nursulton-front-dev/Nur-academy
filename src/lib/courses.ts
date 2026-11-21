@@ -28,8 +28,12 @@ export interface CourseMeta {
 const BASE_COLUMNS = 'id, slug, title, description, cover_url, price, is_published';
 const COURSE_COLUMNS = 'id, slug, title, description, cover_url, price, is_published, exam_duration_minutes';
 
-/** Lists every published course, ordered for the catalog by order_index. */
-export async function fetchPublishedCourses(): Promise<CourseMeta[]> {
+/**
+ * Lists every published course, ordered for the catalog by order_index.
+ * By default a failure returns [] (landing page); pass throwOnError where an
+ * empty list would be misleading (catalog).
+ */
+export async function fetchPublishedCourses(options: { throwOnError?: boolean } = {}): Promise<CourseMeta[]> {
   const { data, error } = await supabase
     .from('courses')
     .select(COURSE_COLUMNS)
@@ -45,6 +49,7 @@ export async function fetchPublishedCourses(): Promise<CourseMeta[]> {
       if (!fallback.error) return (fallback.data as CourseMeta[]) ?? [];
     }
     console.error('fetchPublishedCourses failed:', error.message);
+    if (options.throwOnError) throw new Error(error.message);
     return [];
   }
   return (data as CourseMeta[]) ?? [];

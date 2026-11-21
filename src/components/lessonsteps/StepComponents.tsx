@@ -32,10 +32,10 @@ function StepEyebrow({ icon: Icon, label, color }: { icon: LucideIcon; label: st
 function ContinueButton({ label, onClick, tone = 'blue' }: { label: string; onClick: () => void; tone?: 'blue' | 'green' | 'red' }) {
   const cls =
     tone === 'green'
-      ? 'bg-[#4CAF82] hover:bg-[#429a72] shadow-[#4CAF82]/15'
+      ? 'bg-success-green hover:bg-success-green shadow-success-green/15'
       : tone === 'red'
-      ? 'bg-[#E0735C] hover:bg-[#cf6450] shadow-[#E0735C]/15'
-      : 'bg-[#3B7DD8] hover:bg-[#3570c4] shadow-[#3B7DD8]/15';
+      ? 'bg-error-red hover:bg-[#cf6450] shadow-error-red/15'
+      : 'bg-accent-blue hover:bg-accent-hover shadow-accent-blue/15';
   return (
     <button
       onClick={onClick}
@@ -67,16 +67,16 @@ export function TextStep({ step, onComplete, isFirstStep }: StepProps) {
             </div>
 
             {/* Goals / Motivational block */}
-            <div className="bg-gradient-to-br from-[#3B7DD8]/[0.04] to-[#3B7DD8]/[0.01] dark:from-[#3B7DD8]/[0.08] dark:to-transparent border border-[#3B7DD8]/20 rounded-3xl p-6 sm:p-8 shadow-sm flex gap-4 items-start mt-8">
-              <div className="p-3 bg-[#3B7DD8] text-white rounded-2xl shrink-0 shadow-md shadow-[#3B7DD8]/20">
+            <div className="bg-gradient-to-br from-accent-blue/[0.04] to-accent-blue/[0.01] dark:from-accent-blue/[0.08] dark:to-transparent border border-accent-blue/20 rounded-3xl p-6 sm:p-8 shadow-sm flex gap-4 items-start mt-8">
+              <div className="p-3 bg-accent-blue text-white rounded-2xl shrink-0 shadow-md shadow-accent-blue/20">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-bold text-text-primary mb-3">Bu darsda oʻrganasiz</h3>
-                <div className="flex flex-wrap gap-2 text-[13px] font-semibold text-[#3B7DD8]">
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#3B7DD8]/10 dark:bg-[#3B7DD8]/15 border border-[#3B7DD8]/10">✓ Nazariy tushunchalar</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#3B7DD8]/10 dark:bg-[#3B7DD8]/15 border border-[#3B7DD8]/10">✓ Kiber-kviz orqali bilimni tekshirish</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#3B7DD8]/10 dark:bg-[#3B7DD8]/15 border border-[#3B7DD8]/10">✓ AI Mentor tahlili</span>
+                <div className="flex flex-wrap gap-2 text-[13px] font-semibold text-accent-blue">
+                  <span className="px-3.5 py-1.5 rounded-full bg-accent-blue/10 dark:bg-accent-blue/15 border border-accent-blue/10">✓ Nazariy tushunchalar</span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-accent-blue/10 dark:bg-accent-blue/15 border border-accent-blue/10">✓ Kiber-kviz orqali bilimni tekshirish</span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-accent-blue/10 dark:bg-accent-blue/15 border border-accent-blue/10">✓ AI Mentor tahlili</span>
                 </div>
               </div>
             </div>
@@ -102,7 +102,7 @@ export function TextStep({ step, onComplete, isFirstStep }: StepProps) {
     <div className="w-full space-y-8">
       <StepEyebrow icon={BookOpen} label="Nazariya" color="#3B7DD8" />
       {step.title && (
-        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary mb-6 leading-tight border-l-4 border-[#3B7DD8] pl-5">
+        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary mb-6 leading-tight border-l-4 border-accent-blue pl-5">
           {step.title}
         </h2>
       )}
@@ -120,12 +120,12 @@ export function CommonMistakesStep({ step, onComplete }: StepProps) {
   return (
     <div className="w-full space-y-8">
       <StepEyebrow icon={AlertTriangle} label="Xatolar tahlili" color="#E0735C" />
-      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-[#E0735C]/[0.03] dark:bg-[#E0735C]/[0.08] border-[#E0735C]/20 shadow-sm relative overflow-hidden">
+      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-error-red/[0.03] dark:bg-error-red/[0.08] border-error-red/20 shadow-sm relative overflow-hidden">
         {/* Subtle background light */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#E0735C]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-error-red/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-8 relative z-10">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#E0735C] text-white shadow-md shadow-[#E0735C]/20">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-error-red text-white shadow-md shadow-error-red/20">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
@@ -150,12 +150,12 @@ export function SummaryStep({ step, onComplete, isLastLesson }: StepProps) {
   return (
     <div className="w-full space-y-8">
       <StepEyebrow icon={Target} label="Dars yakuni" color="#4CAF82" />
-      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-[#4CAF82]/[0.03] dark:bg-[#4CAF82]/[0.08] border-[#4CAF82]/20 shadow-sm relative overflow-hidden">
+      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-success-green/[0.03] dark:bg-success-green/[0.08] border-success-green/20 shadow-sm relative overflow-hidden">
         {/* Subtle background light */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#4CAF82]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-success-green/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-8 relative z-10">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#4CAF82] text-white shadow-md shadow-[#4CAF82]/20">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-success-green text-white shadow-md shadow-success-green/20">
             <Target className="w-6 h-6" />
           </div>
           <div>
@@ -193,7 +193,7 @@ export function VideoStep({ step, onComplete, videoUrl }: StepProps) {
     <div className="w-full space-y-8">
       <StepEyebrow icon={PlayCircle} label="Videodars" color="#3B7DD8" />
       {step.title && (
-        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary border-l-4 border-[#3B7DD8] pl-5 mb-6">
+        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary border-l-4 border-accent-blue pl-5 mb-6">
           {step.title}
         </h2>
       )}
@@ -208,7 +208,7 @@ export function VideoStep({ step, onComplete, videoUrl }: StepProps) {
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-text-secondary gap-3 bg-surface-muted/30">
-            <PlayCircle className="w-12 h-12 text-[#3B7DD8] animate-pulse" />
+            <PlayCircle className="w-12 h-12 text-accent-blue animate-pulse" />
             <span className="text-sm font-semibold">Video havola yuklanmoqda yoki mavjud emas</span>
           </div>
         )}

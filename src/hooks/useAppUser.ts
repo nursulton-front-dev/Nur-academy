@@ -1,51 +1,47 @@
 import { useAuth } from '../contexts/AuthContext';
 
+export type SessionStatus = 'loading' | 'guest' | 'user';
+
 export interface AppUser {
-  /** True when no real Supabase session exists and we are showing a preview. */
-  isDemo: boolean;
+  status: SessionStatus;
   isAuthenticated: boolean;
   displayName: string;
   email: string | null;
   initials: string;
-  level: number;
-  xp: number;
-  streak: number;
 }
 
-// Safe preview identity for internal app pages when no real auth is present.
-// Mirrors the spec demo user: initials "MA", Lv.1 · 50 XP, 1-day streak.
-const DEMO_USER: AppUser = {
-  isDemo: true,
-  isAuthenticated: false,
-  displayName: 'Demo foydalanuvchi',
-  email: null,
-  initials: 'MA',
-  level: 1,
-  xp: 50,
-  streak: 1,
-};
-
 /**
- * Returns the real authenticated identity when available, otherwise a safe demo
- * fallback so internal app pages stay previewable without breaking real auth.
- * Topbar live XP/streak for real users is still rendered via <XpIndicator/>.
+ * The one view of "who is here" for every header and page. There is no demo
+ * identity: while Supabase restores the session the status is `loading`
+ * (render a neutral placeholder), then either `guest` or `user`. Headers and
+ * pages reading this hook can no longer disagree (header showing an avatar and
+ * XP while the page asks the same visitor to sign in).
  */
 export function useAppUser(): AppUser {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
-  if (!user) return DEMO_USER;
+  if (loading) {
+    return { status: 'loading', isAuthenticated: false, displayName: '', email: null, initials: '' };
+  }
+  if (!user) {
+    return { status: 'guest', isAuthenticated: false, displayName: '', email: null, initials: '' };
+  }
 
-  const fullName = (user.user_metadata?.full_name as string | undefined) || user.email || 'Foydalanuvchi';
-  const initials = (user.email?.slice(0, 2) || fullName.slice(0, 2) || 'U').toUpperCase();
-
+  const fullName = ((user.user_metadata?.full_name as string | undefined) ?? '').trim();
+  const displayName = fullName || user.email || 'Foydalanuvchi';
   return {
-    isDemo: false,
+    status: 'user',
     isAuthenticated: true,
-    displayName: fullName,
+    displayName,
     email: user.email ?? null,
-    initials,
-    level: 1,
-    xp: 50,
-    streak: 1,
+    initials: initialsFor(fullName, user.email ?? ''),
   };
+}
+
+/** "Nursulton Maxramov" → "NM"; falls back to the first two letters of the email. */
+export function initialsFor(fullName: string, email: string): string {
+  const words = fullName.split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (email.slice(0, 2) || 'U').toUpperCase();
 }

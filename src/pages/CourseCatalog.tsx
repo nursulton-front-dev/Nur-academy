@@ -1,47 +1,58 @@
-import { upcomingCourses } from '../data/upcomingCourses';
-import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Search, Sparkles, GraduationCap } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
 import { Seo } from '../components/Seo';
-import { fetchPublishedCourses, type CourseMeta, ATTESTATSIYA_COURSE_ID } from '../lib/courses';
+import { upcomingCourses } from '../data/upcomingCourses';
+import { fetchPublishedCourses, type CourseMeta } from '../lib/courses';
 import { useAuth } from '../contexts/AuthContext';
 import { enrollmentService } from '../lib/enrollmentService';
-import CourseStartButton from '../components/CourseStartButton';
+import AvailableCourseCard from '../components/catalog/AvailableCourseCard';
+import { useCourseVolumes } from '../hooks/useCourseVolume';
+import UpcomingCourseCard from '../components/catalog/UpcomingCourseCard';
+import { primaryAction } from '../components/app/actionStyles';
 
-function priceLabel(price: number): string {
-  return price > 0 ? `${price.toLocaleString('uz-UZ')} soʻm` : 'Bepul';
-}
-
-function getCourseTeachers(course: CourseMeta): string | null {
-  const text = `${course.title} ${course.slug || ''}`.toLowerCase();
-  if (text.includes('informatika') || course.id === ATTESTATSIYA_COURSE_ID) {
-    return 'Qudratova Adolat & Maxramov Nursulton';
-  }
-  if (text.includes('tarix')) {
-    return 'Xamrayeva Mahliyo';
-  }
-  return null;
+function matches(query: string, ...fields: Array<string | null | undefined>): boolean {
+  return fields.some((f) => (f ?? '').toLowerCase().includes(query));
 }
 
 export default function CourseCatalog() {
   const { user } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get('q') ?? '';
+  // The input owns its value; the URL follows it. Driving a controlled input
+  // straight from the URL drops keystrokes, because router navigation is async.
+  const [query, setQueryState] = useState(urlQuery);
+  // Every value this page wrote to the URL. Late-arriving echoes of our own
+  // writes are ignored; anything else (e.g. the topbar search) is adopted.
+  const writtenByInput = useRef(new Set<string>([urlQuery]));
+  const latestWritten = useRef(urlQuery);
   const [courses, setCourses] = useState<CourseMeta[]>([]);
   const [enrolledIds, setEnrolledIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const volumes = useCourseVolumes(courses.map((c) => c.id));
 
   useEffect(() => {
     let active = true;
-    fetchPublishedCourses().then((list) => {
-      if (!active) return;
-      setCourses(list);
-      setLoading(false);
-    });
+    setLoading(true);
+    setLoadError(false);
+    fetchPublishedCourses({ throwOnError: true })
+      .then((list) => {
+        if (active) setCourses(list);
+      })
+      .catch((err: unknown) => {
+        console.error('[catalog] courses load failed:', err);
+        if (active) setLoadError(true);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
-  // Track which courses the user is already enrolled in, to label CTAs.
   useEffect(() => {
     if (!user) {
       setEnrolledIds(new Set());
@@ -56,215 +67,156 @@ export default function CourseCatalog() {
     };
   }, [user]);
 
-  const markEnrolled = (courseId: string) =>
-    setEnrolledIds((prev) => new Set(prev).add(courseId));
+  // External URL changes (e.g. the topbar search) update the input.
+  useEffect(() => {
+    if (urlQuery === latestWritten.current) {
+      // Our newest write has landed: older echoes can no longer arrive.
+      writtenByInput.current = new Set([urlQuery]);
+      return;
+    }
+    if (writtenByInput.current.has(urlQuery)) return;
+    latestWritten.current = urlQuery;
+    writtenByInput.current = new Set([urlQuery]);
+    setQueryState(urlQuery);
+  }, [urlQuery]);
 
-  const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return courses;
-    return courses.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        (c.description ?? '').toLowerCase().includes(q)
+  const setQuery = (value: string) => {
+    setQueryState(value);
+    latestWritten.current = value;
+    if (value) writtenByInput.current.add(value);
+    else writtenByInput.current = new Set(['']); // cleared: later external queries must apply
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set('q', value);
+        else next.delete('q');
+        return next;
+      },
+      { replace: true, preventScrollReset: true }
     );
-  }, [courses, searchQuery]);
+  };
 
-  const matchingUpcoming = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return upcomingCourses;
-    return upcomingCourses.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q)
-    );
-  }, [searchQuery]);
+  const q = query.trim().toLowerCase();
+  const filtered = useMemo(
+    () => (q ? courses.filter((c) => matches(q, c.title, c.description)) : courses),
+    [courses, q]
+  );
+  const upcoming = useMemo(
+    () => (q ? upcomingCourses.filter((c) => matches(q, c.title, c.description)) : upcomingCourses),
+    [q]
+  );
+  const nothingFound = !loading && !loadError && filtered.length === 0 && upcoming.length === 0;
 
-  const hasAnyResults = filtered.length > 0 || matchingUpcoming.length > 0;
+  // Deep links such as /courses#rejadagi-kurslar scroll once content is in place.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!loading && hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+  }, [loading, hash]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <div className="na-sans bg-surface min-h-[calc(100dvh-4rem)]">
       <Seo
         title="Kurslar katalogi — attestatsiyaga tayyorgarlik"
-        description="Informatika attestatsiyasiga tayyorlaning. Tarix, geografiya va ona tili bo‘yicha rejalashtirilgan kurslar bilan tanishing."
+        description="Informatika attestatsiyasiga tayyorlaning. Geografiya va ona tili boʻyicha rejalashtirilgan kurslar bilan tanishing."
         canonicalPath="/courses"
       />
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div className="space-y-2">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-accent-blue/10 text-accent-blue px-3 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" />
-            Katalog
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary tracking-tight">
-            Kurslar katalogi
-          </h1>
-          <p className="text-text-secondary text-sm sm:text-base">
-            Barcha mavjud oʻquv dasturlari — oʻzingizga mosini tanlang va boshlang.
-          </p>
-        </div>
-
-        <div className="relative max-w-sm w-full">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" />
-          <input
-            type="text"
-            placeholder="Kurslarni izlash..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-surface border border-border-card rounded-xl text-sm focus:ring-2 focus:ring-accent-blue/40 focus:border-accent-blue outline-none transition-all"
-          />
-        </div>
-      </div>
-
-      {/* Loading */}
-      {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="rounded-3xl border border-border-card bg-surface overflow-hidden" aria-hidden>
-              <div className="aspect-video bg-surface-hover animate-pulse" />
-              <div className="p-6 space-y-3">
-                <div className="h-5 w-2/3 bg-surface-hover rounded animate-pulse" />
-                <div className="h-3 w-full bg-surface-hover rounded animate-pulse" />
-                <div className="h-3 w-4/5 bg-surface-hover rounded animate-pulse" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : !hasAnyResults ? (
-        /* Empty state: nothing found in BOTH active and upcoming */
-        <div className="bg-surface border border-dashed border-border-card rounded-3xl p-12 sm:p-16 text-center">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-accent-blue/10 text-accent-blue flex items-center justify-center mb-5">
-            <BookOpen className="w-8 h-8" />
-          </div>
-          <h2 className="text-xl font-serif font-extrabold text-text-primary mb-2">
-            {searchQuery ? 'Hech narsa topilmadi' : 'Hozircha kurslar yoʻq'}
-          </h2>
-          <p className="text-text-secondary text-sm max-w-md mx-auto">
-            {searchQuery
-              ? `"${searchQuery}" bo‘yicha kurs yoki rejadagi yo‘nalish topilmadi. Boshqa so‘z bilan qidirib ko‘ring.`
-              : 'Biz tez orada yangi kurslarni qoʻshamiz. Iltimos, keyinroq qayta tekshiring.'}
-          </p>
-        </div>
-      ) : (
-        /* Course grid for active courses */
-        <>
-          {filtered.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((course) => (
-                <div
-                  key={course.id}
-                  className="group flex flex-col rounded-2xl border border-border-card bg-surface overflow-hidden hover:border-accent-blue/50 hover:shadow-md transition-all duration-200"
-                >
-                  {/* Cover */}
-                  <div className="aspect-video relative overflow-hidden bg-gradient-to-br from-accent-blue/15 to-emerald-500/10">
-                    {course.cover_url ? (
-                      <img
-                        src={course.cover_url}
-                        alt={course.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-accent-blue/40">
-                        <GraduationCap className="w-14 h-14 group-hover:scale-110 transition-transform duration-300" />
-                      </div>
-                    )}
-                    {/* Price chip */}
-                    <span
-                      className={`absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-md ${
-                        course.price > 0
-                          ? 'bg-amber-500/90 text-white'
-                          : 'bg-emerald-500/90 text-white'
-                      }`}
-                    >
-                      {priceLabel(course.price)}
-                    </span>
-                  </div>
-
-                  {/* Body */}
-                  <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="font-serif font-extrabold text-lg text-text-primary mb-2 leading-snug group-hover:text-accent-blue transition-colors">
-                      {course.title}
-                    </h3>
-                    <p className="text-text-secondary text-sm line-clamp-3 mb-5 flex-grow leading-relaxed">
-                      {course.description}
-                    </p>
-                    <CourseStartButton
-                      course={course}
-                      enrolled={enrolledIds.has(course.id)}
-                      onEnrolled={markEnrolled}
-                      className="mt-auto w-full inline-flex items-center justify-center gap-2 bg-accent-blue/10 hover:bg-accent-blue hover:text-white text-accent-blue font-bold text-sm px-4 py-2.5 rounded-xl transition-all disabled:opacity-60"
-                    />
-                    {getCourseTeachers(course) && (
-                      <div className="mt-4 pt-3 border-t border-border-card/60 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-xs">
-                        <span className="text-text-secondary font-medium">Ustozlar:</span>
-                        <span className="font-semibold text-text-primary">{getCourseTeachers(course)}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* If search query yielded upcoming courses but no active published course, show a clear note */}
-          {searchQuery && filtered.length === 0 && matchingUpcoming.length > 0 && (
-            <div className="bg-surface border border-border-card rounded-2xl p-4 text-sm text-text-secondary mb-6">
-              Bu kurs hali ochilmagan. Quyida u haqda ma’lumot bor.
-            </div>
-          )}
-        </>
-      )}
-
-      {/* Upcoming Announcements Section */}
-      {matchingUpcoming.length > 0 && (
-        <section className="mt-14" aria-labelledby="upcoming-heading">
-          <div className="mb-6">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 px-3 py-1 rounded-full mb-2">
-              Tez kunda
-            </span>
-            <h2 id="upcoming-heading" className="text-2xl sm:text-3xl font-serif font-bold text-text-primary">
-              Rejadagi kurslar
-            </h2>
-            <p className="text-sm text-text-secondary mt-1">
-              Ushbu yo‘nalishlar bo‘yicha attestatsiya tayyorgarlik dasturlari rejalashtirilmoqda. Kursga yozilish ochilgach, shu yerda e’lon qilinadi.
+      <div className="mx-auto w-full max-w-[1120px] px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-8 sm:space-y-10">
+        <header className="space-y-4">
+          <div className="space-y-1.5">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">Kurslar katalogi</h1>
+            <p className="text-sm sm:text-base text-text-secondary">
+              Attestatsiyaga tayyorgarlik kurslari — ochiq va tayyorlanayotgan yoʻnalishlar.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {matchingUpcoming.map((item) => (
-              <article
-                key={item.id}
-                className="group flex flex-col rounded-2xl border border-border-card bg-surface overflow-hidden hover:border-accent-blue/50 hover:shadow-md transition-all duration-200"
+          <form role="search" onSubmit={(e) => e.preventDefault()} className="relative max-w-xl">
+            <label htmlFor="catalog-search" className="sr-only">Kurslarni qidirish</label>
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden />
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Fan yoki kurs nomi, masalan: informatika"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              autoComplete="off"
+              className="w-full pl-10 pr-11 py-3 bg-surface border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:ring-2 focus:ring-progress/30 focus:border-progress outline-none transition-[border-color,box-shadow] [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-hover"
+                aria-label="Qidiruvni tozalash"
               >
-                <div className="aspect-video relative overflow-hidden bg-primary-bg">
-                  <img
-                    src={item.cover_url}
-                    alt={`${item.title} kursi`}
-                    width="960"
-                    height="540"
-                    loading="lazy"
-                    className="w-full max-w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-md bg-amber-500/90 text-white">
-                    {item.badge}
-                  </span>
-                </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h3 className="font-serif font-extrabold text-lg text-text-primary mb-2 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed mb-5 flex-grow">
-                    {item.description}
-                  </p>
-                  <div className="mt-auto pt-4 border-t border-border-card text-xs font-semibold text-text-secondary flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-500/80" />
-                    <span>{item.notice}</span>
-                  </div>
-                </div>
-              </article>
-            ))}
+                <X className="w-4 h-4" aria-hidden />
+              </button>
+            )}
+          </form>
+          <p className="sr-only" aria-live="polite">
+            {loading ? '' : `${filtered.length} ta ochiq kurs, ${upcoming.length} ta rejadagi kurs topildi`}
+          </p>
+        </header>
+
+        {loading && <div className="h-72 rounded-2xl bg-surface-hover animate-pulse" aria-label="Kurslar yuklanmoqda" />}
+
+        {loadError && (
+          <div role="alert" className="rounded-2xl border border-border-card p-8 text-center space-y-3">
+            <h2 className="text-lg font-extrabold text-text-primary">Ochiq kurslarni yuklab boʻlmadi</h2>
+            <p className="text-sm text-text-secondary">Internet aloqasini tekshirib, qayta urinib koʻring.</p>
+            <button type="button" onClick={() => setAttempt((n) => n + 1)} className={primaryAction}>
+              Qayta urinish
+            </button>
           </div>
-        </section>
-      )}
+        )}
+
+        {nothingFound && (
+          <div className="rounded-2xl border border-dashed border-border-card p-10 text-center space-y-2">
+            <h2 className="text-lg font-extrabold text-text-primary">Hech narsa topilmadi</h2>
+            <p className="text-sm text-text-secondary max-w-md mx-auto">
+              “{query}” boʻyicha ochiq yoki rejadagi kurs yoʻq. Boshqa soʻz bilan qidirib koʻring.
+            </p>
+          </div>
+        )}
+
+        {!loading && filtered.length > 0 && (
+          <section aria-labelledby="open-courses-heading" className="space-y-4">
+            <h2 id="open-courses-heading" className="text-lg font-extrabold text-text-primary">Ochiq kurslar</h2>
+            {filtered.map((course) => (
+              <React.Fragment key={course.id}>
+                <AvailableCourseCard
+                  course={course}
+                  enrolled={enrolledIds.has(course.id)}
+                  volume={volumes[course.id]}
+                  onEnrolled={(id) => setEnrolledIds((prev) => new Set(prev).add(id))}
+                />
+              </React.Fragment>
+            ))}
+          </section>
+        )}
+
+        {!loading && q && filtered.length === 0 && upcoming.length > 0 && (
+          <p className="rounded-xl bg-surface-hover px-4 py-3 text-sm text-text-secondary">
+            Bu yoʻnalishda kurs hali ochilmagan — quyida u haqidagi maʼlumot.
+          </p>
+        )}
+
+        {upcoming.length > 0 && (
+          <section id="rejadagi-kurslar" aria-labelledby="upcoming-heading" className="space-y-4 scroll-mt-20">
+            <div className="space-y-1">
+              <h2 id="upcoming-heading" className="text-2xl font-extrabold text-text-primary">Rejadagi kurslar</h2>
+              <p className="text-sm text-text-secondary">
+                Bu yoʻnalishlar tayyorlanmoqda. Kursga yozilish ochilgach, shu yerda eʼlon qilinadi.
+              </p>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {upcoming.map((c) => (
+                <React.Fragment key={c.id}>
+                  <UpcomingCourseCard course={c} />
+                </React.Fragment>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

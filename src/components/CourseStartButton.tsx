@@ -65,7 +65,7 @@ export default function CourseStartButton({
     navigate(href);
   };
 
-  const label = !user ? 'Boshlash' : enrolled ? 'Davom etish' : 'Boshlash';
+  const label = !user ? 'Kirish va boshlash' : enrolled ? 'Davom ettirish' : 'Kursga yozilish';
   const Icon = !user ? LogIn : enrolled ? ArrowRight : PlayCircle;
 
   return (
@@ -78,7 +78,7 @@ export default function CourseStartButton({
         'w-full inline-flex items-center justify-center gap-2 bg-accent-blue text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-accent-blue/95 transition-all active:scale-[0.98] disabled:opacity-60'
       }
     >
-      {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Icon className="w-4 h-4" />}
+      {busy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> : <Icon className="w-4 h-4" aria-hidden />}
       {busy ? 'Yozilmoqda…' : label}
     </button>
   );

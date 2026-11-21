@@ -17,6 +17,7 @@ import { coursePath } from '../lib/courses';
 import { lessonNotesService, LessonNotes, StoredLessonNotes } from '../lib/lessonNotesService';
 import type { Module } from '../data/attestatsiyaMocks';
 import { AppPage, PageHeader, PageContent } from '../components/app/AppPage';
+import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
 const FACT_KEYS: Array<keyof LessonNotes> = ['fact_1', 'fact_2', 'fact_3'];
 
@@ -47,6 +48,7 @@ interface ModuleGroup {
 export default function Konspektlar() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const goToLogin = useLoginRedirect();
   const { slug = 'attestatsiya' } = useParams<{ slug: string }>();
 
   const [loading, setLoading] = useState(true);
@@ -189,7 +191,7 @@ export default function Konspektlar() {
               </Link>
               {!user && (
                 <button
-                  onClick={() => navigate('/login')}
+                  onClick={() => goToLogin()}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold border border-border-card text-text-primary hover:bg-surface-hover transition-colors"
                 >
                   <LogIn className="w-4 h-4" />

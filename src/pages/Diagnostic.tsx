@@ -25,6 +25,7 @@ import {
 import { isBankAnswerCorrect } from '../lib/questionBankService';
 import DiagnosticRunner from '../components/DiagnosticRunner';
 import DiagnosticResultView, { AnswerReviewItem } from '../components/DiagnosticResultView';
+import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
 type DiagnosticState = 'loading' | 'intro' | 'test' | 'result';
 
@@ -45,6 +46,7 @@ interface ResultData {
 
 export default function Diagnostic() {
   const navigate = useNavigate();
+  const goToLogin = useLoginRedirect();
   const { slug = 'attestatsiya' } = useParams<{ slug: string }>();
   const { user, loading: authLoading } = useAuth();
 
@@ -101,7 +103,7 @@ export default function Diagnostic() {
   const startTest = async () => {
     if (starting) return;
     if (!user) {
-      navigate('/login');
+      goToLogin();
       return;
     }
     setStarting(true);

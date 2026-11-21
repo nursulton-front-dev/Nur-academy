@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { PlayCircle, CheckCircle, Circle, Lock } from 'lucide-react';
 import { Seo } from '../components/Seo';
+import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
 interface CourseData {
   id: string;
@@ -29,6 +30,7 @@ interface Module {
 export default function CourseDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const goToLogin = useLoginRedirect();
   const { user } = useAuth();
   
   const [course, setCourse] = useState<CourseData | null>(null);
@@ -142,7 +144,7 @@ export default function CourseDetails() {
 
   const handleEnroll = async () => {
     if (!user) {
-      navigate('/login');
+      goToLogin();
       return;
     }
     if (!id || isEnrolled) return;
@@ -280,7 +282,7 @@ export default function CourseDetails() {
                         {isModuleCompleted ? <CheckCircle className="w-6 h-6 text-white" /> : String(mIndex + 1).padStart(2, '0')}
                       </div>
                       
-                      <div className="absolute -bottom-10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-text-primary text-white text-xs py-1 px-3 rounded shadow-lg">
+                      <div className="absolute -bottom-10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-surface text-white text-xs py-1 px-3 rounded shadow-lg">
                         {module.title}
                       </div>
                       

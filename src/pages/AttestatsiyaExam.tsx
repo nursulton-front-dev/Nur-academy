@@ -9,7 +9,8 @@ import {
   LogOut,
   CheckCircle2,
   List,
-  X
+  X,
+  Check
 } from 'lucide-react';
 import { mockExams, completeTestOrExam } from '../data/attestatsiyaMocks';
 import { coursePath, fetchCourseBySlug, CourseMeta, GEOGRAFIYA_SLUG } from '../lib/courses';
@@ -38,7 +39,7 @@ function CustomExamModal({
   onCancel,
   onConfirm,
   confirmText,
-  confirmBtnStyle = "bg-accent-blue hover:bg-accent-hover",
+  confirmBtnStyle = "bg-accent-blue hover:bg-accent-hover text-white",
   stats
 }: ConfirmModalProps) {
   return (
@@ -59,15 +60,15 @@ function CustomExamModal({
         {stats && (
           <div className="bg-primary-bg p-3.5 rounded-xl border border-border-card grid grid-cols-3 gap-2 text-center">
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Javob berilgan</p>
+              <p className="text-xs font-semibold text-text-secondary">Javob berilgan</p>
               <p className="text-lg font-serif font-extrabold text-success-green">{stats.answered}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Javob berilmagan</p>
+              <p className="text-xs font-semibold text-text-secondary">Javob berilmagan</p>
               <p className="text-lg font-serif font-extrabold text-text-secondary">{stats.unanswered}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Belgilangan</p>
+              <p className="text-xs font-semibold text-text-secondary">Belgilangan</p>
               <p className="text-lg font-serif font-extrabold text-amber-500">{stats.flagged}</p>
             </div>
           </div>
@@ -77,14 +78,14 @@ function CustomExamModal({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 border border-border-card hover:bg-surface-hover text-text-primary py-3 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+            className="flex-1 border border-border-strong hover:bg-surface-hover text-text-primary py-3 rounded-xl text-sm font-bold transition-colors cursor-pointer"
           >
             Bekor qilish
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`flex-1 text-white py-3 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-98 cursor-pointer ${confirmBtnStyle}`}
+            className={`flex-1 py-3 rounded-xl text-sm font-bold shadow-sm transition-all active:scale-98 cursor-pointer ${confirmBtnStyle}`}
           >
             {confirmText}
           </button>
@@ -438,7 +439,7 @@ export default function AttestatsiyaExam() {
 
           <button
             onClick={() => setShowSubmitModal(true)}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 sm:px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition-colors active:scale-98 cursor-pointer shrink-0 flex items-center gap-1.5"
+            className="border-2 border-accent-blue text-accent-blue hover:bg-progress-soft px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition-colors active:scale-98 cursor-pointer shrink-0 flex items-center gap-1.5"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Yakunlash</span>
@@ -603,17 +604,18 @@ export default function AttestatsiyaExam() {
               </div>
 
               {/* Question text */}
-              <h2 className="text-base sm:text-xl font-serif font-extrabold text-text-primary leading-relaxed">
+              <h2 className="text-lg sm:text-[22px] font-bold text-text-primary leading-snug">
                 {currentQuestion.text}
               </h2>
 
               {/* Answers area */}
               {isInputQuestion ? (
                 <div className="space-y-2 pt-2">
-                  <label className="text-[11px] font-bold text-text-secondary uppercase tracking-widest">
+                  <label htmlFor="exam-input-answer" className="text-sm font-semibold text-text-secondary">
                     Javobingizni kiriting
                   </label>
                   <input
+                    id="exam-input-answer"
                     type="text"
                     inputMode="text"
                     autoComplete="off"
@@ -632,28 +634,28 @@ export default function AttestatsiyaExam() {
                         key={idx}
                         type="button"
                         onClick={() => handleSelectOption(idx)}
-                        className={`w-full flex items-center text-left min-h-[50px] px-4 py-3.5 rounded-xl border transition-all duration-150 cursor-pointer group ${
+                        aria-pressed={isSelected}
+                        data-answer-option
+                        className={`w-full flex items-center text-left min-h-[52px] px-4 py-3.5 rounded-xl border-2 transition-colors duration-150 cursor-pointer group ${
                           isSelected
-                            ? 'bg-accent-blue/10 border-accent-blue shadow-xs font-semibold'
-                            : 'bg-surface border-border-card hover:bg-surface-hover hover:border-accent-blue/40'
+                            ? 'bg-progress-soft border-accent-blue'
+                            : 'bg-surface border-border-card hover:border-border-strong hover:bg-surface-hover'
                         }`}
                       >
-                        <div
-                          className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3.5 shrink-0 transition-colors ${
+                        <span
+                          className={`w-7 h-7 rounded-full border-2 flex items-center justify-center mr-3.5 shrink-0 text-xs font-bold transition-colors ${
                             isSelected
                               ? 'border-accent-blue bg-accent-blue text-white'
-                              : 'border-border-card group-hover:border-accent-blue/40 text-text-secondary'
+                              : 'border-border-strong text-text-secondary'
                           }`}
+                          aria-hidden
                         >
-                          {isSelected ? (
-                            <div className="w-2 h-2 rounded-full bg-white" />
-                          ) : (
-                            <span className="text-[11px] font-bold">{String.fromCharCode(65 + idx)}</span>
-                          )}
-                        </div>
-                        <span className={`text-sm leading-relaxed ${isSelected ? 'text-text-primary' : 'text-text-secondary group-hover:text-text-primary'}`}>
+                          {isSelected ? <Check className="w-4 h-4" strokeWidth={3} /> : String.fromCharCode(65 + idx)}
+                        </span>
+                        <span className={`text-[15px] leading-relaxed text-text-primary ${isSelected ? 'font-semibold' : ''}`}>
                           {option}
                         </span>
+                        {isSelected && <span className="sr-only">(tanlangan)</span>}
                       </button>
                     );
                   })}
@@ -670,7 +672,7 @@ export default function AttestatsiyaExam() {
             <button
               onClick={handlePrev}
               disabled={currentQuestionIndex === 0}
-              className="inline-flex items-center gap-1.5 border border-border-card hover:bg-surface-hover text-text-secondary hover:text-text-primary px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 border border-border-strong hover:bg-surface-hover text-text-primary px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Oldingi</span>
@@ -706,7 +708,7 @@ export default function AttestatsiyaExam() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowSubmitModal(true)}
-                className="hidden sm:inline-flex items-center gap-1.5 border border-border-card hover:bg-surface-hover text-text-secondary hover:text-text-primary px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 border-2 border-accent-blue text-accent-blue hover:bg-progress-soft px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer"
               >
                 <span>Yakunlash</span>
               </button>
@@ -719,7 +721,11 @@ export default function AttestatsiyaExam() {
                     handleNext();
                   }
                 }}
-                className="inline-flex items-center gap-1.5 bg-accent-blue hover:bg-accent-hover text-white px-5 sm:px-6 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
+                className={`inline-flex items-center gap-1.5 px-5 sm:px-6 py-2.5 rounded-xl text-sm font-bold shadow-sm transition-colors cursor-pointer ${
+                  currentQuestionIndex === questions.length - 1
+                    ? 'bg-cta hover:bg-cta-hover text-cta-ink'
+                    : 'bg-accent-blue hover:bg-accent-hover text-white'
+                }`}
               >
                 <span>{currentQuestionIndex === questions.length - 1 ? "Yakunlash" : "Keyingi"}</span>
                 {currentQuestionIndex < questions.length - 1 && <ChevronRight className="w-4 h-4" />}
@@ -803,7 +809,7 @@ export default function AttestatsiyaExam() {
           title="Imtihonni yakunlash"
           description="Barcha javoblaringiz saqlanadi va test natijasi hisoblanadi. Yakunlaysizmi?"
           confirmText="Ha, yakunlash"
-          confirmBtnStyle="bg-emerald-600 hover:bg-emerald-700"
+          confirmBtnStyle="bg-cta hover:bg-cta-hover text-cta-ink"
           onCancel={() => setShowSubmitModal(false)}
           onConfirm={handleFinishExam}
           stats={{ answered: answeredCount, unanswered: remainingCount, flagged: flaggedCount }}

@@ -3,6 +3,7 @@ import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import { subscriptionService } from '../lib/subscription';
 import { syncUserProgress } from '../lib/lessonStepsService';
+import { clearLocalUserData } from '../lib/session';
 
 interface AuthContextType {
   user: User | null;
@@ -69,6 +70,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
         setTimeout(() => { void syncUserDataFromDb(nextUser); }, 0);
       } else if (event === 'SIGNED_OUT') {
+        // Any sign-out (menu, another tab, expired refresh token) clears local
+        // learner data so nothing carries over to the next person on the device.
+        clearLocalUserData();
         setTimeout(() => { void syncUserDataFromDb(null); }, 0);
       }
     });

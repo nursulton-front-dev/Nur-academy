@@ -21,7 +21,7 @@ export function AdminRoute() {
     );
   }
 
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login?next=%2Fadmin" replace />;
   if (!isAdmin) return <Navigate to="/dashboard" replace />;
 
   return <Outlet />;

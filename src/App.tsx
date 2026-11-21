@@ -85,8 +85,9 @@ const router = createBrowserRouter(
         <Route element={<PublicOnlyRoute />}>
           <Route path="login" element={<Login />} />
           <Route path="signup" element={<Signup />} />
-          <Route path="forgot-password" element={<ForgotPassword />} />
         </Route>
+        {/* Outside PublicOnlyRoute: a recovery session must still be able to request a new link. */}
+        <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
         {/* Common alias people type/land on → real signup page. */}
         <Route path="register" element={<Navigate to="/signup" replace />} />

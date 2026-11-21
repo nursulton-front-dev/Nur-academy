@@ -1,23 +1,19 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import React from 'react';
+import { Navigate, Outlet, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { safeNext } from '../lib/authRedirect';
+import SessionPending from './SessionPending';
 
 /**
- * Guard for auth pages (/login, /signup). A signed-in user is redirected to the
- * dashboard; a guest sees the forms as usual. While auth is resolving we render
- * a spinner to avoid flashing the form before a redirect.
+ * Guard for /login and /signup. A signed-in visitor goes where the auth flow
+ * was heading (?next=…, validated) — the same target the form itself uses
+ * after a successful sign-in, so the two can never race to different pages.
  */
 export function PublicOnlyRoute() {
   const { user, loading } = useAuth();
+  const [params] = useSearchParams();
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-64 bg-primary-bg">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent-blue" />
-      </div>
-    );
-  }
-
-  if (user) return <Navigate to="/dashboard" replace />;
-
+  if (loading) return <SessionPending />;
+  if (user) return <Navigate to={safeNext(params.get('next'))} replace />;
   return <Outlet />;
 }

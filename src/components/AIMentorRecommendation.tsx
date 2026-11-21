@@ -14,7 +14,7 @@ type State = 'loading' | 'pro' | 'locked' | 'error';
 
 function MentorShell({ badge, children }: { badge: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-[#DDD6FE] dark:border-white/5 p-6 bg-[#F5F3FF] dark:bg-gradient-to-br dark:from-[#251B46] dark:via-[#20173A] dark:to-[#16122A] shadow-sm dark:shadow-none min-h-[220px] h-full flex flex-col">
+    <div className="rounded-2xl border border-border-card dark:border-white/5 p-6 bg-progress-soft dark:bg-gradient-to-br dark:from-surface-muted dark:via-surface-muted dark:to-surface-muted shadow-sm dark:shadow-none min-h-[220px] h-full flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
           <div
@@ -109,7 +109,7 @@ export function AIMentorRecommendation({ currentLesson }: { currentLesson?: stri
             Diagnostika natijangizga koʻra bugun "Dasturlash asoslari" mavzusini takrorlang.
             Soʻngra 10 ta savoldan iborat mavzu testini ishlab, natijangizni mustahkamlang.
           </p>
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center gap-2 px-3 bg-white/40 dark:bg-[#16122A]/60 backdrop-blur-sm">
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center gap-2 px-3 bg-white/40 dark:bg-surface-muted/60 backdrop-blur-sm">
             <div className="w-8 h-8 rounded-full bg-indigo-600/10 dark:bg-indigo-500/20 flex items-center justify-center shrink-0">
               <Lock className="w-4 h-4 text-indigo-600 dark:text-indigo-300" />
             </div>

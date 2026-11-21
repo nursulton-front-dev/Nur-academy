@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import SubjectCover from '../components/subject/SubjectCover';
+import { useCourseVolumes } from '../hooks/useCourseVolume';
+import { ATTESTATSIYA_COURSE_ID } from '../lib/courses';
+import { resolveSubject } from '../lib/subjects';
 import {
   Activity,
   ArrowRight,
@@ -77,19 +81,19 @@ export function PlatformShowcase() {
         <div className="grid lg:grid-cols-2 gap-8 items-stretch">
 
           {/* ── LEFT PANE: LIGHT ENVIRONMENT ── */}
-          <div className="bg-[#FFFFFF] text-[#0B1D40] border border-[#E8EEF8] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden transition-all duration-200">
+          <div className="bg-[#FFFFFF] text-text-primary border border-border-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden transition-all duration-200">
             <div>
               {/* Window Header */}
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E8EEF8]">
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-border-card">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-rose-400/80" />
                   <span className="w-3 h-3 rounded-full bg-amber-400/80" />
                   <span className="w-3 h-3 rounded-full bg-emerald-400/80" />
-                  <span className="text-xs font-bold text-[#4D5E80] ml-2">
+                  <span className="text-xs font-bold text-text-secondary ml-2">
                     Yorug‘ rejim · Kunduzgi mashg‘ulot
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-[#1262F5] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">
+                <span className="text-[11px] font-semibold text-accent-blue bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">
                   Faol interfeys
                 </span>
               </div>
@@ -99,8 +103,8 @@ export function PlatformShowcase() {
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-serif font-extrabold text-xl text-[#0B1D40]">Diagnostika tahlili</h3>
-                      <p className="text-xs text-[#4D5E80] mt-1">50 savolli boshlang‘ich sinov natijalari</p>
+                      <h3 className="font-serif font-extrabold text-xl text-text-primary">Diagnostika tahlili</h3>
+                      <p className="text-xs text-text-secondary mt-1">50 savolli boshlang‘ich sinov natijalari</p>
                     </div>
                     <span className="text-xl font-bold font-mono text-emerald-600 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
                       84 ball
@@ -113,17 +117,17 @@ export function PlatformShowcase() {
                       { name: 'Sanoq sistemalari & axborot', val: 56, status: 'Takrorlash lozim' },
                       { name: 'Algoritmlar & dasturlash', val: 74, status: 'O‘rta' },
                     ].map((item) => (
-                      <div key={item.name} className="bg-[#F8FAFD] p-3.5 rounded-xl border border-[#E8EEF8]">
+                      <div key={item.name} className="bg-primary-bg p-3.5 rounded-xl border border-border-card">
                         <div className="flex justify-between items-center text-xs font-bold mb-1.5">
-                          <span className="text-[#0B1D40]">{item.name}</span>
-                          <span className={item.val >= 80 ? 'text-emerald-600' : item.val >= 60 ? 'text-[#1262F5]' : 'text-amber-600'}>
+                          <span className="text-text-primary">{item.name}</span>
+                          <span className={item.val >= 80 ? 'text-emerald-600' : item.val >= 60 ? 'text-accent-blue' : 'text-amber-600'}>
                             {item.val}% · {item.status}
                           </span>
                         </div>
-                        <div className="w-full bg-[#E8EEF8] h-2 rounded-full overflow-hidden">
+                        <div className="w-full bg-border-card h-2 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
-                              item.val >= 80 ? 'bg-emerald-500' : item.val >= 60 ? 'bg-[#1262F5]' : 'bg-amber-500'
+                              item.val >= 80 ? 'bg-emerald-500' : item.val >= 60 ? 'bg-accent-blue' : 'bg-amber-500'
                             }`}
                             style={{ width: `${item.val}%` }}
                           />
@@ -138,10 +142,10 @@ export function PlatformShowcase() {
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-serif font-extrabold text-xl text-[#0B1D40]">Modullar va darslar</h3>
-                      <p className="text-xs text-[#4D5E80] mt-1">Davlat attestatsiyasi talablari asosida</p>
+                      <h3 className="font-serif font-extrabold text-xl text-text-primary">Modullar va darslar</h3>
+                      <p className="text-xs text-text-secondary mt-1">Davlat attestatsiyasi talablari asosida</p>
                     </div>
-                    <span className="text-xs font-bold text-[#1262F5] bg-blue-50 px-2.5 py-1 rounded-lg">
+                    <span className="text-xs font-bold text-accent-blue bg-blue-50 px-2.5 py-1 rounded-lg">
                       8 ta modul
                     </span>
                   </div>
@@ -156,19 +160,19 @@ export function PlatformShowcase() {
                         key={m.num}
                         className={`p-3.5 rounded-xl border flex items-center justify-between text-xs ${
                           m.active
-                            ? 'bg-blue-50/60 border-[#1262F5] font-semibold text-[#0B1D40]'
-                            : 'bg-[#F8FAFD] border-[#E8EEF8] text-[#4D5E80]'
+                            ? 'bg-blue-50/60 border-accent-blue font-semibold text-text-primary'
+                            : 'bg-primary-bg border-border-card text-text-secondary'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <span className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-[11px] ${
-                            m.active ? 'bg-[#1262F5] text-white' : m.done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
+                            m.active ? 'bg-accent-blue text-white' : m.done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
                           }`}>
                             {m.done ? '✓' : m.num}
                           </span>
                           <span>{m.title}</span>
                         </div>
-                        <span className="text-[11px] text-[#4D5E80]">{m.count}</span>
+                        <span className="text-[11px] text-text-secondary">{m.count}</span>
                       </div>
                     ))}
                   </div>
@@ -178,23 +182,23 @@ export function PlatformShowcase() {
               {activeTab === 'mentor' && (
                 <div className="space-y-4 animate-fadeIn">
                   <div>
-                    <h3 className="font-serif font-extrabold text-xl text-[#0B1D40]">AI Mentor tushuntirishi</h3>
-                    <p className="text-xs text-[#4D5E80] mt-1">Har bir xato test savoli bo‘yicha individual tahlil</p>
+                    <h3 className="font-serif font-extrabold text-xl text-text-primary">AI Mentor tushuntirishi</h3>
+                    <p className="text-xs text-text-secondary mt-1">Har bir xato test savoli bo‘yicha individual tahlil</p>
                   </div>
 
-                  <div className="bg-[#F8FAFD] border border-[#E8EEF8] rounded-2xl p-4 space-y-3">
+                  <div className="bg-primary-bg border border-border-card rounded-2xl p-4 space-y-3">
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg bg-accent-blue/10 text-accent-blue flex items-center justify-center font-bold">
                         <Brain className="w-4 h-4" />
                       </div>
-                      <span className="text-xs font-bold text-[#0B1D40]">AI Mentor tavsiyasi:</span>
+                      <span className="text-xs font-bold text-text-primary">AI Mentor tavsiyasi:</span>
                     </div>
-                    <p className="text-xs text-[#4D5E80] leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       "16-lik sanoq sistemasidan 2-likka o‘tishda har bir raqamni to‘rtta bit (tetrada) bilan almashtiring. Masalan: A₁₆ = 1010₂. Shunda xatolik yuz bermaydi."
                     </p>
-                    <div className="pt-2 border-t border-[#E8EEF8] flex items-center justify-between text-[11px]">
+                    <div className="pt-2 border-t border-border-card flex items-center justify-between text-[11px]">
                       <span className="text-emerald-600 font-semibold">Tushunarli konspekt yaratildi</span>
-                      <span className="text-[#1262F5] font-bold">Takrorlashga qo‘shildi</span>
+                      <span className="text-accent-blue font-bold">Takrorlashga qo‘shildi</span>
                     </div>
                   </div>
                 </div>
@@ -204,54 +208,54 @@ export function PlatformShowcase() {
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-serif font-extrabold text-xl text-[#0B1D40]">Mock imtihon simulyatori</h3>
-                      <p className="text-xs text-[#4D5E80] mt-1">Rasmiy attestatsiya sharoitida</p>
+                      <h3 className="font-serif font-extrabold text-xl text-text-primary">Mock imtihon simulyatori</h3>
+                      <p className="text-xs text-text-secondary mt-1">Rasmiy attestatsiya sharoitida</p>
                     </div>
                     <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
                       120 daqiqa
                     </span>
                   </div>
 
-                  <div className="bg-[#F8FAFD] border border-[#E8EEF8] rounded-2xl p-4 space-y-3">
+                  <div className="bg-primary-bg border border-border-card rounded-2xl p-4 space-y-3">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-[#4D5E80]">Savol 24 / 50</span>
-                      <span className="font-mono font-bold text-[#0B1D40]">01:24:18 qoldi</span>
+                      <span className="text-text-secondary">Savol 24 / 50</span>
+                      <span className="font-mono font-bold text-text-primary">01:24:18 qoldi</span>
                     </div>
-                    <div className="w-full bg-[#E8EEF8] h-2 rounded-full overflow-hidden">
-                      <div className="bg-[#1262F5] h-full w-[48%]" />
+                    <div className="w-full bg-border-card h-2 rounded-full overflow-hidden">
+                      <div className="bg-accent-blue h-full w-[48%]" />
                     </div>
-                    <p className="text-xs font-medium text-[#0B1D40] pt-1">
+                    <p className="text-xs font-medium text-text-primary pt-1">
                       Algoritmik blok-sxemada romb shakli qaysi amalni bildiradi?
                     </p>
                     <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-                      <div className="p-2.5 rounded-lg border border-[#E8EEF8] bg-white text-[#4D5E80]">A) Boshlanish/Tugash</div>
-                      <div className="p-2.5 rounded-lg border border-[#1262F5] bg-blue-50 font-semibold text-[#1262F5]">B) Shartni tekshirish</div>
+                      <div className="p-2.5 rounded-lg border border-border-card bg-white text-text-secondary">A) Boshlanish/Tugash</div>
+                      <div className="p-2.5 rounded-lg border border-accent-blue bg-blue-50 font-semibold text-accent-blue">B) Shartni tekshirish</div>
                     </div>
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#E8EEF8] flex items-center justify-between text-xs text-[#4D5E80]">
+            <div className="mt-6 pt-4 border-t border-border-card flex items-center justify-between text-xs text-text-secondary">
               <span>Real vaqtda sinxronizatsiya</span>
-              <span className="text-[#1262F5] font-semibold">Nur Academy Engine</span>
+              <span className="text-accent-blue font-semibold">Nur Academy Engine</span>
             </div>
           </div>
 
           {/* ── RIGHT PANE: DARK ENVIRONMENT ── */}
-          <div className="bg-[#111A2E] text-[#F1F5F9] border border-[#1D2A44] rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden transition-all duration-200">
+          <div className="bg-surface text-text-primary border border-border-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm relative overflow-hidden transition-all duration-200">
             <div>
               {/* Window Header */}
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#1D2A44]">
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-border-card">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-rose-500/80" />
                   <span className="w-3 h-3 rounded-full bg-amber-500/80" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="text-xs font-bold text-[#94A3B8] ml-2">
+                  <span className="text-xs font-bold text-text-secondary ml-2">
                     Qorong‘i rejim · Kechki tayyorgarlik
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-[#60A5FA] bg-blue-950/80 px-2.5 py-1 rounded-full border border-blue-800">
+                <span className="text-[11px] font-semibold text-accent-blue bg-blue-950/80 px-2.5 py-1 rounded-full border border-blue-800">
                   Ko‘zga qulay
                 </span>
               </div>
@@ -261,8 +265,8 @@ export function PlatformShowcase() {
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-serif font-extrabold text-xl text-[#F1F5F9]">Diagnostika tahlili</h3>
-                      <p className="text-xs text-[#94A3B8] mt-1">50 savolli boshlang‘ich sinov natijalari</p>
+                      <h3 className="font-serif font-extrabold text-xl text-text-primary">Diagnostika tahlili</h3>
+                      <p className="text-xs text-text-secondary mt-1">50 savolli boshlang‘ich sinov natijalari</p>
                     </div>
                     <span className="text-xl font-bold font-mono text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-xl border border-emerald-800">
                       84 ball
@@ -275,17 +279,17 @@ export function PlatformShowcase() {
                       { name: 'Sanoq sistemalari & axborot', val: 56, status: 'Takrorlash lozim' },
                       { name: 'Algoritmlar & dasturlash', val: 74, status: 'O‘rta' },
                     ].map((item) => (
-                      <div key={item.name} className="bg-[#0A101D] p-3.5 rounded-xl border border-[#1D2A44]">
+                      <div key={item.name} className="bg-primary-bg p-3.5 rounded-xl border border-border-card">
                         <div className="flex justify-between items-center text-xs font-bold mb-1.5">
-                          <span className="text-[#F1F5F9]">{item.name}</span>
-                          <span className={item.val >= 80 ? 'text-emerald-400' : item.val >= 60 ? 'text-[#60A5FA]' : 'text-amber-400'}>
+                          <span className="text-text-primary">{item.name}</span>
+                          <span className={item.val >= 80 ? 'text-emerald-400' : item.val >= 60 ? 'text-accent-blue' : 'text-amber-400'}>
                             {item.val}% · {item.status}
                           </span>
                         </div>
-                        <div className="w-full bg-[#1D2A44] h-2 rounded-full overflow-hidden">
+                        <div className="w-full bg-border-card h-2 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
-                              item.val >= 80 ? 'bg-emerald-500' : item.val >= 60 ? 'bg-[#2563EB]' : 'bg-amber-500'
+                              item.val >= 80 ? 'bg-emerald-500' : item.val >= 60 ? 'bg-accent-blue' : 'bg-amber-500'
                             }`}
                             style={{ width: `${item.val}%` }}
                           />
@@ -300,10 +304,10 @@ export function PlatformShowcase() {
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-serif font-extrabold text-xl text-[#F1F5F9]">Modullar va darslar</h3>
-                      <p className="text-xs text-[#94A3B8] mt-1">Davlat attestatsiyasi talablari asosida</p>
+                      <h3 className="font-serif font-extrabold text-xl text-text-primary">Modullar va darslar</h3>
+                      <p className="text-xs text-text-secondary mt-1">Davlat attestatsiyasi talablari asosida</p>
                     </div>
-                    <span className="text-xs font-bold text-[#60A5FA] bg-blue-950/70 px-2.5 py-1 rounded-lg border border-blue-900">
+                    <span className="text-xs font-bold text-accent-blue bg-blue-950/70 px-2.5 py-1 rounded-lg border border-blue-900">
                       8 ta modul
                     </span>
                   </div>
@@ -318,19 +322,19 @@ export function PlatformShowcase() {
                         key={m.num}
                         className={`p-3.5 rounded-xl border flex items-center justify-between text-xs ${
                           m.active
-                            ? 'bg-blue-950/40 border-[#2563EB] font-semibold text-white'
-                            : 'bg-[#0A101D] border-[#1D2A44] text-[#94A3B8]'
+                            ? 'bg-blue-950/40 border-accent-blue font-semibold text-white'
+                            : 'bg-primary-bg border-border-card text-text-secondary'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <span className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-[11px] ${
-                            m.active ? 'bg-[#2563EB] text-white' : m.done ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'
+                            m.active ? 'bg-accent-blue text-white' : m.done ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'
                           }`}>
                             {m.done ? '✓' : m.num}
                           </span>
                           <span>{m.title}</span>
                         </div>
-                        <span className="text-[11px] text-[#94A3B8]">{m.count}</span>
+                        <span className="text-[11px] text-text-secondary">{m.count}</span>
                       </div>
                     ))}
                   </div>
@@ -340,23 +344,23 @@ export function PlatformShowcase() {
               {activeTab === 'mentor' && (
                 <div className="space-y-4 animate-fadeIn">
                   <div>
-                    <h3 className="font-serif font-extrabold text-xl text-[#F1F5F9]">AI Mentor tushuntirishi</h3>
-                    <p className="text-xs text-[#94A3B8] mt-1">Har bir xato test savoli bo‘yicha individual tahlil</p>
+                    <h3 className="font-serif font-extrabold text-xl text-text-primary">AI Mentor tushuntirishi</h3>
+                    <p className="text-xs text-text-secondary mt-1">Har bir xato test savoli bo‘yicha individual tahlil</p>
                   </div>
 
-                  <div className="bg-[#0A101D] border border-[#1D2A44] rounded-2xl p-4 space-y-3">
+                  <div className="bg-primary-bg border border-border-card rounded-2xl p-4 space-y-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-blue-500/20 text-[#60A5FA] flex items-center justify-center font-bold">
+                      <div className="w-7 h-7 rounded-lg bg-blue-500/20 text-accent-blue flex items-center justify-center font-bold">
                         <Brain className="w-4 h-4" />
                       </div>
-                      <span className="text-xs font-bold text-[#F1F5F9]">AI Mentor tavsiyasi:</span>
+                      <span className="text-xs font-bold text-text-primary">AI Mentor tavsiyasi:</span>
                     </div>
-                    <p className="text-xs text-[#94A3B8] leading-relaxed">
+                    <p className="text-xs text-text-secondary leading-relaxed">
                       "16-lik sanoq sistemasidan 2-likka o‘tishda har bir raqamni to‘rtta bit (tetrada) bilan almashtiring. Masalan: A₁₆ = 1010₂. Shunda xatolik yuz bermaydi."
                     </p>
-                    <div className="pt-2 border-t border-[#1D2A44] flex items-center justify-between text-[11px]">
+                    <div className="pt-2 border-t border-border-card flex items-center justify-between text-[11px]">
                       <span className="text-emerald-400 font-semibold">Tushunarli konspekt yaratildi</span>
-                      <span className="text-[#60A5FA] font-bold">Takrorlashga qo‘shildi</span>
+                      <span className="text-accent-blue font-bold">Takrorlashga qo‘shildi</span>
                     </div>
                   </div>
                 </div>
@@ -366,37 +370,37 @@ export function PlatformShowcase() {
                 <div className="space-y-4 animate-fadeIn">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h3 className="font-serif font-extrabold text-xl text-[#F1F5F9]">Mock imtihon simulyatori</h3>
-                      <p className="text-xs text-[#94A3B8] mt-1">Rasmiy attestatsiya sharoitida</p>
+                      <h3 className="font-serif font-extrabold text-xl text-text-primary">Mock imtihon simulyatori</h3>
+                      <p className="text-xs text-text-secondary mt-1">Rasmiy attestatsiya sharoitida</p>
                     </div>
                     <span className="text-xs font-bold text-amber-400 bg-amber-950/60 px-2.5 py-1 rounded-lg border border-amber-800">
                       120 daqiqa
                     </span>
                   </div>
 
-                  <div className="bg-[#0A101D] border border-[#1D2A44] rounded-2xl p-4 space-y-3">
+                  <div className="bg-primary-bg border border-border-card rounded-2xl p-4 space-y-3">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-[#94A3B8]">Savol 24 / 50</span>
-                      <span className="font-mono font-bold text-[#F1F5F9]">01:24:18 qoldi</span>
+                      <span className="text-text-secondary">Savol 24 / 50</span>
+                      <span className="font-mono font-bold text-text-primary">01:24:18 qoldi</span>
                     </div>
-                    <div className="w-full bg-[#1D2A44] h-2 rounded-full overflow-hidden">
-                      <div className="bg-[#2563EB] h-full w-[48%]" />
+                    <div className="w-full bg-border-card h-2 rounded-full overflow-hidden">
+                      <div className="bg-accent-blue h-full w-[48%]" />
                     </div>
-                    <p className="text-xs font-medium text-[#F1F5F9] pt-1">
+                    <p className="text-xs font-medium text-text-primary pt-1">
                       Algoritmik blok-sxemada romb shakli qaysi amalni bildiradi?
                     </p>
                     <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-                      <div className="p-2.5 rounded-lg border border-[#1D2A44] bg-[#111A2E] text-[#94A3B8]">A) Boshlanish/Tugash</div>
-                      <div className="p-2.5 rounded-lg border border-[#2563EB] bg-blue-950/60 font-semibold text-[#60A5FA]">B) Shartni tekshirish</div>
+                      <div className="p-2.5 rounded-lg border border-border-card bg-surface text-text-secondary">A) Boshlanish/Tugash</div>
+                      <div className="p-2.5 rounded-lg border border-accent-blue bg-blue-950/60 font-semibold text-accent-blue">B) Shartni tekshirish</div>
                     </div>
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-[#1D2A44] flex items-center justify-between text-xs text-[#94A3B8]">
+            <div className="mt-6 pt-4 border-t border-border-card flex items-center justify-between text-xs text-text-secondary">
               <span>Avtomatik saqlash faol</span>
-              <span className="text-[#60A5FA] font-semibold">Tungi rejim</span>
+              <span className="text-accent-blue font-semibold">Tungi rejim</span>
             </div>
           </div>
 
@@ -602,6 +606,8 @@ export function HowItWorksSection() {
    "Kurslar katalogi"
 ───────────────────────────────────────────────────────────────────────────── */
 export function CourseSection({ course }: { course?: CourseMeta }) {
+  // Same counter as the cabinet and catalog (DB structure → summarizeModules).
+  const informatika = useCourseVolumes([ATTESTATSIYA_COURSE_ID])[ATTESTATSIYA_COURSE_ID];
   return (
     <section id="kurslar" className="py-20 sm:py-28 bg-primary-bg scroll-mt-16 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -633,14 +639,7 @@ export function CourseSection({ course }: { course?: CourseMeta }) {
           {/* 1. Informatika Card */}
           <article className="premium-card overflow-hidden flex flex-col group">
             <div className="w-full aspect-[16/9] overflow-hidden bg-primary-bg relative">
-              <img
-                src="/images/landing/course-informatika.webp"
-                alt="Informatika fani attestatsiyasiga tayyorgarlik kursi"
-                width="960"
-                height="540"
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-              />
+              <SubjectCover subject="informatika" className="h-full w-full" />
               <span className="absolute top-4 right-4 text-xs font-bold uppercase tracking-wider text-white bg-accent-blue px-3 py-1 rounded-full shadow-sm">
                 Faol kurs
               </span>
@@ -649,11 +648,16 @@ export function CourseSection({ course }: { course?: CourseMeta }) {
             <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
               <div>
                 <div className="flex items-center gap-2 text-xs text-text-secondary mb-3">
-                  <span className="font-bold text-emerald-600 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
-                    8 ta modul
-                  </span>
-                  <span>•</span>
-                  <span>50+ dars va amaliy testlar</span>
+                  {informatika ? (
+                    <>
+                      <span className="font-bold text-emerald-600 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
+                        {informatika.modules} ta modul
+                      </span>
+                      <span>{informatika.lessons} ta dars va amaliy testlar</span>
+                    </>
+                  ) : (
+                    <span>Darslar va amaliy testlar</span>
+                  )}
                 </div>
 
                 <h3 className="font-serif font-bold text-2xl text-text-primary group-hover:text-accent-blue transition-colors">
@@ -691,14 +695,7 @@ export function CourseSection({ course }: { course?: CourseMeta }) {
           {/* 2. Tarix Card */}
           <article className="premium-card overflow-hidden flex flex-col group opacity-90">
             <div className="w-full aspect-[16/9] overflow-hidden bg-primary-bg relative">
-              <img
-                src="/images/landing/course-tarix.webp"
-                alt="Tarix fani attestatsiyasiga tayyorgarlik kursi"
-                width="960"
-                height="540"
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-              />
+              <SubjectCover subject="other" className="h-full w-full" />
               <span className="absolute top-4 right-4 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-400 px-3 py-1 rounded-full shadow-sm">
                 Tez kunda
               </span>
@@ -743,14 +740,7 @@ export function CourseSection({ course }: { course?: CourseMeta }) {
               className="premium-card overflow-hidden flex flex-col group opacity-90"
             >
               <div className="w-full aspect-[16/9] overflow-hidden bg-primary-bg relative">
-                <img
-                  src={item.cover_url}
-                  alt={`${item.title} kursi`}
-                  width="960"
-                  height="540"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-                />
+                <SubjectCover subject={resolveSubject({ slug: item.id, title: item.title })} className="h-full w-full" />
                 <span className="absolute top-4 right-4 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-400 px-3 py-1 rounded-full shadow-sm">
                   {item.badge}
                 </span>
@@ -802,7 +792,7 @@ export function StatisticsSection() {
   ];
 
   return (
-    <section className="py-20 sm:py-24 bg-[#0B1D40] text-white relative overflow-hidden transition-colors duration-200">
+    <section className="py-20 sm:py-24 bg-nur-teal text-white relative overflow-hidden transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <div className="text-center max-w-2xl mx-auto mb-14">
@@ -822,7 +812,7 @@ export function StatisticsSection() {
           {stats.map((st) => (
             <div
               key={st.label}
-              className="bg-[#112347] border border-blue-800/40 rounded-2xl p-6 text-center hover:border-amber-400/40 transition-colors duration-200"
+              className="bg-surface-elevated border border-blue-800/40 rounded-2xl p-6 text-center hover:border-amber-400/40 transition-colors duration-200"
             >
               <div className="font-serif font-extrabold text-4xl sm:text-5xl text-[#F2B544] mb-2 font-mono">
                 {st.num}

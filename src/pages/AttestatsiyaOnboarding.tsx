@@ -16,6 +16,7 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { enrollmentService } from '../lib/enrollmentService';
 import { ATTESTATSIYA_COURSE_ID, ATTESTATSIYA_GOAL_OPTIONS } from '../lib/courses';
+import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
 const GOAL_ICONS: Record<number, LucideIcon> = {
   55: ShieldCheck,
@@ -26,6 +27,7 @@ const GOAL_ICONS: Record<number, LucideIcon> = {
 
 export default function AttestatsiyaOnboarding() {
   const navigate = useNavigate();
+  const goToLogin = useLoginRedirect();
   const { user, loading: authLoading } = useAuth();
 
   const [step, setStep] = useState<1 | 2>(1);
@@ -35,7 +37,7 @@ export default function AttestatsiyaOnboarding() {
   // Onboarding requires an authenticated enrollment — bounce guests to login.
   useEffect(() => {
     if (!authLoading && !user) {
-      navigate('/login', { replace: true });
+      goToLogin({ replace: true });
     }
   }, [authLoading, user, navigate]);
 

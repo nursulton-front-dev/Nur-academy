@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+/* One interface family for the whole platform. Onest covers Uzbek Latin
+   including oʻ/gʻ written with U+02BB, U+2018 and U+02BC (Manrope does not). */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 /* Drive Tailwind's `dark:` variant from the `.dark` class toggled by
@@ -7,57 +9,91 @@
 
 @layer base {
   :root {
-    /* Brand Canonical Palette */
-    --nur-navy: #0B1D40;
-    --nur-brand: #1262F5;
-    --nur-royal: #1262F5;
-    --nur-blue: #1262F5;
-    --nur-gold: #F2B544;
-    --nur-bg: #F8FAFD;
-    --nur-surface: #FFFFFF;
-    --nur-border: #E8EEF8;
+    /* Brand palette — deep teal platform, orange for the single main action. */
+    --nur-ink: #152827;
+    --nur-teal: #064947;
+    --nur-mint: #E3F2EF;
+    --nur-orange: #FF820E;
 
-    /* Semantic Theme Tokens (Light Mode) */
-    --theme-primary-bg: #F8FAFD;
+    /* Legacy aliases kept so older classes resolve into the new palette. */
+    --nur-navy: var(--nur-ink);
+    --nur-brand: var(--nur-teal);
+    --nur-royal: var(--nur-teal);
+    --nur-blue: var(--nur-teal);
+    --nur-gold: #F2B544;
+    --nur-bg: #FFFFFF;
+    --nur-surface: #FFFFFF;
+    --nur-border: #DCE6E4;
+
+    /* Semantic tokens — light */
+    --theme-primary-bg: #FFFFFF;
     --theme-surface: #FFFFFF;
-    --theme-surface-hover: #F1F5FB;
-    --theme-surface-muted: #EBF1FA;
+    --theme-surface-hover: #F2F7F6;
+    --theme-surface-muted: #EEF5F3;
     --theme-surface-elevated: #FFFFFF;
-    --theme-text-primary: #0B1D40;
-    --theme-text-secondary: #4D5E80;
-    --theme-text-muted: #8292AD;
-    --theme-border-card: #E8EEF8;
-    --theme-accent-blue: #1262F5;
-    --theme-accent-hover: #0E52D2;
-    --theme-accent-bright: #3B82F6;
+    --theme-text-primary: #152827;
+    --theme-text-secondary: #4F6664;
+    --theme-text-muted: #5E7572;
+    --theme-border-card: #DCE6E4;
+    --theme-border-strong: #7F9895;
+    /* "accent-blue" is the historical name of the platform accent: deep teal. */
+    --theme-accent-blue: #064947;
+    --theme-accent-hover: #0A5A55;
+    --theme-accent-bright: #0E7068;
+    --theme-accent-ink: #FFFFFF;
+    --theme-link: #064947;
     --theme-gold-accent: #F2B544;
-    --theme-success-green: #10B981;
-    --theme-warning-amber: #F59E0B;
-    --theme-error-red: #EF4444;
-    --theme-blue-glow: rgba(18, 98, 245, 0.12);
+    --theme-success-green: #0F8A5F;
+    --theme-warning-amber: #B45309;
+    --theme-error-red: #C62828;
+    --theme-error-soft: #FDECEC;
+    --theme-blue-glow: rgba(6, 73, 71, 0.12);
     --theme-gold-glow: rgba(242, 181, 68, 0.18);
+
+    --theme-cta: #FF820E;
+    --theme-cta-hover: #F07300;
+    --theme-cta-ink: #152827;
+    --theme-progress: #0B6E69;
+    --theme-progress-strong: #064947;
+    --theme-progress-soft: #E3F2EF;
+    --theme-progress-track: #E3EBEA;
   }
 
   .dark {
-    /* Semantic Theme Tokens (Dark Mode) */
-    --theme-primary-bg: #0A101D;
-    --theme-surface: #111A2E;
-    --theme-surface-hover: #18243E;
-    --theme-surface-muted: #152038;
-    --theme-surface-elevated: #16223B;
-    --theme-text-primary: #F1F5F9;
-    --theme-text-secondary: #94A3B8;
-    --theme-text-muted: #64748B;
-    --theme-border-card: #1D2A44;
-    --theme-accent-blue: #2563EB;
-    --theme-accent-hover: #3B82F6;
-    --theme-accent-bright: #60A5FA;
+    --nur-bg: #0B1716;
+    --nur-surface: #10201F;
+    --nur-border: #1F3533;
+
+    --theme-primary-bg: #0B1716;
+    --theme-surface: #10201F;
+    --theme-surface-hover: #16292A;
+    --theme-surface-muted: #132625;
+    --theme-surface-elevated: #142625;
+    --theme-text-primary: #E6F0EE;
+    --theme-text-secondary: #A5BAB7;
+    --theme-text-muted: #7E9592;
+    --theme-border-card: #23393A;
+    --theme-border-strong: #557370;
+    --theme-accent-blue: #5FD0C0;
+    --theme-accent-hover: #7FDDD0;
+    --theme-accent-bright: #8BE3D6;
+    --theme-accent-ink: #062120;
+    --theme-link: #7FDDD0;
     --theme-gold-accent: #F2B544;
-    --theme-success-green: #10B981;
-    --theme-warning-amber: #F59E0B;
-    --theme-error-red: #EF4444;
-    --theme-blue-glow: rgba(37, 99, 235, 0.22);
+    --theme-success-green: #4ADE9B;
+    --theme-warning-amber: #FBBF24;
+    --theme-error-red: #FF8A80;
+    --theme-error-soft: rgba(255, 138, 128, 0.12);
+    --theme-blue-glow: rgba(95, 208, 192, 0.18);
     --theme-gold-glow: rgba(242, 181, 68, 0.22);
+
+    --theme-cta: #FF8F2B;
+    --theme-cta-hover: #FFA14D;
+    --theme-cta-ink: #152827;
+    --theme-progress: #5FD0C0;
+    --theme-progress-strong: #8BE3D6;
+    --theme-progress-soft: rgba(95, 208, 192, 0.14);
+    --theme-progress-track: #23393A;
   }
 
   body {
@@ -68,10 +104,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.018em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
+  }
+
+  /* The accent fills light up in dark mode, so text on them flips to dark ink. */
+  .dark .bg-accent-blue,
+  .dark .bg-accent-hover {
+    color: var(--theme-accent-ink);
   }
 }
 
@@ -84,6 +126,9 @@
   --color-nur-bg: var(--nur-bg);
   --color-nur-surface: var(--nur-surface);
   --color-nur-border: var(--nur-border);
+  --color-nur-ink: var(--nur-ink);
+  --color-nur-teal: var(--nur-teal);
+  --color-nur-mint: var(--nur-mint);
 
   --color-primary-bg: var(--theme-primary-bg);
   --color-text-primary: var(--theme-text-primary);
@@ -92,18 +137,85 @@
   --color-accent-blue: var(--theme-accent-blue);
   --color-accent-hover: var(--theme-accent-hover);
   --color-accent-bright: var(--theme-accent-bright);
+  --color-accent-ink: var(--theme-accent-ink);
+  --color-link: var(--theme-link);
   --color-gold-accent: var(--theme-gold-accent);
   --color-success-green: var(--theme-success-green);
   --color-warning-amber: var(--theme-warning-amber);
   --color-error-red: var(--theme-error-red);
+  --color-error-soft: var(--theme-error-soft);
   --color-border-card: var(--theme-border-card);
+  --color-border-strong: var(--theme-border-strong);
   --color-surface: var(--theme-surface);
   --color-surface-hover: var(--theme-surface-hover);
   --color-surface-muted: var(--theme-surface-muted);
   --color-surface-elevated: var(--theme-surface-elevated);
+  --color-cta: var(--theme-cta);
+  --color-cta-hover: var(--theme-cta-hover);
+  --color-cta-ink: var(--theme-cta-ink);
+  --color-progress: var(--theme-progress);
+  --color-progress-strong: var(--theme-progress-strong);
+  --color-progress-soft: var(--theme-progress-soft);
+  --color-progress-track: var(--theme-progress-track);
 
-  --font-sans: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Fraunces', 'Playfair Display', Georgia, serif;
+  /* Legacy blue/indigo/sky/violet/purple utilities across older screens are
+     folded into one deep-teal ramp so every page reads as the same platform. */
+  --color-blue-50: #EEF7F5;
+  --color-blue-100: #DDEFEB;
+  --color-blue-200: #B9DFD8;
+  --color-blue-300: #8CC9BF;
+  --color-blue-400: #56ABA0;
+  --color-blue-500: #1A7F76;
+  --color-blue-600: #0E7068;
+  --color-blue-700: #0A5A55;
+  --color-blue-800: #064947;
+  --color-blue-900: #053B39;
+  --color-blue-950: #032625;
+  --color-indigo-50: #EEF7F5;
+  --color-indigo-100: #DDEFEB;
+  --color-indigo-200: #B9DFD8;
+  --color-indigo-300: #8CC9BF;
+  --color-indigo-400: #56ABA0;
+  --color-indigo-500: #1A7F76;
+  --color-indigo-600: #0E7068;
+  --color-indigo-700: #0A5A55;
+  --color-indigo-800: #064947;
+  --color-indigo-900: #053B39;
+  --color-indigo-950: #032625;
+  --color-sky-50: #EEF7F5;
+  --color-sky-100: #DDEFEB;
+  --color-sky-200: #B9DFD8;
+  --color-sky-300: #8CC9BF;
+  --color-sky-400: #56ABA0;
+  --color-sky-500: #1A7F76;
+  --color-sky-600: #0E7068;
+  --color-sky-700: #0A5A55;
+  --color-sky-800: #064947;
+  --color-sky-900: #053B39;
+  --color-violet-50: #EEF7F5;
+  --color-violet-100: #DDEFEB;
+  --color-violet-200: #B9DFD8;
+  --color-violet-300: #8CC9BF;
+  --color-violet-400: #56ABA0;
+  --color-violet-500: #1A7F76;
+  --color-violet-600: #0E7068;
+  --color-violet-700: #0A5A55;
+  --color-violet-800: #064947;
+  --color-violet-900: #053B39;
+  --color-purple-50: #EEF7F5;
+  --color-purple-100: #DDEFEB;
+  --color-purple-200: #B9DFD8;
+  --color-purple-300: #8CC9BF;
+  --color-purple-400: #56ABA0;
+  --color-purple-500: #1A7F76;
+  --color-purple-600: #0E7068;
+  --color-purple-700: #0A5A55;
+  --color-purple-800: #064947;
+  --color-purple-900: #053B39;
+
+  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Serif is retired: any remaining font-serif renders in the interface family. */
+  --font-serif: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Subtle Uzbek Geometric Motif Accent (Clean & Vector) */
@@ -115,30 +227,30 @@
 
 /* Crisp Clean Surfaces & Shadows */
 .premium-shadow {
-  box-shadow: 0 4px 20px -2px rgba(11, 29, 64, 0.05), 0 2px 6px -1px rgba(11, 29, 64, 0.03);
+  box-shadow: 0 4px 20px -2px rgba(21, 40, 39, 0.05), 0 2px 6px -1px rgba(21, 40, 39, 0.03);
 }
 
 .dark .premium-shadow {
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(95, 208, 192, 0.15);
 }
 
 .premium-card {
   background-color: var(--theme-surface);
   border: 1px solid var(--theme-border-card);
   border-radius: 20px;
-  box-shadow: 0 2px 10px -1px rgba(11, 29, 64, 0.03);
+  box-shadow: 0 2px 10px -1px rgba(21, 40, 39, 0.03);
   transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .premium-card:hover {
-  box-shadow: 0 10px 25px -4px rgba(11, 29, 64, 0.08);
-  border-color: rgba(18, 98, 245, 0.35);
+  box-shadow: 0 10px 25px -4px rgba(21, 40, 39, 0.08);
+  border-color: rgba(6, 73, 71, 0.35);
   transform: translateY(-1px);
 }
 
 .dark .premium-card:hover {
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(37, 99, 235, 0.18);
-  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(95, 208, 192, 0.18);
+  border-color: rgba(95, 208, 192, 0.4);
 }
 
 /* Custom Scrollbar for App Shell & Sidebar */
@@ -164,4 +276,38 @@
 :focus-visible {
   outline: 2px solid var(--theme-accent-blue);
   outline-offset: 2px;
+}
+
+/* ── Learning surfaces: one sans family (Inter covers Uzbek Latin oʻ/gʻ,
+   incl. U+02BB and U+2018). Scoped so the public landing keeps its serif. ── */
+.na-sans,
+.na-sans :where(h1, h2, h3, h4, h5, h6, .font-serif) {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* The existing wordmark stays exactly as the brand defines it. */
+.na-sans .brand-wordmark {
+  font-family: var(--font-sans);
+}
+
+/* Long Uzbek titles wrap instead of being cut off. */
+.na-wrap {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Focus ring for the orange primary action — teal ring reads on orange and white. */
+.na-sans :where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--theme-progress);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-sans *,
+  .na-sans *::before,
+  .na-sans *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

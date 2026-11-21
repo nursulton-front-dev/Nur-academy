@@ -128,8 +128,8 @@ export const enrollmentService = {
       .order('enrolled_at', { ascending: false });
 
     if (error) {
-      console.error('listMyCourses failed:', error.message);
-      return [];
+      // Surface the failure: an empty list here would read as "no courses".
+      throw new Error(`listMyCourses failed: ${error.message}`);
     }
 
     const rows = (data ?? []) as any[];

@@ -270,14 +270,14 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
       <div className="max-w-[500px] mx-auto w-full space-y-6 py-4">
         <div className={`rounded-3xl border-2 p-8 text-center space-y-4 shadow-sm relative overflow-hidden ${
           passed 
-            ? 'bg-[#4CAF82]/[0.03] dark:bg-[#4CAF82]/[0.08] border-[#4CAF82]/20' 
-            : 'bg-[#E0735C]/[0.03] dark:bg-[#E0735C]/[0.08] border-[#E0735C]/20'
+            ? 'bg-success-green/[0.03] dark:bg-success-green/[0.08] border-success-green/20' 
+            : 'bg-error-red/[0.03] dark:bg-error-red/[0.08] border-error-red/20'
         }`}>
           {/* Decorative light effect */}
-          <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none ${passed ? 'bg-[#4CAF82]/10' : 'bg-[#E0735C]/10'}`} />
+          <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none ${passed ? 'bg-success-green/10' : 'bg-error-red/10'}`} />
 
           <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto shadow-md ${
-            passed ? 'bg-[#4CAF82] text-white shadow-[#4CAF82]/20' : 'bg-[#E0735C] text-white shadow-[#E0735C]/20'
+            passed ? 'bg-success-green text-white shadow-success-green/20' : 'bg-error-red text-white shadow-error-red/20'
           }`}>
             {passed ? <CheckCircle2 className="w-8 h-8 stroke-[2.5]" /> : <AlertTriangle className="w-8 h-8 stroke-[2.5]" />}
           </div>
@@ -300,7 +300,7 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
         {passed ? (
           <button
             onClick={() => onComplete(true)}
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#4CAF82] hover:bg-[#4CAF82]/90 text-white py-4 rounded-xl text-sm font-bold shadow-md shadow-[#4CAF82]/15 transition-all active:scale-[0.98] cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 bg-success-green hover:bg-success-green/90 text-white py-4 rounded-xl text-sm font-bold shadow-md shadow-success-green/15 transition-all active:scale-[0.98] cursor-pointer"
           >
             Tushundim, keyingi qadam <ArrowRight className="w-4 h-4" />
           </button>
@@ -314,7 +314,7 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
             </button>
             <button
               onClick={() => onComplete(false)}
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-[#3B7DD8] hover:bg-[#3B7DD8]/95 text-white py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue/95 text-white py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer"
             >
               Davom etish <ArrowRight className="w-4 h-4" />
             </button>
@@ -343,9 +343,9 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
               <span
                 key={qq.id}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
-                  isCurrent ? 'w-6 bg-[#3B7DD8]' : 'w-2.5'
+                  isCurrent ? 'w-6 bg-accent-blue' : 'w-2.5'
                 } ${
-                  done === true ? 'bg-[#4CAF82]' : done === false ? 'bg-[#E0735C]' : !isCurrent ? 'bg-border-card/80' : ''
+                  done === true ? 'bg-success-green' : done === false ? 'bg-error-red' : !isCurrent ? 'bg-border-card/80' : ''
                 }`}
               />
             );
@@ -369,23 +369,23 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
             autoComplete="off"
             className={`w-full p-4 rounded-xl border text-sm bg-surface text-text-primary outline-none transition-all ${
               phase === 'correct'
-                ? 'border-[#4CAF82] bg-[#4CAF82]/[0.06] text-[#4CAF82] font-semibold'
+                ? 'border-success-green bg-success-green/[0.06] text-success-green font-semibold'
                 : phase === 'hint' || phase === 'explanation'
-                ? 'border-[#E0735C] bg-[#E0735C]/[0.06] text-[#E0735C] font-semibold'
-                : 'border-border-card focus:border-[#3B7DD8] focus:ring-2 focus:ring-[#3B7DD8]/20'
+                ? 'border-error-red bg-error-red/[0.06] text-error-red font-semibold'
+                : 'border-border-card focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/20'
             } ${phase !== 'answering' ? 'cursor-default' : ''}`}
           />
           {phase === 'answering' && (
             <button
               onClick={handleCheckInput}
               disabled={!inputValue.trim() || checking}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#3B7DD8] hover:bg-[#3B7DD8]/95 disabled:opacity-40 disabled:cursor-not-allowed text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-md shadow-[#3B7DD8]/15 transition-all active:scale-[0.98] cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue/95 disabled:opacity-40 disabled:cursor-not-allowed text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-md shadow-accent-blue/15 transition-all active:scale-[0.98] cursor-pointer"
             >
               {checking ? <Loader2 className="w-4.5 h-4.5 animate-spin" /> : <Check className="w-4.5 h-4.5 stroke-[2.5]" />} Tekshirish
             </button>
           )}
           {phase === 'explanation' && (
-            <p className="text-xs font-semibold text-[#4CAF82]">
+            <p className="text-xs font-semibold text-success-green">
               Toʻgʻri javob: <span className="font-bold">{correctText}</span>
             </p>
           )}
@@ -399,21 +399,21 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
             const revealCorrect = phase === 'explanation' || phase === 'correct';
             const locked = phase !== 'answering' || checking;
 
-            let style = 'border-border-card hover:border-[#3B7DD8]/30 hover:bg-surface-hover/50 text-text-primary bg-surface';
+            let style = 'border-border-card hover:border-border-strong hover:bg-surface-hover text-text-primary bg-surface';
             let badgeStyle = 'bg-surface-muted text-text-secondary border-border-card';
             
             if (revealCorrect && isCorrectOpt) {
-              style = 'border-[#4CAF82] bg-[#4CAF82]/[0.06] text-[#4CAF82] font-semibold shadow-sm shadow-[#4CAF82]/5';
-              badgeStyle = 'bg-[#4CAF82] text-white border-transparent';
+              style = 'border-success-green bg-success-green/10 text-text-primary font-semibold';
+              badgeStyle = 'bg-success-green text-white border-transparent';
             } else if (isWrongPick) {
-              style = 'border-[#E0735C] bg-[#E0735C]/[0.06] text-[#E0735C] font-semibold shadow-sm shadow-[#E0735C]/5';
-              badgeStyle = 'bg-[#E0735C] text-white border-transparent';
+              style = 'border-error-red bg-error-soft text-text-primary font-semibold';
+              badgeStyle = 'bg-error-red text-white border-transparent';
             } else if (locked) {
               style = 'border-border-card opacity-50 text-text-secondary bg-surface';
               badgeStyle = 'bg-surface-muted/50 text-text-secondary/50 border-border-card/50';
             } else if (isSelected) {
-              style = 'border-[#3B7DD8] bg-[#3B7DD8]/[0.06] text-[#3B7DD8] font-semibold shadow-sm shadow-[#3B7DD8]/5';
-              badgeStyle = 'bg-[#3B7DD8] text-white border-transparent';
+              style = 'border-accent-blue bg-progress-soft text-text-primary font-semibold';
+              badgeStyle = 'bg-accent-blue text-white border-transparent';
             }
 
             const disabled = locked || isWrongPick;
@@ -422,14 +422,16 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
                 key={optIdx}
                 disabled={disabled}
                 onClick={() => handleSelect(optIdx)}
+                aria-pressed={isSelected}
+                data-answer-option
                 className={`w-full text-left p-5 min-h-[72px] sm:min-h-[88px] rounded-2xl border-2 text-base transition-all flex items-center gap-4 ${style} ${disabled ? '' : 'cursor-pointer hover:scale-[1.005] active:scale-[0.995]'}`}
               >
                 <span className={`inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl border text-sm font-bold shrink-0 transition-colors ${badgeStyle}`}>
                   {String.fromCharCode(65 + optIdx)}
                 </span>
                 <span className="flex-1 text-sm sm:text-base font-medium">{option}</span>
-                {revealCorrect && isCorrectOpt && <Check className="w-6 h-6 text-[#4CAF82] shrink-0 stroke-[3]" />}
-                {isWrongPick && <X className="w-6 h-6 text-[#E0735C] shrink-0 stroke-[3]" />}
+                {revealCorrect && isCorrectOpt && <Check className="w-6 h-6 text-success-green shrink-0 stroke-[3]" aria-label="Toʻgʻri javob" />}
+                {isWrongPick && <X className="w-6 h-6 text-error-red shrink-0 stroke-[3]" aria-label="Notoʻgʻri tanlov" />}
               </button>
             );
           })}
@@ -443,7 +445,7 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
           <div className="flex justify-end">
             <button
               onClick={retryQuestion}
-              className="inline-flex items-center gap-2 bg-[#F59E0B] hover:bg-[#D97706] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-97 cursor-pointer"
+              className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-97 cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" /> Qayta urinish
             </button>
@@ -455,9 +457,9 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
       {phase === 'explanation' && (
         <div className="space-y-3">
           {serverExplanation ? (
-            <div className="rounded-xl border p-4 bg-[#1A1730] border-[#2D2750] text-slate-100">
-              <p className="text-sm font-semibold text-white mb-1">Tushuntirish:</p>
-              <p className="text-sm text-slate-300 leading-relaxed">{serverExplanation}</p>
+            <div className="rounded-xl border p-4 bg-surface-muted border-border-card text-text-primary">
+              <p className="text-sm font-semibold text-text-primary mb-1">Tushuntirish:</p>
+              <p className="text-sm text-text-secondary leading-relaxed">{serverExplanation}</p>
             </div>
           ) : (
             <AIMentorBlock questionId={q.id} userAnswerIndex={isInput ? -1 : (selected ?? 0)} mode="explanation" />
@@ -465,7 +467,7 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
           <div className="flex justify-end">
             <button
               onClick={goNext}
-              className="inline-flex items-center gap-2 bg-[#E0735C] hover:bg-[#cf6450] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-97 cursor-pointer"
+              className="inline-flex items-center gap-2 bg-error-red hover:bg-[#cf6450] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-97 cursor-pointer"
             >
               Tushundim, davom etish <ArrowRight className="w-4 h-4" />
             </button>
@@ -474,7 +476,7 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
       )}
 
       {phase === 'correct' && (
-        <p className="text-xs text-[#4CAF82] font-semibold text-right">
+        <p className="text-xs text-success-green font-semibold text-right">
           {secondTryMap[q.id] ? 'Toʻgʻri! (ikkinchi urinishda) Keyingi savolga oʻtilmoqda…' : 'Toʻgʻri! Keyingi savolga oʻtilmoqda…'}
         </p>
       )}

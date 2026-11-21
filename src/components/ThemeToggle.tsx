@@ -2,35 +2,34 @@ import React from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
-/**
- * Modern, clean theme toggle for Nur Academy.
- * Smooth 200ms transition with high-contrast accessible feedback.
- */
+/** Segmented light/dark switch, as in the auth and catalog mockups. */
 export default function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme();
+  const seg =
+    'flex h-7 w-8 items-center justify-center rounded-full transition-colors duration-150';
 
   return (
-    <button
-      onClick={toggleTheme}
-      type="button"
-      className="relative flex items-center h-8 w-14 rounded-full p-1 bg-surface-muted border border-border-card hover:border-accent-blue/40 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-accent-blue shrink-0"
-      aria-label={isDark ? "Yorug‘ rejimga o‘tish" : "Qorong‘i rejimga o‘tish"}
-      title={isDark ? "Yorug‘ rejimga o‘tish" : "Qorong‘i rejimga o‘tish"}
-    >
-      <span
-        className={`w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-200 ease-out ${
-          isDark
-            ? 'translate-x-6 bg-accent-blue text-white shadow-sm'
-            : 'translate-x-0 bg-white text-amber-500 shadow-sm border border-slate-200/60'
-        }`}
+    <div role="group" aria-label="Mavzu" className="flex shrink-0 items-center gap-0.5 rounded-full border border-border-card bg-surface p-0.5">
+      <button
+        type="button"
+        aria-pressed={!isDark}
+        aria-label="Yorugʻ rejim"
+        title="Yorugʻ rejim"
+        onClick={() => isDark && toggleTheme()}
+        className={`${seg} ${!isDark ? 'bg-progress-soft text-accent-blue' : 'text-text-secondary hover:text-text-primary'}`}
       >
-        {isDark ? (
-          <Moon className="w-3.5 h-3.5" />
-        ) : (
-          <Sun className="w-3.5 h-3.5" />
-        )}
-      </span>
-      <span className="sr-only">{isDark ? 'Yorug‘ rejim' : 'Qorong‘i rejim'}</span>
-    </button>
+        <Sun className="h-4 w-4" aria-hidden />
+      </button>
+      <button
+        type="button"
+        aria-pressed={isDark}
+        aria-label="Qorongʻi rejim"
+        title="Qorongʻi rejim"
+        onClick={() => !isDark && toggleTheme()}
+        className={`${seg} ${isDark ? 'bg-progress-soft text-accent-blue' : 'text-text-secondary hover:text-text-primary'}`}
+      >
+        <Moon className="h-4 w-4" aria-hidden />
+      </button>
+    </div>
   );
 }

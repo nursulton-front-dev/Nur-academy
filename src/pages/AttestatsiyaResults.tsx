@@ -1,432 +1,284 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
-  diagnosticService,
-  DomainResult,
-  attemptToDomainResults,
-} from '../lib/diagnosticService';
+  Target, AlertTriangle, BookOpen, ArrowRight, Brain, Clock, BarChart3, LogIn, UserPlus, RefreshCw,
+  FileText, Zap, Flame, Award, PlayCircle, FileCheck2, CalendarDays, FileSearch,
+} from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { useCourseContext } from '../contexts/CourseContext';
+import { diagnosticService, type DomainResult, attemptToDomainResults } from '../lib/diagnosticService';
 import { enrollmentService } from '../lib/enrollmentService';
-import { xpService } from '../lib/xpService';
 import { learningEngineService } from '../lib/learningEngine';
 import { domainLabel } from '../lib/domains';
-import { ATTESTATSIYA_COURSE_ID, ATTESTATSIYA_SLUG, coursePath } from '../lib/courses';
-import { mockModules, mockTopicTests } from '../data/attestatsiyaMocks';
-import {
-  Target, AlertTriangle, Flame, BookOpen, ArrowRight, Brain,
-  Clock, Trophy, Star, BarChart3, Award, LogIn, UserPlus, Eye, RefreshCw, Inbox,
-} from 'lucide-react';
-import { AppPage, PageHeader, PageContent } from '../components/app/AppPage';
+import { coursePath } from '../lib/courses';
+import { getCompletedExams } from '../lib/examHistory';
+import { mockTopicTests } from '../data/attestatsiyaMocks';
+import { useXpProfile } from '../hooks/useXpProfile';
+import { primaryAction, secondaryAction } from '../components/app/actionStyles';
+import { ScoreRing, Panel, MetricRow, AchievementGrid, buildAchievements, StatStrip } from '../components/results/ResultsBlocks';
+import { authHref } from '../lib/authRedirect';
 
-// Hard ceiling so a hung request can never leave the page spinning forever.
 const FETCH_TIMEOUT_MS = 10000;
 
-type ResultsStatus = 'loading' | 'guest' | 'error' | 'ready';
+type LoadStatus = 'loading' | 'guest' | 'error' | 'ready';
 
-function ScoreRing({ score, size = 140, stroke = 9 }: { score: number; size?: number; stroke?: number }) {
-  const radius = (size - stroke * 2) / 2;
-  const circ = radius * 2 * Math.PI;
-  const offset = circ - (score / 100) * circ;
-  const color =
-    score >= 70 ? 'var(--theme-success-green)' : score >= 50 ? 'var(--theme-warning-amber)' : 'var(--theme-error-red)';
-  return (
-    <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
-      <svg height={size} width={size} className="transform -rotate-90">
-        <circle stroke="var(--theme-border-card)" fill="transparent" strokeWidth={stroke} r={radius} cx={size / 2} cy={size / 2} />
-        <circle
-          stroke={color}
-          fill="transparent"
-          strokeWidth={stroke}
-          strokeDasharray={`${circ} ${circ}`}
-          style={{ strokeDashoffset: offset }}
-          strokeLinecap="round"
-          r={radius}
-          cx={size / 2}
-          cy={size / 2}
-          className="transition-all duration-700"
-        />
-      </svg>
-      <div className="absolute text-center">
-        <p className="text-3xl font-serif font-extrabold text-text-primary">{score}</p>
-        <p className="text-[9px] font-bold text-text-secondary uppercase">/ 100</p>
-      </div>
-    </div>
-  );
+interface DiagnosticData {
+  score: number | null;
+  goal: number | null;
+  domains: DomainResult[];
 }
 
-export default function AttestatsiyaResults() {
+/** Latest diagnostic + goal for this course. Lesson counts come from CourseContext. */
+function useDiagnosticData(courseId: string) {
   const { user, loading: authLoading } = useAuth();
-  const { slug = ATTESTATSIYA_SLUG } = useParams<{ slug: string }>();
-  const [status, setStatus] = useState<ResultsStatus>('loading');
-  const [demoMode, setDemoMode] = useState(false);
-  const [score, setScore] = useState<number | null>(null);
-  const [goal, setGoal] = useState<number | null>(null);
-  const [domains, setDomains] = useState<DomainResult[]>([]);
-  const [streak, setStreak] = useState(0);
-  const [xp, setXp] = useState(0);
-  const [level, setLevel] = useState(1);
-  const [errors, setErrors] = useState(0);
-  const [reviewCount, setReviewCount] = useState(0);
+  const [status, setStatus] = useState<LoadStatus>('loading');
+  const [data, setData] = useState<DiagnosticData>({ score: null, goal: null, domains: [] });
+  const requestId = useRef(0);
 
-  const loadResults = useCallback(async () => {
-    // Wait for the auth check to settle before deciding guest vs. authenticated.
+  const load = useCallback(async () => {
+    // Every call (and every session change) invalidates the previous request, so a
+    // late response for a signed-out learner can never be shown to the next visitor.
+    const id = ++requestId.current;
     if (authLoading) return;
-
-    // Not signed in and not previewing → show the guest gate, never a spinner.
-    if (!user && !demoMode) {
+    if (!user) {
+      setData({ score: null, goal: null, domains: [] });
       setStatus('guest');
       return;
     }
-
+    if (!courseId) return;
     setStatus('loading');
-
-    // Local-only signals are always available (errors / review queue live in
-    // localStorage), so even demo mode renders a meaningful page.
-    setErrors(learningEngineService.getErrors().length);
-    setReviewCount(learningEngineService.getReviewQueue().length);
-
-    if (!user) {
-      // Demo preview: no remote data, render the empty/analysis shell.
-      setStatus('ready');
-      return;
-    }
-
+    let timer: number | undefined;
     try {
-      const work = Promise.all([
-        diagnosticService.getLatestFinishedAttempt(user.id, ATTESTATSIYA_COURSE_ID),
-        enrollmentService.getEnrollment(user.id, ATTESTATSIYA_COURSE_ID),
-        xpService.getProfile(user.id),
+      const timeout = new Promise<never>((_, reject) => {
+        timer = window.setTimeout(() => reject(new Error('timeout')), FETCH_TIMEOUT_MS);
+      });
+      const [attempt, enrollment] = await Promise.race([
+        Promise.all([
+          diagnosticService.getLatestFinishedAttempt(user.id, courseId),
+          enrollmentService.getEnrollment(user.id, courseId),
+        ]),
+        timeout,
       ]);
-      const timeout = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('timeout')), FETCH_TIMEOUT_MS),
-      );
-      const [attempt, enr, profile] = await Promise.race([work, timeout]);
-
-      if (attempt) {
-        setScore(attempt.total_score);
-        setDomains(attemptToDomainResults(attempt));
-      }
-      setGoal(enr?.goal_score ?? null);
-      if (profile) {
-        setStreak(profile.streak_days);
-        setXp(profile.xp);
-        setLevel(profile.level);
-      }
+      if (id !== requestId.current) return;
+      setData({
+        score: attempt?.total_score ?? null,
+        goal: enrollment?.goal_score ?? null,
+        domains: attempt ? attemptToDomainResults(attempt) : [],
+      });
       setStatus('ready');
     } catch (err) {
+      if (id !== requestId.current) return;
       console.error('[Natija] load failed:', err);
       setStatus('error');
+    } finally {
+      window.clearTimeout(timer);
     }
-  }, [user, authLoading, demoMode]);
+  }, [user, authLoading, courseId]);
 
   useEffect(() => {
-    loadResults();
-  }, [loadResults]);
+    load();
+    return () => {
+      requestId.current += 1;
+    };
+  }, [load]);
 
-  const totalLessons = mockModules.reduce((acc, m) => acc + m.lessons.length, 0);
-  const completedLessons = mockModules.reduce(
-    (acc, m) => acc + m.lessons.filter((l) => l.status === 'completed').length,
-    0,
+  return { status, data, reload: load };
+}
+
+export default function AttestatsiyaResults() {
+  const course = useCourseContext();
+  const slug = course?.slug ?? '';
+  const { status, data, reload } = useDiagnosticData(course?.courseId ?? '');
+  const { profile } = useXpProfile(0);
+  const { pathname, search } = useLocation();
+
+  const heading = (
+    <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">Natija va tahlil</h1>
   );
-  const courseProgress = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
-  const completedTests = mockTopicTests.filter((t) => t.status === 'completed').length;
-  const studyHours = parseFloat(((completedLessons * 15 + completedTests * 45) / 60).toFixed(1));
+  const wrap = (children: React.ReactNode) => (
+    <div className="na-sans w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+      {heading}
+      {children}
+    </div>
+  );
 
-  const weakDomains = [...domains].filter((d) => d.percentage < 50).sort((a, b) => a.percentage - b.percentage).slice(0, 3);
-  const noDiagnostic = score == null && domains.length === 0;
-
-  /* ── Loading: only while data is actually being fetched ── */
-  if (status === 'loading') {
-    return (
-      <AppPage>
-        <PageHeader title="Natija va tahlil" description="Ma’lumotlar yuklanmoqda..." />
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent-blue" />
-        </div>
-      </AppPage>
+  if (status === 'guest') return wrap(<GuestGate next={`${pathname}${search}`} />);
+  if (status === 'error') return wrap(<LoadError onRetry={reload} />);
+  if (course?.error) return wrap(<LoadError onRetry={course.reload} />);
+  if (status === 'loading' || !course || course.loading || !course.summary) {
+    return wrap(
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Natijalar yuklanmoqda">
+        {[0, 1, 2].map((i) => <div key={i} className="h-48 rounded-2xl bg-surface-hover animate-pulse" />)}
+      </div>
     );
   }
 
-  /* ── Not authenticated: clear gate, never an endless spinner ── */
-  if (status === 'guest') {
-    return (
-      <AppPage>
-        <PageHeader title="Natija va tahlil" />
-        <div className="max-w-md mx-auto bg-surface border border-border-card rounded-2xl p-8 text-center space-y-5">
-          <div className="w-14 h-14 rounded-2xl bg-accent-blue/10 border border-accent-blue/20 flex items-center justify-center mx-auto text-accent-blue">
-            <BarChart3 className="w-7 h-7" />
-          </div>
-          <div className="space-y-1.5">
-            <h2 className="text-lg font-serif font-extrabold text-text-primary">Tahlil uchun tizimga kiring</h2>
-            <p className="text-sm text-text-secondary leading-relaxed">
-              Natija va tahlillarni ko‘rish uchun tizimga kiring yoki demo rejimida ko‘ring.
-            </p>
-          </div>
-          <div className="flex flex-col gap-2.5">
-            <Link to="/login" className="inline-flex items-center justify-center gap-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-accent-blue/95 transition-all">
-              <LogIn className="w-4 h-4" /> Kirish
-            </Link>
-            <Link to="/signup" className="inline-flex items-center justify-center gap-2 bg-surface border border-border-card text-text-primary px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-surface-hover transition-all">
-              <UserPlus className="w-4 h-4" /> Ro‘yxatdan o‘tish
-            </Link>
-            <button
-              onClick={() => setDemoMode(true)}
-              className="inline-flex items-center justify-center gap-2 text-xs font-bold text-text-secondary hover:text-accent-blue transition-colors py-1.5 cursor-pointer"
-            >
-              <Eye className="w-4 h-4" /> Demo rejimida ko‘rish
-            </button>
-          </div>
-        </div>
-      </AppPage>
+  const summary = course.summary;
+  const exams = getCompletedExams();
+  const errorsCount = learningEngineService.getErrors().length;
+  const reviewCount = learningEngineService.getReviewQueue().length;
+  const streak = profile?.streak_days ?? 0;
+  const hasResults =
+    data.score !== null || exams.topicTestIds.length > 0 || exams.mockExamIds.length > 0 || summary.completedLessons > 0;
+
+  const achievements = buildAchievements({
+    completedLessons: summary.completedLessons,
+    streakDays: streak,
+    completedTopicTests: exams.topicTestIds.length,
+  });
+  const strip = (
+    <StatStrip
+      percent={summary.percent}
+      items={[
+        { id: 'lessons', icon: <PlayCircle className="h-6 w-6" />, label: 'Darslar', value: `${summary.completedLessons}/${summary.totalLessons}` },
+        { id: 'tests', icon: <FileCheck2 className="h-6 w-6" />, label: 'Mavzu testlari', value: `${exams.topicTestIds.length}/${mockTopicTests.length}` },
+        { id: 'xp', icon: <Zap className="h-6 w-6" />, label: 'Tajriba', value: `${profile?.xp ?? 0} XP` },
+        { id: 'streak', icon: <CalendarDays className="h-6 w-6" />, label: 'Seriya', value: `${streak} kun` },
+      ]}
+    />
+  );
+
+  if (!hasResults) {
+    return wrap(
+      <>
+        {strip}
+        <NoResults slug={slug} />
+        <AchievementGrid items={achievements} />
+      </>
     );
   }
 
-  /* ── Fetch failed / timed out ── */
-  if (status === 'error') {
-    return (
-      <AppPage>
-        <PageHeader title="Natija va tahlil" />
-        <div className="max-w-md mx-auto bg-surface border border-border-card rounded-2xl p-8 text-center space-y-5">
-          <div className="w-14 h-14 rounded-2xl bg-error-red/10 border border-error-red/20 flex items-center justify-center mx-auto text-error-red">
-            <AlertTriangle className="w-7 h-7" />
-          </div>
-          <div className="space-y-1.5">
-            <h2 className="text-lg font-serif font-extrabold text-text-primary">Ma’lumotlarni yuklab bo‘lmadi</h2>
-            <p className="text-sm text-text-secondary leading-relaxed">
-              Ma’lumotlarni olishda xatolik yuz berdi. Qayta urinib ko‘ring.
-            </p>
-          </div>
-          <button
-            onClick={() => loadResults()}
-            className="inline-flex items-center justify-center gap-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-accent-blue/95 transition-all cursor-pointer"
-          >
-            <RefreshCw className="w-4 h-4" /> Qayta urinish
-          </button>
-        </div>
-      </AppPage>
-    );
-  }
-
-  /* ── Authenticated / demo with the analysis dashboard ── */
-  return (
-    <AppPage>
-      <PageHeader
-        title="Natija va tahlil"
-        description="Diagnostika, testlar va kurs progressingiz asosidagi shaxsiy tahlil."
-      />
-      <PageContent className="space-y-8">
-        {noDiagnostic && (
-          <section className="bg-surface border border-border-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-accent-blue/10 border border-accent-blue/20 flex items-center justify-center shrink-0 text-accent-blue">
-              <Inbox className="w-6 h-6" />
-            </div>
-            <div className="flex-1 space-y-1">
-              <h3 className="text-sm font-bold text-text-primary">Hozircha tahlil uchun ma’lumot yo‘q</h3>
-              <p className="text-xs text-text-secondary leading-relaxed">
-                Avval diagnostika yoki mavzu testini topshiring — natijalaringiz shu yerda tahlil qilinadi.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2 shrink-0">
-              <Link to={coursePath(slug, 'diagnostika')} className="inline-flex items-center gap-1.5 bg-accent-blue text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-accent-blue/95 transition-all">
-                Diagnostikani boshlash <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link to={coursePath(slug, 'testlar')} className="inline-flex items-center gap-1.5 bg-surface border border-border-card text-text-primary px-4 py-2 rounded-xl text-xs font-bold hover:bg-surface-hover transition-all">
-                Mavzu testlari
-              </Link>
-            </div>
-          </section>
-        )}
-
-      {/* ───── BLOK 1: Umumiy holat ───── */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Score forecast */}
-        <div className="bg-surface border border-border-card rounded-2xl p-5 flex flex-col items-center justify-center text-center space-y-3">
-          <h3 className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Prognoz ball</h3>
-          {score != null ? (
-            <>
-              <ScoreRing score={score} />
-              <p className="text-xs text-text-secondary">
-                Hozir <span className="font-bold text-text-primary">{score}/100</span>
-                {goal != null && (
-                  <>
-                    {' · '}Maqsad <span className="font-bold text-text-primary">{goal}</span>
-                  </>
-                )}
-              </p>
-              {goal != null && (
-                <p className={`text-xs font-bold ${score >= goal ? 'text-success-green' : 'text-warning-amber'}`}>
-                  {score >= goal ? '✓ Maqsadga yetdingiz!' : `${goal - score} ball qoldi`}
+  const weakDomains = [...data.domains].filter((d) => d.percentage < 50).sort((a, b) => a.percentage - b.percentage).slice(0, 3);
+  return wrap(
+    <>
+      {strip}
+      <div className="grid gap-5 md:grid-cols-2">
+        <Panel title="Prognoz ball">
+          {data.score !== null ? (
+            <div className="flex flex-col items-center gap-3 text-center">
+              <ScoreRing score={data.score} />
+              {data.goal !== null && (
+                <p className={`text-sm font-bold ${data.score >= data.goal ? 'text-progress' : 'text-text-primary'}`}>
+                  {data.score >= data.goal ? 'Maqsadga yetdingiz' : `Maqsad ${data.goal} ball — ${data.goal - data.score} ball qoldi`}
                 </p>
               )}
-            </>
+              <Link to={coursePath(slug, 'diagnostika')} className="text-xs font-bold text-progress hover:underline underline-offset-4">
+                Diagnostikani qayta topshirish
+              </Link>
+            </div>
           ) : (
-            <div className="py-6 space-y-2">
-              <p className="text-xs text-text-secondary">Diagnostika topshirilmagan</p>
-              <Link to={coursePath(slug, 'diagnostika')} className="text-xs font-bold text-accent-blue hover:underline">
-                Topshirish →
+            <div className="space-y-3">
+              <p className="text-sm text-text-secondary">Prognoz diagnostika natijasidan hisoblanadi.</p>
+              <Link to={coursePath(slug, 'diagnostika')} className={primaryAction}>
+                Diagnostikani boshlash <ArrowRight className="w-4 h-4" aria-hidden />
               </Link>
             </div>
           )}
-        </div>
+        </Panel>
 
-        {/* Course progress + XP */}
-        <div className="bg-surface border border-border-card rounded-2xl p-5 space-y-4">
-          <h3 className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Kurs progressi</h3>
-          <div className="space-y-2">
-            <div className="flex justify-between items-end">
-              <p className="text-2xl font-serif font-extrabold text-text-primary">{courseProgress}%</p>
-              <p className="text-[11px] text-text-secondary">{completedLessons}/{totalLessons} dars</p>
-            </div>
-            <div className="w-full bg-primary-bg h-2.5 rounded-full overflow-hidden border border-border-card/30">
-              <div className="bg-accent-blue h-full rounded-full transition-all duration-500" style={{ width: `${courseProgress}%` }} />
-            </div>
+        <Panel title="Koʻrsatkichlar">
+          <div className="space-y-0.5">
+            <MetricRow icon={<BookOpen className="w-4 h-4" />} label="Darslar" value={`${summary.completedLessons}/${summary.totalLessons}`} />
+            <MetricRow icon={<FileText className="w-4 h-4" />} label="Mavzu testlari" value={`${exams.topicTestIds.length}/${mockTopicTests.length}`} to={coursePath(slug, 'testlar')} />
+            <MetricRow icon={<Award className="w-4 h-4" />} label="Mock imtihonlar" value={exams.mockExamIds.length} to={coursePath(slug, 'imtihon')} />
+            <MetricRow icon={<Brain className="w-4 h-4" />} label="Xatolar" value={errorsCount} to={coursePath(slug, 'xatolar')} />
+            <MetricRow icon={<Clock className="w-4 h-4" />} label="Takrorlash navbati" value={reviewCount} to={coursePath(slug, 'xatolar')} />
           </div>
-          <div className="grid grid-cols-3 gap-2 pt-1">
-            <Metric value={streak} label="Seriya" />
-            <Metric value={xp} label="XP" />
-            <Metric value={level} label="Daraja" />
-          </div>
-        </div>
+        </Panel>
+      </div>
 
-        {/* Quick metrics */}
-        <div className="bg-surface border border-border-card rounded-2xl p-5 space-y-3">
-          <h3 className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Ko‘rsatkichlar</h3>
-          <MetricRow icon={<BookOpen className="w-3.5 h-3.5" />} label="Darslar" value={`${completedLessons}/${totalLessons}`} />
-          <MetricRow icon={<Target className="w-3.5 h-3.5" />} label="Testlar" value={`${completedTests}/${mockTopicTests.length}`} />
-          <MetricRow icon={<Brain className="w-3.5 h-3.5" />} label="Xatolar" value={errors} />
-          <MetricRow icon={<Clock className="w-3.5 h-3.5" />} label="Takrorlash" value={reviewCount} />
-        </div>
-      </section>
-
-      {/* ───── BLOK 2: Bilim tahlili ───── */}
-      {domains.length > 0 && (
-        <section className="space-y-4">
-          <h2 className="text-sm font-bold text-text-secondary uppercase tracking-widest flex items-center gap-2">
-            <BarChart3 className="w-4 h-4" /> Bilim tahlili
+      {data.domains.length > 0 && (
+        <section aria-labelledby="analysis-heading" className="rounded-2xl border border-border-card p-5 sm:p-6 space-y-4">
+          <h2 id="analysis-heading" className="flex items-center gap-2 text-base font-extrabold text-text-primary">
+            <BarChart3 className="w-4 h-4 text-progress" aria-hidden /> Bilim tahlili
           </h2>
-          <div className="bg-surface border border-border-card rounded-2xl p-5 space-y-4">
-            <div className="space-y-3">
-              {[...domains]
-                .sort((a, b) => a.percentage - b.percentage)
-                .map((d) => {
-                  const color = d.percentage >= 70 ? 'bg-success-green' : d.percentage >= 50 ? 'bg-warning-amber' : 'bg-error-red';
-                  return (
-                    <div key={d.name} className="space-y-1">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-text-primary truncate pr-2">{domainLabel(d.name)}</span>
-                        <span className="text-xs font-bold text-text-secondary shrink-0">{d.percentage}%</span>
-                      </div>
-                      <div className="w-full bg-primary-bg h-2 rounded-full overflow-hidden">
-                        <div className={`${color} h-full rounded-full transition-all duration-500`} style={{ width: `${d.percentage}%` }} />
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-
-            {weakDomains.length > 0 && (
-              <div className="pt-3 border-t border-border-card/50 space-y-2">
-                <p className="text-xs font-bold text-text-secondary uppercase tracking-widest flex items-center gap-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5 text-error-red" /> Eng zaif bo‘limlar
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {weakDomains.map((d) => (
-                    <Link
-                      key={d.name}
-                      to={coursePath(slug, 'testlar')}
-                      className="inline-flex items-center gap-1.5 text-xs bg-error-red/8 text-error-red border border-error-red/15 px-3 py-1.5 rounded-lg font-medium hover:bg-error-red/12 transition-colors"
-                    >
-                      {domainLabel(d.name)} · {d.percentage}%
-                      <ArrowRight className="w-3 h-3" />
-                    </Link>
-                  ))}
+          <ul className="space-y-3">
+            {[...data.domains].sort((a, b) => a.percentage - b.percentage).map((d) => (
+              <li key={d.name} className="space-y-1">
+                <div className="flex justify-between gap-3 text-sm">
+                  <span className="text-text-primary na-wrap">{domainLabel(d.name)}</span>
+                  <span className="font-bold text-text-secondary tabular-nums">{d.percentage}%</span>
                 </div>
+                <div className="h-2 rounded-full bg-progress-track overflow-hidden" aria-hidden>
+                  <div className={`h-full rounded-full ${d.percentage >= 70 ? 'bg-progress' : d.percentage >= 50 ? 'bg-warning-amber' : 'bg-error-red'}`} style={{ width: `${d.percentage}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          {weakDomains.length > 0 && (
+            <div className="border-t border-border-card pt-4 space-y-2">
+              <p className="flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                <AlertTriangle className="w-3.5 h-3.5 text-error-red" aria-hidden /> Eng zaif boʻlimlar
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {weakDomains.map((d) => (
+                  <Link key={d.name} to={coursePath(slug, 'testlar')} className="inline-flex items-center gap-1.5 rounded-lg border border-error-red/25 bg-error-red/10 px-3 py-1.5 text-xs font-semibold text-error-red hover:bg-error-red/15">
+                    {domainLabel(d.name)} · {d.percentage}% <ArrowRight className="w-3 h-3" aria-hidden />
+                  </Link>
+                ))}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </section>
       )}
 
-      {/* ───── BLOK 3: Yutuqlar ───── */}
-      <section className="space-y-4">
-        <h2 className="text-sm font-bold text-text-secondary uppercase tracking-widest flex items-center gap-2">
-          <Trophy className="w-4 h-4 text-warning-amber" /> Yutuqlar
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {[
-            { icon: Star, label: 'Birinchi qadam', desc: '1-dars tugallandi', done: completedLessons >= 1 },
-            { icon: Flame, label: '3 kunlik seriya', desc: '3 kun ketma-ket', done: streak >= 3 },
-            { icon: BookOpen, label: '5 dars', desc: '5 dars tugallandi', done: completedLessons >= 5 },
-            { icon: Award, label: 'Test ustasi', desc: '3 ta test tugallandi', done: completedTests >= 3 },
-          ].map((badge, i) => (
-            <div
-              key={i}
-              className={`rounded-xl border p-3.5 text-center space-y-2 transition-all ${
-                badge.done ? 'bg-warning-amber/5 border-warning-amber/20' : 'bg-primary-bg/50 border-border-card/40 opacity-50'
-              }`}
-            >
-              <div
-                className={`w-9 h-9 rounded-full flex items-center justify-center mx-auto ${
-                  badge.done ? 'bg-warning-amber/15 text-warning-amber' : 'bg-border-card/50 text-text-secondary'
-                }`}
-              >
-                <badge.icon className="w-4 h-4" />
-              </div>
-              <p className="text-[11px] font-bold text-text-primary">{badge.label}</p>
-              <p className="text-[9px] text-text-secondary">{badge.desc}</p>
-            </div>
-          ))}
-        </div>
+      <AchievementGrid items={achievements} />
 
-        {/* Metrics strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <MetricCard label="Darslar" value={`${completedLessons}/${totalLessons}`} />
-          <MetricCard label="Imtihonlar" value={completedTests} />
-          <MetricCard label="Ballar (XP)" value={xp} />
-          <MetricCard label="O‘qish vaqti" value={`${studyHours} soat`} />
-        </div>
-      </section>
+      <nav aria-label="Keyingi qadamlar" className="flex flex-wrap gap-3">
+        <Link to={coursePath(slug, 'imtihon')} className={data.score === null ? secondaryAction : primaryAction}>
+          <Target className="w-4 h-4" aria-hidden /> Mock imtihonlar
+        </Link>
+        <Link to={coursePath(slug, 'xatolar')} className={secondaryAction}>
+          <Brain className="w-4 h-4" aria-hidden /> Xatolar va takrorlash {reviewCount > 0 && `(${reviewCount})`}
+        </Link>
+        <Link to={coursePath(slug)} className={secondaryAction}>Bosh sahifa</Link>
+      </nav>
+    </>
+  );
+}
 
-      {/* Quick actions */}
-      <div className="flex flex-wrap gap-3">
-        <Link to={coursePath(slug, 'imtihon')} className="inline-flex items-center gap-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-accent-blue/95 shadow-md transition-all">
-          <Target className="w-4 h-4" /> Mock imtihon
+function NoResults({ slug }: { slug: string }) {
+  return (
+    <section aria-labelledby="no-results-heading" className="flex flex-col items-center rounded-2xl border border-border-card px-6 py-10 text-center sm:py-12">
+      <FileSearch className="h-14 w-14 text-accent-blue" strokeWidth={1.5} aria-hidden />
+      <h2 id="no-results-heading" className="mt-4 text-2xl font-extrabold text-text-primary">Hozircha tahlil uchun maʼlumot yoʻq</h2>
+      <p className="mt-2 max-w-md text-[15px] leading-relaxed text-text-secondary">
+        Diagnostikadan keyin bu yerda prognoz ball, kuchli va zaif mavzularingiz koʻrinadi.
+      </p>
+      <div className="mt-6 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <Link to={coursePath(slug, 'diagnostika')} className={`${primaryAction} px-7 text-base`}>
+          Diagnostikani boshlash
         </Link>
-        <Link to={coursePath(slug, 'xatolar')} className="inline-flex items-center gap-2 bg-surface border border-border-card px-5 py-2.5 rounded-xl text-xs font-bold text-text-primary hover:bg-surface-hover transition-all">
-          <Brain className="w-4 h-4" /> Xatolar daftari {reviewCount > 0 && `(${reviewCount})`}
-        </Link>
-        <Link to={coursePath(slug)} className="inline-flex items-center gap-2 bg-surface border border-border-card px-5 py-2.5 rounded-xl text-xs font-bold text-text-primary hover:bg-surface-hover transition-all">
-          <ArrowRight className="w-4 h-4 rotate-180" /> Bosh sahifa
+        <Link to={coursePath(slug, 'testlar')} className={`${secondaryAction} px-7 py-3 text-base`}>
+          Mavzu testlari
         </Link>
       </div>
-      </PageContent>
-    </AppPage>
+    </section>
   );
 }
 
-function Metric({ value, label }: { value: number; label: string }) {
+/** Guest view: the header shows Kirish / Roʻyxatdan oʻtish too — both read the same session. */
+function GuestGate({ next }: { next: string }) {
   return (
-    <div className="text-center">
-      <p className="text-sm font-serif font-extrabold text-text-primary">{value}</p>
-      <p className="text-[9px] font-bold text-text-secondary uppercase">{label}</p>
-    </div>
+    <section className="max-w-lg rounded-2xl border border-border-card p-8 space-y-4">
+      <h2 className="text-xl font-extrabold text-text-primary">Natijalaringizni koʻrish uchun tizimga kiring</h2>
+      <p className="text-[15px] text-text-secondary">Diagnostika va test natijalari hisobingizda saqlanadi. Kirganingizdan keyin shu sahifaga qaytasiz.</p>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Link to={authHref('login', next)} className={`${primaryAction} px-7 text-base`}><LogIn className="w-4 h-4" aria-hidden /> Kirish</Link>
+        <Link to={authHref('signup', next)} className={`${secondaryAction} px-6 py-3 text-base`}><UserPlus className="w-4 h-4" aria-hidden /> Roʻyxatdan oʻtish</Link>
+      </div>
+    </section>
   );
 }
 
-function MetricRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: string | number }) {
+function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="flex items-center justify-between">
-      <span className="text-xs text-text-secondary flex items-center gap-1.5">{icon} {label}</span>
-      <span className="text-xs font-bold text-text-primary">{value}</span>
-    </div>
-  );
-}
-
-function MetricCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="bg-surface border border-border-card rounded-2xl p-4 text-center space-y-1">
-      <p className="text-lg font-serif font-extrabold text-text-primary">{value}</p>
-      <p className="text-[9px] font-bold text-text-secondary uppercase tracking-widest">{label}</p>
-    </div>
+    <section role="alert" className="max-w-md mx-auto rounded-2xl border border-border-card p-8 text-center space-y-4">
+      <h2 className="text-lg font-extrabold text-text-primary">Maʼlumotlarni yuklab boʻlmadi</h2>
+      <p className="text-sm text-text-secondary">Internet aloqasini tekshiring va qayta urinib koʻring.</p>
+      <button type="button" onClick={onRetry} className={primaryAction}>
+        <RefreshCw className="w-4 h-4" aria-hidden /> Qayta urinish
+      </button>
+    </section>
   );
 }
