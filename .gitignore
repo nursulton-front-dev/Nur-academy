@@ -10,3 +10,4 @@ coverage/
 *.zip
 Nur_Academy_Landing_Redesign/
 artifacts/
+dist-local/
