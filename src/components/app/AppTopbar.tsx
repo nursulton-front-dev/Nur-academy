@@ -38,7 +38,7 @@ export default function AppTopbar({
 
   return (
     <header className="na-sans sticky top-0 z-40 flex-shrink-0 border-b border-border-card bg-surface">
-      <div className="flex h-16 w-full items-center gap-3 px-3 sm:gap-4 sm:px-6">
+      <div className="flex min-h-16 w-full flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 sm:gap-x-4 sm:px-6 md:flex-nowrap">
         <div className="flex min-w-0 shrink-0 items-center gap-1.5">
           {onMenuClick && (
             <button
@@ -73,7 +73,7 @@ export default function AppTopbar({
           </form>
         </div>
 
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
+        <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1 md:ml-0">
           <Link
             to="/courses"
             className="rounded-xl p-2.5 text-text-secondary hover:bg-surface-hover hover:text-text-primary md:hidden"

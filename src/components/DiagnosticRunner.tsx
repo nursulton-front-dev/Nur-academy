@@ -82,9 +82,12 @@ function ConfirmModal({
   );
 }
 
+/** Diagnostic time limit — the intro screen shows this same value. */
+export const DIAGNOSTIC_DURATION_MIN = 120;
+
 export default function DiagnosticRunner({
   questions,
-  durationSeconds = 120 * 60,
+  durationSeconds = DIAGNOSTIC_DURATION_MIN * 60,
   onFinish
 }: DiagnosticRunnerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);

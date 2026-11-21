@@ -23,7 +23,8 @@ import {
   attemptToDomainResults
 } from '../lib/diagnosticService';
 import { isBankAnswerCorrect } from '../lib/questionBankService';
-import DiagnosticRunner from '../components/DiagnosticRunner';
+import DiagnosticRunner, { DIAGNOSTIC_DURATION_MIN } from '../components/DiagnosticRunner';
+import { primaryAction } from '../components/app/actionStyles';
 import DiagnosticResultView, { AnswerReviewItem } from '../components/DiagnosticResultView';
 import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
@@ -277,100 +278,79 @@ export default function Diagnostic() {
   }
 
   /* ───────────── STATE A: INTRO ───────────── */
+  const totalQuestions = domainCounts.reduce((acc, d) => acc + d.count, 0);
+  const params = [
+    { icon: ListChecks, label: 'Savollar', value: `${totalQuestions} ta` },
+    { icon: Layers, label: 'Mavzular', value: `${domainCounts.length} ta` },
+    { icon: Clock, label: 'Vaqt', value: `${DIAGNOSTIC_DURATION_MIN} daqiqa` },
+  ];
   return (
-    <div className="space-y-8 max-w-4xl mx-auto py-8 px-4 text-left font-sans">
-      <div className="bg-surface border border-border-card rounded-[32px] p-6 sm:p-10 shadow-sm relative overflow-hidden space-y-8">
-        <div className="absolute -top-16 -right-16 w-64 h-64 bg-accent-blue/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="space-y-4 relative z-10">
-          <span className="inline-flex items-center gap-1.5 text-[10px] bg-accent-blue/10 text-accent-blue px-3 py-1 rounded-full font-bold uppercase tracking-wider">
-            <ListChecks className="w-3.5 h-3.5" />
-            Diagnostika
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary tracking-tight">
+    <div className="na-sans mx-auto w-full max-w-[1440px] px-4 py-5 text-left sm:px-6 sm:py-6 lg:px-8">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+        {/* Left: what the test is, its parameters, the timer warning right before the start button. */}
+        <section aria-labelledby="diag-title" className="flex flex-col">
+          <h1 id="diag-title" className="text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-[2.5rem]">
             Diagnostika testi
           </h1>
-          <p className="text-text-secondary text-sm sm:text-base leading-relaxed max-w-2xl">
-            50 ta savol, 8 ta modul, 120 daqiqa. Diagnostika orqali boshlang‘ich bilimingizni tahlil qilib, o‘rganish rejangizni tuzib olasiz.
+          <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-text-secondary sm:text-lg">
+            Boshlangʻich bilimingizni aniqlab, oʻrganish rejangizni tuzib olasiz.
           </p>
-        </div>
 
-        {/* Meta chips */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-border-card/45 py-6 relative z-10">
-          <div className="flex items-center gap-3">
-            <ListChecks className="w-5 h-5 text-accent-blue shrink-0" />
-            <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Savollar</p>
-              <p className="text-base font-serif font-extrabold text-text-primary">50 ta</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Layers className="w-5 h-5 text-accent-blue shrink-0" />
-            <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Mavzular</p>
-              <p className="text-base font-serif font-extrabold text-text-primary">8 ta</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Clock className="w-5 h-5 text-accent-blue shrink-0" />
-            <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Vaqt</p>
-              <p className="text-base font-serif font-extrabold text-text-primary">120 daqiqa</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Domain list */}
-        <div className="space-y-2.5 relative z-10">
-          <h3 className="text-xs font-bold text-text-secondary uppercase tracking-widest">Test tarkibi</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {domainCounts.map((domain, idx) => (
-              <div
-                key={domain.domain}
-                className="flex items-center justify-between bg-primary-bg/60 border border-border-card/50 rounded-2xl px-4 py-3"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-accent-blue/10 text-accent-blue text-[11px] font-bold flex items-center justify-center shrink-0">
-                    {idx + 1}
-                  </span>
-                  <span className="text-xs font-semibold text-text-primary truncate">{domainLabel(domain.domain)}</span>
-                </div>
-                <span className="text-[10px] font-bold text-text-secondary shrink-0 ml-2">
-                  {domain.count} savol
-                </span>
+          <dl className="mt-5 grid grid-cols-3 gap-3">
+            {params.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="rounded-2xl border border-border-card bg-surface px-4 py-3">
+                <dt className="flex items-center gap-1.5 text-sm font-semibold text-text-secondary">
+                  <Icon className="h-4 w-4 text-progress" aria-hidden /> {label}
+                </dt>
+                <dd className="mt-1 text-xl font-extrabold text-text-primary tabular-nums">{value}</dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
 
-        {/* Pre-test warning — matches the mock exam UX */}
-        <div className="relative z-10 bg-amber-500/[0.07] border border-amber-500/25 rounded-2xl p-4 space-y-2.5">
-          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
-            <AlertTriangle className="w-4.5 h-4.5 shrink-0" />
-            <p className="text-xs font-bold uppercase tracking-wider">Boshlashdan oldin</p>
+          <div className="mt-5 rounded-2xl border border-cta/35 bg-cta/[0.08] p-4" role="note">
+            <p className="flex items-center gap-2 text-sm font-bold text-text-primary">
+              <AlertTriangle className="h-5 w-5 shrink-0 text-warning-amber" aria-hidden /> Boshlashdan oldin
+            </p>
+            <ul className="mt-2 space-y-1.5 text-[15px] text-text-secondary">
+              <li className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-progress" aria-hidden />
+                <span>Taymer boshlangach toʻxtamaydi — sahifani yopmang.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Maximize2 className="mt-0.5 h-4 w-4 shrink-0 text-progress" aria-hidden />
+                <span>Test <strong className="text-text-primary">toʻliq ekran</strong> rejimida ochiladi.</span>
+              </li>
+            </ul>
           </div>
-          <ul className="space-y-1.5 text-sm text-text-secondary">
-            <li className="flex items-start gap-2.5">
-              <Clock className="w-4 h-4 shrink-0 mt-0.5 text-accent-blue" />
-              <span>Test vaqti — <strong className="text-text-primary">120 daqiqa</strong>. Sahifani yopmang, vaqt to‘xtamaydi.</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Maximize2 className="w-4 h-4 shrink-0 mt-0.5 text-accent-blue" />
-              <span>Test qulaylik uchun <strong className="text-text-primary">to‘liq ekran</strong> rejimida ochiladi.</span>
-            </li>
-          </ul>
-        </div>
 
-        <div className="relative z-10">
           <button
+            type="button"
             onClick={startTest}
-            disabled={starting}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-accent-blue text-white px-8 py-4 rounded-xl font-bold text-sm hover:bg-accent-blue/95 transition-all shadow-md shadow-accent-blue/20 active:scale-97 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            disabled={starting || totalQuestions === 0}
+            className={`${primaryAction} mt-5 w-full px-8 py-4 text-base sm:w-auto sm:self-start`}
           >
-            {starting ? <Loader2 className="w-5 h-5 animate-spin" /> : <PlayCircle className="w-5 h-5" />}
-            <span>{starting ? 'Yuklanmoqda...' : 'Diagnostikani boshlash'}</span>
+            {starting ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <PlayCircle className="h-5 w-5" aria-hidden />}
+            {starting ? 'Yuklanmoqda…' : 'Diagnostikani boshlash'}
           </button>
-        </div>
+        </section>
+
+        {/* Right: composition, one row per topic with its own question count. */}
+        <section aria-labelledby="diag-composition" className="rounded-2xl border border-border-card bg-surface p-4 sm:p-5">
+          <h2 id="diag-composition" className="text-lg font-extrabold text-text-primary">Test tarkibi</h2>
+          <ol className="mt-3 divide-y divide-border-card">
+            {domainCounts.map((domain, idx) => (
+              <li key={domain.domain} className="flex items-center justify-between gap-3 py-2.5">
+                <span className="flex min-w-0 items-center gap-3">
+                  <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-progress-soft text-sm font-bold text-progress-strong">
+                    {idx + 1}
+                  </span>
+                  <span className="text-[15px] font-semibold text-text-primary">{domainLabel(domain.domain)}</span>
+                </span>
+                <span className="shrink-0 text-[15px] font-semibold text-text-secondary tabular-nums">{domain.count} ta savol</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
     </div>
   );

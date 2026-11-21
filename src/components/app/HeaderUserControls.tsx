@@ -24,7 +24,7 @@ export default function HeaderUserControls({ compact = false }: { compact?: bool
   const next = returnPathFor(pathname, search);
 
   return (
-    <div className="flex items-center gap-1.5 sm:gap-2.5">
+    <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5">
       <ThemeToggle />
       {appUser.status === 'loading' && (
         <span className="flex items-center gap-2" aria-busy="true" aria-label="Hisob tekshirilmoqda">

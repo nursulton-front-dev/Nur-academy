@@ -98,9 +98,9 @@ const layout = (page) =>
 
 const dialog = (page) =>
   page.evaluate(() => {
-    const d = document.querySelector('[role="dialog"][aria-labelledby="lesson-exit-title"]');
+    const d = document.querySelector('[role="dialog"][aria-labelledby="exit-dialog-title"]');
     return d
-      ? { open: true, title: d.querySelector('h2')?.textContent ?? '', message: d.querySelector('#lesson-exit-message')?.textContent ?? '', focused: document.activeElement?.textContent?.trim() ?? '' }
+      ? { open: true, title: d.querySelector('h2')?.textContent ?? '', message: d.querySelector('#exit-dialog-notes')?.textContent ?? '', notes: d.querySelectorAll('#exit-dialog-notes li').length, focused: document.activeElement?.textContent?.trim() ?? '' }
       : { open: false, focused: document.activeElement?.textContent?.trim() ?? '' };
   });
 const selectedOption = (page) => page.evaluate(() => [...document.querySelectorAll('[data-answer-option] input')].findIndex((i) => i.checked));
@@ -160,11 +160,11 @@ const selectedOption = (page) => page.evaluate(() => [...document.querySelectorA
     await page.waitForSelector('[role="dialog"]');
     const d1 = await dialog(page);
     check('dialog: "Darsdan chiqasizmi?" with the unsaved-answer warning', d1.title === 'Darsdan chiqasizmi?' && d1.message.includes('Joriy javobingiz hali saqlanmagan.'), d1.message);
-    check('dialog: focus starts on "Darsda qolish"', d1.focused === 'Darsda qolish', d1.focused);
+    check('dialog: focus starts on "Qolish"', d1.focused === 'Qolish', d1.focused);
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
-    check('dialog: Tab stays inside the dialog', (await dialog(page)).open && ['Darsda qolish', 'Kursga qaytish'].includes((await dialog(page)).focused));
-    await clickText(page, '[role="dialog"] button', 'Darsda qolish');
+    check('dialog: Tab stays inside the dialog', (await dialog(page)).open && ['Qolish', 'Chiqish'].includes((await dialog(page)).focused));
+    await clickText(page, '[role="dialog"] button', 'Qolish');
     await sleep(200);
     const after = await page.evaluate(() => ({ search: location.search, scroll: document.querySelector('main').scrollTop }));
     check('stay: dialog closed, same answer (B) still selected', !(await dialog(page)).open && (await selectedOption(page)) === 1, `selected=${await selectedOption(page)}`);
@@ -187,7 +187,7 @@ const selectedOption = (page) => page.evaluate(() => [...document.querySelectorA
     await page.waitForSelector('[role="dialog"]');
     const saved = await dialog(page);
     check('after a confirmed write: "Natijangiz saqlandi."', saved.message.includes('Natijangiz saqlandi.') && page.backend.log.includes('POST lesson_quiz_answers'), saved.message);
-    await clickText(page, '[role="dialog"] button', 'Darsda qolish');
+    await clickText(page, '[role="dialog"] button', 'Qolish');
     await page.closeAll();
   }
 
@@ -215,8 +215,8 @@ const selectedOption = (page) => page.evaluate(() => [...document.querySelectorA
     await clickText(page, 'main button', 'Kurs bosh sahifasiga qaytish');
     await page.waitForSelector('[role="dialog"]');
     const d = await dialog(page);
-    check('nothing entered: only "Darsdan chiqasizmi?" (no status text)', d.title === 'Darsdan chiqasizmi?' && d.message === '', d.message || '(none)');
-    await clickText(page, '[role="dialog"] button', 'Kursga qaytish');
+    check('nothing entered: only the base fact (steps kept, no timer), no answer warning', d.title === 'Darsdan chiqasizmi?' && d.notes === 1 && /Bajarilgan qadamlar saqlanadi/.test(d.message) && /taymer yoʻq/.test(d.message), d.message);
+    await clickText(page, '[role="dialog"] button', 'Chiqish');
     await page.waitForFunction((p) => location.pathname === p, { timeout: 15000 }, COURSE);
     check('confirm exit → the current course home', true, await page.evaluate(() => location.pathname));
     check('course home keeps its module sidebar', await page.evaluate(() => !!document.querySelector('aside')));

@@ -255,8 +255,9 @@ const headerState = (page) =>
     await go(page, '/kurs/attestatsiya', 'Darsni boshlash');
     await clickByText(page, 'main a', 'Darsni boshlash');
     await page.waitForFunction(() => location.pathname.includes('/dars/'), { timeout: 15000 });
-    await sleep(1500);
-    check('next-lesson button opens the lesson', (await text(page)).length > 200, await path(page));
+    // Deterministic: the lesson's step progress renders once its steps are loaded.
+    await page.waitForSelector('ol[aria-label="Dars qadamlari"]', { timeout: 30000 });
+    check('next-lesson button opens the lesson', true, await path(page));
     await page.screenshot({ path: join(OUT, 'lesson-1440.png') });
 
     await go(page, '/kurs/attestatsiya/testlar', 'Mavzu testlari');

@@ -11,6 +11,8 @@ export interface CourseContextValue {
   slug: string;
   courseId: string;
   title: string;
+  /** courses.exam_duration_minutes; null until loaded or when the column is missing. */
+  examDurationMinutes: number | null;
   modules: Module[] | null;
   summary: CourseSummary | null;
   loading: boolean;

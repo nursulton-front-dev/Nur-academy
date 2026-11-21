@@ -139,7 +139,7 @@ async function handleRest(req, url, backend, anon) {
     case 'progress':
       return respond(req, 200, user ? backend.completedLessons.map((id) => ({ lesson_id: id, step_id: null, completed: true, completed_at: new Date().toISOString() })) : []);
     case 'profiles':
-      return respond(req, 200, one(user ? [{ xp: 50, level: 1, streak_days: 1, last_active_date: null, subscription_tier: 'free' }] : []));
+      return respond(req, 200, one(user ? [{ xp: 50, level: 1, streak_days: 1, last_active_date: null, subscription_tier: backend.tier ?? 'free' }] : []));
     case 'lesson_quiz_answers':
       if (req.method() === 'POST') {
         backend.log.push('POST lesson_quiz_answers');

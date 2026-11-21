@@ -21,12 +21,14 @@ export default function CourseLayout() {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  // Lesson pages use the full window width: no module sidebar, no drawer, no menu button.
-  const isLesson = useMatch('/kurs/:slug/dars/:id') !== null;
+  // Lessons and running tests use the full window width: no module sidebar, no drawer, no menu button.
+  const lessonMatch = useMatch('/kurs/:slug/dars/:id');
+  const examMatch = useMatch('/kurs/:slug/imtihon/:id');
+  const isLesson = lessonMatch !== null || examMatch !== null;
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const { courseId, title, modules, loading, error, notFound, reload } = useCourse(slug);
+  const { course, courseId, title, modules, loading, error, notFound, reload } = useCourse(slug);
 
   // Auto-enroll: a signed-in user who opens a course they aren't enrolled in is
   // silently enrolled (free), so the course always shows up in /dashboard.
@@ -75,13 +77,14 @@ export default function CourseLayout() {
       slug,
       courseId: courseId ?? '',
       title,
+      examDurationMinutes: course?.exam_duration_minutes ?? null,
       modules,
       summary: modules ? summarizeModules(modules) : null,
       loading,
       error,
       reload,
     }),
-    [slug, courseId, title, modules, loading, error, reload]
+    [slug, courseId, title, course, modules, loading, error, reload]
   );
 
   if (notFound) {

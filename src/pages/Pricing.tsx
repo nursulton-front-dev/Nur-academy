@@ -10,15 +10,64 @@ import {
   Lock,
   ArrowRight
 } from 'lucide-react';
-import { subscriptionService, SubscriptionTier } from '../lib/subscription';
+import { subscriptionService, SubscriptionTier, getTierLimits, PRO_PRICE_UZS, PRO_BILLING_PERIOD, UNLIMITED_THRESHOLD } from '../lib/subscription';
+import { useProStatus } from '../hooks/useProStatus';
+import { primaryAction, secondaryAction } from '../components/app/actionStyles';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
-import { AppPage, PageHeader, PageContent } from '../components/app/AppPage';
+import { AppPage, ScreenHeader } from '../components/app/AppPage';
+
+type Cell = boolean | string;
+interface FeatureRow {
+  label: string;
+  free: Cell;
+  pro: Cell;
+}
+
+const UNLIMITED = 'Cheksiz';
+const limitText = (n: number, unit: string) => (n >= UNLIMITED_THRESHOLD ? UNLIMITED : `${n} ${unit}`);
+
+/** Every row is derived from TIER_LIMITS, so the table can never disagree with the gates. */
+function buildRows(): FeatureRow[] {
+  const free = getTierLimits('free');
+  const pro = getTierLimits('pro');
+  return [
+    { label: 'Darslar va konspektlar', free: `Dastlabki ${free.lessonsLimit} ta modul`, pro: `Barcha ${pro.lessonsLimit} ta modul` },
+    { label: 'Diagnostika testi', free: limitText(free.diagnosticLimit, 'marta'), pro: limitText(pro.diagnosticLimit, 'marta') },
+    { label: 'Mock imtihonlar', free: limitText(free.mockExamLimit, 'ta urinish'), pro: limitText(pro.mockExamLimit, 'ta urinish') },
+    { label: 'Mavzu testlari', free: true, pro: true },
+    { label: 'AI Mentor tushuntirishlari', free: free.hasAiMentor, pro: pro.hasAiMentor },
+    { label: 'Xatolar daftari va takrorlash', free: free.hasErrorNotebook, pro: pro.hasErrorNotebook },
+    { label: 'Kengaytirilgan natija va tahlil', free: free.hasAdvancedAnalytics, pro: pro.hasAdvancedAnalytics },
+  ];
+}
+
+function CellValue({ value }: { value: Cell }) {
+  if (value === true) {
+    return (
+      <span className="inline-flex items-center justify-center">
+        <Check className="h-5 w-5 text-success-green" strokeWidth={3} aria-hidden />
+        <span className="sr-only">Bor</span>
+      </span>
+    );
+  }
+  if (value === false) {
+    return (
+      <span className="inline-flex items-center justify-center">
+        <X className="h-5 w-5 text-text-muted" aria-hidden />
+        <span className="sr-only">Yoʻq</span>
+      </span>
+    );
+  }
+  return <span className="text-[15px] font-semibold text-text-primary">{value}</span>;
+}
 
 export default function Pricing() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const currentTier = subscriptionService.getSubscriptionTier();
+  const { isPro, loading: tierLoading } = useProStatus();
+  const currentTier: SubscriptionTier = isPro ? 'pro' : 'free';
+  const proPrice = `${PRO_PRICE_UZS.toLocaleString('ru-RU')} soʻm`;
 
   // Mirrors the chosen tier into profiles.subscription_tier so the AI Mentor
   // (which gates on the DB column) actually unlocks after a mock checkout.
@@ -30,141 +79,104 @@ export default function Pricing() {
 
   // Honest Pro modal states (no fake card input or simulated transaction)
   const [selectedPlan, setSelectedPlan] = useState<{ id: SubscriptionTier; title: string; price: string } | null>(null);
+  const rows = buildRows();
 
-  const plans = [
-    {
-      id: 'free' as SubscriptionTier,
-      title: 'Free',
-      price: '0 UZS',
-      desc: 'Boshlang‘ich tanishuv va bosqichma-bosqich o‘rganish imkoniyatlari',
-      features: [
-        'Dastlabki 2 ta modul darslari va konspektlari',
-        '1 ta to‘liq Diagnostika testi (50 savol)',
-        '2 ta Mock imtihon topshirish',
-        'Mavzu testlari va mustahkamlash'
-      ],
-      missing: [
-        'AI Mentor shaxsiy yordamchisi va izohlar',
-        'Xatolar daftarchasi (spaced repetition)',
-        'Kengaytirilgan analitika va natijalar tahlili'
-      ],
-      btnText: 'Amaldagi tarif',
-      popular: false
-    },
-    {
-      id: 'pro' as SubscriptionTier,
-      title: 'Pro',
-      price: '99,000 UZS',
-      desc: 'Attestatsiyaga to‘liq tayyorgarlik uchun barcha Pro imkoniyatlar',
-      features: [
-        'Barcha modullar va darslarga cheklovlarsiz kirish',
-        'Cheksiz Diagnostika va Mock imtihonlar',
-        'AI Mentor — har bir xatoga individual tushuntirish',
-        'Xatolar daftarchasi (spaced repetition takrorlash)',
-        'Kengaytirilgan natija va tahlil',
-        'Barcha modullar bo‘yicha chuqur tahlil'
-      ],
-      missing: [],
-      btnText: 'Pro tarif haqida',
-      popular: true
-    }
-  ];
-
-  const handleCheckoutOpen = (plan: typeof plans[0]) => {
-    if (plan.id === currentTier) return;
-    if (plan.id === 'free') {
-      subscriptionService.setSubscriptionTier('free');
-      syncTierToDb('free');
-      return;
-    }
-    setSelectedPlan(plan);
+  const switchToFree = () => {
+    subscriptionService.setSubscriptionTier('free');
+    syncTierToDb('free');
   };
 
+  const openProInfo = () => setSelectedPlan({ id: 'pro', title: 'Pro', price: `${proPrice} / ${PRO_BILLING_PERIOD}` });
+
+  const currentBadge = (
+    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-progress-soft px-2.5 py-0.5 text-xs font-bold text-progress-strong">
+      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Joriy tarif
+    </span>
+  );
+
   return (
-    <AppPage className="text-left font-sans">
-      <PageHeader
+    <AppPage className="na-sans text-left">
+      <ScreenHeader
         title="Obuna"
-        description="Maqsadingizga mos tarif rejasini tanlang. Dastlabki bosqichda platformaning asosiy imkoniyatlaridan bepul foydalanishingiz mumkin."
+        summary={[
+          user ? `Joriy tarifingiz: ${tierLoading ? '…' : isPro ? 'Pro' : 'Free'}` : 'Tariflarni solishtiring',
+          `Pro — ${proPrice} / ${PRO_BILLING_PERIOD}`,
+        ]}
       />
-      <PageContent className="space-y-8">
 
-      {/* Grid containing the cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-        {plans.map((plan) => {
-          const isCurrent = plan.id === currentTier;
-          
-          return (
-            <div 
-              key={plan.id}
-              className={`bg-surface border rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 relative overflow-hidden ${
-                isCurrent 
-                  ? 'border-accent-blue shadow-sm bg-accent-blue/5' 
-                  : plan.popular 
-                    ? 'border-accent-blue bg-surface shadow-sm'
-                    : 'border-border-card hover:border-accent-blue/40 shadow-xs'
-              }`}
-            >
-              {plan.popular && (
-                <span className="absolute top-3 right-3 text-[8px] bg-accent-blue text-white font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-0.5">
-                  <Sparkles className="w-2.5 h-2.5" />
-                  <span>Tavsiya</span>
+      <div className="max-w-4xl overflow-hidden rounded-2xl border border-border-card bg-surface">
+        <table className="w-full table-fixed border-collapse text-left">
+          <caption className="sr-only">Free va Pro tariflarini solishtirish</caption>
+          <colgroup>
+            <col />
+            <col className="w-[30%] sm:w-[26%]" />
+            <col className="w-[30%] sm:w-[26%]" />
+          </colgroup>
+          <thead>
+            <tr className="border-b border-border-card align-top">
+              <th scope="col" className="px-3 py-3 align-bottom text-sm font-semibold text-text-secondary sm:px-5">Imkoniyat</th>
+              <th scope="col" className="px-2 py-4 text-center sm:px-4">
+                <span className="block text-lg font-extrabold text-text-primary">Free</span>
+                <span className="block text-sm font-semibold text-text-secondary">0 soʻm</span>
+                {user && !tierLoading && !isPro && currentBadge}
+              </th>
+              <th scope="col" className="bg-progress-soft/60 px-2 py-4 text-center sm:px-4">
+                <span className="block text-lg font-extrabold text-text-primary">Pro</span>
+                <span className="block text-sm font-semibold text-text-secondary">
+                  {proPrice} <span className="whitespace-nowrap">/ {PRO_BILLING_PERIOD}</span>
                 </span>
-              )}
-
-              {isCurrent && (
-                <span className="absolute top-3 right-3 text-[8px] bg-emerald-500 text-white font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  Faol
-                </span>
-              )}
-
-              <div className="space-y-4">
-                <div className="space-y-1">
-                  <h3 className="font-serif font-extrabold text-lg text-text-primary">{plan.title}</h3>
-                  <p className="text-xs text-text-secondary leading-snug min-h-[36px]">{plan.desc}</p>
-                </div>
-
-                <div className="py-2">
-                  <p className="text-2xl font-serif font-extrabold text-text-primary">{plan.price}</p>
-                  <p className="text-[10px] text-text-secondary font-bold uppercase tracking-wider">bir oylik to‘lov</p>
-                </div>
-
-                <div className="space-y-2.5 pt-2 border-t border-border-card/50">
-                  {plan.features.map((f, idx) => (
-                    <div key={idx} className="flex items-start space-x-2 text-xs">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span className="text-text-secondary font-medium leading-normal">{f}</span>
-                    </div>
-                  ))}
-                  
-                  {plan.missing.map((m, idx) => (
-                    <div key={idx} className="flex items-start space-x-2 text-xs opacity-50">
-                      <X className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
-                      <span className="text-text-secondary font-medium leading-normal line-through">{m}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-6">
-                <button
-                  disabled={isCurrent}
-                  onClick={() => handleCheckoutOpen(plan)}
-                  className={`w-full py-3 rounded-xl text-xs font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer ${
-                    isCurrent 
-                      ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 cursor-not-allowed'
-                      : plan.popular
-                        ? 'bg-accent-blue text-white hover:bg-accent-blue/95 shadow-md shadow-accent-blue/10 active:scale-97'
-                        : 'bg-primary-bg hover:bg-surface-hover text-text-primary border border-border-card active:scale-97'
-                  }`}
-                >
-                  <span>{plan.btnText}</span>
-                  {!isCurrent && <ArrowRight className="w-3 h-3" />}
-                </button>
-              </div>
-
-            </div>
-          );
-        })}
+                {user && !tierLoading && isPro && currentBadge}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label} className="border-b border-border-card last:border-b-0">
+                <th scope="row" className="px-3 py-2.5 text-[15px] font-semibold text-text-primary sm:px-5">{row.label}</th>
+                <td className="px-2 py-2.5 text-center sm:px-4"><CellValue value={row.free} /></td>
+                <td className="bg-progress-soft/60 px-2 py-2.5 text-center sm:px-4"><CellValue value={row.pro} /></td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot className="hidden sm:table-footer-group">
+            <tr className="border-t border-border-card">
+              <td className="px-3 py-4 text-sm text-text-secondary sm:px-5">Toʻlov oyma-oy amalga oshiriladi.</td>
+              <td className="px-2 py-4 text-center sm:px-4">
+                {currentTier === 'pro' && !tierLoading && (
+                  <button type="button" onClick={switchToFree} className={`${secondaryAction} w-full px-2 text-sm`}>
+                    Free tarif
+                  </button>
+                )}
+              </td>
+              <td className="bg-progress-soft/60 px-2 py-4 text-center sm:px-4">
+                {currentTier !== 'pro' && (
+                  <button
+                    type="button"
+                    onClick={openProInfo}
+                    className={`${primaryAction} w-full px-2 text-sm`}
+                  >
+                    Pro tarif haqida
+                  </button>
+                )}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+        {/* Phone: the actions sit under the table at full width instead of in narrow cells. */}
+        <div className="space-y-3 border-t border-border-card p-4 sm:hidden">
+          {currentTier !== 'pro' ? (
+            <button type="button" onClick={openProInfo} className={`${primaryAction} w-full py-3 text-base`}>
+              Pro tarif haqida
+            </button>
+          ) : (
+            !tierLoading && (
+              <button type="button" onClick={switchToFree} className={`${secondaryAction} w-full py-3`}>
+                Free tarif
+              </button>
+            )
+          )}
+          <p className="text-center text-sm text-text-secondary">Toʻlov oyma-oy amalga oshiriladi.</p>
+        </div>
       </div>
 
       {/* ───────────────────── CHECKOUT MODAL ───────────────────── */}
@@ -184,6 +196,7 @@ export default function Pricing() {
               </div>
               <button 
                 onClick={() => setSelectedPlan(null)}
+                aria-label="Yopish"
                 className="p-1 rounded-lg hover:bg-surface-hover text-text-secondary transition-colors cursor-pointer"
               >
                 ✕
@@ -224,7 +237,7 @@ export default function Pricing() {
                     setSelectedPlan(null);
                     navigate('/feedback');
                   }}
-                  className="flex-1 bg-accent-blue hover:bg-accent-blue/95 text-white py-3 rounded-xl text-xs font-bold shadow-md shadow-accent-blue/15 transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer"
+                  className={`${primaryAction} flex-1 py-3`}
                 >
                   <span>Murojaat qilish</span>
                   <ArrowRight className="w-4 h-4" />
@@ -236,7 +249,6 @@ export default function Pricing() {
         </div>
       )}
 
-      </PageContent>
     </AppPage>
   );
 }

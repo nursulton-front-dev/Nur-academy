@@ -113,10 +113,8 @@ const router = createBrowserRouter(
           <Route path="admin" element={<AdminPanel />} />
         </Route>
 
-        {/* Focus-mode course screens — single-screen, no sidebar */}
+        {/* Focus-mode onboarding — single-screen, no sidebar */}
         <Route path="kurs/:slug/onboarding" element={<AttestatsiyaOnboarding />} />
-        <Route path="kurs/:slug/diagnostika" element={<Diagnostic />} />
-        <Route path="kurs/:slug/imtihon/:id" element={<AttestatsiyaExam />} />
       </Route>
 
       {/* ───────── INTERNAL APP SHELL (slug-driven sidebar + app topbar) ───────── */}
@@ -124,6 +122,9 @@ const router = createBrowserRouter(
         <Route index element={<Dashboard />} />
         <Route path="natija" element={<AttestatsiyaResults />} />
         <Route path="dars/:id" element={<AttestatsiyaLesson />} />
+        {/* Same header as every internal page; the course layout hides its sidebar for lessons and running tests. */}
+        <Route path="diagnostika" element={<Diagnostic />} />
+        <Route path="imtihon/:id" element={<AttestatsiyaExam />} />
         <Route path="testlar" element={<AttestatsiyaTests />} />
         <Route path="konspektlar" element={<Konspektlar />} />
         <Route path="imtihon" element={<AttestatsiyaMockExams />} />

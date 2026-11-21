@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, X, ArrowRight, RefreshCw, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { LessonStep } from '../../lib/lessonStepsService';
 import { lessonQuizService } from '../../lib/lessonQuizService';
-import type { LessonSaveState } from '../../lib/lessonSaveState';
+import type { LessonSaveState } from '../../lib/exitNotes';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { AIMentorBlock } from '../AIMentorBlock';

@@ -167,7 +167,7 @@ export default function CourseSidebar({
         <div className="space-y-0.5">
           <NavItem to={coursePath(slug, 'diagnostika')} icon={<Stethoscope className="w-4 h-4" />} label="Diagnostika" active={isActive(coursePath(slug, 'diagnostika'))} onNavigate={onNavigate} />
           <NavItem to={coursePath(slug, 'testlar')} icon={<FileText className="w-4 h-4" />} label="Mavzu testlari" active={isActive(coursePath(slug, 'testlar'))} onNavigate={onNavigate} />
-          <NavItem to={coursePath(slug, 'imtihon')} icon={<Award className="w-4 h-4" />} label="Mock imtihon" active={pathname.startsWith(coursePath(slug, 'imtihon'))} onNavigate={onNavigate} />
+          <NavItem to={coursePath(slug, 'imtihon')} icon={<Award className="w-4 h-4" />} label="Mock imtihonlar" active={pathname.startsWith(coursePath(slug, 'imtihon'))} onNavigate={onNavigate} />
           <NavItem to={coursePath(slug, 'xatolar')} icon={<BookMarked className="w-4 h-4" />} label="Xatolar daftari" active={isActive(coursePath(slug, 'xatolar'))} badge={reviewCount} onNavigate={onNavigate} />
           <NavItem to={coursePath(slug, 'konspektlar')} icon={<NotebookPen className="w-4 h-4" />} label="Mening konspektlarim" active={isActive(coursePath(slug, 'konspektlar'))} onNavigate={onNavigate} />
           <NavItem to={coursePath(slug, 'obuna')} icon={<CreditCard className="w-4 h-4" />} label="Obuna" active={isActive(coursePath(slug, 'obuna'))} onNavigate={onNavigate} />

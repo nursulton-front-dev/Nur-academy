@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { 
   BookOpen, 
   ChevronDown, 
@@ -19,9 +19,12 @@ import { learningEngineService, ErrorRecord } from '../lib/learningEngine';
 import { useProStatus } from '../hooks/useProStatus';
 import { AppPage, PageHeader, PageContent } from '../components/app/AppPage';
 import { EmptyState } from '../components/app/ui';
+import { primaryAction, secondaryAction } from '../components/app/actionStyles';
+import { coursePath } from '../lib/courses';
+import NotebookIllustration from '../components/illustrations/NotebookIllustration';
 
 export default function ErrorNotebook() {
-  const navigate = useNavigate();
+  const { slug = 'attestatsiya' } = useParams<{ slug: string }>();
   // Pro gate read from the DB (source of truth) so it's correct on any device,
   // not just where the user checked out. localStorage is only a reflection.
   const { isPro, loading: proLoading } = useProStatus();
@@ -51,29 +54,29 @@ export default function ErrorNotebook() {
     );
   }
 
-  // Lock Wall redirect
+  // Free: a compact explanation card with the one action that unlocks the feature.
   if (isLocked) {
     return (
-      <AppPage>
-        <div className="max-w-2xl mx-auto py-12 text-center font-sans space-y-6">
-          <div className="w-16 h-16 bg-accent-blue/10 border border-accent-blue/20 rounded-full flex items-center justify-center mx-auto text-accent-blue animate-pulse">
-            <AlertCircle className="w-8 h-8" />
-          </div>
-          <div className="space-y-2">
-            <h2 className="text-2xl font-serif font-extrabold text-text-primary">Pro imkoniyat</h2>
-            <p className="text-sm text-text-secondary leading-relaxed max-w-md mx-auto">
-              Xatolar daftarchasi orqali testlarda yo‘l qo‘ygan xatolaringizni tizimli tahlil qiling va takrorlash rejasi bo‘yicha mustahkamlang.
+      <AppPage className="na-sans text-left">
+        <h1 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-[2.5rem]">Xatolar daftari</h1>
+        <section
+          aria-labelledby="notebook-pro-title"
+          className="flex max-w-3xl flex-col items-start gap-5 rounded-2xl border border-border-card bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+        >
+          <NotebookIllustration className="h-24 w-24 shrink-0 sm:h-32 sm:w-32" />
+          <div className="min-w-0">
+            <p className="text-sm font-bold uppercase tracking-wider text-warning-amber">Pro imkoniyat</p>
+            <h2 id="notebook-pro-title" className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
+              Xatolaringiz bir joyda va takrorlash rejasi bilan
+            </h2>
+            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary">
+              Dars kvizlari, mavzu testlari va mock imtihonlarda notoʻgʻri javob bergan savollar shu yerga tushadi. Ularni belgilangan kunlarda qayta ishlab, mavzuni mustahkamlaysiz.
             </p>
-          </div>
-          <div className="pt-2">
-            <Link
-              to="/kurs/attestatsiya/obuna"
-              className="inline-flex items-center space-x-2 bg-accent-blue text-white px-8 py-3.5 rounded-xl font-bold text-xs shadow-md hover:bg-accent-hover transition-colors"
-            >
-              <span>Pro tarifga o‘tish</span>
+            <Link to={coursePath(slug, 'obuna')} className={`${primaryAction} mt-5 px-6 py-3 text-base`}>
+              Pro tarifga oʻtish
             </Link>
           </div>
-        </div>
+        </section>
       </AppPage>
     );
   }
@@ -124,8 +127,8 @@ export default function ErrorNotebook() {
   return (
     <AppPage className="text-left font-sans">
       <PageHeader
-        title="Xatolar daftarchasi"
-        description="Darslar, mavzu testlari va mock imtihonlardagi xatolaringizning tizimli tahlili."
+        title="Xatolar daftari"
+        description="Darslar, mavzu testlari va mock imtihonlardagi xatolaringiz va ularni takrorlash navbati."
         action={
           <div className="bg-amber-500/10 text-amber-600 dark:text-amber-400 px-4 py-2 rounded-xl border border-amber-500/20 flex items-center space-x-2 shrink-0">
             <span className="text-lg font-serif font-extrabold">{reviewQueue.length}</span>
@@ -374,39 +377,15 @@ export default function ErrorNotebook() {
                 : "Siz hali biron marta xato javob bermadingiz yoki barcha xatolarni toʻliq oʻzlashtirdingiz!"
             }
           >
-            <div className="flex flex-col items-center gap-5">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/attestatsiya/testlar"
-                  className="inline-flex items-center justify-center gap-1.5 bg-accent-blue hover:bg-accent-blue/95 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-95"
-                >
-                  <FileText className="w-4 h-4" />
-                  Mavzu testlariga oʻtish
-                </Link>
-                <Link
-                  to="/attestatsiya/imtihon"
-                  className="inline-flex items-center justify-center gap-1.5 bg-surface border border-border-card hover:bg-surface-hover text-text-primary px-5 py-2.5 rounded-xl text-xs font-bold transition-all active:scale-95"
-                >
-                  Mock imtihonni boshlash
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-2xl pt-2">
-                {[
-                  { icon: <Target className="w-4 h-4" />, label: "Maʼlumotni mustahkamlang" },
-                  { icon: <TrendingUp className="w-4 h-4" />, label: "Oʻsishni kuzatib boring" },
-                  { icon: <Repeat className="w-4 h-4" />, label: "Doimiy mashq qiling" },
-                ].map((tip, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 bg-surface-muted/60 border border-border-card rounded-xl px-3 py-2.5 text-left"
-                  >
-                    <span className="text-accent-blue shrink-0">{tip.icon}</span>
-                    <span className="text-[11px] font-semibold text-text-secondary">{tip.label}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+              <Link to={coursePath(slug, 'testlar')} className={primaryAction}>
+                <FileText className="h-4 w-4" aria-hidden />
+                Mavzu testlariga oʻtish
+              </Link>
+              <Link to={coursePath(slug, 'imtihon')} className={secondaryAction}>
+                Mock imtihonlar
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
             </div>
           </EmptyState>
         )}

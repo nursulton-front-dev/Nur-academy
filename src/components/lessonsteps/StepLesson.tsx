@@ -3,14 +3,14 @@ import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
 import { ArrowLeft, ChevronLeft } from 'lucide-react';
 import { coursePath, ATTESTATSIYA_SLUG } from '../../lib/courses';
 import { LessonStep, StepType, lessonStepsService } from '../../lib/lessonStepsService';
-import type { LessonSaveState } from '../../lib/lessonSaveState';
+import { lessonExitNotes, type LessonSaveState } from '../../lib/exitNotes';
 import { xpService } from '../../lib/xpService';
 import { useAuth } from '../../contexts/AuthContext';
 import { useCourseContext } from '../../contexts/CourseContext';
 import { secondaryAction } from '../app/actionStyles';
 import QuizStep from './QuizStep';
 import LessonNotes from './LessonNotes';
-import LessonExitDialog from './LessonExitDialog';
+import ExitConfirmDialog from '../app/ExitConfirmDialog';
 import { TextStep, CommonMistakesStep, SummaryStep, VideoStep } from './StepComponents';
 
 interface StepLessonProps {
@@ -237,7 +237,14 @@ export default function StepLesson({
         )}
       </section>
 
-      <LessonExitDialog open={exitOpen} saveState={saveState} onStay={closeExit} onDismiss={closeExit} onLeave={leave} />
+      <ExitConfirmDialog
+        open={exitOpen}
+        title="Darsdan chiqasizmi?"
+        notes={lessonExitNotes(saveState)}
+        onStay={closeExit}
+        onDismiss={closeExit}
+        onLeave={leave}
+      />
     </div>
   );
 }
