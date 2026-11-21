@@ -140,6 +140,13 @@ async function handleRest(req, url, backend, anon) {
       return respond(req, 200, user ? backend.completedLessons.map((id) => ({ lesson_id: id, step_id: null, completed: true, completed_at: new Date().toISOString() })) : []);
     case 'profiles':
       return respond(req, 200, one(user ? [{ xp: 50, level: 1, streak_days: 1, last_active_date: null, subscription_tier: 'free' }] : []));
+    case 'lesson_quiz_answers':
+      if (req.method() === 'POST') {
+        backend.log.push('POST lesson_quiz_answers');
+        if (backend.failQuizWrites) return respond(req, 500, { code: '500', message: 'mock: write failed' });
+        return respond(req, 201, one([]));
+      }
+      return respond(req, 200, one([]));
     case 'xp_events':
       return respond(req, 200, one([]));
     case 'diagnostic_attempts':
@@ -169,6 +176,13 @@ async function handleFunctions(req, url, backend) {
   const name = url.pathname.replace('/functions/v1/', '');
   if (name === 'check-answer') {
     const body = JSON.parse(req.postData() || '{}');
+    if (!body.batch && body.question_id) {
+      // Single lesson-quiz answer: option 0 is correct (deterministic for the mock).
+      backend.log.push(`check ${body.question_id}`);
+      if (backend.checkDelayMs) await new Promise((r) => setTimeout(r, backend.checkDelayMs));
+      const ok = body.user_answer === 0;
+      return respond(req, 200, { is_correct: ok, correct_answer: ok ? 0 : null, explanation: null });
+    }
     const results = {};
     // Deterministic grading for the mock: option index 0 counts as correct.
     let correct = 0;

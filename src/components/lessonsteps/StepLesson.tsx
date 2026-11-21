@@ -1,12 +1,16 @@
-import React, { useMemo, useState } from 'react';
-import { useNavigate, useSearchParams, useParams, Link } from 'react-router-dom';
-import { Check, Lock, ChevronLeft } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { useNavigate, useSearchParams, useParams } from 'react-router-dom';
+import { ArrowLeft, ChevronLeft } from 'lucide-react';
 import { coursePath, ATTESTATSIYA_SLUG } from '../../lib/courses';
 import { LessonStep, StepType, lessonStepsService } from '../../lib/lessonStepsService';
+import type { LessonSaveState } from '../../lib/lessonSaveState';
 import { xpService } from '../../lib/xpService';
 import { useAuth } from '../../contexts/AuthContext';
+import { useCourseContext } from '../../contexts/CourseContext';
+import { secondaryAction } from '../app/actionStyles';
 import QuizStep from './QuizStep';
 import LessonNotes from './LessonNotes';
+import LessonExitDialog from './LessonExitDialog';
 import { TextStep, CommonMistakesStep, SummaryStep, VideoStep } from './StepComponents';
 
 interface StepLessonProps {
@@ -19,14 +23,6 @@ interface StepLessonProps {
   lessonVideoUrl?: string | null;
 }
 
-const TYPE_STRIP: Record<StepType, string> = {
-  text: '#1262F5',
-  quiz: '#F2B544',
-  common_mistakes: '#EF4444',
-  summary: '#10B981',
-  video: '#1262F5'
-};
-
 const TYPE_LABEL: Record<StepType, string> = {
   text: 'Matn',
   quiz: 'Test',
@@ -38,7 +34,6 @@ const TYPE_LABEL: Record<StepType, string> = {
 export default function StepLesson({
   lessonId,
   lessonTitle,
-  moduleTitle,
   steps,
   nextLessonHref,
   isLastLesson,
@@ -46,11 +41,17 @@ export default function StepLesson({
 }: StepLessonProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { slug = ATTESTATSIYA_SLUG } = useParams<{ slug: string }>();
+  const course = useCourseContext();
+  const params0 = useParams<{ slug: string }>();
+  // The course this lesson belongs to — its real route id, never a default.
+  const slug = course?.slug || params0.slug || ATTESTATSIYA_SLUG;
   const [params, setParams] = useSearchParams();
 
   const allStepIds = useMemo(() => steps.map((s) => s.id), [steps]);
   const [completed, setCompleted] = useState<Set<string>>(() => new Set(lessonStepsService.getCompletedStepIds(lessonId)));
+  const [saveState, setSaveState] = useState<LessonSaveState>('idle');
+  const [exitOpen, setExitOpen] = useState(false);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
 
   const firstIncompleteIndex = useMemo(() => {
     const idx = steps.findIndex((s) => !completed.has(s.id));
@@ -127,138 +128,116 @@ export default function StepLesson({
   };
 
   const completedCount = steps.filter((s) => completed.has(s.id)).length;
-  const progressPct = Math.round((completedCount / steps.length) * 100);
 
-  const TYPE_COLORS: Record<StepType, { text: string; bg: string }> = {
-    text: { text: 'text-accent-blue', bg: 'bg-accent-blue/10' },
-    quiz: { text: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10' },
-    common_mistakes: { text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-500/10' },
-    summary: { text: 'text-success-green', bg: 'bg-success-green/10' },
-    video: { text: 'text-accent-blue', bg: 'bg-accent-blue/10' }
+  // Closing the dialog keeps everything (selection, step, scroll) — the lesson never unmounts.
+  const closeExit = () => {
+    setExitOpen(false);
+    backButtonRef.current?.focus({ preventScroll: true });
   };
+  const leave = () => {
+    setExitOpen(false);
+    navigate(coursePath(slug));
+  };
+
+  const back = (
+    <button
+      type="button"
+      onClick={() => goToStep(currentIndex - 1)}
+      disabled={currentIndex === 0}
+      className={`${secondaryAction} min-w-[9rem] py-3 text-base disabled:opacity-40`}
+    >
+      <ChevronLeft className="h-5 w-5" aria-hidden /> Oldingi
+    </button>
+  );
 
   const renderStep = () => {
     if (!current) return null;
     switch (current.step_type) {
       case 'quiz':
-        return <QuizStep step={current} onComplete={handleStepComplete} />;
+        // Keyed so a following quiz step starts fresh.
+        return (
+          <React.Fragment key={current.id}>
+            <QuizStep step={current} onComplete={handleStepComplete} back={back} onSaveStateChange={setSaveState} />
+          </React.Fragment>
+        );
       case 'common_mistakes':
-        return <CommonMistakesStep step={current} onComplete={handleStepComplete} />;
+        return <CommonMistakesStep step={current} onComplete={handleStepComplete} back={back} />;
       case 'summary':
-        return <SummaryStep step={current} onComplete={handleStepComplete} isLastLesson={isLastLesson} />;
+        return <SummaryStep step={current} onComplete={handleStepComplete} isLastLesson={isLastLesson} back={back} />;
       case 'video':
-        return <VideoStep step={current} onComplete={handleStepComplete} videoUrl={lessonVideoUrl} />;
+        return <VideoStep step={current} onComplete={handleStepComplete} videoUrl={lessonVideoUrl} back={back} />;
       default:
-        return <TextStep step={current} onComplete={handleStepComplete} isFirstStep={currentIndex === 0} />;
+        return <TextStep step={current} onComplete={handleStepComplete} isFirstStep={currentIndex === 0} back={back} />;
     }
   };
 
-  const activeBadge = current ? TYPE_COLORS[current.step_type] : { text: 'text-text-secondary', bg: 'bg-surface-muted' };
-
   return (
-    <div className="w-full max-w-[1080px] mx-auto flex flex-col h-[calc(100dvh-150px)] min-h-[520px] overflow-hidden px-4 sm:px-0">
-      {/* Step navigator */}
-      <div className="shrink-0 bg-surface border border-border-card rounded-2xl p-4 sm:p-5 mb-4 shadow-xs">
-        <div className="flex items-center justify-between mb-3.5 gap-3">
-          <div className="min-w-0">
-            <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest truncate">
-              {moduleTitle ? `${moduleTitle} · ` : ''}{lessonTitle}
-            </p>
-            <h2 className="text-base font-serif font-extrabold text-text-primary truncate mt-0.5">
-              {current?.title || lessonTitle}
-            </h2>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-lg ${activeBadge.bg} ${activeBadge.text}`}>
-              {current ? TYPE_LABEL[current.step_type] : ''}
-            </span>
-            <span className="text-[11px] font-bold text-text-secondary hidden sm:inline-block">
-              Qadam {currentIndex + 1} / {steps.length}
-            </span>
-          </div>
-        </div>
+    <div className="na-sans mx-auto w-full max-w-[1680px] px-4 pb-12 pt-5 sm:px-6 sm:pt-7 lg:w-[92%] lg:px-0">
+      <button
+        ref={backButtonRef}
+        type="button"
+        onClick={() => setExitOpen(true)}
+        aria-haspopup="dialog"
+        className="-ml-2 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] font-bold text-link transition-colors hover:bg-progress-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30"
+      >
+        <ArrowLeft className="h-5 w-5" aria-hidden /> Kurs bosh sahifasiga qaytish
+      </button>
 
-        {/* Squares */}
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {steps.map((s, idx) => {
-            const isDone = completed.has(s.id);
-            const isCurrent = idx === currentIndex;
-            const locked = !isUnlocked(idx);
-            return (
-              <button
-                key={s.id}
-                onClick={() => goToStep(idx)}
-                disabled={locked}
-                title={TYPE_LABEL[s.step_type]}
-                className={`relative w-11 h-11 shrink-0 rounded-xl border flex items-center justify-center text-[13px] font-bold transition-all overflow-hidden ${
-                  isCurrent
-                    ? 'text-white border-transparent ring-2 ring-accent-blue ring-offset-2 ring-offset-surface scale-105 shadow-sm bg-accent-blue'
-                    : isDone
-                    ? 'border-transparent text-success-green bg-success-green/10 hover:bg-success-green/15 cursor-pointer'
-                    : locked
-                    ? 'bg-surface text-text-secondary/40 border-border-card opacity-50 cursor-not-allowed'
-                    : 'bg-surface text-text-secondary border-border-card hover:border-accent-blue/45 hover:text-text-primary cursor-pointer'
-                }`}
-              >
-                {isDone && !isCurrent ? (
-                  <Check className="w-4.5 h-4.5 stroke-[2.5]" />
-                ) : locked ? (
-                  <Lock className="w-3.5 h-3.5" />
-                ) : (
-                  idx + 1
-                )}
-                {/* type color strip */}
-                <span className="absolute bottom-0 left-0 right-0 h-1" style={{ backgroundColor: TYPE_STRIP[s.step_type] }} />
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Thin progress bar */}
-        <div className="mt-2.5 flex items-center gap-3">
-          <div className="flex-1 h-1.5 bg-border-card/50 rounded-full overflow-hidden">
-            <div className="h-full rounded-full bg-accent-blue transition-all duration-300" style={{ width: `${progressPct}%` }} />
-          </div>
-          <span className="text-[10px] font-bold text-text-secondary shrink-0 tabular-nums">
-            {completedCount} / {steps.length} qadam · {progressPct}%
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1 className="min-w-0 text-2xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-3xl">{lessonTitle}</h1>
+        <p className="shrink-0 text-base text-text-primary sm:text-lg">
+          <span className="font-extrabold text-progress-strong tabular-nums">
+            {currentIndex + 1} / {steps.length}
           </span>
-        </div>
+          -qadam
+          <span className="sr-only">, bajarilgan: {completedCount}</span>
+        </p>
       </div>
 
-      {/* Content (scrolls inside) */}
-      <div className="flex-1 min-h-0 overflow-y-auto bg-surface border border-border-card rounded-2xl shadow-xs px-5 py-8 sm:p-8 lg:px-14 lg:py-12">
+      {/* Compact step progress: done = deep teal, current = light teal, rest = track.
+          Done and current steps stay clickable; later steps stay locked. */}
+      <ol aria-label="Dars qadamlari" className="mt-4 flex gap-1.5 sm:gap-2.5">
+        {steps.map((s, idx) => {
+          const isDone = completed.has(s.id);
+          const isCurrent = idx === currentIndex;
+          const locked = !isUnlocked(idx);
+          const state = isCurrent ? 'joriy' : isDone ? 'bajarilgan' : locked ? 'yopiq' : 'ochiq';
+          const bar = isCurrent ? 'bg-progress/35' : isDone ? 'bg-progress' : 'bg-progress-track';
+          return (
+            <li key={s.id} className="min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={() => goToStep(idx)}
+                disabled={locked}
+                aria-current={isCurrent ? 'step' : undefined}
+                aria-label={`${idx + 1}-qadam, ${TYPE_LABEL[s.step_type]}: ${state}`}
+                className="group block w-full rounded-full py-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30 disabled:cursor-not-allowed"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-[background-color,transform] duration-200 ${bar} ${
+                    locked ? '' : 'group-hover:scale-y-150'
+                  } ${isCurrent ? 'ring-1 ring-progress/40' : ''}`}
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      <section
+        aria-label={current ? `${currentIndex + 1}-qadam: ${TYPE_LABEL[current.step_type]}` : undefined}
+        className="mt-5 rounded-2xl border border-border-card bg-surface px-5 py-7 shadow-[0_1px_2px_rgba(21,40,39,0.04),0_12px_32px_-16px_rgba(6,73,71,0.18)] sm:mt-7 sm:px-8 sm:py-9 lg:px-10"
+      >
         {renderStep()}
         {/* End-of-lesson konspekt — appears on the final step regardless of its type. */}
         {currentIndex === steps.length - 1 && (
-          <div className="w-full mt-10 pt-10 border-t border-border-card">
+          <div className="mt-10 w-full border-t border-border-card pt-10">
             <LessonNotes lessonId={lessonId} />
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Sticky bottom action bar — card surface. Back lives here; forward is the
-          single contextual in-step button (Tushundim / Keyingi qadam / Modulni
-          yakunlash) so there is never a duplicate "forward" control. */}
-      <div className="shrink-0 mt-4 flex items-center justify-between gap-3 bg-surface/90 backdrop-blur-sm border border-border-card rounded-2xl shadow-sm px-3 sm:px-4 py-3">
-        <button
-          onClick={() => goToStep(currentIndex - 1)}
-          disabled={currentIndex === 0}
-          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 border border-border-card hover:bg-surface-hover text-text-secondary hover:text-text-primary px-4 sm:px-5 py-3 rounded-xl text-xs font-bold disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" /> Oldingi
-        </button>
-
-        <span className="text-[11px] font-bold text-text-secondary hidden sm:block">
-          {completedCount} / {steps.length} qadam
-        </span>
-
-        <Link
-          to={coursePath(slug)}
-          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-bold text-text-secondary hover:text-text-primary hover:bg-surface-hover px-4 py-3 rounded-xl transition-colors border border-transparent hover:border-border-card/30"
-        >
-          Kursga qaytish
-        </Link>
-      </div>
+      <LessonExitDialog open={exitOpen} saveState={saveState} onStay={closeExit} onDismiss={closeExit} onLeave={leave} />
     </div>
   );
 }

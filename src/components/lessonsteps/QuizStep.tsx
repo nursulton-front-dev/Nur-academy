@@ -2,16 +2,25 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check, X, ArrowRight, RefreshCw, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { LessonStep } from '../../lib/lessonStepsService';
 import { lessonQuizService } from '../../lib/lessonQuizService';
+import type { LessonSaveState } from '../../lib/lessonSaveState';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { AIMentorBlock } from '../AIMentorBlock';
+import { primaryAction, secondaryAction } from '../app/actionStyles';
+import { StepFooter } from './StepComponents';
 
 interface QuizStepProps {
   step: LessonStep;
   onComplete: (completed: boolean) => void;
+  /** "Oldingi" control for the footer. */
+  back?: React.ReactNode;
+  /** Reports what is (not yet) saved, for the exit dialog. */
+  onSaveStateChange?: (state: LessonSaveState) => void;
 }
 
 const PASS_THRESHOLD = 70;
+/** Options longer than this switch the grid to one column so text never gets cramped. */
+const SHORT_OPTION_MAX = 48;
 
 /** Phase of the current question's scaffolding flow. */
 type QuizPhase = 'answering' | 'hint' | 'explanation' | 'correct';
@@ -31,7 +40,7 @@ function inputMatches(userRaw: string, correctRaw: string): boolean {
   return u.toLowerCase() === c.toLowerCase();
 }
 
-export default function QuizStep({ step, onComplete }: QuizStepProps) {
+export default function QuizStep({ step, onComplete, back, onSaveStateChange }: QuizStepProps) {
   const { user } = useAuth();
   const questions = step.questions;
   const [index, setIndex] = useState(0);
@@ -45,9 +54,13 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
   const [secondTryMap, setSecondTryMap] = useState<Record<string, boolean>>({});
   const [showSummary, setShowSummary] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [checkFailed, setCheckFailed] = useState(false);
   const [serverCorrectAnswer, setServerCorrectAnswer] = useState<any>(null);
   const [serverExplanation, setServerExplanation] = useState<string | null>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const report = useRef(onSaveStateChange);
+  report.current = onSaveStateChange;
+  const setSaveState = (s: LessonSaveState) => report.current?.(s);
 
   useEffect(() => () => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
@@ -55,9 +68,11 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
 
   if (questions.length === 0) {
     return (
-      <div className="text-center py-12 text-text-secondary text-sm">
+      <div className="py-12 text-center text-sm text-text-secondary">
         Bu qadamda savollar yoʻq.
-        <button onClick={() => onComplete(true)} className="block mx-auto mt-4 text-accent-blue font-bold">Davom etish →</button>
+        <StepFooter back={back}>
+          <button type="button" onClick={() => onComplete(true)} className={primaryAction}>Davom etish</button>
+        </StepFooter>
       </div>
     );
   }
@@ -71,12 +86,10 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
     ? serverCorrectAnswer
     : (targetCorrectIndex >= 0 ? (q.options[targetCorrectIndex] ?? '') : (q.options[0] ?? ''));
 
-  let inputFieldStyle = 'border-border-card focus:border-accent-blue';
-  if (isInput && phase === 'correct') inputFieldStyle = 'border-emerald-500 bg-emerald-500/10 text-emerald-700 font-semibold';
-  else if (isInput && (phase === 'hint' || phase === 'explanation')) inputFieldStyle = 'border-rose-500 bg-rose-500/10 text-rose-700 font-semibold';
   const correctCount = Object.values(correctMap).filter(Boolean).length;
   const scorePercent = Math.round((correctCount / questions.length) * 100);
   const passed = scorePercent >= PASS_THRESHOLD;
+  const twoColumns = q.options.every((o) => o.length <= SHORT_OPTION_MAX);
 
   // Move to the next question, resetting the per-question scaffolding state.
   const goNext = () => {
@@ -95,149 +108,115 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
     }
   };
 
-  // Persist the terminal outcome of a question (fire-and-forget) for AI analysis.
+  // Persist the terminal outcome of a question and report the confirmed state.
   const persistAnswer = (selectedIdx: number, isCorrect: boolean, attempts: number) => {
-    if (!user) return;
-    lessonQuizService.recordAnswer({
-      userId: user.id,
-      lessonId: step.lesson_id,
-      stepId: step.id,
-      questionId: q.id,
-      selectedIndex: selectedIdx,
-      isCorrect,
-      attemptCount: attempts,
-    });
+    if (!user) {
+      setSaveState('guest');
+      return;
+    }
+    setSaveState('saving');
+    void lessonQuizService
+      .recordAnswer({
+        userId: user.id,
+        lessonId: step.lesson_id,
+        stepId: step.id,
+        questionId: q.id,
+        selectedIndex: selectedIdx,
+        isCorrect,
+        attemptCount: attempts,
+      })
+      .then((ok) => setSaveState(ok ? 'saved' : 'error'));
   };
 
-  const handleSelect = async (optIdx: number) => {
-    // Only selectable while answering, and never the same wrong option twice.
-    if (phase !== 'answering' || wrongPicks.includes(optIdx) || checking) return;
+  /** Server check of one answer (option index or typed text). Same rules as before the redesign. */
+  const checkAnswer = async (answer: number | string, localCorrect: () => boolean | null) => {
+    const { data, error } = await supabase.functions.invoke('check-answer', {
+      body: { question_id: q.id, user_answer: answer },
+    });
+    if (error || !data) {
+      console.error('QuizStep check-answer error:', error);
+      const local = localCorrect();
+      return local === null ? null : { isCorrect: local, wrongCount: attemptCount + 1, revealed: null, explanation: null };
+    }
+    return {
+      isCorrect: data.is_correct === true,
+      wrongCount: (data.wrong_count as number | undefined) ?? attemptCount + 1,
+      revealed: data.correct_answer ?? null,
+      explanation: (data.explanation as string | undefined) ?? null,
+    };
+  };
 
-    setSelected(optIdx);
+  const applyResult = (
+    res: { isCorrect: boolean; wrongCount: number; revealed: unknown; explanation: string | null },
+    storedIndex: number,
+    optIdx: number | null
+  ) => {
+    if (res.isCorrect) {
+      const onSecondTry = attemptCount >= 1;
+      setCorrectMap((prev) => ({ ...prev, [q.id]: true }));
+      if (onSecondTry) setSecondTryMap((prev) => ({ ...prev, [q.id]: true }));
+      persistAnswer(storedIndex, true, attemptCount + 1);
+      setPhase('correct');
+      advanceTimer.current = setTimeout(goNext, onSecondTry ? 1300 : 1000);
+      return;
+    }
+    setAttemptCount(res.wrongCount);
+    if (optIdx !== null) setWrongPicks((prev) => [...prev, optIdx]);
+    if (res.wrongCount >= 2) {
+      setCorrectMap((prev) => ({ ...prev, [q.id]: false }));
+      if (res.revealed !== null && res.revealed !== undefined) setServerCorrectAnswer(res.revealed);
+      if (res.explanation) setServerExplanation(res.explanation);
+      persistAnswer(storedIndex, false, res.wrongCount);
+      setPhase('explanation');
+    } else {
+      // First miss: the question stays open, nothing is stored yet.
+      setSaveState('unsaved');
+      setPhase('hint');
+    }
+  };
+
+  const handleCheckOption = async () => {
+    if (phase !== 'answering' || selected === null || checking) return;
+    const optIdx = selected;
     setChecking(true);
-
+    setCheckFailed(false);
+    setSaveState('saving');
     try {
-      let isCorrect = false;
-      let wrongCount = attemptCount + 1;
-      let revealedAnswer: any = null;
-      let explanation: string | null = null;
-
-      // Authoritative check via Edge Function check-answer
-      const { data, error } = await supabase.functions.invoke('check-answer', {
-        body: {
-          question_id: q.id,
-          user_answer: optIdx
-        }
-      });
-
-      if (error || !data) {
-        console.error('QuizStep check-answer error:', error);
-        if (q.correctIndex >= 0) {
-          isCorrect = optIdx === q.correctIndex;
-        } else {
-          setChecking(false);
-          return;
-        }
-      } else {
-        isCorrect = data.is_correct === true;
-        wrongCount = data.wrong_count ?? wrongCount;
-        revealedAnswer = data.correct_answer ?? null;
-        explanation = data.explanation ?? null;
-      }
-
-      if (isCorrect) {
-        const onSecondTry = attemptCount >= 1;
-        setCorrectMap((prev) => ({ ...prev, [q.id]: true }));
-        if (onSecondTry) {
-          setSecondTryMap((prev) => ({ ...prev, [q.id]: true }));
-        }
-        persistAnswer(optIdx, true, attemptCount + 1);
-        setPhase('correct');
-        advanceTimer.current = setTimeout(goNext, onSecondTry ? 1300 : 1000);
+      const res = await checkAnswer(optIdx, () => (q.correctIndex >= 0 ? optIdx === q.correctIndex : null));
+      if (!res) {
+        setCheckFailed(true);
+        setSaveState('error');
         return;
       }
-
-      // Wrong answer
-      setAttemptCount(wrongCount);
-      setWrongPicks((prev) => [...prev, optIdx]);
-      if (wrongCount >= 2) {
-        setCorrectMap((prev) => ({ ...prev, [q.id]: false }));
-        if (revealedAnswer !== null && revealedAnswer !== undefined) {
-          setServerCorrectAnswer(revealedAnswer);
-        }
-        if (explanation) {
-          setServerExplanation(explanation);
-        }
-        persistAnswer(optIdx, false, wrongCount);
-        setPhase('explanation');
-      } else {
-        setPhase('hint');
-      }
+      applyResult(res, optIdx, optIdx);
     } finally {
       setChecking(false);
     }
   };
 
-  // Input questions: check the typed answer via server check-answer.
   const handleCheckInput = async () => {
     if (phase !== 'answering' || !inputValue.trim() || checking) return;
-
     setChecking(true);
+    setCheckFailed(false);
+    setSaveState('saving');
     try {
-      let isCorrect = false;
-      let wrongCount = attemptCount + 1;
-      let revealedAnswer: any = null;
-      let explanation: string | null = null;
-
-      const { data, error } = await supabase.functions.invoke('check-answer', {
-        body: {
-          question_id: q.id,
-          user_answer: inputValue.trim()
-        }
-      });
-
-      if (error || !data) {
-        console.error('QuizStep check-answer error (input):', error);
-        if (correctText) {
-          isCorrect = inputMatches(inputValue, correctText);
-        } else {
-          setChecking(false);
-          return;
-        }
-      } else {
-        isCorrect = data.is_correct === true;
-        wrongCount = data.wrong_count ?? wrongCount;
-        revealedAnswer = data.correct_answer ?? null;
-        explanation = data.explanation ?? null;
-      }
-
-      if (isCorrect) {
-        const onSecondTry = attemptCount >= 1;
-        setCorrectMap((prev) => ({ ...prev, [q.id]: true }));
-        if (onSecondTry) setSecondTryMap((prev) => ({ ...prev, [q.id]: true }));
-        persistAnswer(targetCorrectIndex >= 0 ? targetCorrectIndex : -1, true, attemptCount + 1);
-        setPhase('correct');
-        advanceTimer.current = setTimeout(goNext, onSecondTry ? 1300 : 1000);
+      const res = await checkAnswer(inputValue.trim(), () => (correctText ? inputMatches(inputValue, correctText) : null));
+      if (!res) {
+        setCheckFailed(true);
+        setSaveState('error');
         return;
       }
-
-      setAttemptCount(wrongCount);
-      if (wrongCount >= 2) {
-        setCorrectMap((prev) => ({ ...prev, [q.id]: false }));
-        if (revealedAnswer !== null && revealedAnswer !== undefined) {
-          setServerCorrectAnswer(revealedAnswer);
-        }
-        if (explanation) {
-          setServerExplanation(explanation);
-        }
-        persistAnswer(-1, false, wrongCount);
-        setPhase('explanation');
-      } else {
-        setPhase('hint');
-      }
+      applyResult(res, res.isCorrect && targetCorrectIndex >= 0 ? targetCorrectIndex : -1, null);
     } finally {
       setChecking(false);
     }
+  };
+
+  const select = (optIdx: number) => {
+    if (phase !== 'answering' || wrongPicks.includes(optIdx) || checking) return;
+    setSelected(optIdx);
+    setCheckFailed(false);
+    setSaveState('unsaved');
   };
 
   // After a hint: return to answering so a different option can be chosen.
@@ -267,219 +246,213 @@ export default function QuizStep({ step, onComplete }: QuizStepProps) {
   /* ── Mini summary ── */
   if (showSummary) {
     return (
-      <div className="max-w-[500px] mx-auto w-full space-y-6 py-4">
-        <div className={`rounded-3xl border-2 p-8 text-center space-y-4 shadow-sm relative overflow-hidden ${
-          passed 
-            ? 'bg-success-green/[0.03] dark:bg-success-green/[0.08] border-success-green/20' 
-            : 'bg-error-red/[0.03] dark:bg-error-red/[0.08] border-error-red/20'
-        }`}>
-          {/* Decorative light effect */}
-          <div className={`absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none ${passed ? 'bg-success-green/10' : 'bg-error-red/10'}`} />
-
-          <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto shadow-md ${
-            passed ? 'bg-success-green text-white shadow-success-green/20' : 'bg-error-red text-white shadow-error-red/20'
-          }`}>
-            {passed ? <CheckCircle2 className="w-8 h-8 stroke-[2.5]" /> : <AlertTriangle className="w-8 h-8 stroke-[2.5]" />}
+      <div className="mx-auto w-full max-w-[560px] space-y-6 py-4">
+        <div
+          className={`relative space-y-4 overflow-hidden rounded-3xl border-2 p-8 text-center ${
+            passed ? 'border-progress/25 bg-progress-soft/60' : 'border-error-red/20 bg-error-soft/60'
+          }`}
+        >
+          <div
+            className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl text-white ${
+              passed ? 'bg-progress-strong' : 'bg-error-red'
+            }`}
+          >
+            {passed ? <CheckCircle2 className="h-8 w-8 stroke-[2.5]" aria-hidden /> : <AlertTriangle className="h-8 w-8 stroke-[2.5]" aria-hidden />}
           </div>
-          
-          <div className="space-y-1.5 relative z-10">
-            <h3 className="text-xl font-serif font-extrabold text-text-primary">
-              {passed ? 'Ajoyib natija!' : 'Qayta urinib koʻring'}
-            </h3>
+          <div className="space-y-1.5">
+            <h3 className="text-xl font-extrabold text-text-primary">{passed ? 'Ajoyib natija!' : 'Qayta urinib koʻring'}</h3>
             <p className="text-sm text-text-secondary">
               Toʻgʻri javoblar: <span className="font-extrabold text-text-primary">{correctCount} / {questions.length}</span> ({scorePercent}%)
             </p>
-            <p className="text-xs text-text-secondary max-w-[320px] mx-auto leading-relaxed mt-2">
-              {passed 
-                ? 'Tabriklaymiz, siz ushbu qadamdagi barcha savollarni muvaffaqiyatli yakunladingiz!' 
+            <p className="mx-auto mt-2 max-w-[340px] text-sm leading-relaxed text-text-secondary">
+              {passed
+                ? 'Tabriklaymiz, siz ushbu qadamdagi barcha savollarni muvaffaqiyatli yakunladingiz!'
                 : `Qadamni muvaffaqiyatli topshirish uchun kamida ${PASS_THRESHOLD}% toʻgʻri javob kerak.`}
             </p>
           </div>
         </div>
-
-        {passed ? (
-          <button
-            onClick={() => onComplete(true)}
-            className="w-full inline-flex items-center justify-center gap-2 bg-success-green hover:bg-success-green/90 text-white py-4 rounded-xl text-sm font-bold shadow-md shadow-success-green/15 transition-all active:scale-[0.98] cursor-pointer"
-          >
-            Tushundim, keyingi qadam <ArrowRight className="w-4 h-4" />
-          </button>
-        ) : (
-          <div className="flex flex-col sm:flex-row gap-3">
-            <button
-              onClick={retry}
-              className="flex-1 inline-flex items-center justify-center gap-2 border border-border-card hover:bg-surface-hover text-text-primary py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer"
-            >
-              <RefreshCw className="w-4 h-4" /> Qayta urinish
+        <StepFooter back={back}>
+          {passed ? (
+            <button type="button" onClick={() => onComplete(true)} className={`${primaryAction} px-7 py-3.5`}>
+              Tushundim, keyingi qadam <ArrowRight className="h-4 w-4" aria-hidden />
             </button>
-            <button
-              onClick={() => onComplete(false)}
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue/95 text-white py-3.5 rounded-xl text-sm font-bold transition-all cursor-pointer"
-            >
-              Davom etish <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+          ) : (
+            <>
+              <button type="button" onClick={retry} className={`${secondaryAction} py-3`}>
+                <RefreshCw className="h-4 w-4" aria-hidden /> Qayta urinish
+              </button>
+              <button type="button" onClick={() => onComplete(false)} className={`${primaryAction} px-7 py-3.5`}>
+                Davom etish <ArrowRight className="h-4 w-4" aria-hidden />
+              </button>
+            </>
+          )}
+        </StepFooter>
       </div>
     );
   }
 
+  const questionId = `quiz-q-${q.id}`;
+
   /* ── Active question ── */
   return (
-    <div className="w-full space-y-8">
-      {/* Mini progress */}
-      <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#E8B43C]">
-          <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#E8B43C]/10 text-[#E8B43C] dark:text-[#f3c251]">
-            <CheckCircle2 className="w-4 h-4" />
-          </span>
-          Savol {index + 1} / {questions.length}
-        </span>
-        <div className="flex gap-1.5 items-center">
-          {questions.map((qq, i) => {
-            const done = correctMap[qq.id];
-            const isCurrent = i === index;
-            return (
-              <span
-                key={qq.id}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  isCurrent ? 'w-6 bg-accent-blue' : 'w-2.5'
-                } ${
-                  done === true ? 'bg-success-green' : done === false ? 'bg-error-red' : !isCurrent ? 'bg-border-card/80' : ''
-                }`}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-extrabold text-text-primary leading-snug text-center max-w-4xl mx-auto py-4">
+    <div className="w-full">
+      <p className="text-base font-bold text-warning-amber">
+        Savol {index + 1} / {questions.length}
+      </p>
+      <h3 id={questionId} className="mt-3 max-w-[40ch] text-2xl font-extrabold leading-snug tracking-tight text-text-primary sm:text-3xl lg:max-w-none lg:text-[2.125rem]">
         {q.text}
       </h3>
 
       {isInput ? (
-        <div className="space-y-4">
+        <div className="mt-8 max-w-2xl">
+          <label htmlFor={`${questionId}-input`} className="sr-only">Javobingiz</label>
           <input
+            id={`${questionId}-input`}
             type="text"
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') handleCheckInput(); }}
+            onChange={(e) => {
+              setInputValue(e.target.value);
+              setSaveState(e.target.value.trim() ? 'unsaved' : 'idle');
+            }}
+            onKeyDown={(e) => { if (e.key === 'Enter') void handleCheckInput(); }}
             disabled={phase !== 'answering'}
             placeholder="Javobingizni kiriting…"
             autoComplete="off"
-            className={`w-full p-4 rounded-xl border text-sm bg-surface text-text-primary outline-none transition-all ${
+            className={`w-full rounded-xl border-2 bg-surface p-4 text-base text-text-primary outline-none transition-colors ${
               phase === 'correct'
-                ? 'border-success-green bg-success-green/[0.06] text-success-green font-semibold'
+                ? 'border-success-green bg-success-green/[0.06] font-semibold'
                 : phase === 'hint' || phase === 'explanation'
-                ? 'border-error-red bg-error-red/[0.06] text-error-red font-semibold'
-                : 'border-border-card focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/20'
-            } ${phase !== 'answering' ? 'cursor-default' : ''}`}
+                ? 'border-error-red bg-error-soft font-semibold'
+                : 'border-border-strong focus:border-progress focus:ring-4 focus:ring-progress/20'
+            }`}
           />
-          {phase === 'answering' && (
-            <button
-              onClick={handleCheckInput}
-              disabled={!inputValue.trim() || checking}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue/95 disabled:opacity-40 disabled:cursor-not-allowed text-white px-7 py-3.5 rounded-xl text-sm font-bold shadow-md shadow-accent-blue/15 transition-all active:scale-[0.98] cursor-pointer"
-            >
-              {checking ? <Loader2 className="w-4.5 h-4.5 animate-spin" /> : <Check className="w-4.5 h-4.5 stroke-[2.5]" />} Tekshirish
-            </button>
-          )}
           {phase === 'explanation' && (
-            <p className="text-xs font-semibold text-success-green">
+            <p className="mt-3 text-sm font-semibold text-success-green">
               Toʻgʻri javob: <span className="font-bold">{correctText}</span>
             </p>
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+          role="radiogroup"
+          aria-labelledby={questionId}
+          className={`mt-8 grid grid-cols-1 gap-4 ${twoColumns ? 'md:grid-cols-2' : ''}`}
+        >
           {q.options.map((option, optIdx) => {
             const isSelected = selected === optIdx;
             const isCorrectOpt = targetCorrectIndex >= 0 && optIdx === targetCorrectIndex;
             const isWrongPick = wrongPicks.includes(optIdx);
             const revealCorrect = phase === 'explanation' || phase === 'correct';
             const locked = phase !== 'answering' || checking;
+            const disabled = locked || isWrongPick;
 
-            let style = 'border-border-card hover:border-border-strong hover:bg-surface-hover text-text-primary bg-surface';
-            let badgeStyle = 'bg-surface-muted text-text-secondary border-border-card';
-            
+            let row = 'border-border-card bg-surface hover:border-progress/60 hover:bg-progress-soft/40';
+            let dot = 'border-text-muted';
             if (revealCorrect && isCorrectOpt) {
-              style = 'border-success-green bg-success-green/10 text-text-primary font-semibold';
-              badgeStyle = 'bg-success-green text-white border-transparent';
+              row = 'border-success-green bg-success-green/10';
+              dot = 'border-success-green bg-success-green';
             } else if (isWrongPick) {
-              style = 'border-error-red bg-error-soft text-text-primary font-semibold';
-              badgeStyle = 'bg-error-red text-white border-transparent';
-            } else if (locked) {
-              style = 'border-border-card opacity-50 text-text-secondary bg-surface';
-              badgeStyle = 'bg-surface-muted/50 text-text-secondary/50 border-border-card/50';
+              row = 'border-error-red bg-error-soft';
+              dot = 'border-error-red';
             } else if (isSelected) {
-              style = 'border-accent-blue bg-progress-soft text-text-primary font-semibold';
-              badgeStyle = 'bg-accent-blue text-white border-transparent';
+              row = 'border-progress bg-progress-soft';
+              dot = 'border-progress';
+            } else if (locked) {
+              row = 'border-border-card bg-surface opacity-60';
             }
 
-            const disabled = locked || isWrongPick;
             return (
-              <button
+              <label
                 key={optIdx}
-                disabled={disabled}
-                onClick={() => handleSelect(optIdx)}
-                aria-pressed={isSelected}
                 data-answer-option
-                className={`w-full text-left p-5 min-h-[72px] sm:min-h-[88px] rounded-2xl border-2 text-base transition-all flex items-center gap-4 ${style} ${disabled ? '' : 'cursor-pointer hover:scale-[1.005] active:scale-[0.995]'}`}
+                data-selected={isSelected || undefined}
+                className={`group flex min-h-[72px] items-center gap-4 rounded-2xl border-2 px-5 py-4 transition-colors duration-150 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-progress/30 ${row} ${
+                  disabled ? 'cursor-default' : 'cursor-pointer'
+                }`}
               >
-                <span className={`inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl border text-sm font-bold shrink-0 transition-colors ${badgeStyle}`}>
-                  {String.fromCharCode(65 + optIdx)}
+                <input
+                  type="radio"
+                  name={questionId}
+                  value={optIdx}
+                  checked={isSelected}
+                  disabled={disabled}
+                  onChange={() => select(optIdx)}
+                  className="sr-only"
+                />
+                <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 bg-surface ${dot}`}>
+                  {isSelected && !isWrongPick && !(revealCorrect && isCorrectOpt) && <span className="h-3 w-3 rounded-full bg-progress" />}
+                  {revealCorrect && isCorrectOpt && <Check className="h-4 w-4 stroke-[3] text-white" />}
+                  {isWrongPick && <X className="h-4 w-4 stroke-[3] text-error-red" />}
                 </span>
-                <span className="flex-1 text-sm sm:text-base font-medium">{option}</span>
-                {revealCorrect && isCorrectOpt && <Check className="w-6 h-6 text-success-green shrink-0 stroke-[3]" aria-label="Toʻgʻri javob" />}
-                {isWrongPick && <X className="w-6 h-6 text-error-red shrink-0 stroke-[3]" aria-label="Notoʻgʻri tanlov" />}
-              </button>
+                <span aria-hidden className="w-5 shrink-0 text-lg font-bold text-text-primary">{String.fromCharCode(65 + optIdx)}</span>
+                <span aria-hidden className="h-8 w-px shrink-0 bg-border-strong" />
+                <span className="min-w-0 flex-1 break-words text-base font-medium leading-snug text-text-primary sm:text-lg">
+                  <span className="sr-only">{String.fromCharCode(65 + optIdx)}. </span>
+                  {option}
+                  {revealCorrect && isCorrectOpt && <span className="sr-only"> — toʻgʻri javob</span>}
+                  {isWrongPick && <span className="sr-only"> — notoʻgʻri tanlov</span>}
+                </span>
+              </label>
             );
           })}
         </div>
       )}
 
+      {checkFailed && (
+        <p role="alert" className="mt-4 text-sm font-semibold text-error-red">
+          Javobni tekshirib boʻlmadi. Internet aloqasini tekshirib, qayta urinib koʻring.
+        </p>
+      )}
+
       {/* 1st wrong attempt → hint without the answer, retry with a different option */}
       {phase === 'hint' && (
-        <div className="space-y-3">
+        <div className="mt-6">
           <AIMentorBlock questionId={q.id} userAnswerIndex={isInput ? -1 : (selected ?? 0)} mode="hint" />
-          <div className="flex justify-end">
-            <button
-              onClick={retryQuestion}
-              className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-hover text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-97 cursor-pointer"
-            >
-              <RefreshCw className="w-4 h-4" /> Qayta urinish
-            </button>
-          </div>
         </div>
       )}
 
       {/* 2nd wrong attempt → full explanation with the answer, then continue (counts as a miss) */}
       {phase === 'explanation' && (
-        <div className="space-y-3">
+        <div className="mt-6">
           {serverExplanation ? (
-            <div className="rounded-xl border p-4 bg-surface-muted border-border-card text-text-primary">
-              <p className="text-sm font-semibold text-text-primary mb-1">Tushuntirish:</p>
-              <p className="text-sm text-text-secondary leading-relaxed">{serverExplanation}</p>
+            <div className="rounded-xl border border-border-card bg-surface-muted p-4 text-text-primary">
+              <p className="mb-1 text-sm font-semibold">Tushuntirish:</p>
+              <p className="max-w-[70ch] text-sm leading-relaxed text-text-secondary">{serverExplanation}</p>
             </div>
           ) : (
             <AIMentorBlock questionId={q.id} userAnswerIndex={isInput ? -1 : (selected ?? 0)} mode="explanation" />
           )}
-          <div className="flex justify-end">
-            <button
-              onClick={goNext}
-              className="inline-flex items-center gap-2 bg-error-red hover:bg-[#cf6450] text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all active:scale-97 cursor-pointer"
-            >
-              Tushundim, davom etish <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
         </div>
       )}
 
-      {phase === 'correct' && (
-        <p className="text-xs text-success-green font-semibold text-right">
-          {secondTryMap[q.id] ? 'Toʻgʻri! (ikkinchi urinishda) Keyingi savolga oʻtilmoqda…' : 'Toʻgʻri! Keyingi savolga oʻtilmoqda…'}
-        </p>
-      )}
+      <StepFooter back={back}>
+        {phase === 'correct' && (
+          <p role="status" className="text-sm font-semibold text-success-green">
+            {secondTryMap[q.id] ? 'Toʻgʻri! (ikkinchi urinishda) Keyingi savolga oʻtilmoqda…' : 'Toʻgʻri! Keyingi savolga oʻtilmoqda…'}
+          </p>
+        )}
+        {phase === 'answering' && (
+          <button
+            type="button"
+            onClick={isInput ? handleCheckInput : handleCheckOption}
+            disabled={checking || (isInput ? !inputValue.trim() : selected === null)}
+            className={`${primaryAction} min-w-[11rem] px-7 py-3.5 text-base`}
+          >
+            {checking && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+            Tekshirish
+          </button>
+        )}
+        {phase === 'hint' && (
+          <button type="button" onClick={retryQuestion} className={`${primaryAction} px-7 py-3.5 text-base`}>
+            <RefreshCw className="h-4 w-4" aria-hidden /> Qayta urinish
+          </button>
+        )}
+        {phase === 'explanation' && (
+          <button type="button" onClick={goNext} className={`${primaryAction} px-7 py-3.5 text-base`}>
+            Tushundim, davom etish <ArrowRight className="h-4 w-4" aria-hidden />
+          </button>
+        )}
+      </StepFooter>
     </div>
   );
 }

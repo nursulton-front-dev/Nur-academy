@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Outlet, useLocation, useParams, Navigate } from 'react-router-dom';
+import { Outlet, useLocation, useMatch, useParams, Navigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { learningEngineService } from '../lib/learningEngine';
 import { useCourse } from '../lib/attestatsiyaCourse';
@@ -21,6 +21,8 @@ export default function CourseLayout() {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Lesson pages use the full window width: no module sidebar, no drawer, no menu button.
+  const isLesson = useMatch('/kurs/:slug/dars/:id') !== null;
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -108,18 +110,20 @@ export default function CourseLayout() {
       <div className="h-dvh overflow-hidden flex flex-col bg-surface font-sans">
         <AppTopbar
           homeHref={base}
-          onMenuClick={() => setDrawerOpen((v) => !v)}
+          onMenuClick={isLesson ? undefined : () => setDrawerOpen((v) => !v)}
           menuOpen={drawerOpen}
           menuControls={DRAWER_ID}
           menuButtonRef={menuButtonRef}
         />
 
         <div className="flex flex-1 min-h-0">
-          <aside className="na-sans hidden md:block w-64 shrink-0 border-r border-border-card bg-surface overflow-y-auto h-full">
-            {sidebar}
-          </aside>
+          {!isLesson && (
+            <aside className="na-sans hidden md:block w-64 shrink-0 border-r border-border-card bg-surface overflow-y-auto h-full">
+              {sidebar}
+            </aside>
+          )}
 
-          {drawerOpen && (
+          {drawerOpen && !isLesson && (
             <div className="md:hidden fixed inset-0 z-50 bg-slate-950/45" aria-hidden={false}>
               <div
                 ref={drawerRef}
@@ -148,7 +152,7 @@ export default function CourseLayout() {
             </div>
           )}
 
-          <main id="main-content" className="flex-1 min-w-0 overflow-y-auto bg-surface">
+          <main id="main-content" className={`flex-1 min-w-0 overflow-y-auto ${isLesson ? 'bg-surface-hover' : 'bg-surface'}`}>
             <Outlet />
           </main>
         </div>
