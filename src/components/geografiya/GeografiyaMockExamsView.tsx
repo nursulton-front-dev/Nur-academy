@@ -60,7 +60,7 @@ export default function GeografiyaMockExamsView() {
     <AppPage className="text-left font-sans">
       <PageHeader
         title="Geografiya sinov imtihonlari"
-        description="Real mock (50 savol, 90 daqiqa) va Oddiy mock (20 savol, 45 daqiqa) sinovlari."
+        description="Real mock (50 savol, 90 daqiqa) va Oddiy mock (22 savol, 45 daqiqa) sinovlari."
       />
 
       <PageContent className="space-y-8">
@@ -69,10 +69,10 @@ export default function GeografiyaMockExamsView() {
           <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h4 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-              Kurs materiallari tekshirilmoqda (Qoralama rejimi)
+              Sinovlar qanday tekshiriladi
             </h4>
             <p className="text-xs text-text-secondary leading-relaxed">
-              Geografiya 2026 savollar banki hozirda metodist ko‘rigida. Savollar sifat maqomi to‘liq tasdiqlanmaguncha, sinovlar o‘quv-mashq maqsadida ko‘rsatilmoqda.
+              Real va Oddiy mock javoblari serverda tekshiriladi — natija olish uchun tizimga kiring. Real mocklar spetsifikatsiyaga to‘liq mos: 10 bo‘lim, kognitiv balans 8/35/7, har bir to‘g‘ri javob 2 ball.
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function GeografiyaMockExamsView() {
         {/* Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <MetricCard icon={<Award className="w-5 h-5" />} label="Real mocklar" value="3 ta (A, B, C)" accent="blue" hint="50 savol / 90 daqiqa" />
-          <MetricCard icon={<Layers className="w-5 h-5" />} label="Oddiy mocklar" value="4 ta (O1–O4)" accent="green" hint="20 savol / 45 daqiqa" />
+          <MetricCard icon={<Layers className="w-5 h-5" />} label="Oddiy mocklar" value="4 ta (O1–O4)" accent="green" hint="22 savol / 45 daqiqa" />
           <MetricCard icon={<Clock className="w-5 h-5" />} label="Real vaqti" value="90 daqiqa" accent="amber" hint="har bir savolga ~1.8 daq" />
         </div>
 
@@ -140,7 +140,7 @@ export default function GeografiyaMockExamsView() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-text-secondary">
               Oddiy mock sinovlari (Modullar bo‘yicha oraliq nazorat)
             </h3>
-            <span className="text-xs font-mono font-bold text-emerald-500">20 savol / 45 daqiqa</span>
+            <span className="text-xs font-mono font-bold text-emerald-500">22 savol / 45 daqiqa</span>
           </div>
 
           <div className="space-y-3">

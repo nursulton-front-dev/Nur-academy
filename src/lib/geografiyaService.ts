@@ -4,16 +4,18 @@
  *
  * Implements Phase 2 & 4 specifications:
  * - Module & Lesson access with sanitized Markdown & asset linking
- * - Mashq Exercise Runner (10 questions per lesson, >=70% pass threshold)
- * - Oddiy Mock progressive unlock (M1-M2, M3-M4, M5-M6, M7-M8)
+ * - Mashq Exercise Runner (12 questions per lesson, >=70% pass threshold)
+ * - Oddiy Mock progressive unlock (M1-M2, M3-M4, M5-M6, M7)
  * - Real Mock progression (A -> B -> C, 90 mins, 50 questions, S1-S10 quotas)
  * - Server-grade determinism, zero fictitious predictions, WCAG 2.2 compliant
  */
 
 import stagingData from '../data/geografiya/stagingCourseData.json';
 import sanitizedQuestions from '../data/geografiya/sanitizedQuestions.json';
+// Faqat o‘quv mashqlari (Mashq) kalitlari: mashq — mustaqil trenajyor, server attempt talab qilmaydi.
+// Real va Oddiy mock kalitlari klientga yuborilmaydi — ular serverda (question_keys) tekshiriladi.
+import mashqKeys from '../data/geografiya/mashqKeys.json';
 import { GEOGRAFIYA_COURSE_ID, GEOGRAFIYA_SLUG } from './courses';
-import { supabase } from './supabase';
 
 export interface GeografiyaLesson {
   id: string;
@@ -47,10 +49,25 @@ export interface GeografiyaQuestion {
   lesson_id: string;
   question_type: string;
   cognitive: string;
+  topic?: string;
   stem: string;
   options: { code: string; text: string }[];
+  image?: string | null;
+  image_id?: string | null;
   quality_status: string;
 }
+
+export interface MashqReviewItem {
+  correct: string;
+  chosen?: string;
+  isCorrect: boolean;
+  explanation: string;
+  whyWrong?: string;
+}
+
+type MashqKey = { correct: string; explanation: string; why_wrong: Record<string, string> };
+const MASHQ_KEYS = mashqKeys as Record<string, MashqKey>;
+export const MASHQ_PASS_PERCENT = 70;
 
 export interface ExerciseResult {
   lessonId: string;
@@ -61,6 +78,7 @@ export interface ExerciseResult {
   repeatRequired: boolean;
   feedbackText: string;
   isRepeatAttempt?: boolean;
+  review?: Record<string, MashqReviewItem>;
 }
 
 export interface SectionBreakdown {
@@ -73,18 +91,9 @@ export interface SectionBreakdown {
   level: 'past' | 'o‘rta' | 'yuqori';
 }
 
-export const GEOGRAFIYA_SECTIONS: Record<number, string> = {
-  1: "Boshlang‘ich kurs va Yer tabiati",
-  2: "Materiklar va okeanlar geografiyasi",
-  3: "O‘rta Osiyo va O‘zbekiston tabiiy geografiyasi",
-  4: "Ijtimoiy-iqtisodiy geografiya asoslari",
-  5: "Jahon iqtisodiyoti va mintaqalari",
-  6: "O‘zbekiston iqtisodiy-ijtimoiy geografiyasi",
-  7: "Aholi va mehnat resurslari",
-  8: "Xaritagrafiya va amaliy hisoblashlar",
-  9: "Geografik tahlil va modellashtirish",
-  10: "Mantiqiy-geografik kompleks vazifalar"
-};
+export const GEOGRAFIYA_SECTIONS: Record<number, string> = Object.fromEntries(
+  Object.entries((stagingData as any).sections as Record<string, { title: string }>).map(([k, v]) => [Number(k), v.title])
+);
 
 const LESSON_PROGRESS_KEY = 'nur_geografiya_completed_lessons';
 const EXERCISE_RESULTS_KEY = 'nur_geografiya_exercise_history';
@@ -131,11 +140,7 @@ export const geografiyaService = {
           assetId: a.asset_id,
           title: a.title,
           altText: a.alt_text,
-          url: `/images/geografiya/${a.asset_id === 'R-01' ? 'R-01_toshkent_klimatogramma.png' :
-                a.asset_id === 'R-02' ? 'R-02_samarqand_klimatogramma.png' :
-                a.asset_id === 'R-03' ? 'R-03_harorat_taqqoslash.png' :
-                a.asset_id === 'R-04' ? 'R-04_azimut_masshtab_sxema.png' :
-                a.asset_id === 'R-05' ? 'R-05_materiklar_jahon.png' : 'R-06_materiklar_raqamli.png'}`,
+          url: `/images/geografiya/${a.file}`,
           licenseStatus: a.license_status
         }));
 
@@ -155,15 +160,27 @@ export const geografiyaService = {
     });
   },
 
+  getAssetById(assetId: string): GeografiyaAsset | null {
+    const a = (stagingData.assets as any[]).find((x) => x.asset_id === assetId);
+    if (!a) return null;
+    return {
+      assetId: a.asset_id,
+      title: a.title,
+      altText: a.alt_text,
+      url: `/images/geografiya/${a.file}`,
+      licenseStatus: a.license_status
+    };
+  },
+
   getLessonById(lessonId: string): GeografiyaLesson | null {
     const all = this.getLessons();
     return all.find((l) => l.id === lessonId) || null;
   },
 
   getLessonMashqQuestions(lessonId: string): GeografiyaQuestion[] {
-    return (sanitizedQuestions as GeografiyaQuestion[]).filter(
-      (q) => q.pool === 'Mashq' && q.lesson_id === lessonId
-    );
+    return (sanitizedQuestions as GeografiyaQuestion[])
+      .filter((q) => q.pool === 'Mashq' && q.lesson_id === lessonId)
+      .sort((a, b) => a.source_id.localeCompare(b.source_id));
   },
 
   getRealMockQuestions(variant: 'A' | 'B' | 'C'): GeografiyaQuestion[] {
@@ -180,7 +197,7 @@ export const geografiyaService = {
 
   /**
    * Evaluates lesson exercise (Mashq) answers.
-   * Threshold is strictly >= 70% (7 out of 10).
+   * Threshold: >= 70% of the lesson questions (12 per lesson → 9 correct).
    */
   async gradeLessonMashq(
     lessonId: string,
@@ -192,47 +209,26 @@ export const geografiyaService = {
       throw new Error(`Mashq savollari topilmadi: ${lessonId}`);
     }
 
-    // Call server check-answer Edge Function if connected
+    // Mashq — o‘quv trenajyori: tekshiruv lokal kalitlar bo‘yicha, har bir savolga izoh bilan.
     let correctCount = 0;
-    try {
-      const payload = questions.map((q) => ({
-        question_id: q.id,
-        user_answer: answers[q.id]
-      }));
-
-      const { data, error } = await supabase.functions.invoke('check-answer', {
-        body: { batch: payload }
-      });
-
-      if (!error && data?.results) {
-        for (const q of questions) {
-          if (data.results[q.id]?.is_correct) correctCount++;
-        }
-      } else {
-        // Fallback: evaluate locally against known correct formula in staging
-        // (For Mashq: Option with 'dalil bilan xulosa chiqarish' is correct)
-        for (const q of questions) {
-          const userAnsCode = answers[q.id];
-          const chosenOpt = q.options.find((o) => o.code === userAnsCode);
-          if (chosenOpt && chosenOpt.text.includes('dalil bilan xulosa chiqarish')) {
-            correctCount++;
-          }
-        }
-      }
-    } catch {
-      // Offline fallback
-      for (const q of questions) {
-        const userAnsCode = answers[q.id];
-        const chosenOpt = q.options.find((o) => o.code === userAnsCode);
-        if (chosenOpt && chosenOpt.text.includes('dalil bilan xulosa chiqarish')) {
-          correctCount++;
-        }
-      }
+    const review: Record<string, MashqReviewItem> = {};
+    for (const q of questions) {
+      const key = MASHQ_KEYS[q.id];
+      const chosen = answers[q.id];
+      const isCorrect = Boolean(key && chosen === key.correct);
+      if (isCorrect) correctCount++;
+      review[q.id] = {
+        correct: key?.correct ?? '',
+        chosen,
+        isCorrect,
+        explanation: key?.explanation ?? '',
+        whyWrong: chosen && !isCorrect ? key?.why_wrong?.[chosen] : undefined
+      };
     }
 
     const totalCount = questions.length;
     const percentage = Math.round((correctCount / totalCount) * 100);
-    const passed = percentage >= 70; // 70% threshold
+    const passed = percentage >= MASHQ_PASS_PERCENT;
 
     // Save progress if passed
     if (passed) {
@@ -252,7 +248,7 @@ export const geografiyaService = {
 
     const feedbackText = passed
       ? `Ajoyib natija! ${correctCount}/${totalCount} (${percentage}%). Ushbu dars to‘liq o‘zlashtirildi.`
-      : `Natija: ${correctCount}/${totalCount} (${percentage}%). Darsni o‘zlashtirish uchun kamida 70% (7 ta to‘g‘ri javob) kerak. Dars matnini qayta o‘qib chiqishingiz tavsiya etiladi.`;
+      : `Natija: ${correctCount}/${totalCount} (${percentage}%). Darsni o‘zlashtirish uchun kamida ${MASHQ_PASS_PERCENT}% (${Math.ceil(totalCount * MASHQ_PASS_PERCENT / 100)} ta to‘g‘ri javob) kerak. Quyidagi izohlarni ko‘rib, dars matnini qayta o‘qing.`;
 
     return {
       lessonId,
@@ -262,7 +258,8 @@ export const geografiyaService = {
       passed,
       repeatRequired: !passed,
       feedbackText,
-      isRepeatAttempt: isRepeat
+      isRepeatAttempt: isRepeat,
+      review
     };
   },
 
@@ -289,7 +286,7 @@ export const geografiyaService = {
    * O1 -> M1 and M2 completed
    * O2 -> M3 and M4 completed
    * O3 -> M5 and M6 completed
-   * O4 -> M7 and M8 completed
+   * O4 -> M7 completed (M8 — yakuniy takrorlash)
    */
   getOddiyMockStatus(userId?: string) {
     const completed = new Set(this.getCompletedLessons(userId));
@@ -306,7 +303,7 @@ export const geografiyaService = {
         title: "Oddiy mock 1 (M1–M2 bo‘yicha)",
         requiredModules: ["M1", "M2"],
         unlocked: isModuleDone("M1") && isModuleDone("M2"),
-        questionCount: 20,
+        questionCount: 22,
         durationMinutes: 45
       },
       {
@@ -314,23 +311,23 @@ export const geografiyaService = {
         title: "Oddiy mock 2 (M3–M4 bo‘yicha)",
         requiredModules: ["M3", "M4"],
         unlocked: isModuleDone("M3") && isModuleDone("M4"),
-        questionCount: 20,
+        questionCount: 22,
         durationMinutes: 45
       },
       {
         variant: 'O3',
-        title: "Oddiy mock 3 (M5–M6 bo‘yicha)",
+        title: "Oddiy mock 3 (M5–M6: jahon geografiyasi, masalalar, grafiklar)",
         requiredModules: ["M5", "M6"],
         unlocked: isModuleDone("M5") && isModuleDone("M6"),
-        questionCount: 20,
+        questionCount: 22,
         durationMinutes: 45
       },
       {
         variant: 'O4',
-        title: "Oddiy mock 4 (M7–M8 bo‘yicha)",
-        requiredModules: ["M7", "M8"],
-        unlocked: isModuleDone("M7") && isModuleDone("M8"),
-        questionCount: 20,
+        title: "Oddiy mock 4 (M7 — kasb standarti va pedagogik mahorat)",
+        requiredModules: ["M7"],
+        unlocked: isModuleDone("M7"),
+        questionCount: 22,
         durationMinutes: 45
       }
     ];

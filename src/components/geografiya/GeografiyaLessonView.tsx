@@ -21,7 +21,8 @@ import {
   GeografiyaLesson,
   GeografiyaAsset,
   GeografiyaQuestion,
-  ExerciseResult
+  ExerciseResult,
+  MASHQ_PASS_PERCENT
 } from '../../lib/geografiyaService';
 
 interface GeografiyaLessonViewProps {
@@ -106,9 +107,6 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
         </button>
 
         <div className="flex items-center gap-3">
-          <span className="text-[13px] font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
-            Qoralama (Draft) ko‘rinishi
-          </span>
           <span className="text-xs text-text-secondary font-mono">
             {lesson.id}
           </span>
@@ -180,10 +178,9 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
 
       {/* Lesson Markdown Body */}
       <div className="bg-surface border border-border-card rounded-2xl p-6 sm:p-8 space-y-4">
-        <div
-          className="prose dark:prose-invert max-w-none text-text-primary text-sm sm:text-base leading-relaxed space-y-4"
-          dangerouslySetInnerHTML={{ __html: renderMarkdown(lesson.content) }}
-        />
+        <div className="max-w-none text-text-primary text-sm sm:text-base leading-relaxed space-y-4">
+          {renderMarkdown(lesson.content)}
+        </div>
       </div>
 
       {/* Lesson Exercises (10 Mashq questions) */}
@@ -195,7 +192,7 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
               Mavzu bo‘yicha mashqlar ({questions.length} ta savol)
             </h3>
             <p className="text-xs text-text-secondary mt-1">
-              Darsni o‘zlashtirish uchun kamida 70% (7 ta to‘g‘ri javob) talab etiladi.
+              Darsni o‘zlashtirish uchun kamida {MASHQ_PASS_PERCENT}% ({Math.ceil(questions.length * MASHQ_PASS_PERCENT / 100)} ta to‘g‘ri javob) talab etiladi. 1–8 — asosiy, 9–12 — qo‘shimcha mashqlar.
             </p>
           </div>
 
@@ -213,6 +210,7 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
               {questions.map((q, idx) => {
                 const isCurrent = idx === currentQuestionIdx;
                 const isAnswered = answers[q.id] !== undefined;
+                const rv = exerciseResult?.review?.[q.id];
                 return (
                   <button
                     key={q.id}
@@ -220,6 +218,10 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
                     className={`w-8 h-8 rounded-lg text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
                       isCurrent
                         ? 'bg-accent-blue text-white ring-2 ring-accent-blue/30'
+                        : rv
+                          ? rv.isCorrect
+                            ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/40'
+                            : 'bg-red-500/10 text-red-500 border border-red-500/40'
                         : isAnswered
                           ? 'bg-mint text-on-mint border border-accent-blue/30'
                           : 'bg-primary-bg text-text-secondary border border-border-card hover:bg-surface-hover'
@@ -234,27 +236,46 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
             {/* Question Stem */}
             <div className="p-4 rounded-xl bg-primary-bg border border-border-card space-y-2">
               <div className="flex justify-between items-center text-xs font-bold text-text-secondary uppercase">
-                <span>Savol #{currentQuestionIdx + 1} ({currentQ.source_id})</span>
+                <span>Savol #{currentQuestionIdx + 1} · {currentQ.question_type}{currentQ.topic ? ` · ${currentQ.topic}` : ''}</span>
                 <span className="px-2 py-0.5 rounded bg-surface border border-border-card text-accent-blue">
                   {currentQ.cognitive}
                 </span>
               </div>
-              <p className="text-sm font-medium text-text-primary leading-relaxed">
+              <p className="text-sm font-medium text-text-primary leading-relaxed whitespace-pre-line">
                 {currentQ.stem}
               </p>
+              {currentQ.image && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const a = lesson.assets.find((x) => x.assetId === currentQ.image_id) || geografiyaService.getAssetById(currentQ.image_id || '');
+                    if (a) setZoomAsset(a);
+                  }}
+                  className="block w-full mt-2 rounded-lg overflow-hidden bg-white border border-border-card cursor-zoom-in"
+                >
+                  <img src={currentQ.image} alt={`Rasm ${currentQ.image_id}`} className="w-full max-h-80 object-contain" />
+                </button>
+              )}
             </div>
 
             {/* Options */}
             <div className="space-y-2.5">
               {currentQ.options.map((opt) => {
                 const isSelected = answers[currentQ.id] === opt.code;
+                const rvq = exerciseResult?.review?.[currentQ.id];
+                const isKey = Boolean(rvq && rvq.correct === opt.code);
+                const isWrongPick = Boolean(rvq && isSelected && !rvq.isCorrect);
                 return (
                   <button
                     key={opt.code}
                     onClick={() => handleSelectAnswer(opt.code)}
                     disabled={submitted}
                     className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
-                      isSelected
+                      isKey
+                        ? 'bg-emerald-500/10 border-emerald-500 text-text-primary'
+                        : isWrongPick
+                          ? 'bg-red-500/10 border-red-500 text-text-primary'
+                          : isSelected
                         ? 'bg-mint border-accent-blue text-text-primary ring-1 ring-accent-blue/50'
                         : 'bg-surface border-border-card text-text-secondary hover:border-text-secondary/40'
                     }`}
@@ -273,6 +294,21 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
                 );
               })}
             </div>
+
+            {exerciseResult?.review?.[currentQ.id] && (() => {
+              const rv = exerciseResult.review![currentQ.id];
+              return (
+                <div className={`p-4 rounded-xl border text-xs sm:text-sm space-y-1.5 ${rv.isCorrect ? 'bg-emerald-500/5 border-emerald-500/30' : 'bg-red-500/5 border-red-500/30'}`}>
+                  <p className="font-bold text-text-primary">
+                    {rv.isCorrect ? 'To‘g‘ri!' : `Noto‘g‘ri. To‘g‘ri javob: ${rv.correct}`}
+                  </p>
+                  {rv.whyWrong && (
+                    <p className="text-text-secondary"><strong>Siz tanlagan {rv.chosen} nima uchun xato:</strong> {rv.whyWrong}</p>
+                  )}
+                  {rv.explanation && <p className="text-text-secondary"><strong>Izoh:</strong> {rv.explanation}</p>}
+                </div>
+              );
+            })()}
 
             {/* Bottom Actions */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border-card">
@@ -336,7 +372,7 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
                 </div>
 
                 <div className="text-[13px] text-text-secondary pt-1">
-                  Yangi rezerv mashqlar mavjud emas: mashq qoralamadagi 10 ta shablon savoldan iborat. Qayta topshirish `Takroriy urinish` sifatida belgilanadi.
+                  Har bir savol raqamini bosib, to‘g‘ri javob va xato variantlar izohini ko‘ring.
                 </div>
 
                 {exerciseResult.passed && nextLesson && (

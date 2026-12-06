@@ -322,9 +322,11 @@ export default function AttestatsiyaExam() {
 
   if (phase === 'warning') {
     const isTopicTest = Boolean(id?.startsWith('t'));
-    const examMinutes = isTopicTest
-      ? Math.ceil(questions.length * MINUTES_PER_QUESTION)
-      : (course?.exam_duration_minutes ?? 120);
+    const examMinutes = timeLeft > 0
+      ? Math.round(timeLeft / 60)
+      : isTopicTest
+        ? Math.ceil(questions.length * MINUTES_PER_QUESTION)
+        : (course?.exam_duration_minutes ?? 120);
 
     return (
       <div className="fixed inset-0 z-[60] bg-primary-bg flex items-center justify-center p-4">
@@ -603,9 +605,14 @@ export default function AttestatsiyaExam() {
               </div>
 
               {/* Question text */}
-              <h2 className="text-base sm:text-xl font-serif font-extrabold text-text-primary leading-relaxed">
+              <h2 className="text-base sm:text-xl font-serif font-extrabold text-text-primary leading-relaxed whitespace-pre-line">
                 {currentQuestion.text}
               </h2>
+              {currentQuestion.image && (
+                <a href={currentQuestion.image} target="_blank" rel="noreferrer" className="block rounded-xl overflow-hidden bg-white border border-border-card">
+                  <img src={currentQuestion.image} alt="Savolga oid rasm" className="w-full max-h-[420px] object-contain" />
+                </a>
+              )}
 
               {/* Answers area */}
               {isInputQuestion ? (

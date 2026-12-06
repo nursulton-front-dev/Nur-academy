@@ -1,0 +1,3674 @@
+{
+ "3608e682-f4c6-5cb5-a007-0114efecd570": {
+  "correct": "C",
+  "explanation": "Aholi soni, tarkibi va joylashuvini o‘rganuvchi aholi geografiyasi iqtisodiy va ijtimoiy geografiyaning tarmog‘idir.",
+  "why_wrong": {
+   "A": "Suvlarni o‘rganadi — tabiiy geografiya; suv xo‘jalikda ishlatilishi uni iqtisodiy tarmoqqa aylantirmaydi.",
+   "B": "Relyefni o‘rganadi — tabiiy geografiya tarmog‘i.",
+   "D": "Iqlimni o‘rganadi — tabiiy geografiya tarmog‘i; «iqlim xo‘jalikka ta’sir qiladi» degan bog‘lanish uni iqtisodiy fanga aylantirmaydi."
+  }
+ },
+ "fcfb7e46-f02e-5ebd-8aac-5766496a06ee": {
+  "correct": "D",
+  "explanation": "Sun’iy yo‘ldosh yoki samolyotdan olingan suratlar asosida hududni o‘rganish — aerokosmik (masofaviy) usul.",
+  "why_wrong": {
+   "A": "Statistik usul raqamli ko‘rsatkichlar jadvali bilan ishlaydi; bu yerda asosiy manba — suratlar.",
+   "B": "U jinslar yoshini va qatlamlarini o‘rganadi, sun’iy yo‘ldosh suratlari bilan bog‘liq emas.",
+   "C": "Dala usuli joyga borib kuzatishni talab qiladi; masofadan olingan surat esa aerokosmik usulga xos."
+  }
+ },
+ "9fd6c31d-e210-526d-aaf9-d42becc5c769": {
+  "correct": "A",
+  "explanation": "Ma’lumotni xaritaga tushirib, joylashuv qonuniyatini topish — kartografik usul.",
+  "why_wrong": {
+   "B": "Qadimgi tabiiy sharoitni tiklaydi, hozirgi aholi zichligiga aloqasi yo‘q.",
+   "C": "Tasvirlash so‘z bilan bayon qilish; bu yerda xulosa xarita tahlilidan chiqqan.",
+   "D": "Tajriba sun’iy sharoitda jarayonni takrorlash; aholi joylashuvi tajriba bilan o‘rganilmaydi."
+  }
+ },
+ "4ecfaca4-aa38-54ae-87b5-29cfadf450aa": {
+  "correct": "C",
+  "explanation": "Al-Xorazmiy — «Kitob surat al-arz», Beruniy — globus va Yer o‘lchami, Bobur — «Boburnoma», Koshg‘ariy — «Devon»dagi dunyo xaritasi.",
+  "why_wrong": {
+   "A": "Koshg‘ariy xaritasi al-Xorazmiyga yozilgan — asarlarni muallif bilan aniq bog‘lash kerak.",
+   "B": "Al-Xorazmiy va Beruniy almashtirilgan; «Kitob surat al-arz» — al-Xorazmiy asari.",
+   "D": "Bobur va Koshg‘ariy almashtirilgan; «Boburnoma» Boburga tegishli."
+  }
+ },
+ "6145b3df-8e04-5f09-a0ea-735dfa044e46": {
+  "correct": "D",
+  "explanation": "GAT bir necha raqamli qatlamni ustma-ust qo‘yib, eng qulay joyni hisoblash imkonini beradi.",
+  "why_wrong": {
+   "A": "Fizik xaritada aholi va maktablar ko‘rsatilmaydi — u relyefni aks ettiradi.",
+   "B": "Globus Yerni umumiy ko‘rsatadi, shahar ichidagi qatlamlarni tahlil qilish uchun yaramaydi.",
+   "C": "Ular meteorologik ko‘rsatkichlar, joy tanlash uchun asosiy qatlamlarni bermaydi."
+  }
+ },
+ "d5ef41ca-d1c2-53d9-b0b0-435363fde407": {
+  "correct": "B",
+  "explanation": "Kartografiya har ikki tarmoq ma’lumotini xaritada ifodalab, ularni bog‘laydi.",
+  "why_wrong": {
+   "A": "Kartografiya geografiya fanlar tizimining ajralmas qismi — xarita «geografiyaning ikkinchi tili».",
+   "C": "Xarita aholi, xo‘jalik kabi iqtisodiy ma’lumotlarni ham tasvirlaydi.",
+   "D": "Relyef, iqlim xaritalari ham kartografiya mahsuloti."
+  }
+ },
+ "31f728a8-7a44-56cf-b629-58cbd9fcdde5": {
+  "correct": "B",
+  "explanation": "Maqsad → ma’lumot to‘plash → qayta ishlash (xarita) → xulosa.",
+  "why_wrong": {
+   "A": "O‘lchov nuqtalari va maqsad belgilanmasdan o‘lchash — rejasiz tadqiqot.",
+   "C": "Xulosa xarita tahlilidan keyin chiqariladi.",
+   "D": "O‘lchovdan oldin xaritaga tushiradigan natija yo‘q."
+  }
+ },
+ "bb5bd928-0f37-50bc-bde2-dfd2d87efc85": {
+  "correct": "B",
+  "explanation": "Qiyosiy usul bir xil ko‘rsatkichlar bo‘yicha solishtirib, farqni keltirib chiqargan omilni aniqlashga imkon beradi.",
+  "why_wrong": {
+   "A": "Qiyosiy usul tabiiy ko‘rsatkichlar uchun ham keng qo‘llanadi.",
+   "C": "Alohida tasvir farqni ko‘rsatmaydi; qiyosiy usulning kuchi aynan bir xil mezonda.",
+   "D": "Asosiy maqsad yodlash emas, sabab–oqibatni aniqlash."
+  }
+ },
+ "a7996c76-33bc-56f7-8105-d62e4a151253": {
+  "correct": "A",
+  "explanation": "Bir joyda muntazam o‘lchov olib borish — statsionar kuzatish.",
+  "why_wrong": {
+   "B": "Ma’lumot hali xaritaga tushirilmagan.",
+   "C": "Suratlar ishlatilmagan, kuzatuv joyida olib borilgan.",
+   "D": "Model — jarayonning soddalashtirilgan nusxasi; bu yerda real o‘lchov olib borilgan."
+  }
+ },
+ "27fb884f-f618-58cf-85c0-31cf45713b5b": {
+  "correct": "D",
+  "explanation": "Eratosfen (mil. av. III asr) «geografiya» atamasini qo‘llagan va Yer aylanasini hisoblagan.",
+  "why_wrong": {
+   "A": "Yerning sharsimonligini dalillagan, aylanani o‘lchagan emas.",
+   "B": "Ptolemey keyinroq «Geografiya qo‘llanmasi»ni yozgan, atamani birinchi qo‘llagan emas.",
+   "C": "«Tarix otasi», sayohatlarini tasvirlagan, lekin Yer aylanasini o‘lchamagan."
+  }
+ },
+ "e6fd4c7d-bf5d-5cee-a4a3-56cc6f0386b9": {
+  "correct": "C",
+  "explanation": "Ko‘p yillik raqamli qatorni tahlil qilish (statistika) va kelajakni hisoblash (model) bashoratning asosidir.",
+  "why_wrong": {
+   "A": "Xarita joylashuvni ko‘rsatadi, vaqt bo‘yicha bashoratni bermaydi.",
+   "B": "Ular sifatli tavsif beradi, bashorat uchun raqamli qatorlar kerak.",
+   "D": "U o‘tmishdagi sharoitni tiklaydi, kelajak bashoratiga xizmat qilmaydi."
+  }
+ },
+ "12fe10e9-17b5-54ca-97b4-8dc975715a38": {
+  "correct": "A",
+  "explanation": "Muzlik tabiat komponenti — glyatsiologiya, ya’ni tabiiy geografiya o‘rganadi.",
+  "why_wrong": {
+   "B": "Transport — iqtisodiy geografiya tarmog‘i.",
+   "C": "Turizm — iqtisodiy va ijtimoiy geografiya ob’yekti.",
+   "D": "Mehnat bozori — iqtisodiy geografiya."
+  }
+ },
+ "abc4e3f3-6d59-5f76-9cc5-70588d5355d2": {
+  "correct": "C",
+  "explanation": "Quyoshga yaqin to‘rt kichik, zich, qattiq yuzali sayyora — Yer guruhi.",
+  "why_wrong": {
+   "A": "Uran va Neptun — gigant sayyoralar.",
+   "B": "Yupiter — gigant gazsimon sayyora.",
+   "D": "Saturn — gigant sayyora."
+  }
+ },
+ "1f27d418-7ab8-5f89-9336-62595804f488": {
+  "correct": "D",
+  "explanation": "h = 90° − φ + δ = 90 − 40 + 0 = 50° (kun-tun tengligida δ = 0°).",
+  "why_wrong": {
+   "A": "Kenglikni balandlik deb olish — formulada 90° dan ayirish unutilgan.",
+   "B": "22-iyun uchun +23,5° qo‘shilgan; 21-martda Quyosh og‘ishi 0°.",
+   "C": "22-dekabr uchun −23,5° olingan; kun-tun tengligida tuzatish yo‘q."
+  }
+ },
+ "38ef245f-9e0a-5753-95a8-2f39f8bf37f2": {
+  "correct": "B",
+  "explanation": "22-iyunda Quyosh Shimoliy tropik (23,5° sh.k.) ustida zenitda bo‘ladi.",
+  "why_wrong": {
+   "A": "Janubiy tropikda Quyosh 22-dekabrda tik bo‘ladi.",
+   "C": "Ekvatorda Quyosh kun-tun tengligi kunlari tik bo‘ladi.",
+   "D": "Qutb doirasida 22-iyunda qutb kuni boshlanadi, lekin Quyosh past turadi."
+  }
+ },
+ "7eaeb3d0-fc78-55d6-b8ae-23edfaba9958": {
+  "correct": "B",
+  "explanation": "Sutkalik aylanish — kun-tun; o‘q og‘ishi + yillik harakat — fasllar; aylanishdan kelib chiquvchi Koriolis kuchi — og‘ish.",
+  "why_wrong": {
+   "A": "Koriolis kuchi fasllarga emas, harakatlanuvchi jismlarning og‘ishiga sabab.",
+   "C": "Kun-tun almashinishi og‘dirish kuchi emas, aylanishning o‘zi bilan bog‘liq.",
+   "D": "Fasllar faqat o‘q atrofida aylanishdan bo‘lmaydi — o‘q og‘ishi va yillik harakat kerak."
+  }
+ },
+ "31bb7e74-a370-58e8-9c16-6e389cb395d7": {
+  "correct": "C",
+  "explanation": "Fasllarni masofa emas, o‘q og‘ishi tufayli nurlarning tushish burchagi va kun uzunligi belgilaydi.",
+  "why_wrong": {
+   "A": "Quyosh nurlanishi yil davomida deyarli o‘zgarmaydi.",
+   "B": "Atmosfera qalinligi fasl bilan sezilarli o‘zgarmaydi.",
+   "D": "Aksincha, Yer Quyoshga eng yaqin keladi — masofa fasllarning sababi emas."
+  }
+ },
+ "a9bb8d95-5696-54e8-ac14-ed434c8dffc7": {
+  "correct": "D",
+  "explanation": "h = 90 − 41 − 23,5 = 25,5°.",
+  "why_wrong": {
+   "A": "Kun-tun tengligi uchun natija (90 − 41).",
+   "B": "Bu 22-iyun uchun natija; dekabrda δ = −23,5°.",
+   "C": "Kenglikning o‘zi Quyosh balandligi emas."
+  }
+ },
+ "ed676a17-b447-5022-b0dd-8b6c8ec9129a": {
+  "correct": "A",
+  "explanation": "Yerning o‘rtacha radiusi ≈ 6371 km (ekvatorial ≈ 6378, qutbiy ≈ 6357 km).",
+  "why_wrong": {
+   "B": "Raqamlar joyi almashtirilgan — bu Oy radiusiga yaqinroq qiymat ham emas.",
+   "C": "Bu ekvator uzunligi, radius emas.",
+   "D": "Bu Yerning o‘rtacha diametri."
+  }
+ },
+ "45ea2ac5-ffe1-58a0-bea7-232f28f66999": {
+  "correct": "D",
+  "explanation": "21-mart → 22-iyun → 23-sentabr → 22-dekabr.",
+  "why_wrong": {
+   "A": "Yozgi Quyosh turishi (22-iyun) bahorgi tenglikdan (21-mart) keyin keladi.",
+   "B": "Kuzgi tenglik (23-sentabr) yozgi turishdan keyin.",
+   "C": "22-dekabr yil oxirida keladi."
+  }
+ },
+ "e4350ef9-a7d9-52d6-bf5c-a64f4efd7063": {
+  "correct": "A",
+  "explanation": "22-iyunda 66,5° sh.k. dan shimolda Quyosh botmaydi — qutb kuni.",
+  "why_wrong": {
+   "B": "Toshkent qutb doirasidan ancha janubda, u yerda kun uzun, lekin Quyosh botadi.",
+   "C": "Ekvatorda kun va tun yil bo‘yi deyarli teng.",
+   "D": "Janubiy yarimsharda 22-iyunda qutb tuni bo‘ladi."
+  }
+ },
+ "ade041e7-fe72-5e5a-a845-740d13644615": {
+  "correct": "C",
+  "explanation": "Shar yuzasida kenglik oshgan sari nur qiyaroq tushadi — issiqlik mintaqalari shundan.",
+  "why_wrong": {
+   "A": "Oqimlar issiqlikni qayta taqsimlaydi, nur burchagiga ta’sir qilmaydi.",
+   "B": "Yillik harakat fasllarga, kenglik bo‘yicha asosiy farq esa shaklga bog‘liq.",
+   "D": "Ozon ultrabinafsha nurni yutadi, tushish burchagini belgilamaydi."
+  }
+ },
+ "cc791257-c182-5402-9ab7-8f2d84d22acd": {
+  "correct": "B",
+  "explanation": "h_A = 60°, h_B = 45°; farq kengliklar farqiga teng — 15°.",
+  "why_wrong": {
+   "A": "Bir meridianda vaqt bir xil, lekin Quyosh balandligi kenglikka bog‘liq.",
+   "C": "Shimoliy yarimsharda shimolga borgan sari Quyosh pasayadi.",
+   "D": "Farq kengliklar farqiga (15°) teng."
+  }
+ },
+ "22a111fc-4aa8-53d6-87bb-d2215da7bff7": {
+  "correct": "A",
+  "explanation": "Yupiter, Saturn, Uran, Neptun — katta, gazsimon, siyrak, ko‘p yo‘ldoshli sayyoralar.",
+  "why_wrong": {
+   "B": "Gigantlar qalin gaz qobiqqa ega.",
+   "C": "Bu Yer guruhi sayyoralariga xos.",
+   "D": "Gigantlar Mars orbitasidan tashqarida."
+  }
+ },
+ "948fd5fd-9d80-5f63-9153-5109f4a6584a": {
+  "correct": "B",
+  "explanation": "Okean po‘sti 5–10 km, asosan bazalt; granit qatlami faqat materik po‘stida bor.",
+  "why_wrong": {
+   "A": "Mantiya yer po‘stidan bir necha yuz baravar qalin.",
+   "C": "Okean po‘stining asosi bazalt; cho‘kindi qatlam yupqa.",
+   "D": "Bu materik po‘stining tavsifi."
+  }
+ },
+ "bd3f58b4-905e-5542-9296-6c804a2b3802": {
+  "correct": "C",
+  "explanation": "Ikki materik plitasining to‘qnashuvi burmali baland tog‘larni hosil qiladi.",
+  "why_wrong": {
+   "A": "Ekzogen kuch relyefni pasaytiradi, tog‘ ko‘tarmaydi.",
+   "B": "Himolayda ikki materik plitasi to‘qnashgan.",
+   "D": "Ajralishda o‘rta okean tizmalari va riftlar hosil bo‘ladi."
+  }
+ },
+ "a2e89777-4226-506f-b1b2-c19a97e9ab7d": {
+  "correct": "D",
+  "explanation": "1240 − 680 = 560 m.",
+  "why_wrong": {
+   "A": "Balandliklar qo‘shilgan; nisbiy balandlik — ayirma.",
+   "B": "Bu mutlaq balandlik.",
+   "C": "Bu qishloqning mutlaq balandligi."
+  }
+ },
+ "74ab37bb-8877-5d6e-a2ea-5f679755a2fd": {
+  "correct": "A",
+  "explanation": "Barxan — shamol, vulqonli orol — endogen kuch, trog — muzlik, jarlik — oqar suv.",
+  "why_wrong": {
+   "B": "Trog (tarnovsimon) vodiy — muzlik izi; jarlikni muzlik hosil qilmaydi.",
+   "C": "Barxan — shamol yotqiziqi; jarlik — suv eroziyasi.",
+   "D": "Vulqonli orol muzlik ishi emas, trog vodiysi vulkanik emas."
+  }
+ },
+ "5df09fef-69c5-5af6-8d1c-b617ed799372": {
+  "correct": "C",
+  "explanation": "200–500 m — qir; 0–200 m — pasttekislik; 500 m dan baland — yassitog‘lik.",
+  "why_wrong": {
+   "A": "Botiq dengiz sathidan past joy.",
+   "B": "Pasttekislik 0–200 m.",
+   "D": "Yassitog‘lik 500 m dan baland, tekis yuzali."
+  }
+ },
+ "68a365ea-fe80-5c06-8175-f375aeeb4611": {
+  "correct": "B",
+  "explanation": "Gorizontallar qanchalik zich bo‘lsa, yonbag‘ir shuncha tik.",
+  "why_wrong": {
+   "A": "Siyrak gorizontallar — qiya yonbag‘ir.",
+   "C": "Gorizontal zichligi balandlikni emas, tiklikni ko‘rsatadi.",
+   "D": "Gorizontal zichligi turlicha bo‘lsa, tiklik ham turlicha."
+  }
+ },
+ "7886deac-bb68-5023-8c0f-5839aeb7817b": {
+  "correct": "D",
+  "explanation": "Botish (subduksiya) zonalarida kuchlanish to‘planib zilzilalar, magma ko‘tarilib vulqonlar paydo bo‘ladi.",
+  "why_wrong": {
+   "A": "Sovish vulkanizm sababi emas.",
+   "B": "Suv bosimi plitalar harakatini boshqarmaydi.",
+   "C": "Ekzogen kuch zilzila keltirib chiqarmaydi."
+  }
+ },
+ "9c58aeb4-6338-5c74-9de4-4d269ac4db87": {
+  "correct": "A",
+  "explanation": "Yer po‘sti → mantiya → tashqi (suyuq) yadro → ichki (qattiq) yadro.",
+  "why_wrong": {
+   "B": "Mantiya yadrodan ustda joylashgan.",
+   "C": "Yer po‘sti eng ustki qatlam.",
+   "D": "Ichki (qattiq) yadro eng markazda."
+  }
+ },
+ "1e0d49ee-6eaa-59ec-998d-eabdb948cdd0": {
+  "correct": "B",
+  "explanation": "Harorat o‘zgarishidan jinslarning yemirilishi — fizik nurash, ya’ni ekzogen jarayon.",
+  "why_wrong": {
+   "A": "Zilzila — ichki kuch.",
+   "C": "Tektonik ko‘tarilish — ichki kuch.",
+   "D": "Vulkanizm — ichki kuch."
+  }
+ },
+ "7c1fd9f6-79da-5a0a-86e0-24bfad58d2ff": {
+  "correct": "D",
+  "explanation": "A–B: 590 : 3 ≈ 197 m/km; B–C: 440 : 1 = 440 m/km — B–C tikroq.",
+  "why_wrong": {
+   "A": "Balandlik va masofa berilgan — nishablik hisoblanadi.",
+   "B": "197 m/km va 440 m/km — teng emas.",
+   "C": "Tiklik farqning masofaga nisbati: A–B da 590 m : 3 km ≈ 197 m/km."
+  }
+ },
+ "233d925d-c2f2-571d-9195-63c25cdb233a": {
+  "correct": "A",
+  "explanation": "O‘rta okean tizmalari — plitalar ajralib, yangi okean po‘sti hosil bo‘ladigan joy.",
+  "why_wrong": {
+   "B": "Tizma okean tubida, okean po‘stida.",
+   "C": "Tizma aynan plitalar chegarasida.",
+   "D": "To‘qnashuvda burmali tog‘lar yoki botiqlar paydo bo‘ladi."
+  }
+ },
+ "0841c767-e74e-5c98-9747-9a0bbb37589f": {
+  "correct": "C",
+  "explanation": "Ekzogen kuchlar balandliklarni yemirib, pastliklarni to‘ldiradi — relyef tekislanadi.",
+  "why_wrong": {
+   "A": "Tashqi kuchlar doimo yemiradi va yotqizadi.",
+   "B": "Vulkanizm ichki kuch.",
+   "D": "Tog‘ ko‘tarilishi ichki kuchlar ishi."
+  }
+ },
+ "6eea0932-a3ae-52d9-a93d-d209f75a4eb9": {
+  "correct": "B",
+  "explanation": "Farq 2000 m → 2 × 6 = 12 °C → 22 − 12 = +10 °C.",
+  "why_wrong": {
+   "A": "2600 m to‘liq olingan; farq etakdan hisoblanadi.",
+   "C": "Bu 1000 m uchun tuzatish; balandliklar farqi 2000 m.",
+   "D": "Har 1000 m da 12 °C deb olingan; to‘g‘ri qiymat ≈ 6 °C."
+  }
+ },
+ "db6b4c60-8763-5ce4-a837-9bb12d935cc5": {
+  "correct": "C",
+  "explanation": "Havoning ≈ 78 % i azot.",
+  "why_wrong": {
+   "A": "Kislorod ≈ 21 %, azot ≈ 78 %.",
+   "B": "Uning ulushi ≈ 0,04 %.",
+   "D": "Argon ≈ 0,93 %."
+  }
+ },
+ "7ac74f4d-57e9-5ed0-a4b7-b16f880bfb28": {
+  "correct": "B",
+  "explanation": "315 : 10,5 = 30 mm → 750 − 30 = 720 mm.",
+  "why_wrong": {
+   "A": "Balandlikda bosim oshmaydi, kamayadi.",
+   "C": "21 m ga 1 mm deb olingan; qoida — har 10,5 m da 1 mm.",
+   "D": "Ikki baravar ko‘p kamaytirilgan."
+  }
+ },
+ "9c63ad98-3817-52d9-a605-eba3a5323386": {
+  "correct": "A",
+  "explanation": "Zanjir oqibat — yaxlitlik; tog‘ mintaqalari — balandlik mintaqalanishi; fasliy takrorlanish — ritmiklik; oqim ta’siri — azonallik.",
+  "why_wrong": {
+   "B": "Tog‘dagi mintaqalar — balandlik mintaqalanishi; oqim ta’siri — azonallik.",
+   "C": "Komponentlar zanjiri — yaxlitlik, azonallik emas.",
+   "D": "Yillik takrorlanuvchi to‘lin suv — ritmiklik; zanjir oqibat — yaxlitlik."
+  }
+ },
+ "04b224df-69f8-5125-aa93-de24f4e8056c": {
+  "correct": "D",
+  "explanation": "Subtropik yuqori bosimdan ekvatorial past bosimga esadigan doimiy shamol — passat.",
+  "why_wrong": {
+   "A": "Ular mo‘tadil kengliklarda esadi.",
+   "B": "Briz — sutkalik mahalliy shamol.",
+   "C": "Mussonlar fasliy almashinadi, doimiy emas."
+  }
+ },
+ "59a018f6-7311-5426-82f4-9c1e839ba07f": {
+  "correct": "A",
+  "explanation": "Ekvatorda havo kuchli isib, yuqoriga ko‘tariladi — troposfera eng qalin.",
+  "why_wrong": {
+   "B": "Oraliq qiymatga ega.",
+   "C": "Qalinlik isishga bog‘liq ravishda o‘zgaradi.",
+   "D": "Qutblarda u 8–10 km."
+  }
+ },
+ "4727b521-211a-56a4-9029-9835b7d6a805": {
+  "correct": "B",
+  "explanation": "Bir komponent (suv) o‘zgarsa, zanjir bo‘ylab tuproq, o‘simlik, relyef jarayonlari ham o‘zgaradi.",
+  "why_wrong": {
+   "A": "Tektonik jarayonlar suv rejimiga bog‘liq emas.",
+   "C": "Yaxlitlik qonuniyatiga zid — bir komponent boshqalarni o‘zgartiradi.",
+   "D": "Suv kamayishi namlikni oshirmaydi."
+  }
+ },
+ "60725511-1714-5b1b-a904-c7789b735b8d": {
+  "correct": "C",
+  "explanation": "Gidrosfera suvining ≈ 96,5 % i okeanda, chuchuk suv ≈ 2,5 %.",
+  "why_wrong": {
+   "A": "Bu Yer yuzasidagi okean maydoni ulushi, suv hajmi ulushi emas.",
+   "B": "Bu barcha chuchuk suvlar ulushi.",
+   "D": "Okean suvi mutlaq ko‘pchilikni tashkil qiladi."
+  }
+ },
+ "12dc0804-aca9-5b7d-8377-4ea75c8bf0c9": {
+  "correct": "A",
+  "explanation": "Troposfera → stratosfera → mezosfera → termosfera.",
+  "why_wrong": {
+   "B": "Troposfera — eng quyi qatlam.",
+   "C": "Stratosfera mezosferadan pastda.",
+   "D": "Termosfera mezosferadan yuqorida."
+  }
+ },
+ "5c4924e2-31fa-5ac6-ad52-3657cd511b41": {
+  "correct": "D",
+  "explanation": "Quruqlik va okeanning fasliy notekis isishi musson yo‘nalishini almashtiradi.",
+  "why_wrong": {
+   "A": "Passat yo‘nalishi fasl bo‘yicha almashmaydi; Hindistonda musson almashinuvi bor.",
+   "B": "Qishda aksincha, quruqlik sovuqroq — havo quruqlikdan okeanga esadi.",
+   "C": "Hindistonning asosiy qismi tropik va subekvatorial kengliklarda; sabab — musson almashinuvi."
+  }
+ },
+ "3b8d4ff5-3cda-55a5-9659-bcfadd13eff4": {
+  "correct": "D",
+  "explanation": "Biosfera — tirik organizmlar tarqalgan, uch qobiqning tutashgan qismi.",
+  "why_wrong": {
+   "A": "Hayot okeanda ham, havoda ham tarqalgan.",
+   "B": "Quruqlik va havo ham hayot muhiti.",
+   "C": "Yuqori qatlamlarda hayot yo‘q."
+  }
+ },
+ "c4ca9d90-7b9c-5d30-a2f4-c8a70135963d": {
+  "correct": "C",
+  "explanation": "Golfstrim ta’siri va kontinentallik — zonallikni buzuvchi azonal omillar.",
+  "why_wrong": {
+   "A": "Ritmiklik vaqt bo‘yicha takrorlanish, hududiy farq emas.",
+   "B": "Gap tog‘ balandligi haqida emas.",
+   "D": "Zonallik bo‘lsa, bir kenglikda harorat yaqin bo‘lardi; farq zonallikni buzuvchi omildan."
+  }
+ },
+ "9137421c-3f89-5a2e-8b13-4181e2ef3198": {
+  "correct": "C",
+  "explanation": "Shimoliy Muz okeani ≈ 15 mln km² — eng kichik va eng sayoz.",
+  "why_wrong": {
+   "A": "Atlantika ikkinchi eng katta okean.",
+   "B": "Hind okeani uchinchi o‘rinda (≈ 76 mln km²).",
+   "D": "Tinch okeani — eng katta."
+  }
+ },
+ "c51f97eb-052b-5510-8f11-2fd8327cf6ae": {
+  "correct": "A",
+  "explanation": "Bering bo‘g‘ozi Yevrosiyo va Shimoliy Amerikani ajratib, Tinch va Shimoliy Muz okeanlarini tutashtiradi.",
+  "why_wrong": {
+   "B": "Yevropa va Afrikani ajratadi, lekin dengiz (O‘rta Yer) bilan okeanni tutashtiradi.",
+   "C": "Qora dengiz va Marmar dengizini tutashtiradi, ikki okeanni emas.",
+   "D": "Yevropa ichidagi bo‘g‘oz, Buyuk Britaniyani materikdan ajratadi."
+  }
+ },
+ "05c7b568-93ce-5e6a-a6e8-3d6118490746": {
+  "correct": "A",
+  "explanation": "Shelf sayoz (≈ 200 m gacha) va cho‘kindi jinslarga boy — neft-gaz konlari ko‘p.",
+  "why_wrong": {
+   "B": "Chuqurlik 6–11 km — texnik jihatdan juda murakkab.",
+   "C": "Ular okean o‘rtasida, plitalar ajraladigan faol hudud.",
+   "D": "Chuqurlik 3–6 km, shelfga nisbatan qimmat va qiyin."
+  }
+ },
+ "cbc6d892-c271-57b0-89cc-dd9214b63cac": {
+  "correct": "C",
+  "explanation": "Tinch — Mariana botig‘i; Atlantika — O‘rta tizma va Golfstrim; Hind — musson; Shimoliy Muz — muz va sayozlik.",
+  "why_wrong": {
+   "A": "Muz qoplami Shimoliy Muz okeaniga xos.",
+   "B": "Mariana botig‘i Tinch okeanida; Golfstrim — Atlantikada.",
+   "D": "Musson — Hind okeani, O‘rta tizma va Golfstrim — Atlantika."
+  }
+ },
+ "63418304-c8f0-57d9-a152-bdd737b42b34": {
+  "correct": "D",
+  "explanation": "Qo‘ltiq (Fors, Meksika, Bengal) — okean suvining quruqlikka kirib borgan qismi.",
+  "why_wrong": {
+   "A": "Ko‘l okean bilan bevosita tutashmaydi.",
+   "B": "Yarimorol — suvga kirib borgan quruqlik.",
+   "C": "Bo‘g‘oz — ikki suv havzasini tutashtiruvchi tor suv yo‘li."
+  }
+ },
+ "ecd6f03b-cb4a-503e-b890-0c9d6fca4e34": {
+  "correct": "C",
+  "explanation": "Chuqur botiqlar — okean po‘sti mantiyaga botadigan (subduksiya) zonalari.",
+  "why_wrong": {
+   "A": "Ajralishda tizma va rift hosil bo‘ladi, botiq emas.",
+   "B": "Okean tubida muzlik bunday chuqurlik yarata olmaydi.",
+   "D": "Daryo okean tubida botiq hosil qilmaydi."
+  }
+ },
+ "55569109-863e-521b-8d1c-8eedf2443e70": {
+  "correct": "B",
+  "explanation": "Shelf (≤200 m) → materik yonbag‘ri → okean tubi (3–6 km) → botiq (6–11 km).",
+  "why_wrong": {
+   "A": "Botiq eng chuqur qism.",
+   "C": "Shelf qirg‘oqqa eng yaqin va eng sayoz.",
+   "D": "Materik yonbag‘ri shelfdan keyin, okean tubidan oldin."
+  }
+ },
+ "07a6bd7d-072f-5d02-afaa-99eb6dbd6b4b": {
+  "correct": "B",
+  "explanation": "Suvning issiqlik sig‘imi katta — yozda sovitadi, qishda isitadi.",
+  "why_wrong": {
+   "A": "Sho‘rlik issiqlik manbai emas.",
+   "C": "Bosim fasl va kenglikka qarab o‘zgaradi.",
+   "D": "Nur miqdori kenglikka bog‘liq, qirg‘oq yaqinligiga emas."
+  }
+ },
+ "8e69ed7a-df66-55e9-a025-e707a8d42044": {
+  "correct": "D",
+  "explanation": "Gibraltar bo‘g‘ozi Yevropa va Afrika orasida.",
+  "why_wrong": {
+   "A": "Qizil dengizni Aden qo‘ltig‘i bilan tutashtiradi.",
+   "B": "Hind va Tinch okeanlari orasida, Janubi-Sharqiy Osiyoda.",
+   "C": "Fors qo‘ltig‘ini Ummon qo‘ltig‘i bilan tutashtiradi."
+  }
+ },
+ "6dc8d063-f077-58c8-9620-8029a5ffee1e": {
+  "correct": "A",
+  "explanation": "Okean ≈ 71 %, quruqlik ≈ 29 %.",
+  "why_wrong": {
+   "B": "Bu quruqlik ulushi.",
+   "C": "Bu gidrosferadagi suv hajmida okean suvining ulushi.",
+   "D": "Okean yer yuzasining yarmidan ancha ko‘p."
+  }
+ },
+ "5256e6e6-be77-565a-9184-c84f3c3c2f16": {
+  "correct": "B",
+  "explanation": "Konkretsiyalar — okean tubidagi metall rudalari, mineral resurslar.",
+  "why_wrong": {
+   "A": "Ular dam olish va turizm uchun.",
+   "C": "Qalqish energiyasi suv harakatiga asoslangan.",
+   "D": "Biologik resurs — baliq, suv o‘tlari, mollyuskalar."
+  }
+ },
+ "5967147d-96d8-5401-9646-b1906470e183": {
+  "correct": "D",
+  "explanation": "Muz kamaysa, kemalar Arktika bo‘ylab uzoqroq muddat suzishi mumkin.",
+  "why_wrong": {
+   "A": "Botiq Tinch okeanida, muz erishiga bog‘liq emas.",
+   "B": "Muz erishi okean maydonini kamaytirmaydi.",
+   "C": "Muz erishi suvni chuchuklashtiradi."
+  }
+ },
+ "6f889919-bbef-59e7-85fa-3b0ee249e140": {
+  "correct": "A",
+  "explanation": "152 g : 4 kg = 38 g/kg = 38 ‰.",
+  "why_wrong": {
+   "B": "Bo‘lish o‘rniga ko‘paytirilgan.",
+   "C": "Kg ni grammga aylantirish xatosi — 152 g : 4 kg = 38 g/kg.",
+   "D": "Bu tuzning umumiy massasi, 1 kg ga hisoblanmagan."
+  }
+ },
+ "ff8b44d2-a538-5a83-8add-68d755e73528": {
+  "correct": "C",
+  "explanation": "Issiq-quruq iqlim + daryosizlik → yuqori sho‘rlik; ko‘p daryo va salqinlik → past sho‘rlik.",
+  "why_wrong": {
+   "A": "Aksincha, Boltiq okean bilan tor bo‘g‘ozlar orqali kam almashadi va daryo suvi bilan chuchuklashadi.",
+   "B": "Asosiy omil iqlim va suv balansi.",
+   "D": "Chuqurlik sho‘rlikni bevosita belgilamaydi."
+  }
+ },
+ "17cd171b-efcb-5a54-aa30-2946a7eefd6a": {
+  "correct": "D",
+  "explanation": "Golfstrim va Kuro-Sio — iliq; Peru va Kanar — sovuq.",
+  "why_wrong": {
+   "A": "Peru — sovuq, Kuro-Sio — iliq.",
+   "B": "Kuro-Sio Yaponiya bo‘ylab iliq suv olib boradi; Kanar — sovuq.",
+   "C": "Golfstrim — iliq, Kanar — sovuq."
+  }
+ },
+ "9d9b7965-f3d7-5541-a76d-46888f139571": {
+  "correct": "B",
+  "explanation": "Sovuq oqim ustidagi havo barqaror bo‘ladi — ko‘tarilmaydi, bulut va yog‘in hosil bo‘lmaydi.",
+  "why_wrong": {
+   "A": "Atakama aynan okean qirg‘og‘ida.",
+   "C": "Mussonlar odatda ko‘p yog‘in keltiradi.",
+   "D": "Ekvatorial hududlar aksincha, sernam."
+  }
+ },
+ "07ec8877-52d3-525d-8bbd-914257b5e70c": {
+  "correct": "A",
+  "explanation": "Golfstrimning davomi bo‘lgan iliq Shimoliy Atlantika oqimi Barens dengizigacha iliq suv olib keladi.",
+  "why_wrong": {
+   "B": "Sho‘r suv ham muzlaydi (≈ −1,8 °C).",
+   "C": "Labrador — sovuq oqim, Shimoliy Amerika qirg‘og‘ida.",
+   "D": "Kuro-Sio Tinch okeanida, Yaponiya yaqinida."
+  }
+ },
+ "e714c00b-ef3d-54c3-b88f-e2724f922aa5": {
+  "correct": "D",
+  "explanation": "Okean sho‘rligi ‰ da: o‘rtacha 35 ‰ = 1 kg suvda 35 g tuz.",
+  "why_wrong": {
+   "A": "Bu bosim birligi.",
+   "B": "Bu harorat yoki burchak birligi.",
+   "C": "Sho‘rlik amaliyotda ‰ da, 1 kg (1 l) suvga hisoblanadi."
+  }
+ },
+ "3639ae0a-b37f-57ee-a8df-c677be671bfc": {
+  "correct": "A",
+  "explanation": "Oyning tortishi okean sathini davriy ko‘tarib-tushiradi.",
+  "why_wrong": {
+   "B": "Zilzila sunamini keltirib chiqaradi.",
+   "C": "Shamol to‘lqinlarni hosil qiladi, qalqishni emas.",
+   "D": "Oqimlar suvni gorizontal ko‘chiradi, sath tebranishini emas."
+  }
+ },
+ "ad286419-76b6-5ef3-9e4b-732b4da15520": {
+  "correct": "C",
+  "explanation": "Tropiklar atrofida yuqori bosim — yog‘in kam, bug‘lanish ko‘p.",
+  "why_wrong": {
+   "A": "Ekvatorda yog‘in ko‘p — suv chuchuklashadi.",
+   "B": "Muz erishi va daryolar sho‘rlikni pasaytiradi.",
+   "D": "Yog‘in ko‘p va bug‘lanish o‘rtacha."
+  }
+ },
+ "ba15757a-0351-5c3c-8934-d0ee9b5e107e": {
+  "correct": "D",
+  "explanation": "Sovish → barqarorlik → yog‘insizlik → cho‘l.",
+  "why_wrong": {
+   "A": "Cho‘l — zanjirning oxirgi natijasi.",
+   "B": "Yog‘in yo‘qligi havoning ko‘tarilmasligining oqibati.",
+   "C": "Avval havo soviydi, keyin barqarorlashadi."
+  }
+ },
+ "da79bf11-24a7-5adb-964a-80179e16fad0": {
+  "correct": "B",
+  "explanation": "35 g/kg × 20 kg = 700 g.",
+  "why_wrong": {
+   "A": "Sonlar qo‘shilgan.",
+   "C": "Bir xona kam — 35 × 20 = 700.",
+   "D": "20 : 35 × 1000 noto‘g‘ri nisbat."
+  }
+ },
+ "0c2ee402-a866-55a4-aec1-205e197ed661": {
+  "correct": "C",
+  "explanation": "Tubdagi keskin siljish suv massasini ko‘tarib, sunamini hosil qiladi.",
+  "why_wrong": {
+   "A": "Bu qalqish sababi.",
+   "B": "Shamol to‘lqinlari sunamidek ulkan energiya tashimaydi.",
+   "D": "Bu tuman va baliqqa boy joylar hosil qiladi."
+  }
+ },
+ "195e0ee1-e92c-5511-94b4-9d54e2d64ca4": {
+  "correct": "B",
+  "explanation": "Oqimlar uchrashgan sayoz joylarda ozuqa moddalar ko‘tarilib, plankton va baliq ko‘payadi.",
+  "why_wrong": {
+   "A": "Mo‘tadil-sovuq kengliklarda bunday harorat yo‘q.",
+   "C": "Aksincha, Nyufaundlend bankasi — sayoz joy.",
+   "D": "Okean suvi u yerda ham sho‘r."
+  }
+ },
+ "9912a86d-12d7-5868-871e-255d04ca4b8e": {
+  "correct": "B",
+  "explanation": "Ekvatorning ikki tomonida issiqlik va namlik o‘xshash o‘zgaradi.",
+  "why_wrong": {
+   "A": "Barcha materiklar okean bilan o‘ralgan, lekin simmetriya Afrikaga xos.",
+   "C": "Sahroi Kabir faqat shimolda.",
+   "D": "Kilimanjaro kabi baland tog‘lar bor; sabab joylashuvda."
+  }
+ },
+ "172921d9-3b05-5cc5-a30b-8939ded91e3c": {
+  "correct": "D",
+  "explanation": "Afrika — Sahroi Kabir; Janubiy Amerika — Amazonka; Avstraliya — eng quruq; Antarktida — eng sovuq.",
+  "why_wrong": {
+   "A": "Sahroi Kabir Afrikada, Amazonka — Janubiy Amerikada.",
+   "B": "Sahroi Kabir Afrikada joylashgan.",
+   "C": "Antarktida eng sovuq; eng quruq «yashaladigan» materik — Avstraliya."
+  }
+ },
+ "161a5ecc-e9cc-55ca-ac6c-1cf93a5c5fd5": {
+  "correct": "A",
+  "explanation": "Tropik bosim maksimumi + sharqdagi tog‘ to‘sig‘i → materik ichida cho‘llar.",
+  "why_wrong": {
+   "B": "Sharqiy qirg‘oqdagi iliq oqim aksincha namlik keltiradi.",
+   "C": "Avstraliya ixcham va okean bilan o‘ralgan; baland tog‘ faqat sharqda.",
+   "D": "Ekvatorial hududlar sernam bo‘ladi; Avstraliya tropik kengliklarda."
+  }
+ },
+ "08debf0a-efb5-5892-99fb-d2b265115d5a": {
+  "correct": "D",
+  "explanation": "And — g‘arbiy chekkadagi yosh burmali tog‘, subduksiya zonasida.",
+  "why_wrong": {
+   "A": "Shamol tog‘ ko‘tarmaydi.",
+   "B": "Sharqda Braziliya yassitog‘ligi — qadimgi platforma.",
+   "C": "Markazda Amazonka pasttekisligi."
+  }
+ },
+ "51124f1d-84b7-5aea-ae0b-64c95cedc9b3": {
+  "correct": "A",
+  "explanation": "Kilimanjaro (≈ 5895 m) — so‘ngan vulqon, Afrikaning eng baland nuqtasi.",
+  "why_wrong": {
+   "B": "Antarktidaning eng baland nuqtasi.",
+   "C": "Avstraliyaning eng baland nuqtasi.",
+   "D": "Janubiy Amerikaning eng baland cho‘qqisi."
+  }
+ },
+ "ab8da653-e7d7-514a-8679-b98ede41963e": {
+  "correct": "C",
+  "explanation": "Uzoq izolyatsiya o‘ziga xos turlarning shakllanishiga olib keldi.",
+  "why_wrong": {
+   "A": "Avstraliya eng kichik materik.",
+   "B": "Kenguru va koala — mahalliy, tabiiy turlar.",
+   "D": "Avstraliya issiq va quruq."
+  }
+ },
+ "04f8a32c-ca23-50db-a495-c168856d4309": {
+  "correct": "C",
+  "explanation": "Afrika ≈ 30 > Janubiy Amerika ≈ 18 > Antarktida ≈ 14 > Avstraliya ≈ 7,7 mln km².",
+  "why_wrong": {
+   "A": "Afrika (≈ 30 mln km²) Janubiy Amerikadan katta.",
+   "B": "Avstraliya (≈ 7,7 mln km²) eng kichik.",
+   "D": "Janubiy Amerika (≈ 18 mln km²) Antarktidadan (≈ 14 mln km²) katta."
+  }
+ },
+ "5b291290-a90b-585f-8a3d-eecd1e521843": {
+  "correct": "B",
+  "explanation": "Ayrim joylarda 4 km dan qalin muz qalqoni o‘rtacha balandlikni oshiradi.",
+  "why_wrong": {
+   "A": "Jomolungma Osiyoda; sabab — muz qalinligi.",
+   "C": "Vulqonlar o‘rtacha balandlikni belgilamaydi.",
+   "D": "Asosiy sabab muz qatlami."
+  }
+ },
+ "8b588389-5d98-58ca-a179-eba2c78555f2": {
+  "correct": "D",
+  "explanation": "Kongo ekvatorial havzada yil bo‘yi yog‘in oladi va ekvatorni ikki marta kesadi.",
+  "why_wrong": {
+   "A": "Zambezi butunlay janubiy yarimsharda.",
+   "B": "Niger shimoliy yarimsharda oqadi.",
+   "C": "Nil janubdan shimolga oqib, ekvatorni bir marta kesib o‘tadi."
+  }
+ },
+ "a7e359af-1e49-5275-a121-3677c4f438d1": {
+  "correct": "B",
+  "explanation": "1959-yilgi Antarktika shartnomasi materikni tinch tadqiqot hududi deb belgilagan.",
+  "why_wrong": {
+   "A": "Materik hech bir davlatga tegishli emas.",
+   "C": "Shartnoma hududiy da’volarni muzlatgan.",
+   "D": "Harbiy faoliyat taqiqlangan."
+  }
+ },
+ "a7fd17be-d2bd-56c1-8524-5b64d05e835c": {
+  "correct": "A",
+  "explanation": "Subekvatorial mintaqada havo massalari fasl bo‘yicha almashadi.",
+  "why_wrong": {
+   "B": "Savannalar asosan tekislik va yassitog‘liklarda.",
+   "C": "Oqimlar fasliy almashmaydi.",
+   "D": "Quyosh balandligi fasl bo‘yicha o‘zgaradi."
+  }
+ },
+ "9dd8d9c5-9d8d-5ae0-a6b5-3126f1aa6cf8": {
+  "correct": "C",
+  "explanation": "Rift zonasidagi tektonik yoriqlarda cho‘ziq va chuqur ko‘llar hosil bo‘lgan.",
+  "why_wrong": {
+   "A": "Yotqiziq havzani to‘ldiradi, chuqurlashtirmaydi.",
+   "B": "Shamol chuqur ko‘l havzasini hosil qilmaydi.",
+   "D": "Ekvatorial Afrikada bunday muzlik bo‘lmagan."
+  }
+ },
+ "db636080-82ce-569d-b2b4-0e2242b11393": {
+  "correct": "A",
+  "explanation": "O‘lik dengiz qirg‘og‘i dengiz sathidan ≈ 430 m past.",
+  "why_wrong": {
+   "B": "Kaspiy sathi ≈ −28 m atrofida; O‘lik dengiz ancha past.",
+   "C": "O‘zbekistonning eng past joyi (≈ −12 m).",
+   "D": "Shimoliy Amerikaning eng past joyi (≈ −86 m)."
+  }
+ },
+ "e43bd6e8-dd42-5c61-b991-23e68326ae7f": {
+  "correct": "C",
+  "explanation": "Hind okeani va Tinch okeani bo‘yidagi hududlarda yozda nam musson esadi.",
+  "why_wrong": {
+   "A": "Markaziy Osiyo okeandan uzoq, quruq.",
+   "B": "U yerda g‘arbiy shamollar ta’siri ustun.",
+   "D": "U tropik cho‘l mintaqasida."
+  }
+ },
+ "b927805d-9f47-5287-92a2-41ae21583803": {
+  "correct": "D",
+  "explanation": "Baykal va Himolay — Yevrosiyo; Missisipi va Denali — Shimoliy Amerika.",
+  "why_wrong": {
+   "A": "Denali — Shimoliy Amerikaning eng baland cho‘qqisi.",
+   "B": "Baykal — Sibirda, Denali — Alyaskada.",
+   "C": "Missisipi — Shimoliy Amerikada, Himolay — Osiyoda."
+  }
+ },
+ "4d92eb60-5c82-56fb-9945-7e6ac327b2a2": {
+  "correct": "B",
+  "explanation": "Kenglik bo‘yicha to‘siq yo‘qligi havo massalarining shimol–janub almashinuviga yo‘l ochadi.",
+  "why_wrong": {
+   "A": "Atlantika muzlamaydi.",
+   "C": "Materik asosan mo‘tadil va subarktik kengliklarda.",
+   "D": "Kordilyera va Appalachi tog‘lari bor."
+  }
+ },
+ "306a2114-96f6-5945-ae7f-b507f562fa49": {
+  "correct": "A",
+  "explanation": "Issiqlik ortishi bilan: tundra → tayga → aralash/keng bargli o‘rmon → dasht → cho‘l.",
+  "why_wrong": {
+   "B": "Dasht taygadan janubda, o‘rmonlardan keyin.",
+   "C": "Dasht tundradan janubda bo‘ladi.",
+   "D": "Tundra taygadan shimolda."
+  }
+ },
+ "817f4e41-de80-5ef5-9ac5-a7a9edce12aa": {
+  "correct": "C",
+  "explanation": "Yuqori ko‘l — maydoni bo‘yicha dunyodagi eng katta chuchuk suvli ko‘l.",
+  "why_wrong": {
+   "A": "Buyuk ko‘llarning eng kichigi.",
+   "B": "Buyuk ko‘llarning kichikroqlaridan biri.",
+   "D": "Eng chuqur, lekin Osiyoda va Buyuk ko‘llarga kirmaydi."
+  }
+ },
+ "fc7c1d87-cb9b-52bf-8bd0-437d3b073954": {
+  "correct": "C",
+  "explanation": "Kilimanjaro ≈ 5895 < Denali ≈ 6190 < Akonkagua ≈ 6961 < Jomolungma ≈ 8849 m.",
+  "why_wrong": {
+   "A": "Kilimanjaro (≈ 5895 m) Denalidan (≈ 6190 m) past.",
+   "B": "Jomolungma eng baland.",
+   "D": "Akonkagua (≈ 6961 m) Denalidan baland."
+  }
+ },
+ "08093d6c-afff-57d9-b82b-359e883ac26e": {
+  "correct": "A",
+  "explanation": "Kontinentallik va botiqda sovuq havoning turib qolishi rekord sovuqqa olib keladi.",
+  "why_wrong": {
+   "B": "Shimoliy qutb okeanda, okean haroratni yumshatadi.",
+   "C": "Oymyakon Rossiyada.",
+   "D": "Grenlandiya sovuq, lekin «sovuqlik qutbi» Sibirda."
+  }
+ },
+ "89611ab4-911b-5411-a27d-701df068d0ac": {
+  "correct": "B",
+  "explanation": "Okeandan masofa qancha katta bo‘lsa, kontinentallik shuncha kuchli.",
+  "why_wrong": {
+   "A": "Yevrosiyo barcha okeanlar bilan yuviladi.",
+   "C": "Ikkalasi ham asosan mo‘tadil kengliklarda.",
+   "D": "Kordilyera mavjud."
+  }
+ },
+ "209afb54-e5b0-5fab-940a-97b1472504ff": {
+  "correct": "B",
+  "explanation": "Okean bilan aloqasi yo‘q berk suv havzasi — ko‘l.",
+  "why_wrong": {
+   "A": "Kaspiy pasttekislikda.",
+   "C": "Kaspiy suvi sho‘rroq.",
+   "D": "Kaspiy — dunyodagi eng katta ko‘l."
+  }
+ },
+ "a67ecbcb-7666-59a0-8558-af697d5405f4": {
+  "correct": "D",
+  "explanation": "Meridional to‘siq yo‘q tekislikda turli havo massalari to‘qnashib, kuchli uyurmalar hosil qiladi.",
+  "why_wrong": {
+   "A": "Buyuk tekisliklar materik ichkarisida.",
+   "B": "Tekislik hududida.",
+   "C": "Oqimlar materik ichki qismida tornado hosil qilmaydi."
+  }
+ },
+ "28dd62ba-8579-55b0-8dd8-84183793632c": {
+  "correct": "D",
+  "explanation": "Suvaysh kanali Qizil va O‘rta Yer dengizlarini tutashtiradi.",
+  "why_wrong": {
+   "A": "U tabiiy bo‘g‘oz va O‘rta Yer dengizini Atlantika bilan bog‘laydi.",
+   "B": "Panama Shimoliy va Janubiy Amerika orasida.",
+   "C": "Shimoliy va Boltiq dengizlarini bog‘laydi."
+  }
+ },
+ "86351edb-2969-5f3d-b374-ab472c9317d2": {
+  "correct": "A",
+  "explanation": "Shimol va shimoli-g‘arbdagi Qozog‘iston bilan chegara eng uzun.",
+  "why_wrong": {
+   "B": "Afg‘oniston bilan chegara eng qisqa (Amudaryo bo‘ylab).",
+   "C": "Chegara tog‘li va qisqaroq.",
+   "D": "Turkmaniston bilan chegara uzun, lekin Qozog‘istonnikidan qisqa."
+  }
+ },
+ "3f8792ec-8d1f-5bec-85f3-c8159efdaae0": {
+  "correct": "C",
+  "explanation": "Okeanga chiqish uchun kamida ikki davlat chegarasini kesib o‘tish kerak.",
+  "why_wrong": {
+   "A": "Atama davlatlarning dengizga chiqishiga oid.",
+   "B": "O‘zbekiston Orol dengizi sohiliga ega; atama okeanga chiqishga oid.",
+   "D": "Ko‘llar soni bu atamaga aloqador emas."
+  }
+ },
+ "60cc1002-e5a6-5c95-890f-f6548a38b55a": {
+  "correct": "B",
+  "explanation": "Yoqilg‘i konlari cho‘kindi qatlamli platformalarda to‘planadi.",
+  "why_wrong": {
+   "A": "Burmali tog‘larda rudali konlar ko‘proq.",
+   "C": "Yog‘in miqdori neft hosil bo‘lishini belgilamaydi.",
+   "D": "Magmatik jinslar ruda bilan bog‘liq."
+  }
+ },
+ "a8ef4d2d-eb01-5a57-98fc-f49a49de6906": {
+  "correct": "B",
+  "explanation": "Hazrati Sulton ≈ 4643 m; Mingbuloq ≈ −12 m; Ustyurt — plato; Farg‘ona — tog‘lararo botiq.",
+  "why_wrong": {
+   "A": "Mingbuloq — eng past nuqta; Farg‘ona — tog‘lar bilan o‘ralgan botiq.",
+   "C": "Eng baland va eng past joylar almashtirilgan.",
+   "D": "Ustyurt — plato, Farg‘ona — vodiy."
+  }
+ },
+ "546b4da9-691b-5e88-9a69-98e3c8efca92": {
+  "correct": "D",
+  "explanation": "Hududning ≈ 80 % i tekislik va pasttekislik, ≈ 20 % i tog‘ va tog‘oldi.",
+  "why_wrong": {
+   "A": "Tekisliklar ulushi ancha katta.",
+   "B": "Bu tog‘ va tog‘oldi hududlarning ulushi.",
+   "C": "Sharqda va janubi-sharqda tog‘lar bor."
+  }
+ },
+ "39052626-789e-5adb-8f94-ed43d1d20b68": {
+  "correct": "D",
+  "explanation": "Tyan-Shan va Pomir-Oloy — faol burmali tog‘ tizimlari, zilzila ehtimoli yuqori.",
+  "why_wrong": {
+   "A": "Plato — barqaror platforma hududi.",
+   "B": "Platforma, seysmiklik nisbatan past.",
+   "C": "Tekislik va platforma hududi."
+  }
+ },
+ "d06ab371-870e-5ed1-9623-b6d92940917f": {
+  "correct": "B",
+  "explanation": "Aholi joylashuvining asosiy omili — suv va unumdor tuproq.",
+  "why_wrong": {
+   "A": "Aksincha, tog‘oldi hududlarida zilzila xavfi bor.",
+   "C": "Asosiy omil — suv va tuproq.",
+   "D": "Vodiylarda ham sug‘orma dehqonchilik asosiy."
+  }
+ },
+ "d6655f1e-cad6-5f78-b892-55c767ea3a34": {
+  "correct": "C",
+  "explanation": "O‘zbekiston ≈ 37–45° sh.k. va 56–73° sh.u. oralig‘ida.",
+  "why_wrong": {
+   "A": "Janubiy kenglik — janubiy yarimshar.",
+   "B": "84° sh.u. — Xitoyning Shinjon hududi.",
+   "D": "52° sh.k. — Qozog‘iston shimoli/Rossiya."
+  }
+ },
+ "48eeb627-1434-5cfa-87fb-02929a838ea3": {
+  "correct": "A",
+  "explanation": "Chotqol va Qurama — G‘arbiy Tyan-Shan; Hisor va Zarafshon — Pomir-Oloy.",
+  "why_wrong": {
+   "B": "Hisor tizmasi Pomir-Oloy tizimiga kiradi.",
+   "C": "Chotqol — Tyan-Shan, Hisor — Pomir-Oloy.",
+   "D": "Qurama — Tyan-Shan, Zarafshon — Pomir-Oloy."
+  }
+ },
+ "81fb6d15-7a1f-5511-9059-1b2c4aa7aae0": {
+  "correct": "C",
+  "explanation": "G‘arbdan sharqqa ≈ 1400 km, shimoldan janubga ≈ 900 km.",
+  "why_wrong": {
+   "A": "Bu shimoldan janubga uzunlik.",
+   "B": "Bu ancha kam — hudud keng cho‘zilgan.",
+   "D": "Bu O‘rta Osiyoning umumiy kengligiga yaqin."
+  }
+ },
+ "da65bde3-50f2-53ed-ba33-05a6ad98b06f": {
+  "correct": "D",
+  "explanation": "Qizilqum — Amudaryo va Sirdaryo oralig‘idagi yirik cho‘l.",
+  "why_wrong": {
+   "A": "Ular Toshkent viloyatida.",
+   "B": "Bu daryolar Qizilqumning janubi-sharqidagi vohalarda.",
+   "C": "Ular O‘zbekistonning janubida."
+  }
+ },
+ "3ef3bee3-1391-51ed-9f2c-ed7aede0de43": {
+  "correct": "A",
+  "explanation": "Tog‘lar — iqlim to‘sig‘i va daryolarning muzlik manbai.",
+  "why_wrong": {
+   "B": "Relyef chegaralarni va okeanga chiqishni o‘zgartirmaydi.",
+   "C": "Arktika havosi shimoldan keladi, janubiy tog‘lar unga ta’sir qilmaydi.",
+   "D": "Tog‘lar havo massalariga to‘siq va daryolar manbai."
+  }
+ },
+ "73d4c847-5e34-5465-a068-0aa5c0698834": {
+  "correct": "D",
+  "explanation": "29,4 − (−3,7) = 33,1 °C.",
+  "why_wrong": {
+   "A": "Manfiy son ayirilganda ishora hisobga olinmagan (29,4 − 3,7).",
+   "B": "Bu faqat iyul harorati.",
+   "C": "O‘rtacha qiymat hisoblangan."
+  }
+ },
+ "eabc9866-3c5d-512b-b6a5-72833d9b0141": {
+  "correct": "B",
+  "explanation": "Okeandan uzoqlik va tog‘ to‘siqlari keskin kontinental iqlimni shakllantiradi.",
+  "why_wrong": {
+   "A": "Musson fasliy almashadigan nam shamollarga xos, O‘zbekistonda yo‘q.",
+   "C": "Hudud mo‘tadil mintaqada.",
+   "D": "Hudud okeandan juda uzoq."
+  }
+ },
+ "48bd5dc6-2039-5dad-ba51-73e200093338": {
+  "correct": "D",
+  "explanation": "G‘arbiy siklonlar qish-bahorda faol — yog‘in shu davrda ko‘p.",
+  "why_wrong": {
+   "A": "Yog‘in rejimi notekis.",
+   "B": "Kuzda yog‘in ko‘paya boshlaydi, lekin asosiy qismi qish-bahorda.",
+   "C": "Yoz juda quruq va issiq."
+  }
+ },
+ "9c3a92c4-5968-538f-bb23-05fbb18bd685": {
+  "correct": "C",
+  "explanation": "Uzoqlik — quruqlik; shimol ochiqligi — sovuq havo; tog‘lar — to‘siq; kenglik — issiq yoz.",
+  "why_wrong": {
+   "A": "Tog‘lar to‘siq vazifasini bajaradi; radiatsiya — kenglik omili.",
+   "B": "Hind okeani havosini to‘suvchi — tog‘lar.",
+   "D": "Sovuq havo kirishi — shimolning ochiqligi oqibati."
+  }
+ },
+ "152c8ba6-a7f6-540c-9586-76d8f03138ad": {
+  "correct": "C",
+  "explanation": "Katta amplituda va kam yog‘in — kuchliroq kontinentallik belgisi.",
+  "why_wrong": {
+   "A": "Amplituda kichik va yog‘in ko‘p — kontinentallik kamroq.",
+   "B": "Ko‘rsatkichlar sezilarli farq qiladi.",
+   "D": "Nukus ham okeandan juda uzoq; farq tog‘lardan uzoqlik va ochiq tekislik bilan bog‘liq."
+  }
+ },
+ "8355d92c-fa3d-5f49-bae7-6ce16623e7d7": {
+  "correct": "A",
+  "explanation": "Garmsel — yozda esadigan, namlikni keskin pasaytiradigan issiq shamol.",
+  "why_wrong": {
+   "B": "Garmsel yozgi issiq shamol.",
+   "C": "Garmsel issiq va quruq.",
+   "D": "O‘zbekistonda dengiz brizi ahamiyatsiz."
+  }
+ },
+ "c9773d61-d68a-57bd-9cdf-ee25b20a5d5c": {
+  "correct": "B",
+  "explanation": "Iliq qish, juda issiq yoz va kam yog‘in — O‘zbekistonning eng janubi, Termiz.",
+  "why_wrong": {
+   "A": "Nukusda yanvar manfiy (≈ −3,7 °C).",
+   "C": "Moskvada qish ancha sovuq va yoz yog‘inli.",
+   "D": "Toshkentda yanvar ≈ +2,3 °C va yillik yog‘in ≈ 458 mm."
+  }
+ },
+ "5095878a-1505-5efd-9d0d-2b6a4863681b": {
+  "correct": "C",
+  "explanation": "Issiqlik yetarli, namlik yetishmaydi — sug‘orish zarur.",
+  "why_wrong": {
+   "A": "Vegetatsiya davri uzun.",
+   "B": "Ko‘p daryolar yozda to‘lin suvli.",
+   "D": "Bo‘z tuproq sug‘orilganda unumdor."
+  }
+ },
+ "7541447f-326d-58a7-a538-98dd4edece16": {
+  "correct": "D",
+  "explanation": "Vodiydan tor «darvoza» orqali havo oqimi kuchayadi.",
+  "why_wrong": {
+   "A": "Bekobod Toshkent viloyati janubida, Farg‘ona vodiysi chiqishida.",
+   "B": "Bekobod shamoli vodiy chiqishi bilan bog‘liq.",
+   "C": "Bu «Afg‘on shamoli»."
+  }
+ },
+ "48234192-9c78-598a-ac4d-28ce1832d98a": {
+  "correct": "A",
+  "explanation": "Havoning majburiy ko‘tarilishi (orografik effekt) bulut va yog‘in hosil qiladi.",
+  "why_wrong": {
+   "B": "Shamol va havo ko‘tarilishi yog‘in sababi.",
+   "C": "Balandlikda bosim pasayadi.",
+   "D": "Isish bug‘lanishni oshiradi, yog‘in sababi emas."
+  }
+ },
+ "ebb02f52-26c2-5469-b956-eedaf243807e": {
+  "correct": "B",
+  "explanation": "Toshkent 26,0 < Termiz 26,2 < Nukus 33,1 °C — demak to‘g‘ri tartib: Toshkent, Termiz, Nukus.",
+  "why_wrong": {
+   "A": "Nukus amplitudasi eng katta.",
+   "C": "Termiz amplitudasi 26,2 °C, Toshkentniki 26,0 °C — Toshkentniki kichikroq, u birinchi turadi.",
+   "D": "Nukus amplitudasi eng katta (33,1 °C)."
+  }
+ },
+ "eabbd873-efa6-59b4-ada6-baae8c1ab85a": {
+  "correct": "A",
+  "explanation": "Gullash davridagi qora sovuq mevaning hosilini yo‘q qiladi.",
+  "why_wrong": {
+   "B": "Qo‘ylar qisqa sovuqqa chidamli.",
+   "C": "Ob-havoga kam bog‘liq.",
+   "D": "Qora sovuq unga deyarli ta’sir qilmaydi."
+  }
+ },
+ "1bc6a969-d158-5ae7-aaf4-e99453510ab9": {
+  "correct": "A",
+  "explanation": "Baland tog‘ muzliklari yozning eng issiq oylarida jadal eriydi.",
+  "why_wrong": {
+   "B": "Qordan to‘yinadigan daryolarda to‘lin suv bahorda.",
+   "C": "Iyulda yog‘in deyarli yo‘q.",
+   "D": "Yer osti to‘yinishi yil bo‘yi bir tekis."
+  }
+ },
+ "0c04e5fd-d20e-5c75-abfe-16b709f82a40": {
+  "correct": "A",
+  "explanation": "Sirdaryo (Norin bilan ≈ 3000 km dan ortiq) — O‘rta Osiyoning eng uzun, Amudaryo — eng sersuv daryosi.",
+  "why_wrong": {
+   "B": "Amudaryo eng sersuv, ammo uzunligi (Panj bilan ≈ 2540 km) Sirdaryonikidan (Norin bilan ≈ 3000 km dan ortiq) kichik — «sersuv» va «uzun» tushunchalari adashtirilgan.",
+   "C": "Chirchiq — Sirdaryoning irmog‘i.",
+   "D": "Zarafshon ancha qisqa."
+  }
+ },
+ "260dc77c-fd7b-5af7-a84a-6003c493334b": {
+  "correct": "D",
+  "explanation": "Amudaryo — Panj + Vaxsh; Sirdaryo — Norin + Qoradaryo; Chirchiq — Chotqol + Piskom.",
+  "why_wrong": {
+   "A": "Amudaryo Pomirdan boshlanadi (Panj, Vaxsh).",
+   "B": "Chotqol va Piskom — Chirchiqni hosil qiladi.",
+   "C": "Panj va Vaxsh — Amudaryo, Norin va Qoradaryo — Sirdaryo."
+  }
+ },
+ "c13e1c68-72af-555d-93b1-dd2e47af7263": {
+  "correct": "C",
+  "explanation": "Sug‘orish kengaydi → daryo suvi yetmadi → dengiz qisqardi → ochilgan tubdan tuz-chang ko‘tarildi.",
+  "why_wrong": {
+   "A": "Suv yetmasligi sug‘orishning kengayishi natijasi.",
+   "B": "Avval daryo suvi kamaydi, keyin sath pasaydi.",
+   "D": "Tuz bo‘ronlari dengiz tubi ochilgandan keyin."
+  }
+ },
+ "96ff3400-3405-56e3-9222-65a541f1ab93": {
+  "correct": "D",
+  "explanation": "Daryolar Orol, ko‘llar yoki cho‘lda tugaydi — berk havza.",
+  "why_wrong": {
+   "A": "Janubdagi tog‘lar ularni Hind okeanidan ajratadi.",
+   "B": "O‘rta Osiyo daryolari Orol yoki cho‘llarda tugaydi.",
+   "C": "Asosiy manba — qor va muzliklar."
+  }
+ },
+ "2f8b6dd2-4df9-54c4-9fdd-102d1320681e": {
+  "correct": "B",
+  "explanation": "1969-yilgi sersuv yilda Sirdaryo suvi Arnasoy botig‘iga tashlangan.",
+  "why_wrong": {
+   "A": "Ko‘l XX asrda hosil bo‘lgan.",
+   "C": "Kaspiydan ancha uzoqda.",
+   "D": "Bu Sarez ko‘liga xos."
+  }
+ },
+ "2dc01b0a-9b9f-512a-998d-e533037a0dc4": {
+  "correct": "D",
+  "explanation": "Bahorgi to‘lin suv — qor erishi va bahorgi yomg‘irlar belgisi.",
+  "why_wrong": {
+   "A": "Kanallar daryoni to‘yintirmaydi, undan suv oladi.",
+   "B": "Muzlikdan to‘yinganda to‘lin suv iyul–avgustda.",
+   "C": "Bu holda suv sarfi yil bo‘yi bir tekis."
+  }
+ },
+ "f288788c-ea6d-511b-a995-461dd2bb9594": {
+  "correct": "C",
+  "explanation": "Yozgi to‘lin suv sug‘orish ehtiyoji bilan mos keladi.",
+  "why_wrong": {
+   "A": "Suv sarfi fasl bo‘yicha keskin o‘zgaradi.",
+   "B": "Muzlamaslik asosiy afzallik emas.",
+   "D": "Muzlik suvi chuchuk."
+  }
+ },
+ "64c70f0a-5a58-5d8e-ae32-bd226437d418": {
+  "correct": "A",
+  "explanation": "Chorvoq suv ombori va GESi Chirchiq daryosida.",
+  "why_wrong": {
+   "B": "Zarafshon havzasida.",
+   "C": "Qashqadaryo viloyatida.",
+   "D": "Amudaryoning quyi oqimida."
+  }
+ },
+ "6a49825b-3db9-5d1a-8ea5-5ec4dc43b73f": {
+  "correct": "C",
+  "explanation": "1911-yilgi zilzila tog‘ ko‘chkisi Murg‘ob daryosini to‘sib, Sarez ko‘lini hosil qilgan.",
+  "why_wrong": {
+   "A": "Tabiiy ko‘l.",
+   "B": "Sarez 1911-yilgi zilziladan keyin hosil bo‘lgan.",
+   "D": "Pomirda vulqon krateri ko‘li emas."
+  }
+ },
+ "b46ccc3a-02d5-56d0-be16-9cc8eef57a85": {
+  "correct": "B",
+  "explanation": "Saksovul qumni mustahkamlab, tuz-chang ko‘tarilishini kamaytiradi.",
+  "why_wrong": {
+   "A": "Bu suv sarfini oshiradi va muammoni chuqurlashtiradi.",
+   "C": "Suvni ushlab qolib, dengizga oqimni yanada kamaytirishi mumkin.",
+   "D": "Dengizda baliq deyarli qolmagan; chang muammosini hal qilmaydi."
+  }
+ },
+ "ab855257-d568-5702-8f1c-9c9f5c06b9fa": {
+  "correct": "B",
+  "explanation": "Zarafshon suvi vohalarda sug‘orishga to‘liq taqsimlanadi.",
+  "why_wrong": {
+   "A": "Qum to‘siq emas, suv sarfi asosiy omil.",
+   "C": "Asosiy sabab — sug‘orish uchun olinadigan suv.",
+   "D": "Zarafshon Sirdaryo havzasiga kirmaydi."
+  }
+ },
+ "9a25434d-2610-56cc-abb8-62279ea98d68": {
+  "correct": "C",
+  "explanation": "Cho‘l → adir → tog‘ → yaylov.",
+  "why_wrong": {
+   "A": "Cho‘l eng pastda, tekislikda.",
+   "B": "Adir tog‘ mintaqasidan pastda.",
+   "D": "Yaylov eng yuqori mintaqa."
+  }
+ },
+ "26e447bf-5bc5-5738-ad1b-9f69a1ada2ff": {
+  "correct": "D",
+  "explanation": "Adir — bo‘z tuproq va efemerlar; tog‘ — jigarrang tuproq va o‘rmonlar; yaylov — o‘tloqlar.",
+  "why_wrong": {
+   "A": "O‘rmonlar tog‘ mintaqasida, o‘tloqlar yaylovda.",
+   "B": "Adirda o‘tloq emas, efemerlar.",
+   "C": "Bo‘z tuproq adirga, jigarrang tuproq tog‘ mintaqasiga xos."
+  }
+ },
+ "fa3cfa22-9219-5d22-83d4-6b6458a65b7c": {
+  "correct": "A",
+  "explanation": "Ortiqcha suv yer osti suvini ko‘taradi, bug‘lanish tuzni yuzada qoldiradi.",
+  "why_wrong": {
+   "B": "Shamol tuproqni uchiradi, tuz to‘plamaydi.",
+   "C": "O‘g‘itsizlik sho‘rlanishga olib kelmaydi.",
+   "D": "Cho‘l zonasida yog‘in kam."
+  }
+ },
+ "29a59c00-1956-596b-865c-347311753f13": {
+  "correct": "A",
+  "explanation": "To‘qay — cho‘l zonasidagi daryo bo‘yi azonal landshafti.",
+  "why_wrong": {
+   "B": "Adir — tog‘oldi qirlari.",
+   "C": "Yaylov — baland tog‘ o‘tloqlari.",
+   "D": "Taqir — gilli, o‘simliksiz cho‘l yuzasi."
+  }
+ },
+ "551b5c75-30dc-5b44-ba59-c6a9f686b9e4": {
+  "correct": "B",
+  "explanation": "Efemerlar qisqa nam faslda o‘sib, urug‘ berib ulguradi.",
+  "why_wrong": {
+   "A": "Qish sovuq.",
+   "C": "Cho‘lda soya kam; sabab — namlik rejimi.",
+   "D": "Asosiy omil — suv."
+  }
+ },
+ "0f7533e4-4265-51e5-b119-26cc27812715": {
+  "correct": "A",
+  "explanation": "Soya yonbag‘ir sovuqroq va namroq — o‘rmon uchun qulay.",
+  "why_wrong": {
+   "B": "Bir tog‘ning yonbag‘irlari balandligi bir xil bo‘lishi mumkin.",
+   "C": "Shimoliy yarimsharda janubiy yonbag‘ir ko‘proq yoritiladi.",
+   "D": "Bunda o‘rmon o‘smas edi."
+  }
+ },
+ "5d73f3db-fa71-5c78-9e41-434ce11d009a": {
+  "correct": "D",
+  "explanation": "Ustyurt — Amudaryo va Kaspiy orasidagi toshloq, juda quruq plato.",
+  "why_wrong": {
+   "A": "Farg‘ona — sug‘oriladigan, aholisi zich botiq.",
+   "B": "Surxondaryo — issiq, sug‘oriladigan vodiy.",
+   "C": "Tog‘oldi, sernam va aholisi zich."
+  }
+ },
+ "2e3e9d06-f368-5228-a62f-19146109434c": {
+  "correct": "C",
+  "explanation": "Ugom-Chotqol — Toshkent viloyatidagi davlat milliy tabiat bog‘i.",
+  "why_wrong": {
+   "A": "Zarafshon — qo‘riqxona.",
+   "B": "Hisor — qo‘riqxona.",
+   "D": "Nurota — qo‘riqxona."
+  }
+ },
+ "3e7c2355-ba86-5d3b-b386-6fc0865036b8": {
+  "correct": "C",
+  "explanation": "Unumdor bo‘z tuproq + issiqlik + sug‘orish suvi — dehqonchilik uchun qulay.",
+  "why_wrong": {
+   "A": "Noto‘g‘ri sug‘orishda sho‘rlanish xavfi bor.",
+   "B": "O‘zbekistonda bunday tuproq yo‘q.",
+   "D": "Yog‘in ancha kam, sug‘orish zarur."
+  }
+ },
+ "f2315131-4a1d-5fb1-b49d-0004db8f455d": {
+  "correct": "B",
+  "explanation": "Saksovul ildizlari qumni ushlab qoladi.",
+  "why_wrong": {
+   "A": "O‘simlik iqlimni shu darajada o‘zgartirmaydi.",
+   "C": "U suvni chuqurdan oladi, sathni ko‘tarmaydi.",
+   "D": "Saksovul sho‘rlanishga sabab emas."
+  }
+ },
+ "5734f39f-c374-57ae-8dbb-8dbb8444e3a1": {
+  "correct": "D",
+  "explanation": "Tog‘ qancha baland bo‘lsa, shuncha ko‘p balandlik mintaqasi bo‘ladi.",
+  "why_wrong": {
+   "A": "Ikkalasi ham okeandan uzoq.",
+   "B": "Nurota shimolroqda; asosiy omil balandlik.",
+   "C": "Yog‘in miqdori mintaqalar sonini asosan belgilamaydi."
+  }
+ },
+ "109e3b25-85dd-58f7-b499-63eda2f195bd": {
+  "correct": "B",
+  "explanation": "Qumli — barxanlar; toshloq — Ustyurt; taqir — gilli yuza; sho‘rxok — tuzli pastqamlik.",
+  "why_wrong": {
+   "A": "Taqir — gilli yuza, sho‘rxok — tuz to‘plangan joy.",
+   "C": "Ustyurt toshloq-shag‘alli, gil-taqir emas.",
+   "D": "Barxanlar qumli cho‘lga, Ustyurt — toshloq cho‘lga xos."
+  }
+ },
+ "861be5d6-0390-5c60-a688-fb9da4958244": {
+  "correct": "C",
+  "explanation": "1 respublika + 12 viloyat + Toshkent shahri.",
+  "why_wrong": {
+   "A": "O‘zbekiston tarkibida bitta respublika — Qoraqalpog‘iston.",
+   "B": "Viloyatlar soni 12 ta; Toshkent shahri viloyat emas.",
+   "D": "Qoraqalpog‘iston — respublika, Toshkent shahri — alohida birlik."
+  }
+ },
+ "4b9a01e0-df1a-5757-9d4e-8e3026b60781": {
+  "correct": "C",
+  "explanation": "3 150 000 : 4 200 = 750 kishi/km².",
+  "why_wrong": {
+   "A": "Bir xona kam hisoblangan.",
+   "B": "Maydon aholiga bo‘lingan — teskari nisbat.",
+   "D": "Bir xona ortiq hisoblangan."
+  }
+ },
+ "bf011a9d-9a4c-58ce-a714-dc5beeb814c1": {
+  "correct": "D",
+  "explanation": "Aholi suv va sug‘oriladigan yer bor vodiylarda zich joylashgan.",
+  "why_wrong": {
+   "A": "Maydon zichlikni hisoblashda ishlatiladi, lekin farqning sababi emas.",
+   "B": "Cho‘l hududlari qazilmalarga boy, lekin siyrak.",
+   "C": "Hech bir viloyat okeanga yaqin emas."
+  }
+ },
+ "92691a0b-7367-58f0-ac67-18223dfa6ade": {
+  "correct": "A",
+  "explanation": "Nukus, Urganch, Termiz, Qarshi.",
+  "why_wrong": {
+   "B": "Nukus — Qoraqalpog‘iston, Urganch — Xorazm.",
+   "C": "Termiz — Surxondaryo, Qarshi — Qashqadaryo.",
+   "D": "Urganch — Xorazm markazi."
+  }
+ },
+ "d53dd8c3-efb8-5d55-8ecc-f18e91069107": {
+  "correct": "D",
+  "explanation": "2025-yil 1-iyul holatiga 37 859 698 kishi (Milliy statistika qo‘mitasi).",
+  "why_wrong": {
+   "A": "Bu 1990-yil atrofidagi qiymat.",
+   "B": "Haqiqiy qiymatdan ancha ko‘p.",
+   "C": "Bu 2000-yillar boshidagi qiymatga yaqin."
+  }
+ },
+ "2280443c-6bfe-51ef-b311-2ad3b1ea53e5": {
+  "correct": "B",
+  "explanation": "Qoraqalpog‘iston hududning taxminan 1/3 qismini egallaydi.",
+  "why_wrong": {
+   "A": "Ancha kichik.",
+   "C": "Ancha kichik.",
+   "D": "Navoiy ikkinchi o‘rinlarda, Qoraqalpog‘istondan kichik."
+  }
+ },
+ "46d0fc51-d0f4-5cc7-90b9-9eb4b24b1740": {
+  "correct": "D",
+  "explanation": "37 860 000 : 448 900 ≈ 84 kishi/km².",
+  "why_wrong": {
+   "A": "Maydon aholiga bo‘lingan.",
+   "B": "Ming km² ni km² ga o‘tkazishda xato.",
+   "C": "Xona noto‘g‘ri — 37 860 000 : 448 900 ≈ 84."
+  }
+ },
+ "34c3cb45-8e00-5a9f-8104-82cb38d82a76": {
+  "correct": "C",
+  "explanation": "Markaziy joylashuv tranzit va savdo uchun qulay.",
+  "why_wrong": {
+   "A": "Juda uzoq.",
+   "B": "O‘zbekiston ikki karra dengizga chiqa olmaydi.",
+   "D": "Hududning ko‘pi tekislik; bu afzallik ham emas."
+  }
+ },
+ "ae4caac3-a99b-5869-ae75-0f0dd06e8d3f": {
+  "correct": "A",
+  "explanation": "Qoraqalpog‘iston (cho‘l) < Samarqand < Andijon (eng zich viloyat).",
+  "why_wrong": {
+   "B": "Qoraqalpog‘iston — eng siyrak.",
+   "C": "Tartib teskari berilgan.",
+   "D": "Andijon — eng zich."
+  }
+ },
+ "f148048b-3770-530a-9f62-2ab083b1b377": {
+  "correct": "B",
+  "explanation": "Yuqori tug‘ilish yosh aholi ulushini oshiradi.",
+  "why_wrong": {
+   "A": "Mehnat migratsiyasi aksincha, chiqib ketishni oshiradi.",
+   "C": "Qarish — keksalar ulushining ortishi.",
+   "D": "Shahar aholisi ulushi taxminan yarmi."
+  }
+ },
+ "98806293-29c2-5cbd-a465-17ebfb845afb": {
+  "correct": "B",
+  "explanation": "Toshkent shahri — poytaxt va alohida ma’muriy birlik.",
+  "why_wrong": {
+   "A": "Toshkent shahri viloyat tarkibiga kirmaydi.",
+   "C": "Bog‘liqlik yo‘q.",
+   "D": "Toshkent viloyatining ma’muriy markazi — Nurafshon."
+  }
+ },
+ "306bad51-f5a2-5c84-8c0c-121efdfe99f9": {
+  "correct": "A",
+  "explanation": "Konlar atrofida ishlab chiqarish va aholi to‘plangan.",
+  "why_wrong": {
+   "B": "Bu shaharlar sanoat bilan bog‘liq.",
+   "C": "O‘zbekistonda dengiz porti yo‘q.",
+   "D": "Bu omil Samarqand, Buxoroga xos."
+  }
+ },
+ "3183167c-21f8-5ea8-b330-1a988634b20c": {
+  "correct": "B",
+  "explanation": "Olmaliq — mis/rux; Bekobod — po‘lat; Asaka — avtomobil; Chirchiq — azotli o‘g‘it.",
+  "why_wrong": {
+   "A": "Asaka — avtomobil, Chirchiq — kimyo.",
+   "C": "Olmaliq — rangli, Bekobod — qora metallurgiya.",
+   "D": "Bekobodda po‘lat ishlab chiqariladi."
+  }
+ },
+ "b308be0e-da04-5a09-a7a8-053e9faa47e3": {
+  "correct": "A",
+  "explanation": "Muruntov — Navoiy KMKning yirik oltin koni.",
+  "why_wrong": {
+   "B": "Gaz qayta ishlash.",
+   "C": "Olmaliq — Toshkent viloyatida, mis-rux.",
+   "D": "Po‘lat ishlab chiqaradi."
+  }
+ },
+ "e3fb3d9e-4c50-50cc-ba3d-8687f7ad5c59": {
+  "correct": "A",
+  "explanation": "G‘arbiy platforma hududlari — gaz va neft rayonlari.",
+  "why_wrong": {
+   "B": "Farg‘onada kam neft bor, asosiy gaz rayonlari g‘arbda.",
+   "C": "Bu tog‘lar rudali konlarga boy.",
+   "D": "Asosiy gaz konlari Buxoro-Xiva va Ustyurtda."
+  }
+ },
+ "76ab5d2e-b8cb-51df-ab22-fa39145515cc": {
+  "correct": "D",
+  "explanation": "Elektr po‘lat eritish energiya va transportga yaqinlikni talab qiladi.",
+  "why_wrong": {
+   "A": "Bekobodda yirik temir ruda koni yo‘q; xomashyo — lom.",
+   "B": "Port yo‘q.",
+   "C": "Metallurgiyaga aloqasi yo‘q."
+  }
+ },
+ "d997d6bb-a114-5359-aa19-bf9061274628": {
+  "correct": "C",
+  "explanation": "Angren — qo‘ng‘ir ko‘mirning asosiy koni (Toshkent viloyati).",
+  "why_wrong": {
+   "A": "Oltin koni.",
+   "B": "Mis koni.",
+   "D": "Gaz koni."
+  }
+ },
+ "b7881bc4-e1eb-51e6-8d85-b4e43fa7fcde": {
+  "correct": "B",
+  "explanation": "Chorvoq GES — Chirchiq daryosida.",
+  "why_wrong": {
+   "A": "Issiqlik elektr stansiyasi, Qashqadaryoda.",
+   "C": "Issiqlik stansiyasi.",
+   "D": "Issiqlik stansiyasi, Sirdaryo viloyatida."
+  }
+ },
+ "d5fd026a-29f9-5835-a3d7-dca821175d39": {
+  "correct": "D",
+  "explanation": "Quyosh radiatsiyasi yuqori va quruq iqlim quyosh energetikasi uchun qulay.",
+  "why_wrong": {
+   "A": "O‘zbekiston subtropik kengliklarga yaqin.",
+   "B": "Quyosh energiyasi uchun okean shart emas.",
+   "C": "Bulutlilik quyosh energiyasini kamaytiradi."
+  }
+ },
+ "c3292041-238c-5834-aa8c-ab18c4fb3927": {
+  "correct": "C",
+  "explanation": "Qo‘ng‘irot — Qoraqalpog‘istondagi tuman; soda zavodi tuz konlariga asoslangan.",
+  "why_wrong": {
+   "A": "Bog‘liq emas.",
+   "B": "Farg‘onada neftni qayta ishlash va azot zavodi bor.",
+   "D": "Toshkentda soda zavodi yo‘q."
+  }
+ },
+ "8a051649-51a5-5058-b332-80f21aa5d3ce": {
+  "correct": "A",
+  "explanation": "Paxta tozalash → ip → gazlama → tayyor mahsulot.",
+  "why_wrong": {
+   "B": "Kiyim gazlamadan tikiladi.",
+   "C": "Gazlama ipdan to‘qiladi.",
+   "D": "Avval paxta chigitdan tozalanadi."
+  }
+ },
+ "4865a454-05aa-5f0b-bcf4-ccaf138c49f5": {
+  "correct": "B",
+  "explanation": "Tez buziladigan xomashyo yetishtiriladigan joyga yaqin qayta ishlanadi.",
+  "why_wrong": {
+   "A": "Xomashyo uzoq, suv yo‘q.",
+   "C": "Xomashyo va aholi yo‘q.",
+   "D": "Meva yetishtirilmaydi, transport qiyin."
+  }
+ },
+ "e5712863-7622-5496-b79c-d7f651aaf7f9": {
+  "correct": "D",
+  "explanation": "Sho‘rtan GKM — Qashqadaryo viloyatida.",
+  "why_wrong": {
+   "A": "U Qoraqalpog‘istonda.",
+   "B": "Navoiy viloyatida, o‘g‘it ishlab chiqaradi.",
+   "C": "Rangli metallurgiya."
+  }
+ },
+ "1b1d4218-3635-5aac-bd60-1027c1e51c89": {
+  "correct": "C",
+  "explanation": "Samarqandda avtobus va yuk mashinalari zavodi bor.",
+  "why_wrong": {
+   "A": "Samarqandga xos emas.",
+   "B": "Ularning asosiy markazi Asaka.",
+   "D": "Dengiz yo‘q."
+  }
+ },
+ "01b97957-49de-589c-908d-49714b85dccd": {
+  "correct": "A",
+  "explanation": "Qorako‘l qo‘ylari issiq cho‘l yaylovlariga moslashgan.",
+  "why_wrong": {
+   "B": "Sug‘oriladigan yerlar dehqonchilik uchun.",
+   "C": "Shahar atrofida sut-go‘sht chorvachiligi.",
+   "D": "Qorako‘l zoti cho‘l sharoitiga moslashgan."
+  }
+ },
+ "33fb3399-16cc-5b93-9d60-e222127e3749": {
+  "correct": "A",
+  "explanation": "Surxondaryo — subtropik; Farg‘ona — bog‘ va ipak; cho‘l — qorako‘l; Xorazm — sholi va ipak.",
+  "why_wrong": {
+   "B": "Xorazmda sholikorlik rivojlangan.",
+   "C": "Subtropik ekinlar — eng issiq Surxondaryoda.",
+   "D": "Qorako‘lchilik — cho‘l yaylovlari."
+  }
+ },
+ "8f89f48b-df28-5d8b-a541-c4f11e48086d": {
+  "correct": "A",
+  "explanation": "Avval vodiyga temir yo‘l Tojikiston hududi orqali o‘tardi.",
+  "why_wrong": {
+   "B": "Qamchiq dovoni Qurama tizmasida.",
+   "C": "Tunnel ichki aloqani ta’minlaydi.",
+   "D": "Bu yo‘l Toshkent–Samarqand yo‘nalishida emas."
+  }
+ },
+ "998bde5c-3245-56ed-914c-6bf8a936d1d3": {
+  "correct": "B",
+  "explanation": "Uzoq masofaga og‘ir yuklarni temir yo‘l tashiydi.",
+  "why_wrong": {
+   "A": "Dengiz yo‘q.",
+   "C": "Daryolar sayoz, faqat Termiz porti cheklangan ahamiyatga ega.",
+   "D": "Qimmat, asosan yo‘lovchi va qimmatbaho yuk."
+  }
+ },
+ "56b2baaa-59a4-562d-be30-7cb4f6e5df4e": {
+  "correct": "D",
+  "explanation": "Adirlarda yog‘in nisbatan ko‘p — sug‘orishsiz ekin ekiladi.",
+  "why_wrong": {
+   "A": "Sug‘oriladigan dehqonchilik — boshqa tur.",
+   "B": "Bu yopiq grunt.",
+   "C": "Yaylovlar chorvachilik uchun."
+  }
+ },
+ "11ce3a57-247c-5c0d-ac6b-29d5836b0e67": {
+  "correct": "C",
+  "explanation": "Diversifikatsiya daromad va eksportni oshiradi.",
+  "why_wrong": {
+   "A": "Gap ekin tuzilmasi haqida, yerni qisqartirish haqida emas.",
+   "B": "Bog‘dorchilik chorvachilikka qarshi emas.",
+   "D": "Paxta asosiy ekinlardan biri bo‘lib qolmoqda."
+  }
+ },
+ "c0ac3059-d5b3-5c8f-9842-ac9c094e6be5": {
+  "correct": "C",
+  "explanation": "Termiz porti Amudaryoda, Afg‘oniston bilan savdo uchun.",
+  "why_wrong": {
+   "A": "Surxondaryo Termiz yonida Amudaryoga quyiladi, port Amudaryoda.",
+   "B": "Zarafshon Samarqand–Buxoro hududida.",
+   "D": "Sirdaryo shimolroqda."
+  }
+ },
+ "154d2ad6-659b-5f99-b25c-8d0abf3acb84": {
+  "correct": "D",
+  "explanation": "Dengiz yo‘q — dengiz baliqlari eksport qilinmaydi.",
+  "why_wrong": {
+   "A": "Muhim eksport mahsuloti.",
+   "B": "Muhim eksport mahsuloti.",
+   "C": "Muhim eksport mahsuloti."
+  }
+ },
+ "68b4ac44-a266-5832-9ebf-d9c53db4cbb8": {
+  "correct": "B",
+  "explanation": "Quvur transporti suyuq va gazsimon yuklarni uzluksiz tashiydi.",
+  "why_wrong": {
+   "A": "Bog‘liq emas.",
+   "C": "Gaz quvur orqali haydaladi.",
+   "D": "Bog‘liq emas."
+  }
+ },
+ "1dd898df-6f53-50de-9e82-1883067b677f": {
+  "correct": "D",
+  "explanation": "O‘zbekiston ShHT, MDH, Turkiy davlatlar tashkiloti a’zosi.",
+  "why_wrong": {
+   "A": "O‘zbekiston YeI a’zosi emas.",
+   "B": "A’zo emas.",
+   "C": "Janubi-Sharqiy Osiyo davlatlari tashkiloti."
+  }
+ },
+ "089caf1b-b3eb-5795-996b-e875dfb55794": {
+  "correct": "B",
+  "explanation": "Yetishtirish → saralash → qayta ishlash → sotish.",
+  "why_wrong": {
+   "A": "Qayta ishlashdan oldin saralash keladi (yangi mahsulot uchun).",
+   "C": "Sotish zanjirning oxirida.",
+   "D": "Yetishtirmasdan saralash mumkin emas."
+  }
+ },
+ "e5f0cc02-359f-508e-bc80-4cd2e1e8144e": {
+  "correct": "C",
+  "explanation": "Tranzit xarajatlari yuqori — yangi transport koridorlari muhim.",
+  "why_wrong": {
+   "A": "Tranzit orqali uzoq davlatlarga ham eksport qilinadi.",
+   "B": "Orol transport yo‘li emas.",
+   "D": "Havo transporti eng qimmat."
+  }
+ },
+ "9cf23838-9953-5511-91b9-3e34805846d4": {
+  "correct": "A",
+  "explanation": "Zarafshon — Samarqand, Navoiy, Buxoro; Janubiy — Qashqadaryo, Surxondaryo; Quyi Amudaryo — Qoraqalpog‘iston, Xorazm; Mirzacho‘l — Sirdaryo, Jizzax.",
+  "why_wrong": {
+   "B": "Quyi Amudaryo — Qoraqalpog‘iston va Xorazm.",
+   "C": "Janubiy rayon Amudaryoning quyi oqimida emas.",
+   "D": "Janubiy rayon — Qashqadaryo va Surxondaryo."
+  }
+ },
+ "ec04e7a7-ba66-5e8c-ad9c-fc1bb4a0b062": {
+  "correct": "A",
+  "explanation": "Asaka avtomobil, Farg‘ona neftni qayta ishlash, Marg‘ilon ipagi — Farg‘ona rayoni.",
+  "why_wrong": {
+   "B": "Zarafshon rayoni oltin va turizm bilan ajralib turadi.",
+   "C": "Toshkent rayonida avtomobilsozlik markazi (Asaka) yo‘q.",
+   "D": "Bu rayonda avtomobilsozlik yo‘q."
+  }
+ },
+ "44c2e809-eb20-57c8-ac08-516b255467ab": {
+  "correct": "D",
+  "explanation": "O‘rni → tabiiy sharoiti → aholisi → sanoati → …",
+  "why_wrong": {
+   "A": "Tabiiy sharoit aholidan oldin.",
+   "B": "Tavsif geografik o‘rindan boshlanadi.",
+   "C": "Aholi sanoatdan oldin tavsiflanadi."
+  }
+ },
+ "203abeeb-8578-533c-a2d5-4d9ca86eb583": {
+  "correct": "D",
+  "explanation": "Daryoning quyi oqimida suv kamayishi va sho‘rlanish asosiy muammo.",
+  "why_wrong": {
+   "A": "Bular tog‘li hududlarga xos.",
+   "B": "Port yo‘q.",
+   "C": "Sanoat ko‘p emas, aholi vohalarda zich."
+  }
+ },
+ "90243a2a-6fa0-55e4-bde3-1e26dfcca19a": {
+  "correct": "B",
+  "explanation": "Mirzacho‘l (Sirdaryo, Jizzax) — o‘zlashtirilgan cho‘l yerlari.",
+  "why_wrong": {
+   "A": "Bu Zarafshon rayoniga xos.",
+   "C": "Bu Farg‘ona rayoni.",
+   "D": "Bu Janubiy va Buxoro hududlari."
+  }
+ },
+ "db26119b-e9e1-5f89-af0c-92f5bdf9174d": {
+  "correct": "C",
+  "explanation": "Toshkent rayoni = Toshkent shahri + Toshkent viloyati.",
+  "why_wrong": {
+   "A": "Namangan — Farg‘ona rayonida.",
+   "B": "Viloyat ham kiradi.",
+   "D": "Sirdaryo — Mirzacho‘l rayonida."
+  }
+ },
+ "b8c3cfc5-9465-5ae7-aa61-0ffc059edc5a": {
+  "correct": "A",
+  "explanation": "Olmaliq, Bekobod, Angren, Chirchiq — barchasi Toshkent viloyatida.",
+  "why_wrong": {
+   "B": "Janubiy rayon gaz va gaz-kimyo bilan ajralib turadi.",
+   "C": "Asosan qishloq xo‘jaligi va energetika.",
+   "D": "Bu tarmoqlar u yerda rivojlanmagan."
+  }
+ },
+ "d6b4e8de-c568-5c3e-bda1-b6cb84ee49ef": {
+  "correct": "B",
+  "explanation": "Ichan qal’a — Xivaning tarixiy-me’moriy markazi.",
+  "why_wrong": {
+   "A": "Toshkent viloyatida.",
+   "C": "Farg‘ona viloyatining eksklavi.",
+   "D": "Registon — Samarqandda."
+  }
+ },
+ "0e06e3a8-7e6d-5c9d-a3a7-780438933a0c": {
+  "correct": "B",
+  "explanation": "Ikkala rayon ham mineral resurslar va voha dehqonchiligiga tayanadi.",
+  "why_wrong": {
+   "A": "Faqat Quyi Amudaryo tutash.",
+   "C": "Muruntov, Sho‘rtan, Muborak kabi yirik korxonalar bor.",
+   "D": "Avtomobilsozlik Asakada."
+  }
+ },
+ "a57eccf4-d93e-5588-afef-bee0fa487297": {
+  "correct": "C",
+  "explanation": "Iqtisodiy rayon — xo‘jalik jihatdan yaxlit hudud.",
+  "why_wrong": {
+   "A": "Bu chegaraoldi hudud.",
+   "B": "Rayon odatda bir nechta viloyatni birlashtiradi.",
+   "D": "Rayon — kompleks hudud."
+  }
+ },
+ "644ba4b3-af31-56c3-8b00-45c6545fcefa": {
+  "correct": "D",
+  "explanation": "Asosiy hududdan ajralgan, boshqa davlat bilan o‘ralgan qism — eksklav.",
+  "why_wrong": {
+   "A": "Shohimardon mustaqil davlat emas.",
+   "B": "Bu muhofaza maqomi.",
+   "C": "Bu ma’muriy-iqtisodiy rejim, geografik joylashuv emas."
+  }
+ },
+ "a5b8d7a2-49f9-5098-a031-4a823d432eab": {
+  "correct": "C",
+  "explanation": "Navoiy viloyati — Qizilqum, Muruntov, Navoiy KMK, Navoiyazot.",
+  "why_wrong": {
+   "A": "Mirzacho‘l, oltin koni yo‘q.",
+   "B": "Kichik, aholisi zich, cho‘l yo‘q.",
+   "D": "Samarqand viloyati asosan sug‘oriladigan voha va tog‘oldi."
+  }
+ },
+ "073b2b94-ba4f-5d1e-9797-14f36e8098c8": {
+  "correct": "D",
+  "explanation": "Buyuk Britaniya — konstitutsion, Saudiya — mutlaq, Vatikan — teokratik monarxiya, Fransiya — respublika.",
+  "why_wrong": {
+   "A": "Buyuk Britaniya — monarxiya.",
+   "B": "Vatikan — teokratik, Fransiya — respublika.",
+   "C": "Buyuk Britaniyada monarx hokimiyati konstitutsiya bilan cheklangan."
+  }
+ },
+ "f76e92cf-ff4d-5591-a65e-5bbdf22722a6": {
+  "correct": "C",
+  "explanation": "Germaniya 16 ta yerdan (federal sub’yektlar) iborat.",
+  "why_wrong": {
+   "A": "Xitoy — unitar davlat (avtonom rayonlari bor).",
+   "B": "Fransiya — unitar davlat.",
+   "D": "Yaponiya — unitar davlat."
+  }
+ },
+ "0553cef3-d517-5f1e-b236-5e08fae7cc9c": {
+  "correct": "C",
+  "explanation": "Davlatlar soni o‘zgardi (miqdoriy) va ular suverenitetga ega bo‘ldi (sifat).",
+  "why_wrong": {
+   "A": "Monarxiya o‘rnatilmagan.",
+   "B": "Davlat bo‘lingan, qo‘shilmagan.",
+   "D": "Yangi chegaralar paydo bo‘lgan."
+  }
+ },
+ "2df29cbe-fabd-5dcf-acd1-8158efc154a5": {
+  "correct": "B",
+  "explanation": "Boshqaruv shakli va hududiy tuzilish — mustaqil tasnif belgilari.",
+  "why_wrong": {
+   "A": "AQSH — federativ prezidentlik respublikasi.",
+   "C": "Kanada, Avstraliya — federativ va konstitutsion monarxiya.",
+   "D": "Fransiya, O‘zbekiston — unitar respublikalar."
+  }
+ },
+ "39bc9be0-89ac-5a57-9446-174dc11f374f": {
+  "correct": "D",
+  "explanation": "OPEK neft qazib olish va narxlarni muvofiqlashtiradi.",
+  "why_wrong": {
+   "A": "Bu Yevropa Ittifoqi.",
+   "B": "Bu ASEAN.",
+   "C": "OPEK iqtisodiy tashkilot."
+  }
+ },
+ "013f9e97-30c1-5d0a-888f-dac4a7acabad": {
+  "correct": "C",
+  "explanation": "Yangi industrial mamlakatlar — XX asr ikkinchi yarmida tez sanoatlashganlar.",
+  "why_wrong": {
+   "A": "Bu odatda sobiq sotsialistik davlatlar.",
+   "B": "G7 tarkibida ular yo‘q.",
+   "D": "Ular yuqori texnologiyali iqtisodiyotga ega."
+  }
+ },
+ "19850290-6b62-58a0-8ae4-0264cd02bf3a": {
+  "correct": "B",
+  "explanation": "Germaniya, Italiya, Hindiston — parlament respublikalari.",
+  "why_wrong": {
+   "A": "Diniy rahbar boshqarmaydi.",
+   "C": "Unda hukumatni prezident boshqaradi.",
+   "D": "Davlat boshlig‘i saylanadi — monarxiya emas."
+  }
+ },
+ "be1786ab-d63e-534c-8abc-b779cfcf127e": {
+  "correct": "A",
+  "explanation": "Hozir BMT 193 a’zo davlatni birlashtiradi.",
+  "why_wrong": {
+   "B": "Bu dunyodagi barcha davlat va hududlar soniga yaqin, BMT a’zolari emas.",
+   "C": "Bu raqam kam.",
+   "D": "1945-yilda asos solgan davlatlar soni 51 ta edi."
+  }
+ },
+ "9803cb0f-e3b7-54c9-84bb-499cb46c0253": {
+  "correct": "A",
+  "explanation": "Vatikan < O‘zbekiston < Kanada < Rossiya.",
+  "why_wrong": {
+   "B": "Kanada O‘zbekistondan ko‘p marta katta.",
+   "C": "Rossiya Kanadadan katta.",
+   "D": "Vatikan — dunyodagi eng kichik davlat."
+  }
+ },
+ "b0951e9e-a7ac-5ae9-bee0-ad523c7edad6": {
+  "correct": "A",
+  "explanation": "MERCOSUR — Janubiy Amerika umumiy bozori.",
+  "why_wrong": {
+   "B": "Bunday tarkib yo‘q.",
+   "C": "Yevropada YeI bor.",
+   "D": "Bog‘liq emas."
+  }
+ },
+ "36a174e1-9582-5f6a-ae8e-712c0f5143f9": {
+  "correct": "B",
+  "explanation": "Tranzit imkoniyati va tinch qo‘shnichilik — siyosiy-geografik o‘rinning afzalliklari.",
+  "why_wrong": {
+   "A": "Katta hudud o‘z-o‘zidan ustunlik bermaydi.",
+   "C": "Yopiqlik iqtisodiy aloqalarni kamaytiradi.",
+   "D": "Nizo o‘rnini yomonlashtiradi."
+  }
+ },
+ "a86c31e8-745e-5286-8f49-92f524fa4374": {
+  "correct": "D",
+  "explanation": "Kanada — provinsiyalardan iborat federatsiya, rasmiy davlat boshlig‘i — Britaniya monarxi.",
+  "why_wrong": {
+   "A": "Kanada federativ va monarxiya.",
+   "B": "Kanadada davlat boshlig‘i — monarx.",
+   "C": "Kanada provinsiyalardan iborat federatsiya."
+  }
+ },
+ "c6622481-64f9-58d8-9778-67ff20206baf": {
+  "correct": "D",
+  "explanation": "2 400 mln t : 80 mln t = 30 yil.",
+  "why_wrong": {
+   "A": "Bir xona ortiq.",
+   "B": "Ko‘paytirilgan, bo‘linmagan.",
+   "C": "Mlrd va mln birliklari to‘g‘ri o‘tkazilmagan."
+  }
+ },
+ "3e8ad999-5426-5355-a815-f56f94f7c15f": {
+  "correct": "A",
+  "explanation": "Mineral resurslar — tiklanmaydi; o‘rmon — tiklanadi; Quyosh — tugamaydi.",
+  "why_wrong": {
+   "B": "Gaz tiklanmaydi, o‘rmon tiklanadi.",
+   "C": "O‘rmon kesilsa tugashi mumkin — tiklanadigan, lekin tugaydigan resurs.",
+   "D": "Quyosh energiyasi tugamaydi, ruda tiklanmaydi."
+  }
+ },
+ "5ff4cf40-6575-5926-8110-9bf794dc32e1": {
+  "correct": "B",
+  "explanation": "Rudalar magmatik va metamorfik jinslar bilan bog‘liq.",
+  "why_wrong": {
+   "A": "Iqlim zonasi rudaning sababi emas.",
+   "C": "Asosiy konlar quruqlikda.",
+   "D": "Bu yoqilg‘i konlariga xos."
+  }
+ },
+ "0eed7809-51aa-5b38-9f76-d62adf63d068": {
+  "correct": "A",
+  "explanation": "Monreal protokoli freonlarni bosqichma-bosqich taqiqladi.",
+  "why_wrong": {
+   "B": "Antarktidaning maqomiga oid.",
+   "C": "Issiqxona gazlari chiqarishni cheklashga oid.",
+   "D": "Iqlim o‘zgarishiga, issiqxona gazlariga qaratilgan."
+  }
+ },
+ "29f6c60a-c605-5ff4-92cc-71b4c3545dd6": {
+  "correct": "D",
+  "explanation": "Iqlim va biologik xilma-xillikka ta’sir butun sayyorani qamraydi.",
+  "why_wrong": {
+   "A": "Bevosita bog‘liqlik yo‘q.",
+   "B": "Relyef bunday o‘zgarmaydi.",
+   "C": "Ta’sir mahalliy emas, global."
+  }
+ },
+ "22480ba9-803c-598e-9db4-2d96c9457a18": {
+  "correct": "D",
+  "explanation": "Quruq iqlim va aholining o‘sishi suv taqchilligini kuchaytiradi.",
+  "why_wrong": {
+   "A": "Ko‘llar va daryolarga juda boy.",
+   "B": "Dunyodagi eng sersuv hudud.",
+   "C": "Yog‘in yetarli, daryolar ko‘p."
+  }
+ },
+ "b6bfa7ce-df35-5b8d-914e-d7673816277c": {
+  "correct": "C",
+  "explanation": "Venesuela va Fors qo‘ltig‘i davlatlari eng katta tasdiqlangan zaxiralarga ega (manba: OPEK, yillik statistika).",
+  "why_wrong": {
+   "A": "Neft zaxirasi deyarli yo‘q.",
+   "B": "Kichik orol davlatlar, zaxira yo‘q.",
+   "D": "Bu davlatlar neftni import qiladi."
+  }
+ },
+ "a0f3efee-2786-5bfd-8e0a-5446272511df": {
+  "correct": "C",
+  "explanation": "Shamol energiyasi doimo qayta hosil bo‘ladi.",
+  "why_wrong": {
+   "A": "Tugaydigan, tiklanmaydigan.",
+   "B": "Tugaydigan (ifloslanishi va tugashi mumkin).",
+   "D": "Tugaydigan, sekin tiklanadigan."
+  }
+ },
+ "c08d35b8-512a-5fcd-a06e-31507e9ca4bf": {
+  "correct": "A",
+  "explanation": "O‘simlik qoplami yo‘qolsa, tuproq yemiriladi va cho‘l kengayadi.",
+  "why_wrong": {
+   "B": "Sahel okeandan uzoq, bu omil emas.",
+   "C": "Bevosita sabab emas.",
+   "D": "Sahelda faol vulqonlar deyarli yo‘q."
+  }
+ },
+ "d2ce362c-e809-5e8e-b503-e815a54edef3": {
+  "correct": "B",
+  "explanation": "Kesish → qoplam yo‘qolishi → eroziya → daryo loyqalanishi va toshqinlar.",
+  "why_wrong": {
+   "A": "Avval kesish, keyin qoplamning yo‘qolishi.",
+   "C": "Daryolar loyqalanishi eroziya natijasi.",
+   "D": "Eroziya qoplam yo‘qolgandan keyin kuchayadi."
+  }
+ },
+ "f89dc8e7-1f8b-5523-bda4-e78f2dd1d194": {
+  "correct": "C",
+  "explanation": "Shimoliy dengiz shelfi — Yevropaning yirik neft-gaz rayoni.",
+  "why_wrong": {
+   "A": "Ruda qalqon va tog‘larda.",
+   "B": "Shelfda emas, tog‘li hududlarda.",
+   "D": "Olmos asosan qalqonlardagi kimberlit trubkalarida."
+  }
+ },
+ "2d4765c0-9feb-57e0-b5ac-2b286e920011": {
+  "correct": "B",
+  "explanation": "Tabiiy resurs — inson foydalanadigan tabiat ne’mati.",
+  "why_wrong": {
+   "A": "Suv, yer, o‘rmon ham resurs.",
+   "C": "Tiklanmaydigan resurslar ham bor.",
+   "D": "Bu tabiiy emas, ishlab chiqarilgan mahsulot."
+  }
+ },
+ "b824571c-0766-56c3-aca5-6b7d57b7f01b": {
+  "correct": "A",
+  "explanation": "30 − 8 = 22 ‰ → 5 000 000 × 22 : 1000 = 110 000 kishi.",
+  "why_wrong": {
+   "B": "Tug‘ilish va o‘lim qo‘shilgan (38 ‰).",
+   "C": "Bir xona kam — 5 000 000 × 22 : 1000 = 110 000.",
+   "D": "% deb 100 ga bo‘lingan."
+  }
+ },
+ "2458b0ce-836f-5e52-bb96-7de68526eed6": {
+  "correct": "B",
+  "explanation": "BMT 2022-yil 15-noyabrni «8 milliardinchi kun» deb e’lon qilgan.",
+  "why_wrong": {
+   "A": "8 mlrd allaqachon (2022) qayd etilgan.",
+   "C": "2011-yilda 7 mlrd ga yetgan.",
+   "D": "2000-yilda ≈ 6 mlrd edi."
+  }
+ },
+ "52c64fd1-461f-5443-857a-a1dffdc4479f": {
+  "correct": "D",
+  "explanation": "1 — yuqori/yuqori; 2 — portlash; 4 — past/past, qarish.",
+  "why_wrong": {
+   "A": "Demografik portlash ikkinchi bosqichda.",
+   "B": "To‘rtinchi bosqich — past ko‘rsatkichlar va qarish.",
+   "C": "Birinchi bosqichda o‘lim ham yuqori."
+  }
+ },
+ "71aaad2c-12ba-5b28-97a1-053a9486dc86": {
+  "correct": "B",
+  "explanation": "7,2 : 12 × 100 = 60 %.",
+  "why_wrong": {
+   "A": "Umumiy aholi shahar aholisiga bo‘lingan.",
+   "C": "Xona noto‘g‘ri.",
+   "D": "Bu qishloq aholisi ulushi."
+  }
+ },
+ "c90ef2b2-6dc0-5b40-8f2e-e416f0c32dd7": {
+  "correct": "C",
+  "explanation": "Tor asos + keng yuqori qism — qariyotgan aholi (Yaponiya, Italiya tipi).",
+  "why_wrong": {
+   "A": "Bunda asos keng bo‘lar edi.",
+   "B": "Tor asos o‘sish emasligini ko‘rsatadi.",
+   "D": "Yuqori qism keng — keksalar ko‘p."
+  }
+ },
+ "934986d0-37f0-562f-b85a-b432f9618c4c": {
+  "correct": "C",
+  "explanation": "Hindiston 2023-yilda Xitoyni ortda qoldirgan (BMT, World Population Prospects).",
+  "why_wrong": {
+   "A": "Uchinchi o‘rinda.",
+   "B": "To‘rtinchi o‘rinlarda.",
+   "D": "Xitoy 2023-yilda ikkinchi o‘ringa tushdi."
+  }
+ },
+ "c0ace095-cfe3-5bee-90da-713ea73170c1": {
+  "correct": "A",
+  "explanation": "Bir nechta aglomeratsiyaning qo‘shilishidan megalopolis hosil bo‘ladi.",
+  "why_wrong": {
+   "B": "Bu ajralgan hudud.",
+   "C": "Bu qishloq xo‘jaligi hududi.",
+   "D": "Bu iqtisodiy rejim."
+  }
+ },
+ "335b873a-17a3-55b6-aedf-8aa73e9ba0d7": {
+  "correct": "B",
+  "explanation": "Mexanik: 12 000 − 15 000 = −3 000; umumiy: 9 600 − 3 000 = 6 600.",
+  "why_wrong": {
+   "A": "Faqat mexanik o‘sish hisoblangan.",
+   "C": "Kelgan va ketganlar qo‘shilgan.",
+   "D": "Mexanik o‘sish ishorasi xato (−3 000 o‘rniga +3 000)."
+  }
+ },
+ "13ef5afe-a073-5b97-99d3-27f52a43fad9": {
+  "correct": "C",
+  "explanation": "Shahar o‘sishi iqtisodiy rivojlanishdan oldinda ketadi.",
+  "why_wrong": {
+   "A": "Aholi o‘smoqda.",
+   "B": "Gap o‘sish sifatida.",
+   "D": "Asosiy sabab migratsiya."
+  }
+ },
+ "c688cf80-95ec-5101-b7e5-ab7d035134e5": {
+  "correct": "D",
+  "explanation": "Cho‘l ichki qismi suvsiz — aholi juda siyrak.",
+  "why_wrong": {
+   "A": "Aholi zich, urbanizatsiya yuqori.",
+   "B": "Dunyodagi eng zich hududlardan.",
+   "C": "Cho‘l ichida bo‘lsa ham, vodiy juda zich."
+  }
+ },
+ "348e9c41-5a35-5443-9d55-eab30d43e5b3": {
+  "correct": "D",
+  "explanation": "A 25 % < C 60 % < B 90 %.",
+  "why_wrong": {
+   "A": "Tartib teskari.",
+   "B": "B — 90 %, eng yuqori.",
+   "C": "A — 25 %, C — 60 %."
+  }
+ },
+ "1ece80de-f243-5eed-8f2a-1bda8938fb71": {
+  "correct": "A",
+  "explanation": "Aholi qarishi va kamayishi davlatni rag‘batlantirishga undaydi.",
+  "why_wrong": {
+   "B": "Aksincha, o‘sish juda sekin yoki manfiy.",
+   "C": "Bu rag‘batlantirish sababi emas.",
+   "D": "Yevropada migratsiya bor."
+  }
+ },
+ "39c241bf-4606-5ed4-85b5-1d2fd7eecc7d": {
+  "correct": "C",
+  "explanation": "Sholi — musson Osiyosi; kofe — Braziliya, Vyetnam; bug‘doy — Xitoy, Hindiston, Rossiya, AQSH.",
+  "why_wrong": {
+   "A": "Bug‘doy mo‘tadil kengliklarda.",
+   "B": "Indoneziya sholi bo‘yicha yetakchilar qatorida.",
+   "D": "Kofe — Braziliya; sholi — musson Osiyosi."
+  }
+ },
+ "867b00bc-9b42-5fb0-91aa-3be6f89c15fa": {
+  "correct": "A",
+  "explanation": "Xizmatlar ulushi juda yuqori — postindustrial iqtisodiyot (AQSH, G‘arbiy Yevropa).",
+  "why_wrong": {
+   "B": "Unda sanoat (qazib olish) ulushi yuqori bo‘lardi.",
+   "C": "Xizmatlar ulushi bunchalik yuqori bo‘lmaydi.",
+   "D": "Agrar mamlakatda qishloq xo‘jaligi ulushi katta."
+  }
+ },
+ "81c60c63-be1b-55d8-abe1-3f14b2a9c57c": {
+  "correct": "B",
+  "explanation": "Panama kanali Markaziy Amerikada ikki okeanni bog‘laydi.",
+  "why_wrong": {
+   "A": "Shimoliy va Boltiq dengizlari.",
+   "C": "O‘rta Yer va Qizil dengizlarni tutashtiradi.",
+   "D": "Ichki suv yo‘li."
+  }
+ },
+ "8d796df0-48c2-575e-b1a8-174b8925a971": {
+  "correct": "B",
+  "explanation": "Qirg‘oq bo‘yi joylashuvi va texnologiya — Yaponiya sanoatining asosi.",
+  "why_wrong": {
+   "A": "Qishloq xo‘jaligi ulushi kichik.",
+   "C": "Yaponiyada mineral resurslar kam.",
+   "D": "Aholisi ko‘p (≈ 120 mln dan ortiq)."
+  }
+ },
+ "3dd2b24c-d7a9-598c-b021-d8e2f82e8e64": {
+  "correct": "D",
+  "explanation": "Texnopolislar ilm-fan markazlari atrofida shakllanadi.",
+  "why_wrong": {
+   "A": "Yuqori texnologiya malaka talab qiladi.",
+   "B": "Mahsulot yengil, port hal qiluvchi emas.",
+   "C": "Bu XIX asr og‘ir sanoati omili."
+  }
+ },
+ "cce407af-9794-50cd-ac24-ba4b14ad2dc6": {
+  "correct": "A",
+  "explanation": "Choy — sernam, issiq tog‘ yonbag‘irlari ekini (Xitoy, Hindiston, Shri-Lanka, Keniya).",
+  "why_wrong": {
+   "B": "Dashtlar g‘alla uchun.",
+   "C": "Juda sovuq.",
+   "D": "Choy nam iqlimni talab qiladi."
+  }
+ },
+ "ccc8bb22-b639-5035-9c81-9cbeba0ba928": {
+  "correct": "C",
+  "explanation": "Dengiz transporti hajm bo‘yicha xalqaro savdoning asosiy qismini tashiydi.",
+  "why_wrong": {
+   "A": "Qimmat, hajm bo‘yicha kam.",
+   "B": "Faqat suyuq va gaz yuklar.",
+   "D": "Asosan ichki va qo‘shni davlatlar o‘rtasida."
+  }
+ },
+ "af061677-b755-5a19-91b1-21d5981d48e9": {
+  "correct": "B",
+  "explanation": "Rur — Germaniyaning sanoat rayoni.",
+  "why_wrong": {
+   "A": "Unitar davlat.",
+   "C": "Konstitutsion monarxiya.",
+   "D": "Unitar davlat; Reyn–Rur Germaniyada."
+  }
+ },
+ "0ea86af6-4951-56ca-be93-f5e2e77d3710": {
+  "correct": "A",
+  "explanation": "Qishloq xo‘jaligi < sanoat < xizmatlar.",
+  "why_wrong": {
+   "B": "Tartib teskari.",
+   "C": "Qishloq xo‘jaligi ulushi eng kichik.",
+   "D": "Xizmatlar eng katta."
+  }
+ },
+ "732804d8-b260-55fa-9187-302b8af121ff": {
+  "correct": "C",
+  "explanation": "Tabiiy resurslar va yer fondi eksport ixtisoslashuvini belgilaydi.",
+  "why_wrong": {
+   "A": "Braziliyaning uzun okean qirg‘og‘i bor.",
+   "B": "Aholi ko‘p.",
+   "D": "Braziliya tropik mamlakat."
+  }
+ },
+ "22a67fc7-9967-5c73-82f5-ff5408b4243d": {
+  "correct": "D",
+  "explanation": "Hindiston, Meksika kabi mamlakatlarda don hosildorligini keskin oshirgan.",
+  "why_wrong": {
+   "A": "Bog‘liq emas.",
+   "B": "Bu o‘rmonchilik.",
+   "C": "Yashil inqilob kimyoviy o‘g‘itlarni ham keng qo‘llagan."
+  }
+ },
+ "1d76a942-3074-566d-be84-79a0ec3d1645": {
+  "correct": "D",
+  "explanation": "Avstraliya — xomashyo eksport qiluvchi rivojlangan davlat.",
+  "why_wrong": {
+   "A": "Bular tropik tog‘ mamlakatlariga xos.",
+   "B": "Bu ixtisoslashuv emas.",
+   "C": "Avstraliya ularni asosan import qiladi."
+  }
+ },
+ "f8dd1d8f-722b-5062-8813-f039a5c1ee28": {
+  "correct": "D",
+  "explanation": "Muammo → ma’lumot → qayta ishlash va tahlil → tavsiya.",
+  "why_wrong": {
+   "A": "Maqsadsiz ma’lumot to‘plash samarasiz.",
+   "B": "Tahlil ma’lumot to‘plangandan keyin.",
+   "C": "Tavsiya tahlil natijasida chiqariladi."
+  }
+ },
+ "c0fd77e0-1951-5d08-9811-1a8020b1e0e5": {
+  "correct": "D",
+  "explanation": "Atrof-muhit holatini muntazam kuzatish — monitoring.",
+  "why_wrong": {
+   "A": "Balans — kirim va chiqim hisobi.",
+   "B": "O‘tmish ma’lumotlarini tahlil qilish.",
+   "C": "Monitoring natijalari xaritaga tushirilishi mumkin, lekin kuzatishning o‘zi monitoring."
+  }
+ },
+ "9970394e-40dc-5404-817f-137f38d57003": {
+  "correct": "B",
+  "explanation": "Global muammo butun insoniyatga taalluqli va xalqaro hamkorlikni talab qiladi.",
+  "why_wrong": {
+   "A": "Mahalliy muammo.",
+   "C": "Ma’muriy masala.",
+   "D": "Mahalliy muammo."
+  }
+ },
+ "a803fd59-334c-594b-87d0-55f2699d0458": {
+  "correct": "C",
+  "explanation": "Masofaviy zondlash katta hududlardagi o‘zgarishlarni aniq o‘lchaydi.",
+  "why_wrong": {
+   "A": "Darslik xaritasi yangilanmagan bo‘lishi mumkin.",
+   "B": "Maydonni ko‘rsatmaydi.",
+   "D": "Maydonni aniq o‘lchab bo‘lmaydi."
+  }
+ },
+ "271f75d5-74b8-5b35-8de8-9aa5bb3c36df": {
+  "correct": "A",
+  "explanation": "Strategik transport «tor joyi» — geosiyosiy ahamiyat manbai.",
+  "why_wrong": {
+   "B": "Fors va Ummon qo‘ltiqlarini tutashtiradi.",
+   "C": "Tropik hudud.",
+   "D": "Chuqurlik emas, transport ahamiyati."
+  }
+ },
+ "51f84ab8-ce9f-5855-bfe8-f88c8b1cdd0e": {
+  "correct": "B",
+  "explanation": "Balans — kirim/chiqim; so‘rov — fikr; GAT — xarita; monitoring — doimiy kuzatish.",
+  "why_wrong": {
+   "A": "Fikrni so‘rovnoma aniqlaydi.",
+   "C": "Kirim–chiqim hisobi — balans usuli.",
+   "D": "Xaritalash uchun surat va GAT, doimiy kuzatish — monitoring."
+  }
+ },
+ "5ceac441-1ce0-5669-afa2-9f013ee4d4b3": {
+  "correct": "D",
+  "explanation": "Inson faoliyati natijasida shakllangan voha — antropogen landshaft.",
+  "why_wrong": {
+   "A": "Tabiiy landshaft.",
+   "B": "Tabiiy landshaft.",
+   "C": "Tabiiy landshaft."
+  }
+ },
+ "35fb8fb4-d569-53e9-a269-e1d58d479ade": {
+  "correct": "A",
+  "explanation": "2015-yilda qabul qilingan 17 ta maqsad 2030-yilgacha.",
+  "why_wrong": {
+   "B": "Bu avvalgi Ming yillik rivojlanish maqsadlari.",
+   "C": "Noto‘g‘ri soni va muddat.",
+   "D": "Noto‘g‘ri."
+  }
+ },
+ "7c4ad709-5af8-5cc3-bb77-e06d8703e534": {
+  "correct": "A",
+  "explanation": "Rekultivatsiya buzilgan yerni qayta tiklaydi.",
+  "why_wrong": {
+   "B": "Bu yaylov degradatsiyasiga olib keladi.",
+   "C": "Quyi oqim ekotizimini yo‘q qiladi (Orol tajribasi).",
+   "D": "Sho‘rlanish keltirib chiqaradi."
+  }
+ },
+ "75ba626c-08ac-5d65-9437-ce1742ecd696": {
+  "correct": "C",
+  "explanation": "Bezgak chivinlari issiq, nam joylarda ko‘payadi; aholi zichligi tarqalishni kuchaytiradi.",
+  "why_wrong": {
+   "A": "Asosiy omillar tabiiy va ijtimoiy.",
+   "B": "Kasallik tashuvchilarga bog‘liq emas.",
+   "D": "Balandlik bitta omil xolos."
+  }
+ },
+ "70eec273-9eb3-50d1-900c-7c7400b4e88b": {
+  "correct": "B",
+  "explanation": "Rekreatsiya tabiat, madaniy meros va qulaylikka asoslanadi.",
+  "why_wrong": {
+   "A": "Sanoat rekreatsiyaga to‘sqinlik qilishi mumkin.",
+   "C": "Bir o‘zi yetarli emas.",
+   "D": "Bular turizm uchun asosiy emas."
+  }
+ },
+ "c7a38625-5c2e-579a-beb0-ac53e28b2235": {
+  "correct": "C",
+  "explanation": "Demografik o‘sish oziq-ovqat va suv muammolarini kuchaytiradi.",
+  "why_wrong": {
+   "A": "Bevosita bog‘liqlik yo‘q.",
+   "B": "Qurolsizlanish cho‘llanishga sabab emas.",
+   "D": "Bog‘liq emas."
+  }
+ },
+ "caf12e0b-acd7-54b2-bfd8-85c94f87c29c": {
+  "correct": "A",
+  "explanation": "1 sm = 2,5 km → 4,2 × 2,5 = 10,5 km.",
+  "why_wrong": {
+   "B": "Sonlar qo‘shilgan (4,2 + 2,5).",
+   "C": "Bir xona ortiq — 1 sm = 2,5 km, 1 sm = 25 km emas.",
+   "D": "Bir xona kam."
+  }
+ },
+ "4db25e71-64b5-52b3-876a-380568849991": {
+  "correct": "A",
+  "explanation": "18 km : 6 sm = 3 km/sm = 300 000 sm → 1 : 300 000.",
+  "why_wrong": {
+   "B": "Masofalar ko‘paytirilgan.",
+   "C": "Bir xona ortiq.",
+   "D": "1 sm = 3 km = 300 000 sm; bir xona kam olingan."
+  }
+ },
+ "5d86647c-e4cb-547f-99f5-9e9c9ad62f58": {
+  "correct": "D",
+  "explanation": "75 + 180 = 255°.",
+  "why_wrong": {
+   "A": "180 dan ayirilgan — teskari azimut ±180° bilan topiladi.",
+   "B": "90 dan ayirilgan.",
+   "C": "360 dan ayirilgan."
+  }
+ },
+ "512effcc-b900-531c-abd4-68868c5d5e90": {
+  "correct": "B",
+  "explanation": "310 − 180 = 130°.",
+  "why_wrong": {
+   "A": "360 dan ayirilgan.",
+   "C": "90 qo‘shilgan.",
+   "D": "360° dan oshib ketgan — bunday holda 180 ni ayirish kerak."
+  }
+ },
+ "a96cd1ae-2fa9-5f48-914a-451d1a5592d0": {
+  "correct": "D",
+  "explanation": "(45 − 37) × 111 = 888 km.",
+  "why_wrong": {
+   "A": "1° = 111 km o‘rniga 69 km olingan (mil bilan adashtirish).",
+   "B": "Gradusni km ga aylantirish unutilgan.",
+   "C": "Kengliklar qo‘shilgan — bir yarimsharda ayiriladi."
+  }
+ },
+ "c55ad33d-99b1-5c11-b9ae-a1ecde95d02d": {
+  "correct": "C",
+  "explanation": "(12 + 8) × 111 = 2220 km.",
+  "why_wrong": {
+   "A": "Kengliklar ayirilgan — turli yarimsharlarda qo‘shiladi.",
+   "B": "Faqat shimoliy kenglik hisobga olingan.",
+   "D": "Faqat janubiy kenglik hisobga olingan."
+  }
+ },
+ "fd34869c-2de8-5bc2-987e-5a45bc8c5f17": {
+  "correct": "C",
+  "explanation": "Azimut 0° (shimol) dan 360° gacha soat mili bo‘yicha.",
+  "why_wrong": {
+   "A": "Boshlang‘ich yo‘nalish — shimol.",
+   "B": "Bu ob’yektning balandlik burchagi.",
+   "D": "Azimut shimoldan, soat mili bo‘yicha."
+  }
+ },
+ "779d304b-e83a-580e-b0fa-93f7d472d97a": {
+  "correct": "C",
+  "explanation": "Sharq 90°, janub 180°, janubi-g‘arb 225°, shimoli-g‘arb 315°.",
+  "why_wrong": {
+   "A": "Janub 180°.",
+   "B": "Sharq 90°, janub 180°.",
+   "D": "Janubi-g‘arb 225°, shimoli-g‘arb 315°."
+  }
+ },
+ "ad5efbc2-a91d-5660-b402-a58034925277": {
+  "correct": "A",
+  "explanation": "Maxraji kichik — masshtab yirik, tafsilot ko‘p.",
+  "why_wrong": {
+   "B": "Viloyat xaritasi uchun, so‘qmoq tafsilotlari yo‘qoladi.",
+   "C": "Mayda masshtab — mayda ob’yektlar ko‘rinmaydi.",
+   "D": "Juda mayda, mamlakat xaritasi uchun."
+  }
+ },
+ "c0e54ebe-a7da-57ca-b056-f88b5daf16e4": {
+  "correct": "B",
+  "explanation": "Joyda 3 km; 1 : 50 000 da 1 sm = 0,5 km → 3 : 0,5 = 6 sm.",
+  "why_wrong": {
+   "A": "Yirik masshtabda ob’yekt kattaroq ko‘rinadi.",
+   "C": "Masshtab o‘zgarsa, xaritadagi uzunlik ham o‘zgaradi.",
+   "D": "Masshtablar nisbati 2, 3 emas."
+  }
+ },
+ "fe621cab-cbf8-5f78-b5c3-c8559c34e63a": {
+  "correct": "D",
+  "explanation": "Janubiy kenglik + g‘arbiy uzunlik (masalan, San-Paulu atrofi).",
+  "why_wrong": {
+   "A": "Shimoliy kenglik — shimoliy yarimshar.",
+   "B": "Sharqiy uzunlik — sharqiy yarimshar.",
+   "C": "Ekvator va bosh meridian kesishmasi — hech bir yarimsharga aniq tegishli emas."
+  }
+ },
+ "047d0518-f63c-597d-9638-ce2a9b0677e9": {
+  "correct": "B",
+  "explanation": "1,2 sm (2,4 km) < 2 sm (4 km) < 3,5 sm (7 km) < 8 sm (16 km).",
+  "why_wrong": {
+   "A": "Tartib teskari.",
+   "C": "0,8 dm = 8 sm — eng katta.",
+   "D": "12 mm = 1,2 sm — 2 sm dan kichik."
+  }
+ },
+ "18dc3140-78a4-57f6-a682-a14b57bf95ef": {
+  "correct": "B",
+  "explanation": "Farq 2° × 4 = 8 daqiqa; g‘arbda → 12:00 − 0:08 = 11:52.",
+  "why_wrong": {
+   "A": "1° = 1 soat deb olingan.",
+   "C": "1° = 1 daqiqa deb olingan; to‘g‘ri — 4 daqiqa.",
+   "D": "Samarqand g‘arbda — vaqt orqada."
+  }
+ },
+ "7690c022-c84b-5687-b82d-fdbb137e4ac4": {
+  "correct": "C",
+  "explanation": "Farq 9 − 5 = 4 soat → 15:00 + 4 = 19:00.",
+  "why_wrong": {
+   "A": "9 soat qo‘shilgan, farq 4 soat.",
+   "B": "Sharqdagi shaharda vaqt oldinda — ayirish emas, qo‘shish kerak.",
+   "D": "Mintaqalar farqi hisobga olinmagan."
+  }
+ },
+ "ddddd7f0-0a80-535b-9a14-56f027e917d8": {
+  "correct": "D",
+  "explanation": "08:00 + 6 = 14:00 (Toshkent) → 14:00 − 4 soat = 10:00 (Parij).",
+  "why_wrong": {
+   "A": "Bu Toshkent vaqti bilan qo‘nish.",
+   "B": "Mintaqa farqi qo‘shilgan — g‘arbga uchilganda ayiriladi.",
+   "C": "Parvoz davomiyligi noto‘g‘ri hisoblangan."
+  }
+ },
+ "57b34695-1223-5a0d-b3c2-9564f84862e1": {
+  "correct": "B",
+  "explanation": "Kun-tun tengligida h = 90 − 30 = 60°.",
+  "why_wrong": {
+   "A": "Kenglik balandlik bilan adashtirilgan.",
+   "C": "Yozgi Quyosh turishi uchun +23,5° qo‘shilgan.",
+   "D": "Qishki Quyosh turishi uchun −23,5° olingan."
+  }
+ },
+ "5b8648cc-e0e4-57f2-b892-11ff89fe2f2e": {
+  "correct": "D",
+  "explanation": "70 = 90 − φ + 23,5 → φ = 43,5°.",
+  "why_wrong": {
+   "A": "90 − 70 hisoblangan, Quyosh og‘ishi hisobga olinmagan.",
+   "B": "23,5° noto‘g‘ri ishlatilgan.",
+   "C": "23,5° ayirilgan, qo‘shilishi kerak edi."
+  }
+ },
+ "d7d51ff7-7b1c-5a65-95dd-59ec8e137ad8": {
+  "correct": "D",
+  "explanation": "360° : 24 soat = 15°/soat → 1° = 4 daqiqa.",
+  "why_wrong": {
+   "A": "1 soatda 15°.",
+   "B": "1 daqiqada 0,25°.",
+   "C": "15 daqiqada 3,75°."
+  }
+ },
+ "4b67ada3-7da2-5c9b-9d1f-e444950118c3": {
+  "correct": "B",
+  "explanation": "G‘arbdan sharqqa — bir kun orqaga.",
+  "why_wrong": {
+   "A": "Sana o‘zgarish chizig‘ida o‘zgaradi.",
+   "C": "Ikki kun o‘zgarmaydi.",
+   "D": "Sharqqa kesib o‘tilganda sana bir kun takrorlanadi."
+  }
+ },
+ "f828eaba-aebb-54c8-86e0-8a15261a1f29": {
+  "correct": "A",
+  "explanation": "Bir sanada balandliklar farqi = kengliklar farqi = 5,5°; janubiy shahar — balandroq.",
+  "why_wrong": {
+   "B": "Kengliklar turlicha.",
+   "C": "Farq Quyosh og‘ishiga emas, kengliklar farqiga teng.",
+   "D": "Shimoliy yarimsharda janubroqdagi joyda Quyosh balandroq."
+  }
+ },
+ "59b2cfab-4ec5-5378-ae04-b24dd5cdb215": {
+  "correct": "C",
+  "explanation": "4 soat × 15° = 60°; vaqt oldinda → sharqiy uzunlik.",
+  "why_wrong": {
+   "A": "Soat farqi gradusga aylantirilmagan.",
+   "B": "4 soat × 60 hisoblangan; to‘g‘ri — × 15.",
+   "D": "A da vaqt oldinda — u sharqda."
+  }
+ },
+ "2df21938-2923-51c7-9691-0378d513d9ef": {
+  "correct": "A",
+  "explanation": "21-mart — ekvator; 22-iyun — Shimoliy tropik; 22-dekabr — Janubiy tropik.",
+  "why_wrong": {
+   "B": "21-martda Quyosh ekvator ustida.",
+   "C": "Mart — ekvator.",
+   "D": "Iyunda — Shimoliy, dekabrda — Janubiy tropik."
+  }
+ },
+ "670f2a42-7ce5-5ae2-9127-a71996da035d": {
+  "correct": "A",
+  "explanation": "Janubiy yarimsharda 22-dekabrda: h = 90 − 35 + 23,5 = 78,5°.",
+  "why_wrong": {
+   "B": "Kun-tun tengligi uchun hisoblangan.",
+   "C": "Janubiy yarimsharda dekabrda yoz — Quyosh og‘ishi qo‘shiladi.",
+   "D": "Kenglik balandlik bilan adashtirilgan."
+  }
+ },
+ "74ae482f-b2c7-55fe-8879-d3678de02a43": {
+  "correct": "C",
+  "explanation": "Nyu-York 02:00 < London 07:00 < Moskva 10:00 < Pekin 15:00.",
+  "why_wrong": {
+   "A": "Londonda 07:00, Moskvada 10:00.",
+   "B": "Pekinda 15:00 — eng oldinda.",
+   "D": "Nyu-York vaqti eng orqada (02:00)."
+  }
+ },
+ "7fa812cd-2677-5583-807f-5f2e97cb6f7d": {
+  "correct": "B",
+  "explanation": "Farq 2500 m → 2,5 × 6 = 15 °C → 18 − 15 = +3 °C.",
+  "why_wrong": {
+   "A": "3300 m to‘liq olingan, balandliklar farqi hisoblanmagan.",
+   "C": "Har 1000 m ga 2,4 °C deb olingan.",
+   "D": "Balandlik oshganda harorat pasayadi."
+  }
+ },
+ "17cc25bc-835c-528a-a48a-c46ebd65c043": {
+  "correct": "B",
+  "explanation": "(740 − 620) × 10,5 = 120 × 10,5 = 1260 m.",
+  "why_wrong": {
+   "A": "Bosim farqi metrga aylantirilmagan.",
+   "C": "Bo‘lish va ko‘paytirish almashtirilgan.",
+   "D": "Cho‘qqidagi bosim (620) × 10,5 hisoblangan."
+  }
+ },
+ "952a2747-a3e2-5b01-b5bf-011ad38d35fe": {
+  "correct": "D",
+  "explanation": "9 : 30 × 100 = 30 %.",
+  "why_wrong": {
+   "A": "Ayirma hisoblangan.",
+   "B": "Maksimal namlik absolyutga bo‘lingan.",
+   "C": "100 ga ko‘paytirish unutilgan (0,3 ni 3 deb olingan)."
+  }
+ },
+ "9aebc48c-25c7-5d21-b582-b18e953627a4": {
+  "correct": "C",
+  "explanation": "(1500 − 300) : 400 = 3 m/km (= 300 sm/km).",
+  "why_wrong": {
+   "A": "Faqat boshlanish balandligi uzunlikka bo‘lingan.",
+   "B": "Balandliklar qo‘shilgan.",
+   "D": "Bir xona kam."
+  }
+ },
+ "df9f0939-667b-527a-967e-060d0546a113": {
+  "correct": "A",
+  "explanation": "Q = 250 × 1,2 = 300 m³/s.",
+  "why_wrong": {
+   "B": "Bir xona kam.",
+   "C": "Qo‘shilgan.",
+   "D": "Yuza tezlikka bo‘lingan."
+  }
+ },
+ "b9945240-0e45-5f19-bf21-0be51dae8745": {
+  "correct": "A",
+  "explanation": "(−4 + 2 + 10 + 4) : 4 = 12 : 4 = +3 °C.",
+  "why_wrong": {
+   "B": "Bu sutkalik amplituda (10 − (−4)), o‘rtacha harorat emas.",
+   "C": "Yig‘indi o‘lchovlar soniga bo‘linmagan.",
+   "D": "Manfiy qiymat musbat deb olingan."
+  }
+ },
+ "110af1b1-5024-5a31-9fa2-8fc8a7b16685": {
+  "correct": "D",
+  "explanation": "9 − (−7) = 16 °C.",
+  "why_wrong": {
+   "A": "O‘rtacha hisoblangan.",
+   "B": "Manfiy son ishorasi e’tiborsiz qoldirilgan.",
+   "C": "Faqat eng yuqori qiymat."
+  }
+ },
+ "5926d680-bfc3-5a92-aa61-835e24ded59e": {
+  "correct": "A",
+  "explanation": "a o‘zgarmas, A oshadi → a : A kamayadi.",
+  "why_wrong": {
+   "B": "Nisbiy namlik maksimal namlikka ham bog‘liq.",
+   "C": "Ushlash imkoniyati oshadi, lekin haqiqiy bug‘ o‘zgarmagan — nisbat kamayadi.",
+   "D": "Isishda havo to‘yinishdan uzoqlashadi."
+  }
+ },
+ "7f767399-887f-5954-9012-5b3b0561e427": {
+  "correct": "B",
+  "explanation": "0,5 m = 50 sm → 50 sm/km.",
+  "why_wrong": {
+   "A": "Bo‘lingan.",
+   "C": "Bir xona ortiq.",
+   "D": "1 m = 100 sm."
+  }
+ },
+ "835f9e51-c849-5ecd-bedf-5a3e04cc6201": {
+  "correct": "D",
+  "explanation": "210 : 10,5 = 20 mm → 760 − 20 = 740 mm.",
+  "why_wrong": {
+   "A": "Har metr uchun 1 mm deb olingan.",
+   "B": "Balandlikda bosim kamayadi.",
+   "C": "105 m ga 1 mm deb olingan."
+  }
+ },
+ "356a43ed-3562-51b6-b64b-cf9cbe8c45a5": {
+  "correct": "C",
+  "explanation": "Tinch kechalarda sovuq havo botiqlarda to‘planadi — inversiya.",
+  "why_wrong": {
+   "A": "Inversiyada qoida buziladi — pastda sovuqroq.",
+   "B": "Bosim bu holatni tushuntirmaydi.",
+   "D": "Kechasi Quyosh yo‘q."
+  }
+ },
+ "f9eb6165-8cfc-5d46-9cfb-614ae68a8083": {
+  "correct": "C",
+  "explanation": "Bosim farqi → balandlik → harorat.",
+  "why_wrong": {
+   "A": "Balandliksiz haroratni hisoblab bo‘lmaydi.",
+   "B": "Harorat balandlik ma’lum bo‘lgandan keyin hisoblanadi.",
+   "D": "Avval bosim farqi kerak."
+  }
+ },
+ "145ff05e-27d6-5aa2-96a3-a758c57b1f71": {
+  "correct": "D",
+  "explanation": "270 000 : 1 800 = 150 kishi/km².",
+  "why_wrong": {
+   "A": "Maydon aholiga bo‘lingan.",
+   "B": "Bir xona kam.",
+   "C": "Bir xona ortiq."
+  }
+ },
+ "87c380d5-c49f-5190-ab27-f6725ef93ecb": {
+  "correct": "C",
+  "explanation": "24 − 5 = 19 ‰ → 2 500 000 × 19 : 1000 = 47 500.",
+  "why_wrong": {
+   "A": "‰ o‘rniga % olingan (100 ga bo‘lingan).",
+   "B": "Tug‘ilish va o‘lim qo‘shilgan.",
+   "D": "Bir xona kam."
+  }
+ },
+ "f1ed922a-213e-54a6-a529-70b25fcb002c": {
+  "correct": "D",
+  "explanation": "490 000 : 1 400 000 × 100 = 35 %.",
+  "why_wrong": {
+   "A": "Shahar aholisi soni foiz bilan adashtirilgan.",
+   "B": "Teskari nisbat noto‘g‘ri hisoblangan.",
+   "C": "Bu qishloq aholisi ulushi."
+  }
+ },
+ "e79d93fb-b5b4-58a3-bbc2-58ea0cd5875b": {
+  "correct": "A",
+  "explanation": "(520 − 400) : 400 × 100 = 30 %.",
+  "why_wrong": {
+   "B": "Ayirma foiz deb olingan (120 ming).",
+   "C": "Yangi qiymatga bo‘lingan.",
+   "D": "Bu yangi qiymatning eskisiga nisbati."
+  }
+ },
+ "73e82c46-ff52-539f-bd22-28954ed290d9": {
+  "correct": "A",
+  "explanation": "18 : 9 = 2 > 1 → ixtisoslashuv bor.",
+  "why_wrong": {
+   "B": "Ko‘paytirilgan.",
+   "C": "Nisbat teskari olingan.",
+   "D": "Ayirma hisoblangan."
+  }
+ },
+ "2906fe60-a7b8-5056-8796-09dc80074d29": {
+  "correct": "B",
+  "explanation": "25 000 − 31 000 = −6 000.",
+  "why_wrong": {
+   "A": "Ketganlar ko‘p — o‘sish manfiy.",
+   "C": "Qo‘shilib, minus qo‘yilgan.",
+   "D": "Qo‘shilgan."
+  }
+ },
+ "b151a32a-b953-5e4c-b94a-35c551704c41": {
+  "correct": "B",
+  "explanation": "A: 4 200 000 : 16 800 = 250; B: 2 000 000 : 4 000 = 500.",
+  "why_wrong": {
+   "A": "Zichlik faqat aholi soniga emas, maydonga ham bog‘liq.",
+   "C": "250 va 500 — teng emas.",
+   "D": "Hisoblash xatosi."
+  }
+ },
+ "06224fa8-f045-55f1-b46c-caf15afeda6d": {
+  "correct": "D",
+  "explanation": "17 600 : 800 000 × 1000 = 22 ‰.",
+  "why_wrong": {
+   "A": "Bir xona ortiq.",
+   "B": "Aholi tug‘ilganlar soniga bo‘lingan (≈ 45).",
+   "C": "Bir xona kam."
+  }
+ },
+ "8f0277f2-be32-5c21-934c-2f5e7e5e5b52": {
+  "correct": "A",
+  "explanation": "C 11 ‰ < A 14 ‰ < B 21 ‰.",
+  "why_wrong": {
+   "B": "B — 21 ‰, eng yuqori.",
+   "C": "Tartib teskari.",
+   "D": "C — 11 ‰, A — 14 ‰."
+  }
+ },
+ "94897477-7b43-51b8-a30a-506c9cceac17": {
+  "correct": "B",
+  "explanation": "5 : 25 × 100 = 20 %.",
+  "why_wrong": {
+   "A": "Gaz eksport qiymati ulush deb olingan.",
+   "C": "Qolgan mahsulotlar ulushi.",
+   "D": "Teskari nisbat."
+  }
+ },
+ "d9799781-4ff8-5546-93b5-9c6c8d08f2f8": {
+  "correct": "C",
+  "explanation": "Umumiy (2 %) − tabiiy (1,2 %) = mexanik 0,8 % > 0.",
+  "why_wrong": {
+   "A": "Umumiy o‘sish tabiiydan katta — mexanik musbat.",
+   "B": "Unda umumiy va tabiiy o‘sish teng bo‘lardi.",
+   "D": "2 % o‘sish bor."
+  }
+ },
+ "91026b99-d7b2-5c0a-90f5-4760d219ceab": {
+  "correct": "C",
+  "explanation": "Zichlik — 1 km² ga to‘g‘ri keladigan aholi soni.",
+  "why_wrong": {
+   "A": "Bu urbanizatsiya darajasi.",
+   "B": "Bu tabiiy o‘sish.",
+   "D": "Bu bir kishiga to‘g‘ri keladigan maydon."
+  }
+ },
+ "fa51285f-35cf-589f-9e0d-2119f32a2af5": {
+  "correct": "B",
+  "explanation": "Qish-bahor yog‘inli, yoz quruq — Toshkent klimatogrammasi (R-01).",
+  "why_wrong": {
+   "A": "Yanvar musbat.",
+   "C": "Yozda yog‘in deyarli yo‘q.",
+   "D": "Fasllar bo‘yicha keskin farq bor."
+  }
+ },
+ "df40461b-2dbd-5279-9d6f-bf6a88cf0598": {
+  "correct": "B",
+  "explanation": "Izoterma — harorat; izogips — balandlik; izobara — bosim; izobata — chuqurlik.",
+  "why_wrong": {
+   "A": "Izoterma — harorat, izobara — bosim.",
+   "C": "Izogips — balandlik, izobata — chuqurlik.",
+   "D": "Izogips balandlikni ko‘rsatadi."
+  }
+ },
+ "f58de8bd-a39f-544f-83f9-be55c90318b5": {
+  "correct": "D",
+  "explanation": "Doiraviy diagramma butunning qismlarini (100 %) ko‘rsatadi.",
+  "why_wrong": {
+   "A": "Iqlim ko‘rsatkichlari uchun.",
+   "B": "Balandlik kesmasi uchun.",
+   "C": "Vaqt bo‘yicha o‘zgarish uchun."
+  }
+ },
+ "054fd16c-38ec-5792-9d6f-9add1708f683": {
+  "correct": "D",
+  "explanation": "Yig‘indi 106 mm — cho‘l (Nukus tipiga yaqin).",
+  "why_wrong": {
+   "A": "106 mm juda kam yog‘in.",
+   "B": "Bir xona ortiq qo‘shilgan.",
+   "C": "Bitta oy emas, yillik yig‘indi hisoblanadi."
+  }
+ },
+ "4ed7e1cd-5ae1-5164-9ec9-2124cf630e8b": {
+  "correct": "C",
+  "explanation": "Keng asos — yosh aholi; tor asos — qarish.",
+  "why_wrong": {
+   "A": "Tor asos — tug‘ilish past.",
+   "B": "Shakllar turlicha.",
+   "D": "Keng asos — bolalar ko‘p."
+  }
+ },
+ "bf44b460-6f55-58f5-a7bd-4bc0cb0c4adc": {
+  "correct": "C",
+  "explanation": "(9 − 2) × 100 = 700 m.",
+  "why_wrong": {
+   "A": "Balandliklar qo‘shilgan.",
+   "B": "Gorizontal masshtab ishlatilgan.",
+   "D": "Vertikal masshtab noto‘g‘ri — 1 sm = 100 m."
+  }
+ },
+ "8f1432bf-0d7d-557d-a8a0-23469fbced3c": {
+  "correct": "D",
+  "explanation": "Kontur xarita — mashq va bilimni tekshirish uchun.",
+  "why_wrong": {
+   "A": "Bu fizik xarita.",
+   "B": "Bu umumgeografik xaritaga xos.",
+   "C": "Bu tematik xarita."
+  }
+ },
+ "24fc22d9-4406-52c9-8ce3-8ae8507fbe68": {
+  "correct": "C",
+  "explanation": "37,9 : 20,5 ≈ 1,85 → ≈ 85 % ga o‘sish.",
+  "why_wrong": {
+   "A": "Aholi sezilarli o‘sgan.",
+   "B": "Ayirma mlnda foiz bilan adashtirilgan.",
+   "D": "20,5 × 3 ≈ 61,5 mln — haddan ortiq."
+  }
+ },
+ "90b85b39-724b-5f47-994f-2565989f2b2c": {
+  "correct": "A",
+  "explanation": "Ma’muriy birliklarni ko‘rsatkich bo‘yicha bo‘yash — kartogramma.",
+  "why_wrong": {
+   "B": "Alohida ob’yektni ko‘rsatadi.",
+   "C": "Izochiziq bir xil qiymatli nuqtalarni tutashtiradi.",
+   "D": "Ular oqim va yo‘nalishni ko‘rsatadi."
+  }
+ },
+ "fb08fcf2-3070-5c4f-9acc-b8f02ff6d51e": {
+  "correct": "A",
+  "explanation": "Harorat → yog‘in rejimi → yillik yog‘in → iqlim tipi.",
+  "why_wrong": {
+   "B": "Algoritm harorat tahlilidan boshlanadi.",
+   "C": "Xulosa (iqlim tipi) oxirida chiqariladi.",
+   "D": "Iqlim tipi barcha ko‘rsatkichlardan keyin."
+  }
+ },
+ "90bf4494-9bf3-5e90-8dba-06bffc8af3e0": {
+  "correct": "A",
+  "explanation": "X (Nukus) — amplituda 33,1 °C, 104 mm; Y (Toshkent) — 26,0 °C, 458 mm.",
+  "why_wrong": {
+   "B": "Yog‘in X da 4 baravar kam.",
+   "C": "Yog‘in va amplituda keskin farq qiladi.",
+   "D": "Iyul Y da sovuqroq; amplituda X da katta."
+  }
+ },
+ "2d7adac2-9223-5e28-94d8-8a757cccf6de": {
+  "correct": "B",
+  "explanation": "Topografik xarita — joyning batafsil tasviri, yirik masshtab.",
+  "why_wrong": {
+   "A": "Bu dunyo xaritasi masshtabi.",
+   "C": "Topografik xaritada masshtab albatta bo‘ladi.",
+   "D": "Mayda masshtab — umumgeografik xaritalar."
+  }
+ },
+ "c2dc5b81-d5a3-5033-b178-8fbacfb78c0c": {
+  "correct": "D",
+  "explanation": "Jarayon davomida o‘qitishni yaxshilash uchun ma’lumot to‘plash — formativ baholash.",
+  "why_wrong": {
+   "A": "Diagnostik — o‘qitish boshlanishidan oldin darajani aniqlash.",
+   "B": "Reyting — natijalarni tartiblash, o‘qitishni moslashtirish emas.",
+   "C": "Summativ — bo‘lim yoki chorak yakunida natijani qayd etish."
+  }
+ },
+ "c8c528bc-0501-52af-bc2f-0d6a0188ee87": {
+  "correct": "A",
+  "explanation": "Baholash natijasi o‘qitishni tuzatish uchun ishlatiladi.",
+  "why_wrong": {
+   "B": "Ma’lumot o‘qitishni yaxshilashga ishlatilmaydi.",
+   "C": "O‘quvchi qadr-qimmatini kamsitadi, motivatsiyani pasaytiradi.",
+   "D": "Muammo hal qilinmaydi."
+  }
+ },
+ "5ab72eed-540a-555b-8029-a6522edabde2": {
+  "correct": "C",
+  "explanation": "Reja — rejalashtirish; rubrika — baholash; ota-ona — hamkorlik; dars kuzatish — kasbiy o‘sish.",
+  "why_wrong": {
+   "A": "Ota-onalar bilan suhbat — hamkorlik.",
+   "B": "Rubrika — baholash vositasi.",
+   "D": "Reja tuzish — rejalashtirish, rubrika — baholash."
+  }
+ },
+ "078b5bef-389a-5f97-b6d7-13bd3ebbc641": {
+  "correct": "D",
+  "explanation": "Samarali qayta aloqa aniq, ijobiy jihatni ko‘rsatadi va keyingi qadamni belgilaydi.",
+  "why_wrong": {
+   "A": "Baho beradi, yo‘l ko‘rsatmaydi.",
+   "B": "Taqqoslash motivatsiyani pasaytiradi.",
+   "C": "Aniq emas — nima qilish kerakligini ko‘rsatmaydi."
+  }
+ },
+ "0f0431db-f1c9-5f87-bed6-c83d5bae4779": {
+  "correct": "B",
+  "explanation": "O‘lchanadigan maqsad o‘quvchining aniq harakatini ko‘rsatadi.",
+  "why_wrong": {
+   "A": "«Bilib oladi» o‘lchanmaydi.",
+   "C": "Bu o‘qituvchi harakati, o‘quvchi natijasi emas.",
+   "D": "Hissiy natija, o‘lchash qiyin."
+  }
+ },
+ "e0c2d36a-8ba1-5a51-b48d-7973dd93a0ca": {
+  "correct": "D",
+  "explanation": "Xavfsiz muhit — tezkor aralashuv, himoya va mutaxassislar bilan hamkorlik.",
+  "why_wrong": {
+   "A": "Bulling o‘z-o‘zidan to‘xtamaydi, xavfsiz muhit buziladi.",
+   "B": "Muammo hal qilinmaydi, jabrlanuvchi jazolanadi.",
+   "C": "Jamoaviy jazo adolatsiz va samarasiz."
+  }
+ },
+ "558d712d-8bc1-50c8-bf83-319108798ecf": {
+  "correct": "A",
+  "explanation": "Refleksiya — o‘z faoliyatini tahlil qilish, kasbiy o‘sishning asosi.",
+  "why_wrong": {
+   "B": "Diagnostika o‘quvchi darajasini aniqlaydi.",
+   "C": "Bu o‘quvchilarni baholash.",
+   "D": "Rasmiy baholash jarayoni."
+  }
+ },
+ "a2514dbc-a39a-5a6b-b252-9f9bb6eb4b9b": {
+  "correct": "A",
+  "explanation": "Daraja bo‘yicha topshiriqlar (differensiatsiya) samaradorlikni oshiradi.",
+  "why_wrong": {
+   "B": "Bu o‘quv jarayonidagi muammo.",
+   "C": "Vaziyat dars ichidagi tabaqalashtirish haqida.",
+   "D": "Hujjatlar bu muammoga bog‘liq emas."
+  }
+ },
+ "14ae1c86-23f1-54d5-95bb-1c3b47e25ed3": {
+  "correct": "B",
+  "explanation": "Hamkorlik — dalilga asoslangan, hurmatli, yechimga yo‘naltirilgan muloqot.",
+  "why_wrong": {
+   "A": "Muloqot va yechim izlash yo‘q.",
+   "C": "Hamkorlik o‘rniga qarama-qarshilik yaratadi.",
+   "D": "Shaxsiy ma’lumot ommaviy muhokama qilinmaydi."
+  }
+ },
+ "19404cd7-50ba-53b7-977a-c09cfdf2dd2c": {
+  "correct": "B",
+  "explanation": "Boshlang‘ich holat → maqsad → metod/resurs → baholash.",
+  "why_wrong": {
+   "A": "Maqsad o‘quvchilarning boshlang‘ich darajasiga tayanadi.",
+   "C": "Metod maqsadga qarab tanlanadi.",
+   "D": "Baholash usuli o‘quvchilar holati va maqsad aniqlanmasdan belgilanmaydi."
+  }
+ },
+ "3b475725-ba20-595d-9884-3fc5fb71e512": {
+  "correct": "C",
+  "explanation": "Yakuniy natijani qayd etish — summativ baholash.",
+  "why_wrong": {
+   "A": "Jarayon davomida, yaxshilash uchun.",
+   "B": "O‘quvchining o‘z ishini baholashi.",
+   "D": "Boshida, darajani aniqlash uchun."
+  }
+ },
+ "079b2b9f-35f7-53c1-b921-a6bc04fe79e1": {
+  "correct": "C",
+  "explanation": "Shaffof mezonlar xolislik va o‘rganishni ta’minlaydi.",
+  "why_wrong": {
+   "A": "Rubrika bilan ham ish o‘qiladi.",
+   "B": "Rubrika hamma uchun.",
+   "D": "Rubrika darajalarni farqlaydi."
+  }
+ },
+ "fb367da8-8947-51c8-b88d-312ebd7fc650": {
+  "correct": "B",
+  "explanation": "Bilimni bevosita ko‘rish va sezish orqali berish — ko‘rgazmalilik.",
+  "why_wrong": {
+   "A": "Mustahkamlik — takrorlash orqali eslab qolish.",
+   "C": "Tizimlilik — mavzular ketma-ketligi.",
+   "D": "Ilmiylik — ma’lumotning ishonchliligi."
+  }
+ },
+ "686496cf-d6e0-59ed-8a8b-72c64cee9ecb": {
+  "correct": "D",
+  "explanation": "Ilmiylik, tizimlilik, nazariya-amaliyot birligi, tushunarlilik.",
+  "why_wrong": {
+   "A": "Yangi ma’lumot — ilmiylik; ketma-ketlik — tizimlilik.",
+   "B": "Ketma-ketlik tizimlilikka xos.",
+   "C": "Mahalla xaritasi — amaliy qo‘llash; model — yoshga moslik."
+  }
+ },
+ "16406ab4-fa9f-5fb0-a282-aa4d98cc5e7d": {
+  "correct": "C",
+  "explanation": "Aralash dars bir necha didaktik vazifani birlashtiradi.",
+  "why_wrong": {
+   "A": "Davriy o‘tkaziladi.",
+   "B": "Noan’anaviy, kam uchraydi.",
+   "D": "Bo‘lim oxirida o‘tkaziladi."
+  }
+ },
+ "32b1409b-f7f5-5985-82da-3d3fd1abb43c": {
+  "correct": "D",
+  "explanation": "Tashkiliy → faollashtirish → yangi mavzu → mustahkamlash → baholash va uy vazifasi.",
+  "why_wrong": {
+   "A": "Avvalgi bilim yangi mavzudan oldin faollashtiriladi.",
+   "B": "Mustahkamlash yangi mavzudan keyin.",
+   "C": "Dars tashkiliy qismdan boshlanadi."
+  }
+ },
+ "f2c94efa-bbc8-5724-8e9a-3467ec4f5953": {
+  "correct": "A",
+  "explanation": "Tabiat resurslariga mas’uliyatli munosabat — ekologik tarbiya.",
+  "why_wrong": {
+   "B": "Go‘zallikni idrok etishga oid.",
+   "C": "Jismoniy rivojlanishga oid.",
+   "D": "Qonunlarni bilishga oid."
+  }
+ },
+ "fef5962e-d95c-56f6-9e61-c2cde87be6bc": {
+  "correct": "C",
+  "explanation": "10–12 yoshda aniq, ko‘rgazmali tafakkur va o‘yin samarali.",
+  "why_wrong": {
+   "A": "Mavhum tafakkur kattaroq yoshda rivojlanadi.",
+   "B": "Bu yoshda diqqat qisqa, aniq-ko‘rgazmali tafakkur ustun.",
+   "D": "Yoshga mos emas."
+  }
+ },
+ "db9f6e19-b702-5e24-b50f-d5fdeff51f67": {
+  "correct": "D",
+  "explanation": "Didaktika — ta’lim nazariyasi.",
+  "why_wrong": {
+   "A": "Bu maktabshunoslik.",
+   "B": "Bu tibbiy-biologik fan.",
+   "C": "Tarbiya nazariyasi alohida."
+  }
+ },
+ "7c20a085-8f18-5a55-8922-7119b37082ae": {
+  "correct": "B",
+  "explanation": "Yangi bilim avvalgi bilimga tayanmasa, tushunish buziladi.",
+  "why_wrong": {
+   "A": "Muammo vizual vositalarda emas, mantiqiy ketma-ketlikda.",
+   "C": "Eslab qolish emas, tushunish asoslari yetishmagan.",
+   "D": "Ma’lumot noto‘g‘ri berilmagan."
+  }
+ },
+ "6e3107fc-ab5f-52cb-a734-666fbd0fe79f": {
+  "correct": "A",
+  "explanation": "O‘qituvchining xulqi — eng kuchli tarbiyaviy namuna.",
+  "why_wrong": {
+   "B": "Ishontirish — so‘z orqali ta’sir.",
+   "C": "Salbiy rag‘batlantirish.",
+   "D": "Raqobat orqali rag‘batlantirish."
+  }
+ },
+ "b7f519b6-f6ab-5bcd-9cc9-0faabd8044d0": {
+  "correct": "B",
+  "explanation": "Sayohat syujeti asosidagi dars — noan’anaviy dars-sayohat.",
+  "why_wrong": {
+   "A": "Asosiy maqsad tekshirish emas.",
+   "C": "Tajriba o‘tkazilmayapti.",
+   "D": "O‘quvchilar faol, o‘qituvchi ma’ruza qilmayapti."
+  }
+ },
+ "2c0a5128-fced-59b0-a166-b3fc2fe6cd1e": {
+  "correct": "A",
+  "explanation": "Tushunib va faol izlanib o‘rganish — onglilik va faollik.",
+  "why_wrong": {
+   "B": "O‘quvchi passiv.",
+   "C": "Tushunmasdan yodlash — onglilik emas.",
+   "D": "Faollik past."
+  }
+ },
+ "d9483897-d802-56d1-91cd-5b84c9f3b8d1": {
+  "correct": "C",
+  "explanation": "Bo‘lim oxirida bilimni tizimlashtirish — takrorlash-umumlashtirish darsi.",
+  "why_wrong": {
+   "A": "Takrorlashsiz natija past bo‘ladi.",
+   "B": "Bo‘lim tugagan, yangi mavzu emas.",
+   "D": "Pedagogik jihatdan asossiz."
+  }
+ },
+ "112105ad-b87b-5d58-b4bf-49f6520b8c57": {
+  "correct": "D",
+  "explanation": "O‘quvchining ichki holatini sezish — perseptiv qobiliyat.",
+  "why_wrong": {
+   "A": "Fikrni aniq ifodalash.",
+   "B": "Jamoani uyushtirish.",
+   "C": "Fanni chuqur bilish."
+  }
+ },
+ "81a9f3d5-dc22-5cd8-b65a-31e41ceebcff": {
+  "correct": "B",
+  "explanation": "Didaktik — tushuntirish; kommunikativ — muloqot; tashkilotchilik — uyushtirish; avtoritar — ta’sir.",
+  "why_wrong": {
+   "A": "Avtoritar — irodaviy ta’sir.",
+   "C": "Didaktik — tushuntirish, kommunikativ — munosabat.",
+   "D": "Tashkilotchilik — uyushtirish."
+  }
+ },
+ "ab6be20d-3b3a-5757-9de0-c058919dac81": {
+  "correct": "A",
+  "explanation": "Takt — o‘quvchi qadr-qimmatini saqlagan holda vaziyatni boshqarish.",
+  "why_wrong": {
+   "B": "Kulgini e’tiborsiz qoldirish sinf muhitini yomonlashtiradi.",
+   "C": "Takt yo‘q, qo‘rquv shakllanadi.",
+   "D": "O‘quvchi qadr-qimmati kamsitiladi."
+  }
+ },
+ "841c288f-af47-5147-96e8-f3df986eecd7": {
+  "correct": "C",
+  "explanation": "Sinf rahbari fan o‘qituvchilari bilan muvofiqlashadi, lekin barcha fanni o‘zi o‘tmaydi.",
+  "why_wrong": {
+   "A": "Asosiy vazifa.",
+   "B": "Asosiy vazifa.",
+   "D": "Asosiy vazifa."
+  }
+ },
+ "8e620fc2-1b61-5541-a025-3c17b7ad4672": {
+  "correct": "B",
+  "explanation": "Faktlar → tinglash → yechim → kuzatish.",
+  "why_wrong": {
+   "A": "Avval nima bo‘lganini aniqlash kerak.",
+   "C": "Kuzatish yechimdan keyin.",
+   "D": "Tomonlarni tinglamasdan yechim adolatsiz."
+  }
+ },
+ "2d4c34c3-5171-5a29-918c-f93074d3f468": {
+  "correct": "C",
+  "explanation": "Hamkasblarni o‘quvchilar oldida tanqid qilish obro‘ga va jamoaga zarar.",
+  "why_wrong": {
+   "A": "Etikaga mos.",
+   "B": "Etikaga mos.",
+   "D": "Etikaga mos."
+  }
+ },
+ "75c00634-9f81-59bc-ab9d-dbba975f102d": {
+  "correct": "B",
+  "explanation": "Ovoz, intonatsiya, mimika — pedagogik texnika.",
+  "why_wrong": {
+   "A": "Axloqiy normalar.",
+   "C": "Fan bilimi bilan bog‘liq emas.",
+   "D": "O‘z faoliyatini tahlil qilish."
+  }
+ },
+ "7446c06c-0948-5157-9796-e89e934bab85": {
+  "correct": "A",
+  "explanation": "Sinf rahbari sinfga oid o‘quv va tarbiyaviy hujjatlarni yuritadi.",
+  "why_wrong": {
+   "B": "Xo‘jalik hujjati.",
+   "C": "Ma’muriyat hujjati.",
+   "D": "Yuqori tashkilot hujjati."
+  }
+ },
+ "07388d08-5b30-528e-8f52-47681a9d4c2c": {
+  "correct": "A",
+  "explanation": "Haqiqiy avtoritet bilim, adolat va izchillikka tayanadi.",
+  "why_wrong": {
+   "B": "Lavozim o‘z-o‘zidan hurmat keltirmaydi.",
+   "C": "Bu «yolg‘on demokratiya», avtoritet emas.",
+   "D": "Qo‘rquvga asoslangan avtoritet soxta va beqaror."
+  }
+ },
+ "87184bd4-e2eb-523a-93a7-1643213fcc0d": {
+  "correct": "D",
+  "explanation": "Umumiy ma’lumot — sinf majlisi; shaxsiy masala — individual suhbat.",
+  "why_wrong": {
+   "A": "Ma’lumot buzilishi mumkin.",
+   "B": "Ishonchsizlik yaratadi.",
+   "C": "Ko‘p vaqt talab qiladi, umumiy ma’lumot uchun samarasiz."
+  }
+ },
+ "f9bf965a-69e6-50f6-ae78-54c2cfdb3a1c": {
+  "correct": "D",
+  "explanation": "Kreativlik — yangicha, samarali yechimlar topish.",
+  "why_wrong": {
+   "A": "Bir xil shakl.",
+   "B": "Ijodiy yondashuv yo‘q.",
+   "C": "Kreativlik yo‘q."
+  }
+ },
+ "21da68d2-c3fa-584f-9923-7c6864845cdf": {
+  "correct": "C",
+  "explanation": "Natija va qiyinchiliklarni oldindan ko‘ra bilish — bashoratlash.",
+  "why_wrong": {
+   "A": "Hozirgi holatni sezish, oldindan rejalash emas.",
+   "B": "Ifoda qilish.",
+   "D": "Irodaviy ta’sir."
+  }
+ },
+ "35937e4a-5145-5ed3-a399-6344c0f442f8": {
+  "correct": "C",
+  "explanation": "Real muammo bo‘yicha mahsulot yaratish — loyiha ta’limi.",
+  "why_wrong": {
+   "A": "Asosiy g‘oya — daraja bo‘yicha tabaqalash emas.",
+   "B": "O‘yin syujeti yo‘q.",
+   "D": "Fanlararo bog‘lanish bo‘lishi mumkin, lekin asosiy belgi — real mahsulot."
+  }
+ },
+ "79280788-9590-553a-b30e-57c3e4018c7b": {
+  "correct": "B",
+  "explanation": "Venn — taqqoslash; klaster — bog‘lanish; insert — matn; BBB — bilaman/bilishni xohlayman/bildim.",
+  "why_wrong": {
+   "A": "Venn — taqqoslash, klaster — tarmoq.",
+   "C": "Insert — matn bilan ishlash, BBB — bilim darajasi.",
+   "D": "Klaster — bog‘lanishlar tarmog‘i."
+  }
+ },
+ "7221dbbd-4fe2-5a12-9051-9e1359b6fa7a": {
+  "correct": "B",
+  "explanation": "Ziddiyatli savol orqali izlanishga undash — muammoli ta’lim.",
+  "why_wrong": {
+   "A": "O‘yin elementi yo‘q.",
+   "C": "Tayyor bilim beriladi.",
+   "D": "Qadam-baqadam tayyor dastur bo‘yicha."
+  }
+ },
+ "3b70a1b2-3ec5-51a1-b103-2c53402dcb70": {
+  "correct": "D",
+  "explanation": "Eslab qolish → tushunish → qo‘llash → tahlil → baholash (→ yaratish).",
+  "why_wrong": {
+   "A": "Qo‘llash tahlildan oldin.",
+   "B": "Eslab qolish — eng quyi daraja.",
+   "C": "Tushunish qo‘llashdan oldin."
+  }
+ },
+ "88487581-4b4a-52a0-9f8f-74cb35a91aab": {
+  "correct": "B",
+  "explanation": "Ekspert guruhlar va o‘zaro o‘qitish — «Arra».",
+  "why_wrong": {
+   "A": "G‘oyalarni tanqidsiz to‘plash.",
+   "C": "Matnni belgilab o‘qish.",
+   "D": "Bog‘lanishlar sxemasi."
+  }
+ },
+ "88ea163d-0d42-56ca-9ca0-587f948b5087": {
+  "correct": "C",
+  "explanation": "Moslashtirilgan materiallar bilan umumiy faoliyatga jalb qilish.",
+  "why_wrong": {
+   "A": "Kompetensiya to‘liq rivojlanmaydi.",
+   "B": "Ishtirokdan chetlashtirish inklyuzivlikka zid.",
+   "D": "Inklyuziv ta’lim umumiy sinfda o‘qitishni nazarda tutadi."
+  }
+ },
+ "13906302-3a17-5905-81fe-8463a3c49c39": {
+  "correct": "A",
+  "explanation": "Fikr — Sabab — Misol — Umumlashtirish: argumentatsiya ko‘nikmasi.",
+  "why_wrong": {
+   "B": "Bu insert yoki o‘qish texnikasi.",
+   "C": "FSMU tushunishga qaratilgan.",
+   "D": "Kartografik ko‘nikma."
+  }
+ },
+ "b618cb2b-7848-54c0-9014-a606692232c9": {
+  "correct": "A",
+  "explanation": "Darajalar bo‘yicha ortib boruvchi murakkablik — differensiatsiya.",
+  "why_wrong": {
+   "B": "Darajalar hisobga olinmagan.",
+   "C": "Rivojlanish imkoni yo‘qoladi.",
+   "D": "Qolganlar chetda qoladi."
+  }
+ },
+ "51ccad3d-2d00-5dbc-8de0-6aba9086ae12": {
+  "correct": "A",
+  "explanation": "Bir nechta fan mazmunini birlashtirish — integratsiya.",
+  "why_wrong": {
+   "B": "Shakl, mazmun emas.",
+   "C": "Savollar orqali kashf etish.",
+   "D": "Baholash turi."
+  }
+ },
+ "0510a01c-f20c-51a2-9581-e46440434046": {
+  "correct": "D",
+  "explanation": "Savollar orqali kashfiyotga yetaklash — evristik metod.",
+  "why_wrong": {
+   "A": "Namuna bo‘yicha takrorlash.",
+   "B": "Matn bilan ishlash.",
+   "C": "Bilim tayyor holda beriladi."
+  }
+ },
+ "64a2ed49-98a6-53cd-a2d7-5babe9f48a7b": {
+  "correct": "D",
+  "explanation": "Erkin g‘oya oqimi tanqidsiz, keyin tahlil.",
+  "why_wrong": {
+   "A": "Tanqid keyinga qoldiriladi.",
+   "B": "Hamma ishtirok etadi.",
+   "C": "G‘oyalar qayd etiladi."
+  }
+ },
+ "44348606-e765-5cc6-9ef6-b230fd745061": {
+  "correct": "C",
+  "explanation": "Ikki ob’yektni taqqoslash — Venn diagrammasi.",
+  "why_wrong": {
+   "A": "Bitta tushuncha atrofidagi bog‘lanishlar uchun.",
+   "B": "G‘oya to‘plash, taqqoslash emas.",
+   "D": "Bilim darajasini aniqlash uchun."
+  }
+ },
+ "a8ffa11f-9f4e-536f-8b98-75ae2f4b6476": {
+  "correct": "A",
+  "explanation": "Xaritalar tahlili orqali qonuniyat topish — kartografik metod.",
+  "why_wrong": {
+   "B": "Bevosita tabiatda kuzatish.",
+   "C": "Joyga borish.",
+   "D": "Jadval va hisob-kitob bilan ishlash."
+  }
+ },
+ "cd048c51-65dd-5bbf-b354-64f167f3cb5b": {
+  "correct": "A",
+  "explanation": "Mahalliy misol bilimni tushunarli va hayotiy qiladi.",
+  "why_wrong": {
+   "B": "Mahalliy misol nazarda tutilgan.",
+   "C": "Aksincha, yaqin hududdan boshlanadi.",
+   "D": "O‘quvchi yashaydigan hudud muhim."
+  }
+ },
+ "44f2abb5-cfc0-5003-8379-08df7876d70e": {
+  "correct": "C",
+  "explanation": "Namuna → birgalikda → mustaqil → yangi vaziyat.",
+  "why_wrong": {
+   "A": "Yangi vaziyat — oxirgi bosqich.",
+   "B": "Avval namuna ko‘rsatiladi.",
+   "D": "Birgalikda bajarish mustaqil mashqdan oldin."
+  }
+ },
+ "dc2a85ea-3782-54fa-bae2-64db9dc1fce4": {
+  "correct": "A",
+  "explanation": "Mazmun bilan bog‘langan va xaritada mustahkamlangan nom esda qoladi.",
+  "why_wrong": {
+   "B": "Xarita savodxonligi buziladi.",
+   "C": "Mexanik yodlash tez unutiladi.",
+   "D": "Ko‘rgazmalilik va mashq yo‘q."
+  }
+ },
+ "390729cc-baa7-5e28-9e15-964ea8a3d9ba": {
+  "correct": "D",
+  "explanation": "Gnomon bilan kuzatish nazariyani amaliyot bilan bog‘laydi.",
+  "why_wrong": {
+   "A": "Faol kuzatish yo‘q.",
+   "B": "Ko‘nikma shakllanmaydi.",
+   "C": "Dastur mazmuni."
+  }
+ },
+ "4fbe8733-d953-58d1-96a1-d2acdc51a932": {
+  "correct": "C",
+  "explanation": "Qiyosiy, dala, statistik, kartografik.",
+  "why_wrong": {
+   "A": "Grafik — statistik; joylashuv — kartografik.",
+   "B": "Solishtirish — qiyosiy, grafik — statistik.",
+   "D": "Tuproq kesmasi — dala ishi; joylashuv — xarita."
+  }
+ },
+ "cbbbabf0-e408-5f9f-8bac-0f212be6d0c7": {
+  "correct": "D",
+  "explanation": "Metod maqsadga mos kelmasa, natija past bo‘ladi.",
+  "why_wrong": {
+   "A": "Metod maqsadga qarab tanlanadi.",
+   "B": "Material aytilgani o‘zlashtirilganini anglatmaydi.",
+   "C": "Natija (klimatogrammani o‘qiy olmaslik) baholash uchun yetarli dalil."
+  }
+ },
+ "aeee0c6a-3b84-5c40-a368-2f612692093f": {
+  "correct": "B",
+  "explanation": "Kontur xarita bilan ishlash — kartografik metodning asosiy shakli.",
+  "why_wrong": {
+   "A": "Sotsiologik usul.",
+   "C": "Yozma ish turi.",
+   "D": "Eksperimental usul."
+  }
+ },
+ "50f788ee-36a6-5e22-9a72-e2ebc4526143": {
+  "correct": "B",
+  "explanation": "Nisbat, ko‘paytirish va birliklarni o‘tkazish — matematika.",
+  "why_wrong": {
+   "A": "Bog‘liqlik yo‘q.",
+   "C": "Bog‘liqlik yo‘q.",
+   "D": "Bevosita emas."
+  }
+ },
+ "777c82ae-506d-573e-829b-b6f7318f0612": {
+  "correct": "D",
+  "explanation": "Zamonaviy raqamli xarita vositalari geografik ko‘nikmalarni rivojlantiradi.",
+  "why_wrong": {
+   "A": "Amaliy faoliyat bor.",
+   "B": "O‘quvchi mustaqil o‘lchaydi.",
+   "C": "Bog‘liq emas."
+  }
+ },
+ "33487132-5ba7-58d6-9157-4300746f66a5": {
+  "correct": "B",
+  "explanation": "Tayyorgarlik → kuzatish → tahlil — ekskursiyaning to‘liq sikli.",
+  "why_wrong": {
+   "A": "Ekskursiyaning afzalligi yo‘qoladi.",
+   "C": "O‘quv natijasi noaniq.",
+   "D": "Tajriba bilimga aylanmaydi."
+  }
+ },
+ "382cec2f-05e9-534e-a34e-e6b037675173": {
+  "correct": "C",
+  "explanation": "Kompleks geografik madaniyat — o‘qitishning asosiy maqsadi.",
+  "why_wrong": {
+   "A": "Tor maqsad.",
+   "B": "Bitta ko‘nikma.",
+   "D": "Ta’lim maqsadi kengroq."
+  }
+ },
+ "b0473ef4-238b-5481-be1d-57d90f4b7f25": {
+  "correct": "C",
+  "explanation": "35 (fan) + 5 (kasb standarti) + 10 (pedagogik mahorat) = 50 ta, ≈ 90 daqiqa.",
+  "why_wrong": {
+   "A": "120 daqiqa — eski mock formatlari bilan adashtirilgan; spetsifikatsiyada 90 daqiqa.",
+   "B": "35 ta — faqat mutaxassislik fani qismi.",
+   "D": "Jami 50 ta: 35 + 5 + 10."
+  }
+ },
+ "af0a3430-00d7-5a05-8426-996d2505bedb": {
+  "correct": "A",
+  "explanation": "43 × 2 = 86 ball.",
+  "why_wrong": {
+   "B": "Har bir to‘g‘ri javob 2 ball.",
+   "C": "Hisoblash xatosi.",
+   "D": "Noto‘g‘ri javoblar uchun ball ayirilmaydi, lekin qo‘shilmaydi ham."
+  }
+ },
+ "3590dd7c-5986-556b-a4df-24f87c4ead44": {
+  "correct": "C",
+  "explanation": "Eng ishonchli juftlik (Golfstrim — Atlantika, iliq) variantlarning yarmini darhol chiqaradi.",
+  "why_wrong": {
+   "A": "Golfstrim — iliq oqim.",
+   "B": "Golfstrim Atlantikada, Kuro-Sio Tinch okeanida.",
+   "D": "Bengela — sovuq, Afrika g‘arbida."
+  }
+ },
+ "cb42c6f5-91b4-5f35-a109-b80bd92611fe": {
+  "correct": "D",
+  "explanation": "Yuqoridan: termosfera → mezosfera → stratosfera → troposfera. Savoldagi yo‘nalishga e’tibor bering!",
+  "why_wrong": {
+   "A": "Termosfera mezosferadan yuqorida.",
+   "B": "Bu pastdan yuqoriga tartib — savolda yuqoridan pastga so‘ralgan.",
+   "C": "Mezosfera stratosferadan yuqorida."
+  }
+ },
+ "07e37239-8734-50eb-a766-e840c6178580": {
+  "correct": "D",
+  "explanation": "40 : 18 ≈ 2,2 daq/savol → 50 × 2,2 ≈ 111 daqiqa > 90.",
+  "why_wrong": {
+   "A": "Javobsiz savol — 0 ball; taxminiy javob ham ball olib kelishi mumkin.",
+   "B": "40 : 18 × 50 ≈ 111 daqiqa — vaqt yetmaydi.",
+   "C": "Bu vaqtni yanada kamaytiradi."
+  }
+ },
+ "32653f80-2e26-55b7-af09-d7510b3e58ac": {
+  "correct": "A",
+  "explanation": "Noto‘g‘ri javob 0, javobsiz ham 0 — taxminiy javob faqat foyda keltirishi mumkin.",
+  "why_wrong": {
+   "B": "Spetsifikatsiyada noto‘g‘ri javob 0 ball, minus yo‘q.",
+   "C": "Hech qanday foyda yo‘q.",
+   "D": "Javobsiz savollar albatta 0 ball beradi."
+  }
+ },
+ "502ac089-b10b-5640-987d-eed8ece3db28": {
+  "correct": "B",
+  "explanation": "«EMAS» so‘zi savolni teskari qiladi — yagona unitar davlatni toping.",
+  "why_wrong": {
+   "A": "Federativ davlat — savolda inkor so‘ralgan.",
+   "C": "Federativ davlat.",
+   "D": "Federativ davlat."
+  }
+ },
+ "e30ff38b-a7e5-5e0f-a6ef-a9efeb632e88": {
+  "correct": "A",
+  "explanation": "Yakun — summativ; jarayon — formativ; boshlanish — diagnostik.",
+  "why_wrong": {
+   "B": "Tartib teskari.",
+   "C": "Yakuniy nazorat — summativ, chiqish kartochkasi — formativ.",
+   "D": "Yil boshidagi test — diagnostik."
+  }
+ },
+ "8a942ea1-1d15-582b-928e-92902d3d0278": {
+  "correct": "B",
+  "explanation": "Eng katta (Qoraqalpog‘iston) va eng kichik (Andijon) aniqlansa, variant deyarli tanlanadi.",
+  "why_wrong": {
+   "A": "Andijon eng kichik viloyat.",
+   "C": "Qoraqalpog‘iston eng katta.",
+   "D": "Navoiy Samarqanddan ancha katta."
+  }
+ },
+ "010f5ea6-3382-5e9c-aa43-667749db0696": {
+  "correct": "C",
+  "explanation": "Pedagogik mahorat — 10 ta topshiriq = 20 ball; kasb standarti bilan birga 30 ball.",
+  "why_wrong": {
+   "A": "Kam topshiriq.",
+   "B": "Eng kam topshiriqli bo‘limlardan.",
+   "D": "Pedagogik mahoratdan kam."
+  }
+ },
+ "354ae0c6-5ae0-572b-97a2-3866a8fb415f": {
+  "correct": "B",
+  "explanation": "Eng ko‘p ball «sizib chiqayotgan» bo‘limga e’tibor — eng katta o‘sish.",
+  "why_wrong": {
+   "A": "Maksimal +4 ball, yetarli emas.",
+   "C": "Natija o‘zgarmaydi.",
+   "D": "Imtihon qo‘llash darajasini tekshiradi."
+  }
+ },
+ "798ad880-f88a-5628-9eea-12e323368067": {
+  "correct": "D",
+  "explanation": "Bilish — 8, qo‘llash — 35, mulohaza — 7.",
+  "why_wrong": {
+   "A": "Bu mulohaza darajasi.",
+   "B": "Bu bilish darajasi.",
+   "C": "Bu jami topshiriqlar."
+  }
+ },
+ "08aed583-6938-589a-aa2f-805f188346c4": {
+  "correct": "B",
+  "explanation": "(725 − 620) × 10,5 = 1102,5 m → 1102,5 × 6 : 1000 ≈ 6,6 °C → 24 − 6,6 ≈ +17,4 °C.",
+  "why_wrong": {
+   "A": "Balandlikda harorat pasayadi.",
+   "C": "Bosim farqi metrga aylantirilmagan.",
+   "D": "Cho‘qqining mutlaq balandligi (≈ 1502 m) bo‘yicha hisoblangan — harorat farqi etakdan nisbiy balandlik bo‘yicha olinadi."
+  }
+ },
+ "cb5e269d-8621-5ac9-b75d-5bfaa9abe06f": {
+  "correct": "B",
+  "explanation": "18:00 + 12 = 06:00 (NY) → +10 soat = 16:00 (Toshkent, ertasi kun).",
+  "why_wrong": {
+   "A": "Mintaqa farqi qo‘shilish o‘rniga ayirilgan (06:00 − 10 soat).",
+   "C": "Parvoz davomiyligi qo‘shilmagan: 18:00 + 10 soat farq = 04:00.",
+   "D": "Bu Nyu-York vaqti bilan qo‘nish."
+  }
+ },
+ "bf908f3a-3a40-5f13-9ac6-67bf34b2ed37": {
+  "correct": "A",
+  "explanation": "18 × 0,5 = 9 km → 9 : 4,5 = 2 soat.",
+  "why_wrong": {
+   "B": "1 sm = 0,5 km, 5 km emas.",
+   "C": "Yo‘l uzunligi ikki baravar ortiq hisoblangan.",
+   "D": "Tezlik masofaga bo‘lingan."
+  }
+ },
+ "ecc65854-e583-5c62-8ddd-d43d156d37bc": {
+  "correct": "A",
+  "explanation": "900 : 15 = 60 yil; 900 : 20 = 45 yil → 15 yilga qisqaradi.",
+  "why_wrong": {
+   "B": "Bu yangi ta’minlanganlik.",
+   "C": "Qazib olish farqi yillar farqi bilan adashtirilgan.",
+   "D": "Bu avvalgi ta’minlanganlik."
+  }
+ },
+ "97888b47-0190-52bb-88b6-e23ab5a5161d": {
+  "correct": "D",
+  "explanation": "C 1 m/km < A 2 m/km < B 8 m/km.",
+  "why_wrong": {
+   "A": "Tartib teskari.",
+   "B": "A — 2 m/km, C — 1 m/km.",
+   "C": "B — 8 m/km, eng katta."
+  }
+ },
+ "59ca9296-d99d-51c2-b7b9-430de318c4ff": {
+  "correct": "D",
+  "explanation": "Aholi = 2 500 × 180 = 450 000 → 135 000 : 450 000 × 100 = 30 %.",
+  "why_wrong": {
+   "A": "Aholi soni (450 000) bir xona kam olingan.",
+   "B": "Zichlik maydon bilan noto‘g‘ri bog‘langan.",
+   "C": "Bu qishloq aholisi ulushi."
+  }
+ },
+ "eed14a38-6d62-520f-8a09-8bbc902de88b": {
+  "correct": "C",
+  "explanation": "Kengliklar 26° va 44° → farq 18° × 111 = 1998 km.",
+  "why_wrong": {
+   "A": "1° = 55,5 km deb olingan.",
+   "B": "Balandliklar yig‘indisi olingan.",
+   "D": "Gradus km ga aylantirilmagan."
+  }
+ },
+ "2c280561-3b58-5a25-9672-9e62bdc9bc93": {
+  "correct": "A",
+  "explanation": "Iyul maksimumi — muzlik to‘yinishining belgisi.",
+  "why_wrong": {
+   "B": "Qishda minimum.",
+   "C": "Yozda yog‘in deyarli yo‘q, maksimum iyulda.",
+   "D": "Unda suv sarfi yil bo‘yi barqaror bo‘lardi."
+  }
+ },
+ "f645ae33-7ebb-564b-ba38-465364c09f6c": {
+  "correct": "B",
+  "explanation": "8,5 : 17 × 100 = 50 %.",
+  "why_wrong": {
+   "A": "Teskari nisbat.",
+   "C": "Bir xona ortiq.",
+   "D": "Absolyut namlik foiz deb olingan."
+  }
+ },
+ "f7513a15-9ecb-5e59-90c3-0d4a995bd274": {
+  "correct": "C",
+  "explanation": "12 : 8 = 1,5; 4 : 8 = 0,5.",
+  "why_wrong": {
+   "A": "Paxta bo‘yicha 1,5 > 1.",
+   "B": "Sanoat koeffitsiyenti 1 dan kichik.",
+   "D": "4 : 8 = 0,5 < 1."
+  }
+ },
+ "a1df572e-fae5-587d-be3f-e2fdbce8ff3b": {
+  "correct": "D",
+  "explanation": "30 : 2,5 = 12 ‰; 35 − 12 = 23 ‰.",
+  "why_wrong": {
+   "A": "Bir xona kam.",
+   "B": "Ko‘paytirilgan.",
+   "C": "12 < 35."
+  }
+ },
+ "18ce06c7-bfbe-5074-be8a-7349fd38c466": {
+  "correct": "C",
+  "explanation": "Iliq qish va issiq yoz (Termiz tipi) — subtropik ekinlar, lekin sug‘orish shart.",
+  "why_wrong": {
+   "A": "Juda issiq iqlim.",
+   "B": "Yozda yog‘in juda kam.",
+   "D": "Sholi ko‘p suv talab qiladi, yog‘in yetmaydi."
+  }
+ },
+ "c8ee97ad-a544-5c89-893c-29b0d4043458": {
+  "correct": "C",
+  "explanation": "Sovuq oqim → barqaror havo → yog‘in yo‘q.",
+  "why_wrong": {
+   "A": "Atakama, Namib — sovuq oqim bo‘yidagi cho‘llar.",
+   "B": "Ular tropiklargacha yetadi.",
+   "D": "Ta’sir qiladi — yog‘inni kamaytiradi."
+  }
+ },
+ "003ab528-2e89-509b-b4f6-e11a8d89dcd7": {
+  "correct": "A",
+  "explanation": "Monarxiya/respublika — hokimiyat; unitar/federativ — hudud. Ular mustaqil belgilar.",
+  "why_wrong": {
+   "B": "Bu mavzu boshqa.",
+   "C": "Gap monarxiya va federatsiya haqida.",
+   "D": "Bog‘liq emas."
+  }
+ },
+ "6aa4dbef-b376-5226-8e86-6c83cca638d8": {
+  "correct": "D",
+  "explanation": "Har bir oqibatni uning bevosita sababi bilan bog‘lang.",
+  "why_wrong": {
+   "A": "Sug‘orish — sho‘rlanish, savdo yo‘li — shaharlar.",
+   "B": "Muzlik — to‘lin suv, uzoqlik — kontinentallik.",
+   "C": "Okeandan uzoqlik sho‘rlanishning bevosita sababi emas."
+  }
+ },
+ "f6d17924-1c55-5a50-b011-f6f0c3169bbc": {
+  "correct": "A",
+  "explanation": "Muzlik — yozgi oqimning asosiy manbai; uning qisqarishi sug‘orishga xavf.",
+  "why_wrong": {
+   "B": "Suv kamayadi, ko‘paymaydi.",
+   "C": "Muzlik tugasa, uzoq muddatda yozgi oqim kamayadi.",
+   "D": "Muzlik iqlim tipini bunday o‘zgartirmaydi."
+  }
+ },
+ "674675c7-4b98-5a54-99aa-408e78a495ca": {
+  "correct": "C",
+  "explanation": "‰ — 1000 ga bo‘linadi: 600 000 × 15 : 1000 = 9 000.",
+  "why_wrong": {
+   "A": "600 000 × 15 : 1000 = 9 000.",
+   "B": "Bir xona kam.",
+   "D": "Aholi koeffitsiyentga bo‘lingan."
+  }
+ },
+ "ed49883b-a5ac-5f51-bd04-703d57a959a2": {
+  "correct": "D",
+  "explanation": "Formativ — jarayonda, summativ — yakunda, diagnostik — boshida.",
+  "why_wrong": {
+   "A": "Yakuniy baholash formativ emas.",
+   "B": "Bu diagnostik baholash.",
+   "C": "Asosiy maqsad qayta aloqa, baho qo‘yish taqiqlanmagan."
+  }
+ },
+ "0ca25696-af8b-5b28-bdce-3c8882b3fc50": {
+  "correct": "B",
+  "explanation": "Relyef → suv → tuproq → dehqonchilik → aholi zanjiri.",
+  "why_wrong": {
+   "A": "Ko‘chmanchilik zich aholiga olib kelmaydi.",
+   "C": "Vodiy cho‘l emas, aholi dehqonchilik bilan bog‘liq.",
+   "D": "Vodiy okeandan juda uzoq."
+  }
+ },
+ "5fc5de81-be52-50e5-aa03-ab420d23d96b": {
+  "correct": "C",
+  "explanation": "230 − 180 = 50° (230 + 180 = 410 > 360 bo‘lgani uchun ayiriladi).",
+  "why_wrong": {
+   "A": "90 qo‘shilgan.",
+   "B": "Azimut 360° dan oshmaydi.",
+   "D": "360 dan ayirilgan."
+  }
+ },
+ "46ca3253-673a-565d-bc72-54e9e45c567c": {
+  "correct": "B",
+  "explanation": "Baland tog‘ muzligi yozning eng issiq oylarida eriydi.",
+  "why_wrong": {
+   "A": "Qishda kam suv.",
+   "C": "Muzlikdan to‘yinadigan daryoning to‘lin suvi yozda.",
+   "D": "Asosiy manba — muzlik."
+  }
+ },
+ "8eb12d88-5483-5c48-9e71-7d11c1e24162": {
+  "correct": "D",
+  "explanation": "O‘simlik yo‘qolishi → eroziya → sel va loyqa → xo‘jalikka zarar.",
+  "why_wrong": {
+   "A": "Sel va loyqa eroziya oqibati.",
+   "B": "Ekinzorlar zarari daryo orqali keladi.",
+   "C": "Eroziya o‘simlik yo‘qolgandan keyin kuchayadi."
+  }
+ },
+ "81ffb3e4-0535-5b57-8e7b-c9b0c0dea468": {
+  "correct": "A",
+  "explanation": "Takt + chegara + sababni aniqlash — maqbul strategiya.",
+  "why_wrong": {
+   "B": "Qoidabuzarlik takrorlanadi.",
+   "C": "Qadr-qimmat kamsitiladi, ziddiyat kuchayadi.",
+   "D": "O‘quvchi ta’limdan mahrum bo‘ladi, sabab aniqlanmaydi."
+  }
+ },
+ "c2d3eb60-772c-58c5-a603-19c99cac32c0": {
+  "correct": "B",
+  "explanation": "Nisbiy namlik = absolyut : maksimal × 100 % (nisbat teskari yozilgan).",
+  "why_wrong": {
+   "A": "To‘g‘ri formula.",
+   "C": "To‘g‘ri formula.",
+   "D": "To‘g‘ri formula."
+  }
+ }
+}

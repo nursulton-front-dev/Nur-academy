@@ -14,7 +14,6 @@ import {
   RefreshCw,
   Target,
   TrendingUp,
-  AlertTriangle,
   ArrowRight
 } from 'lucide-react';
 import { coursePath, GEOGRAFIYA_SLUG } from '../../lib/courses';
@@ -58,17 +57,17 @@ export default function GeografiyaDashboardView() {
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto px-4 py-6 text-left font-sans">
-      {/* Draft Warning Banner */}
-      <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-        <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+      {/* Course info banner */}
+      <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-              Kurs materiallari tekshirilmoqda (Qoralama rejimi)
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              Kurs spetsifikatsiya (Toshkent, 2026) asosida tayyorlangan
             </span>
           </div>
           <p className="text-xs text-text-secondary leading-relaxed">
-            Geografiya 2026 kursi qoralama (draft) holatida. O‘quv materiallari va savollar bazasi sinovdan o‘tkazilmoqda. Ommaviy nashr qilish metodist ko‘rigidan so‘ng amalga oshiriladi.
+            8 modul, 34 dars, har darsda 12 ta mashq, 4 ta Oddiy mock (22 savol) va 3 ta Real mock (50 savol, 90 daqiqa). Maqsad — ketma-ket ikki Real mockda 86+ ball.
           </p>
         </div>
       </div>
@@ -148,7 +147,7 @@ export default function GeografiyaDashboardView() {
         <div className="flex items-center justify-between border-b border-border-card pb-2">
           <h2 className="text-base font-serif font-bold text-text-primary uppercase tracking-wider flex items-center gap-2">
             <Layers className="w-5 h-5 text-accent-blue" />
-            O‘quv dasturi (8 modul, 33 dars)
+            O‘quv dasturi (8 modul, 34 dars)
           </h2>
           <span className="text-xs text-text-secondary font-mono">
             {doneCount} / {totalLessons} dars
