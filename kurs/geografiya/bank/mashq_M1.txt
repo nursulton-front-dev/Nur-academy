@@ -1,0 +1,411 @@
+@pool Mashq
+@variant M1
+
+@lesson M1-D1
+
+## M1-D1-01 | Y1 | b | Geografiya tarmoqlari
+Qaysi fan iqtisodiy va ijtimoiy geografiya tarkibiga kiradi?
++ Aholi geografiyasi
+- Klimatologiya :: Iqlimni o‘rganadi — tabiiy geografiya tarmog‘i; «iqlim xo‘jalikka ta’sir qiladi» degan bog‘lanish uni iqtisodiy fanga aylantirmaydi.
+- Geomorfologiya :: Relyefni o‘rganadi — tabiiy geografiya tarmog‘i.
+- Gidrologiya :: Suvlarni o‘rganadi — tabiiy geografiya; suv xo‘jalikda ishlatilishi uni iqtisodiy tarmoqqa aylantirmaydi.
+= Aholi soni, tarkibi va joylashuvini o‘rganuvchi aholi geografiyasi iqtisodiy va ijtimoiy geografiyaning tarmog‘idir.
+
+## M1-D1-02 | Y1 | q | Tadqiqot usullari
+Tadqiqotchi 2000 va 2025-yillarda olingan sun’iy yo‘ldosh suratlarini solishtirib, Orolbo‘yidagi qumli maydonlar kengayganini aniqladi. Asosan qaysi usuldan foydalanilgan?
++ Aerokosmik usul
+- Statistik usul :: Statistik usul raqamli ko‘rsatkichlar jadvali bilan ishlaydi; bu yerda asosiy manba — suratlar.
+- Tarixiy-geologik usul :: U jinslar yoshini va qatlamlarini o‘rganadi, sun’iy yo‘ldosh suratlari bilan bog‘liq emas.
+- Ekspeditsiya (dala) usuli :: Dala usuli joyga borib kuzatishni talab qiladi; masofadan olingan surat esa aerokosmik usulga xos.
+= Sun’iy yo‘ldosh yoki samolyotdan olingan suratlar asosida hududni o‘rganish — aerokosmik (masofaviy) usul.
+
+## M1-D1-03 | Y1 | q | Tadqiqot usullari
+Geograf viloyat tumanlari bo‘yicha aholi zichligini rangli fon bilan xaritaga tushirib, eng zich hududlar daryo vodiylarida joylashganini ko‘rsatdi. Bu xulosaga qaysi usul olib keldi?
++ Kartografik usul
+- Tasvirlash usuli :: Tasvirlash so‘z bilan bayon qilish; bu yerda xulosa xarita tahlilidan chiqqan.
+- Tajriba usuli :: Tajriba sun’iy sharoitda jarayonni takrorlash; aholi joylashuvi tajriba bilan o‘rganilmaydi.
+- Paleogeografik usul :: Qadimgi tabiiy sharoitni tiklaydi, hozirgi aholi zichligiga aloqasi yo‘q.
+= Ma’lumotni xaritaga tushirib, joylashuv qonuniyatini topish — kartografik usul.
+
+## M1-D1-04 | Y2 | b | Olimlar va asarlar
+Olimlarni ularning geografiyaga oid ishlari bilan moslashtiring.
+1) Muhammad Muso al-Xorazmiy  2) Abu Rayhon Beruniy  3) Zahiriddin Muhammad Bobur  4) Mahmud Koshg‘ariy
+a) «Boburnoma»da Farg‘ona va Hindiston tabiatini tasvirlagan
+b) «Kitob surat al-arz» — joylarning koordinatalari
+c) Yer globusini yasagan, Yer radiusini o‘lchash usulini taklif qilgan
+d) «Devonu lug‘otit turk»ga dunyo xaritasini ilova qilgan
++ 1–b, 2–c, 3–a, 4–d
+- 1–c, 2–b, 3–a, 4–d :: Al-Xorazmiy va Beruniy almashtirilgan; «Kitob surat al-arz» — al-Xorazmiy asari.
+- 1–b, 2–c, 3–d, 4–a :: Bobur va Koshg‘ariy almashtirilgan; «Boburnoma» Boburga tegishli.
+- 1–d, 2–c, 3–a, 4–b :: Koshg‘ariy xaritasi al-Xorazmiyga yozilgan — asarlarni muallif bilan aniq bog‘lash kerak.
+= Al-Xorazmiy — «Kitob surat al-arz», Beruniy — globus va Yer o‘lchami, Bobur — «Boburnoma», Koshg‘ariy — «Devon»dagi dunyo xaritasi.
+
+## M1-D1-05 | Y1 | q | GAT
+Shahar hokimligi yangi maktab qurish uchun joy tanlamoqda: aholi soni, mavjud maktablar va yo‘llar qatlamlarini birga tahlil qilish kerak. Eng mos vosita qaysi?
++ Geografik axborot tizimi (GAT)
+- Globus :: Globus Yerni umumiy ko‘rsatadi, shahar ichidagi qatlamlarni tahlil qilish uchun yaramaydi.
+- Fizik xarita :: Fizik xaritada aholi va maktablar ko‘rsatilmaydi — u relyefni aks ettiradi.
+- Ob-havo stansiyasi ma’lumotlari :: Ular meteorologik ko‘rsatkichlar, joy tanlash uchun asosiy qatlamlarni bermaydi.
+= GAT bir necha raqamli qatlamni ustma-ust qo‘yib, eng qulay joyni hisoblash imkonini beradi.
+
+## M1-D1-06 | Y1 | b | Geografiya tarmoqlari
+Kartografiyaning geografiyadagi o‘rni qanday ta’riflanadi?
++ Tabiiy va iqtisodiy geografiyani xarita vositasida bog‘lovchi fan
+- Faqat tabiiy geografiyaning tarmog‘i :: Xarita aholi, xo‘jalik kabi iqtisodiy ma’lumotlarni ham tasvirlaydi.
+- Faqat iqtisodiy geografiyaning tarmog‘i :: Relyef, iqlim xaritalari ham kartografiya mahsuloti.
+- Geografiyaga aloqasi yo‘q mustaqil texnik fan :: Kartografiya geografiya fanlar tizimining ajralmas qismi — xarita «geografiyaning ikkinchi tili».
+= Kartografiya har ikki tarmoq ma’lumotini xaritada ifodalab, ularni bog‘laydi.
+
+## M1-D1-07 | Y3 | q | Tadqiqot bosqichlari
+Qashqadaryo viloyatida yer osti suvlari sathini o‘rganishning to‘g‘ri ketma-ketligini tanlang.
+1) natijalarni xaritaga tushirish  2) quduqlarda o‘lchov o‘tkazish  3) maqsad va o‘lchov nuqtalarini belgilash  4) xulosa va tavsiya berish
++ 3, 2, 1, 4
+- 2, 3, 1, 4 :: O‘lchov nuqtalari va maqsad belgilanmasdan o‘lchash — rejasiz tadqiqot.
+- 3, 1, 2, 4 :: O‘lchovdan oldin xaritaga tushiradigan natija yo‘q.
+- 3, 2, 4, 1 :: Xulosa xarita tahlilidan keyin chiqariladi.
+= Maqsad → ma’lumot to‘plash → qayta ishlash (xarita) → xulosa.
+
+## M1-D1-08 | Y1 | m | Usul tanlash
+Tadqiqotchi Toshkent va Nukusning iqlimini bir xil ko‘rsatkichlar bo‘yicha jadvalga joylab, farqlarning sabablarini izohladi. Bu yondashuvning asosiy afzalligi nimada?
++ Bir xil mezonlar bo‘yicha taqqoslash farqning sababini ajratib ko‘rsatadi
+- Har bir shaharni alohida tasvirlash ko‘proq ma’lumot beradi :: Alohida tasvir farqni ko‘rsatmaydi; qiyosiy usulning kuchi aynan bir xil mezonda.
+- Jadval ma’lumotni yodlashni osonlashtiradi xolos :: Asosiy maqsad yodlash emas, sabab–oqibatni aniqlash.
+- Taqqoslash faqat aholi ma’lumotlari uchun qo‘llanadi :: Qiyosiy usul tabiiy ko‘rsatkichlar uchun ham keng qo‘llanadi.
+= Qiyosiy usul bir xil ko‘rsatkichlar bo‘yicha solishtirib, farqni keltirib chiqargan omilni aniqlashga imkon beradi.
+
+## M1-D1-09 | Y1 | q | Tadqiqot usullari
+Talabalar bir oy davomida har kuni soat 13:00 da maktab hovlisida havo harorati va bulutlilikni qayd etishdi. Bu qaysi usul?
++ Statsionar kuzatish
+- Modellashtirish :: Model — jarayonning soddalashtirilgan nusxasi; bu yerda real o‘lchov olib borilgan.
+- Aerokosmik usul :: Suratlar ishlatilmagan, kuzatuv joyida olib borilgan.
+- Kartografik usul :: Ma’lumot hali xaritaga tushirilmagan.
+= Bir joyda muntazam o‘lchov olib borish — statsionar kuzatish.
+
+## M1-D1-10 | Y1 | b | Geografiya tarixi
+«Geografiya» atamasini birinchi bo‘lib qo‘llagan va Yer aylanasini o‘lchagan qadimgi olim kim?
++ Eratosfen
+- Ptolemey :: Ptolemey keyinroq «Geografiya qo‘llanmasi»ni yozgan, atamani birinchi qo‘llagan emas.
+- Gerodot :: «Tarix otasi», sayohatlarini tasvirlagan, lekin Yer aylanasini o‘lchamagan.
+- Aristotel :: Yerning sharsimonligini dalillagan, aylanani o‘lchagan emas.
+= Eratosfen (mil. av. III asr) «geografiya» atamasini qo‘llagan va Yer aylanasini hisoblagan.
+
+## M1-D1-11 | Y1 | q | Usul tanlash
+O‘qituvchi Chirchiq daryosi suv sifatini 10 yil davomida kuzatish natijalari asosida bashorat modeli tuzmoqchi. Qaysi usullar birikmasi eng mos?
++ Statistik usul va modellashtirish
+- Tasvirlash va ekskursiya :: Ular sifatli tavsif beradi, bashorat uchun raqamli qatorlar kerak.
+- Faqat kartografik usul :: Xarita joylashuvni ko‘rsatadi, vaqt bo‘yicha bashoratni bermaydi.
+- Paleogeografik usul :: U o‘tmishdagi sharoitni tiklaydi, kelajak bashoratiga xizmat qilmaydi.
+= Ko‘p yillik raqamli qatorni tahlil qilish (statistika) va kelajakni hisoblash (model) bashoratning asosidir.
+
+## M1-D1-12 | Y1 | q | Geografiya tarmoqlari
+Qaysi tadqiqot bevosita tabiiy geografiyaga taalluqli?
++ Zarafshon muzligining yillik qisqarishini o‘lchash
+- Samarqand shahrida turistlar oqimini o‘rganish :: Turizm — iqtisodiy va ijtimoiy geografiya ob’yekti.
+- Viloyatlarda ish o‘rinlari taqsimotini tahlil qilish :: Mehnat bozori — iqtisodiy geografiya.
+- Toshkent metropolitenining yo‘lovchi oqimini o‘rganish :: Transport — iqtisodiy geografiya tarmog‘i.
+= Muzlik tabiat komponenti — glyatsiologiya, ya’ni tabiiy geografiya o‘rganadi.
+
+@lesson M1-D2
+
+## M1-D2-01 | Y1 | b | Quyosh sistemasi
+Yer guruhi sayyoralarini aniq ko‘rsatgan qatorni toping.
++ Merkuriy, Venera, Yer, Mars
+- Merkuriy, Venera, Yer, Yupiter :: Yupiter — gigant gazsimon sayyora.
+- Venera, Yer, Mars, Saturn :: Saturn — gigant sayyora.
+- Yer, Mars, Uran, Neptun :: Uran va Neptun — gigant sayyoralar.
+= Quyoshga yaqin to‘rt kichik, zich, qattiq yuzali sayyora — Yer guruhi.
+
+## M1-D2-02 | Y1 | q | Quyosh balandligi
+21-martda kengligi 40° sh.k. bo‘lgan joyda tush paytida Quyosh ufqdan qancha balandlikda bo‘ladi?
++ 50°
+- 40° :: Kenglikni balandlik deb olish — formulada 90° dan ayirish unutilgan.
+- 63,5° :: 22-iyun uchun +23,5° qo‘shilgan; 21-martda Quyosh og‘ishi 0°.
+- 26,5° :: 22-dekabr uchun −23,5° olingan; kun-tun tengligida tuzatish yo‘q.
+= h = 90° − φ + δ = 90 − 40 + 0 = 50° (kun-tun tengligida δ = 0°).
+
+## M1-D2-03 | Y1 | q | Quyosh balandligi
+22-iyunda qaysi kenglikda tush paytida Quyosh nuri tik (90°) tushadi?
++ 23,5° sh.k.
+- 0° (ekvator) :: Ekvatorda Quyosh kun-tun tengligi kunlari tik bo‘ladi.
+- 23,5° j.k. :: Janubiy tropikda Quyosh 22-dekabrda tik bo‘ladi.
+- 66,5° sh.k. :: Qutb doirasida 22-iyunda qutb kuni boshlanadi, lekin Quyosh past turadi.
+= 22-iyunda Quyosh Shimoliy tropik (23,5° sh.k.) ustida zenitda bo‘ladi.
+
+## M1-D2-04 | Y2 | q | Yer harakatlari oqibatlari
+Hodisani uning asosiy sababi bilan moslashtiring.
+1) kun va tunning almashinishi  2) fasllarning almashinishi  3) shimoliy yarimsharda shamollarning o‘ngga og‘ishi
+a) Yerning o‘z o‘qi atrofida aylanishi
+b) Yer o‘qining og‘ganligi va Quyosh atrofida aylanishi
+c) Koriolis kuchi (Yer aylanishi ta’siri)
++ 1–a, 2–b, 3–c
+- 1–b, 2–a, 3–c :: Fasllar faqat o‘q atrofida aylanishdan bo‘lmaydi — o‘q og‘ishi va yillik harakat kerak.
+- 1–a, 2–c, 3–b :: Koriolis kuchi fasllarga emas, harakatlanuvchi jismlarning og‘ishiga sabab.
+- 1–c, 2–b, 3–a :: Kun-tun almashinishi og‘dirish kuchi emas, aylanishning o‘zi bilan bog‘liq.
+= Sutkalik aylanish — kun-tun; o‘q og‘ishi + yillik harakat — fasllar; aylanishdan kelib chiquvchi Koriolis kuchi — og‘ish.
+
+## M1-D2-05 | Y1 | m | Fasllar sababi
+Yer orbitasi deyarli aylana bo‘lib, Yer Quyoshga yanvar boshida eng yaqin keladi. Shunga qaramay shimoliy yarimsharda yanvar — qish. Buning asosiy sababi nima?
++ Yanvarda shimoliy yarimshar Quyoshdan og‘gan, nurlar qiya tushadi va kun qisqa
+- Yanvarda Quyosh kamroq energiya chiqaradi :: Quyosh nurlanishi yil davomida deyarli o‘zgarmaydi.
+- Yanvarda Yer Quyoshdan eng uzoqda bo‘ladi :: Aksincha, Yer Quyoshga eng yaqin keladi — masofa fasllarning sababi emas.
+- Yanvarda atmosfera qalinlashadi :: Atmosfera qalinligi fasl bilan sezilarli o‘zgarmaydi.
+= Fasllarni masofa emas, o‘q og‘ishi tufayli nurlarning tushish burchagi va kun uzunligi belgilaydi.
+
+## M1-D2-06 | Y1 | q | Quyosh balandligi
+22-dekabrda Toshkentda (taxminan 41° sh.k.) tushdagi Quyosh balandligi taxminan qancha?
++ 25,5°
+- 72,5° :: Bu 22-iyun uchun natija; dekabrda δ = −23,5°.
+- 49° :: Kun-tun tengligi uchun natija (90 − 41).
+- 41° :: Kenglikning o‘zi Quyosh balandligi emas.
+= h = 90 − 41 − 23,5 = 25,5°.
+
+## M1-D2-07 | Y1 | b | Yer o‘lchamlari
+Yerning o‘rtacha radiusi taxminan qancha?
++ 6371 km
+- 3671 km :: Raqamlar joyi almashtirilgan — bu Oy radiusiga yaqinroq qiymat ham emas.
+- 40 075 km :: Bu ekvator uzunligi, radius emas.
+- 12 742 km :: Bu Yerning o‘rtacha diametri.
+= Yerning o‘rtacha radiusi ≈ 6371 km (ekvatorial ≈ 6378, qutbiy ≈ 6357 km).
+
+## M1-D2-08 | Y3 | q | Fasllar sanalari
+Shimoliy yarimshar uchun hodisalarni 1-yanvardan boshlab yil davomida sodir bo‘lish tartibida joylang.
+1) yozgi Quyosh turishi  2) kuzgi kun-tun tengligi  3) bahorgi kun-tun tengligi  4) qishki Quyosh turishi
++ 3, 1, 2, 4
+- 1, 3, 2, 4 :: Yozgi Quyosh turishi (22-iyun) bahorgi tenglikdan (21-mart) keyin keladi.
+- 3, 2, 1, 4 :: Kuzgi tenglik (23-sentabr) yozgi turishdan keyin.
+- 4, 3, 1, 2 :: 22-dekabr yil oxirida keladi.
+= 21-mart → 22-iyun → 23-sentabr → 22-dekabr.
+
+## M1-D2-09 | Y1 | q | Qutb kuni
+22-iyunda qaysi joyda qutb kuni kuzatiladi (Quyosh botmaydi)?
++ 70° sh.k. dagi Norvegiya shimoli
+- 40° sh.k. dagi Toshkent :: Toshkent qutb doirasidan ancha janubda, u yerda kun uzun, lekin Quyosh botadi.
+- 70° j.k. dagi Antarktida qirg‘og‘i :: Janubiy yarimsharda 22-iyunda qutb tuni bo‘ladi.
+- 0° dagi ekvator :: Ekvatorda kun va tun yil bo‘yi deyarli teng.
+= 22-iyunda 66,5° sh.k. dan shimolda Quyosh botmaydi — qutb kuni.
+
+## M1-D2-10 | Y1 | q | Yer shakli oqibatlari
+Ekvatorda Quyosh nurlari tikroq, qutblarda qiya tushadi. Bu farqning bevosita sababi nima?
++ Yerning sharsimon shakli
+- Yerning Quyosh atrofida aylanishi :: Yillik harakat fasllarga, kenglik bo‘yicha asosiy farq esa shaklga bog‘liq.
+- Atmosferadagi ozon qatlami :: Ozon ultrabinafsha nurni yutadi, tushish burchagini belgilamaydi.
+- Okean oqimlari :: Oqimlar issiqlikni qayta taqsimlaydi, nur burchagiga ta’sir qilmaydi.
+= Shar yuzasida kenglik oshgan sari nur qiyaroq tushadi — issiqlik mintaqalari shundan.
+
+## M1-D2-11 | Y1 | m | Kenglik va Quyosh
+Ikki shahar bir meridianda: A — 30° sh.k., B — 45° sh.k. 21-martda tush paytidagi Quyosh balandliklari haqida qaysi xulosa to‘g‘ri?
++ A da 15° baland bo‘ladi, chunki kenglik 15° kichik
+- B da baland bo‘ladi, chunki shimolroqda :: Shimoliy yarimsharda shimolga borgan sari Quyosh pasayadi.
+- Ikkalasida bir xil, chunki meridian bir :: Bir meridianda vaqt bir xil, lekin Quyosh balandligi kenglikka bog‘liq.
+- A da 30° baland bo‘ladi :: Farq kengliklar farqiga (15°) teng.
+= h_A = 60°, h_B = 45°; farq kengliklar farqiga teng — 15°.
+
+## M1-D2-12 | Y1 | q | Gigant sayyoralar
+Qaysi belgi gigant sayyoralarga xos?
++ Katta o‘lcham, kichik zichlik va ko‘p yo‘ldoshlar
+- Qattiq toshli yuza va kichik o‘lcham :: Bu Yer guruhi sayyoralariga xos.
+- Quyoshga eng yaqin joylashuv :: Gigantlar Mars orbitasidan tashqarida.
+- Atmosferasizlik :: Gigantlar qalin gaz qobiqqa ega.
+= Yupiter, Saturn, Uran, Neptun — katta, gazsimon, siyrak, ko‘p yo‘ldoshli sayyoralar.
+
+@lesson M1-D3
+
+## M1-D3-01 | Y1 | b | Yer po‘sti
+Okean po‘stining materik po‘stidan asosiy farqi nimada?
++ Yupqa (5–10 km) va granit qatlami yo‘q
+- Qalin (30–70 km) va granit qatlamli :: Bu materik po‘stining tavsifi.
+- Faqat cho‘kindi jinslardan iborat :: Okean po‘stining asosi bazalt; cho‘kindi qatlam yupqa.
+- Mantiyadan qalinroq :: Mantiya yer po‘stidan bir necha yuz baravar qalin.
+= Okean po‘sti 5–10 km, asosan bazalt; granit qatlami faqat materik po‘stida bor.
+
+## M1-D3-02 | Y1 | q | Plitalar chegarasi
+Himolay tog‘larining hosil bo‘lishi qaysi jarayon bilan bog‘liq?
++ Hind va Yevrosiyo plitalarining to‘qnashuvi
+- Plitalarning bir-biridan uzoqlashuvi :: Ajralishda o‘rta okean tizmalari va riftlar hosil bo‘ladi.
+- Shamol yemirishi :: Ekzogen kuch relyefni pasaytiradi, tog‘ ko‘tarmaydi.
+- Okean po‘stining materik ostiga botishi :: Himolayda ikki materik plitasi to‘qnashgan.
+= Ikki materik plitasining to‘qnashuvi burmali baland tog‘larni hosil qiladi.
+
+## M1-D3-03 | Y1 | q | Nisbiy balandlik
+Tepalik cho‘qqisining mutlaq balandligi 1240 m, etagidagi qishloq 680 m balandlikda. Cho‘qqining qishloqqa nisbatan balandligi qancha?
++ 560 m
+- 1920 m :: Balandliklar qo‘shilgan; nisbiy balandlik — ayirma.
+- 1240 m :: Bu mutlaq balandlik.
+- 680 m :: Bu qishloqning mutlaq balandligi.
+= 1240 − 680 = 560 m.
+
+## M1-D3-04 | Y2 | q | Relyef va kuchlar
+Relyef shaklini uni asosan hosil qilgan kuch bilan moslashtiring.
+1) Qizilqumdagi barxanlar  2) Tinch okeanidagi vulqonli orollar  3) Pomirdagi trog vodiylari  4) adir yonbag‘ridagi jarliklar
+a) muzlik  b) shamol  c) vaqtincha oqar suv  d) vulkanizm (ichki kuch)
++ 1–b, 2–d, 3–a, 4–c
+- 1–c, 2–d, 3–a, 4–b :: Barxan — shamol yotqiziqi; jarlik — suv eroziyasi.
+- 1–b, 2–a, 3–d, 4–c :: Vulqonli orol muzlik ishi emas, trog vodiysi vulkanik emas.
+- 1–b, 2–d, 3–c, 4–a :: Trog (tarnovsimon) vodiy — muzlik izi; jarlikni muzlik hosil qilmaydi.
+= Barxan — shamol, vulqonli orol — endogen kuch, trog — muzlik, jarlik — oqar suv.
+
+## M1-D3-05 | Y1 | b | Relyef shakllari
+Dengiz sathidan 200–500 m balandlikdagi tekislik qanday ataladi?
++ Qir (tepalik)
+- Pasttekislik :: Pasttekislik 0–200 m.
+- Yassitog‘lik :: Yassitog‘lik 500 m dan baland, tekis yuzali.
+- Botiq :: Botiq dengiz sathidan past joy.
+= 200–500 m — qir; 0–200 m — pasttekislik; 500 m dan baland — yassitog‘lik.
+
+## M1-D3-06 | Y1 | q | Gorizontallar
+Topografik xaritada tepalikning shimoliy yonbag‘rida gorizontallar zich, janubiy yonbag‘rida siyrak joylashgan. Qaysi xulosa to‘g‘ri?
++ Shimoliy yonbag‘ir tikroq
+- Janubiy yonbag‘ir tikroq :: Siyrak gorizontallar — qiya yonbag‘ir.
+- Ikkala yonbag‘ir bir xil tiklikda :: Gorizontal zichligi turlicha bo‘lsa, tiklik ham turlicha.
+- Shimoliy yonbag‘ir balandroq :: Gorizontal zichligi balandlikni emas, tiklikni ko‘rsatadi.
+= Gorizontallar qanchalik zich bo‘lsa, yonbag‘ir shuncha tik.
+
+## M1-D3-07 | Y1 | m | Olovli halqa
+Tinch okeanining chekkalarida zilzila va vulqonlar ko‘pligining asosiy sababi nima?
++ U yerda okean plitalari materik plitalari ostiga botadi
+- Okean suvi yer po‘stini sovitadi :: Sovish vulkanizm sababi emas.
+- U yerda shamol eroziyasi kuchli :: Ekzogen kuch zilzila keltirib chiqarmaydi.
+- Tinch okeani eng chuqur bo‘lgani uchun suv bosimi yer po‘stini yoradi :: Suv bosimi plitalar harakatini boshqarmaydi.
+= Botish (subduksiya) zonalarida kuchlanish to‘planib zilzilalar, magma ko‘tarilib vulqonlar paydo bo‘ladi.
+
+## M1-D3-08 | Y3 | b | Yer ichki tuzilishi
+Yerning ichki qatlamlarini yuzadan markazga tomon tartiblang.
+1) mantiya  2) ichki yadro  3) yer po‘sti  4) tashqi yadro
++ 3, 1, 4, 2
+- 3, 4, 1, 2 :: Mantiya yadrodan ustda joylashgan.
+- 1, 3, 4, 2 :: Yer po‘sti eng ustki qatlam.
+- 3, 1, 2, 4 :: Ichki (qattiq) yadro eng markazda.
+= Yer po‘sti → mantiya → tashqi (suyuq) yadro → ichki (qattiq) yadro.
+
+## M1-D3-09 | Y1 | q | Ekzogen kuchlar
+Qaysi misol tashqi (ekzogen) kuch ta’sirini ko‘rsatadi?
++ Toshlarning kunduzgi qizish va tungi sovishdan yorilishi
+- 1966-yilgi Toshkent zilzilasi :: Zilzila — ichki kuch.
+- Himolayning hozir ham ko‘tarilishi :: Tektonik ko‘tarilish — ichki kuch.
+- Islandiyadagi vulqon otilishi :: Vulkanizm — ichki kuch.
+= Harorat o‘zgarishidan jinslarning yemirilishi — fizik nurash, ya’ni ekzogen jarayon.
+
+## M1-D3-10 | Y1 | q | Profil
+Profil bo‘ylab nuqtalar balandligi: A — 320 m, B — 910 m, C — 470 m. A dan B ga masofa 3 km, B dan C ga 1 km. Qaysi yonbag‘ir tikroq?
++ B–C yonbag‘ri, chunki 1 km da 440 m pasayadi
+- A–B yonbag‘ri, chunki balandlik farqi kattaroq :: Tiklik farqning masofaga nisbati: A–B da 590 m : 3 km ≈ 197 m/km.
+- Ikkalasi bir xil :: 197 m/km va 440 m/km — teng emas.
+- Ma’lumot yetarli emas :: Balandlik va masofa berilgan — nishablik hisoblanadi.
+= A–B: 590 : 3 ≈ 197 m/km; B–C: 440 : 1 = 440 m/km — B–C tikroq.
+
+## M1-D3-11 | Y1 | b | Plitalar ajralishi
+O‘rta Atlantika tizmasi qanday chegarada joylashgan?
++ Plitalar bir-biridan uzoqlashadigan chegarada
+- Plitalar to‘qnashadigan chegarada :: To‘qnashuvda burmali tog‘lar yoki botiqlar paydo bo‘ladi.
+- Plita markazida, chegaradan uzoqda :: Tizma aynan plitalar chegarasida.
+- Materik po‘stida :: Tizma okean tubida, okean po‘stida.
+= O‘rta okean tizmalari — plitalar ajralib, yangi okean po‘sti hosil bo‘ladigan joy.
+
+## M1-D3-12 | Y1 | m | Ichki va tashqi kuchlar
+Agar ichki kuchlar to‘xtab, faqat tashqi kuchlar ta’sir etsa, millionlab yillardan keyin quruqlik relyefi qanday o‘zgaradi?
++ Tog‘lar yemirilib, relyef tekislanadi
+- Tog‘lar yanada balandlashadi :: Tog‘ ko‘tarilishi ichki kuchlar ishi.
+- Relyef o‘zgarmaydi :: Tashqi kuchlar doimo yemiradi va yotqizadi.
+- Yangi vulqonlar paydo bo‘ladi :: Vulkanizm ichki kuch.
+= Ekzogen kuchlar balandliklarni yemirib, pastliklarni to‘ldiradi — relyef tekislanadi.
+
+@lesson M1-D4
+
+## M1-D4-01 | Y1 | q | Harorat va balandlik
+Tog‘ etagida (600 m) harorat +22 °C. 2600 m balandlikda harorat taxminan qancha bo‘ladi?
++ +10 °C
+- +16 °C :: Bu 1000 m uchun tuzatish; balandliklar farqi 2000 m.
+- +6 °C :: 2600 m to‘liq olingan; farq etakdan hisoblanadi.
+- −2 °C :: Har 1000 m da 12 °C deb olingan; to‘g‘ri qiymat ≈ 6 °C.
+= Farq 2000 m → 2 × 6 = 12 °C → 22 − 12 = +10 °C.
+
+## M1-D4-02 | Y1 | b | Atmosfera tarkibi
+Atmosfera havosida eng ko‘p ulushga ega gaz qaysi?
++ Azot
+- Kislorod :: Kislorod ≈ 21 %, azot ≈ 78 %.
+- Karbonat angidrid :: Uning ulushi ≈ 0,04 %.
+- Argon :: Argon ≈ 0,93 %.
+= Havoning ≈ 78 % i azot.
+
+## M1-D4-03 | Y1 | q | Bosim va balandlik
+Tog‘ etagida bosim 750 mm sim. ust. Etakdan 315 m yuqorida bosim taxminan qancha?
++ 720 mm
+- 735 mm :: 21 m ga 1 mm deb olingan; qoida — har 10,5 m da 1 mm.
+- 780 mm :: Balandlikda bosim oshmaydi, kamayadi.
+- 690 mm :: Ikki baravar ko‘p kamaytirilgan.
+= 315 : 10,5 = 30 mm → 750 − 30 = 720 mm.
+
+## M1-D4-04 | Y2 | q | Geografik qobiq qonuniyatlari
+Misolni qonuniyat bilan moslashtiring.
+1) o‘rmon kesilgach tuproq yuvilib, daryo loyqalandi  2) Chotqol tog‘ida pastdan yuqoriga dasht, o‘rmon, o‘tloq almashadi  3) har yili bahorda daryolar to‘lib oqadi  4) sovuq Peru oqimi bo‘yida tropik kenglikda cho‘l bor
+a) ritmiklik  b) yaxlitlik  c) balandlik mintaqalanishi  d) azonallik
++ 1–b, 2–c, 3–a, 4–d
+- 1–a, 2–c, 3–b, 4–d :: Yillik takrorlanuvchi to‘lin suv — ritmiklik; zanjir oqibat — yaxlitlik.
+- 1–b, 2–d, 3–a, 4–c :: Tog‘dagi mintaqalar — balandlik mintaqalanishi; oqim ta’siri — azonallik.
+- 1–d, 2–c, 3–a, 4–b :: Komponentlar zanjiri — yaxlitlik, azonallik emas.
+= Zanjir oqibat — yaxlitlik; tog‘ mintaqalari — balandlik mintaqalanishi; fasliy takrorlanish — ritmiklik; oqim ta’siri — azonallik.
+
+## M1-D4-05 | Y1 | q | Shamollar
+Tropik kengliklardan ekvatorga doimiy esadigan shamollar qanday ataladi?
++ Passatlar
+- Mussonlar :: Mussonlar fasliy almashinadi, doimiy emas.
+- G‘arbiy shamollar :: Ular mo‘tadil kengliklarda esadi.
+- Brizlar :: Briz — sutkalik mahalliy shamol.
+= Subtropik yuqori bosimdan ekvatorial past bosimga esadigan doimiy shamol — passat.
+
+## M1-D4-06 | Y1 | b | Troposfera
+Troposferaning qalinligi qayerda eng katta?
++ Ekvator ustida (16–18 km)
+- Qutblar ustida :: Qutblarda u 8–10 km.
+- Mo‘tadil kengliklarda :: Oraliq qiymatga ega.
+- Hamma joyda bir xil :: Qalinlik isishga bog‘liq ravishda o‘zgaradi.
+= Ekvatorda havo kuchli isib, yuqoriga ko‘tariladi — troposfera eng qalin.
+
+## M1-D4-07 | Y1 | m | Yaxlitlik
+Daryoga to‘g‘on qurilib, quyi oqimga suv kam yetadigan bo‘ldi. Qaysi oqibatlar zanjiri geografik qobiq yaxlitligini to‘g‘ri aks ettiradi?
++ Yer osti suvi pasayadi → to‘qaylar quriydi → tuproq sho‘rlanadi va qum ko‘chadi
+- Faqat daryo suvi kamayadi, boshqa komponentlar o‘zgarmaydi :: Yaxlitlik qonuniyatiga zid — bir komponent boshqalarni o‘zgartiradi.
+- Iqlim darhol namlashadi :: Suv kamayishi namlikni oshirmaydi.
+- Tog‘lar ko‘tariladi :: Tektonik jarayonlar suv rejimiga bog‘liq emas.
+= Bir komponent (suv) o‘zgarsa, zanjir bo‘ylab tuproq, o‘simlik, relyef jarayonlari ham o‘zgaradi.
+
+## M1-D4-08 | Y1 | q | Gidrosfera
+Yerdagi suvning taxminan qancha qismi Dunyo okeani suvlari?
++ ≈ 96,5 %
+- ≈ 50 % :: Okean suvi mutlaq ko‘pchilikni tashkil qiladi.
+- ≈ 2,5 % :: Bu barcha chuchuk suvlar ulushi.
+- ≈ 71 % :: Bu Yer yuzasidagi okean maydoni ulushi, suv hajmi ulushi emas.
+= Gidrosfera suvining ≈ 96,5 % i okeanda, chuchuk suv ≈ 2,5 %.
+
+## M1-D4-09 | Y3 | q | Atmosfera qatlamlari
+Atmosfera qatlamlarini Yer yuzasidan yuqoriga tomon tartiblang.
+1) mezosfera  2) troposfera  3) termosfera  4) stratosfera
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Troposfera — eng quyi qatlam.
+- 2, 1, 4, 3 :: Stratosfera mezosferadan pastda.
+- 2, 4, 3, 1 :: Termosfera mezosferadan yuqorida.
+= Troposfera → stratosfera → mezosfera → termosfera.
+
+## M1-D4-10 | Y1 | q | Musson
+Hindistonda yozda yog‘in ko‘p, qishda kam bo‘lishining sababi nima?
++ Yozda okeandan nam musson, qishda quruqlikdan quruq musson esadi
+- Yil bo‘yi passatlar esadi :: Passat yo‘nalishi fasl bo‘yicha almashmaydi; Hindistonda musson almashinuvi bor.
+- Qishda okean quruqlikdan sovuqroq bo‘ladi :: Qishda aksincha, quruqlik sovuqroq — havo quruqlikdan okeanga esadi.
+- Hindiston ekvatorda joylashgan :: Hindistonning asosiy qismi tropik va subekvatorial kengliklarda; sabab — musson almashinuvi.
+= Quruqlik va okeanning fasliy notekis isishi musson yo‘nalishini almashtiradi.
+
+## M1-D4-11 | Y1 | b | Biosfera
+Biosfera chegarasini to‘g‘ri ifodalagan javob qaysi?
++ Atmosferaning quyi qismi, butun gidrosfera va litosferaning ustki qismi
+- Faqat quruqlik yuzasi :: Hayot okeanda ham, havoda ham tarqalgan.
+- Butun atmosfera :: Yuqori qatlamlarda hayot yo‘q.
+- Faqat Dunyo okeani :: Quruqlik va havo ham hayot muhiti.
+= Biosfera — tirik organizmlar tarqalgan, uch qobiqning tutashgan qismi.
+
+## M1-D4-12 | Y1 | m | Azonallik
+Bir kenglikda joylashgan G‘arbiy Yevropa va Sharqiy Sibirda qishki harorat juda farq qiladi. Bu qaysi qonuniyat namoyon bo‘lishi?
++ Azonallik — okean oqimi va okeandan uzoqlik ta’siri
+- Kenglik zonalligi :: Zonallik bo‘lsa, bir kenglikda harorat yaqin bo‘lardi; farq zonallikni buzuvchi omildan.
+- Balandlik mintaqalanishi :: Gap tog‘ balandligi haqida emas.
+- Ritmiklik :: Ritmiklik vaqt bo‘yicha takrorlanish, hududiy farq emas.
+= Golfstrim ta’siri va kontinentallik — zonallikni buzuvchi azonal omillar.

@@ -1,0 +1,304 @@
+@pool Mashq
+@variant M8
+
+@lesson M8-D1
+
+## M8-D1-01 | Y1 | b | Imtihon formati | | M8-D1 | 9
+Geografiya o‘qituvchilari malaka sinovida jami nechta topshiriq va qancha vaqt beriladi (spetsifikatsiya, 2026)?
++ 50 ta topshiriq, o‘rtacha 90 daqiqa
+- 50 ta topshiriq, 120 daqiqa :: 120 daqiqa — eski mock formatlari bilan adashtirilgan; spetsifikatsiyada 90 daqiqa.
+- 35 ta topshiriq, 90 daqiqa :: 35 ta — faqat mutaxassislik fani qismi.
+- 60 ta topshiriq, 90 daqiqa :: Jami 50 ta: 35 + 5 + 10.
+= 35 (fan) + 5 (kasb standarti) + 10 (pedagogik mahorat) = 50 ta, ≈ 90 daqiqa.
+
+## M8-D1-02 | Y1 | q | Ball hisobi | | M8-D1 | 9
+Talabgor 43 ta topshiriqni to‘g‘ri bajardi. Uning bali qancha?
++ 86 ball
+- 43 ball :: Har bir to‘g‘ri javob 2 ball.
+- 93 ball :: Noto‘g‘ri javoblar uchun ball ayirilmaydi, lekin qo‘shilmaydi ham.
+- 72 ball :: Hisoblash xatosi.
+= 43 × 2 = 86 ball.
+
+## M8-D1-03 | Y2 | q | Y2 strategiyasi | | M8-D1 | 2
+Moslashtiring: 1) Golfstrim  2) Bengela  3) Kuro-Sio
+a) Tinch okeanidagi iliq oqim  b) Atlantikadagi iliq oqim  c) Atlantikadagi sovuq oqim (Namib cho‘li bo‘yida)
++ 1–b, 2–c, 3–a
+- 1–a, 2–c, 3–b :: Golfstrim Atlantikada, Kuro-Sio Tinch okeanida.
+- 1–b, 2–a, 3–c :: Bengela — sovuq, Afrika g‘arbida.
+- 1–c, 2–b, 3–a :: Golfstrim — iliq oqim.
+= Eng ishonchli juftlik (Golfstrim — Atlantika, iliq) variantlarning yarmini darhol chiqaradi.
+
+## M8-D1-04 | Y3 | q | Y3 strategiyasi | | M8-D1 | 1
+Atmosfera qatlamlarini qalinligi bo‘yicha emas, balandligi bo‘yicha yuqoridan pastga tartiblang.
+1) troposfera  2) termosfera  3) stratosfera  4) mezosfera
++ 2, 4, 3, 1
+- 1, 3, 4, 2 :: Bu pastdan yuqoriga tartib — savolda yuqoridan pastga so‘ralgan.
+- 2, 3, 4, 1 :: Mezosfera stratosferadan yuqorida.
+- 4, 2, 3, 1 :: Termosfera mezosferadan yuqorida.
+= Yuqoridan: termosfera → mezosfera → stratosfera → troposfera. Savoldagi yo‘nalishga e’tibor bering!
+
+## M8-D1-05 | Y1 | q | Vaqt taqsimoti | | M8-D1 | 9
+Imtihonning 40-daqiqasida talabgor 18 ta savolni bajargan. Shu tezlikda davom etsa, nima bo‘ladi va qaysi qaror to‘g‘ri?
++ 50 ta savolga ≈ 111 daqiqa kerak — qiyin savollarni belgilab o‘tkazib, tezlikni oshirish lozim
+- Vaqt yetadi, chunki 90 daqiqa ko‘p :: 40 : 18 × 50 ≈ 111 daqiqa — vaqt yetmaydi.
+- Qolgan savollarni javobsiz qoldirish kerak :: Javobsiz savol — 0 ball; taxminiy javob ham ball olib kelishi mumkin.
+- Barcha savollarni qaytadan tekshirish kerak :: Bu vaqtni yanada kamaytiradi.
+= 40 : 18 ≈ 2,2 daq/savol → 50 × 2,2 ≈ 111 daqiqa > 90.
+
+## M8-D1-06 | Y1 | m | Javobsiz qoldirmaslik | | M8-D1 | 9
+Imtihon tugashiga 1 daqiqa qoldi, 3 ta savol javobsiz. Qaysi qaror ball nuqtai nazaridan to‘g‘ri?
++ Har biriga eng ehtimolli javobni belgilash — noto‘g‘ri javob uchun ball ayirilmaydi
+- Javobsiz qoldirish — noto‘g‘ri javob ball kamaytiradi :: Spetsifikatsiyada noto‘g‘ri javob 0 ball, minus yo‘q.
+- Birinchi savolni qayta tekshirish :: Javobsiz savollar albatta 0 ball beradi.
+- Testni tark etish :: Hech qanday foyda yo‘q.
+= Noto‘g‘ri javob 0, javobsiz ham 0 — taxminiy javob faqat foyda keltirishi mumkin.
+
+## M8-D1-07 | Y1 | q | Savolni o‘qish | | M8-D1 | 5
+Savol: «Quyidagilardan qaysi biri federativ davlat EMAS?» Variantlar: Germaniya, Rossiya, Fransiya, Hindiston. To‘g‘ri javob?
++ Fransiya
+- Germaniya :: Federativ davlat — savolda inkor so‘ralgan.
+- Rossiya :: Federativ davlat.
+- Hindiston :: Federativ davlat.
+= «EMAS» so‘zi savolni teskari qiladi — yagona unitar davlatni toping.
+
+## M8-D1-08 | Y2 | q | Y2 — kasb standarti | | M8-D1 | 9
+Moslashtiring: 1) chorak yakunidagi nazorat ishi  2) dars oxiridagi 3 savollik «chiqish kartochkasi»  3) o‘quv yili boshidagi test
+a) diagnostik  b) formativ  c) summativ
++ 1–c, 2–b, 3–a
+- 1–b, 2–c, 3–a :: Yakuniy nazorat — summativ, chiqish kartochkasi — formativ.
+- 1–c, 2–a, 3–b :: Yil boshidagi test — diagnostik.
+- 1–a, 2–b, 3–c :: Tartib teskari.
+= Yakun — summativ; jarayon — formativ; boshlanish — diagnostik.
+
+## M8-D1-09 | Y3 | q | Y3 — chetki elementlar | | M8-D1 | 4
+Viloyatlarni maydoni bo‘yicha kattadan kichikka tartiblang.
+1) Andijon  2) Navoiy  3) Qoraqalpog‘iston Respublikasi  4) Samarqand
++ 3, 2, 4, 1
+- 2, 3, 4, 1 :: Qoraqalpog‘iston eng katta.
+- 3, 4, 2, 1 :: Navoiy Samarqanddan ancha katta.
+- 3, 2, 1, 4 :: Andijon eng kichik viloyat.
+= Eng katta (Qoraqalpog‘iston) va eng kichik (Andijon) aniqlansa, variant deyarli tanlanadi.
+
+## M8-D1-10 | Y1 | q | Bo‘limlar ulushi | | M8-D1 | 10
+Imtihonda eng ko‘p ball beradigan bo‘lim qaysi?
++ Pedagogik mahorat (10 ta topshiriq, 20 ball)
+- Grafik materiallar (3 ta, 6 ball) :: Kam topshiriq.
+- Amaliy geografiya (2 ta, 4 ball) :: Eng kam topshiriqli bo‘limlardan.
+- Materiklar va okeanlar (6 ta, 12 ball) :: Pedagogik mahoratdan kam.
+= Pedagogik mahorat — 10 ta topshiriq = 20 ball; kasb standarti bilan birga 30 ball.
+
+## M8-D1-11 | Y1 | m | Ball yig‘ish rejasi | | M8-D1 | 10
+Diagnostikada talabgor 72 ball oldi: pedagogik mahoratdan 4/10, qolgan bo‘limlardan 32/40. 86 ballga yetish uchun eng realistik reja qaysi?
++ Pedagogik mahorat va kasb standartiga e’tibor: 10 ta savoldan 7–8 tasini to‘g‘ri bajarish +6–8 ball beradi
+- Faqat 6-bo‘limni (2 savol) o‘rganish :: Maksimal +4 ball, yetarli emas.
+- Hech narsani o‘zgartirmaslik :: Natija o‘zgarmaydi.
+- Faqat geografik nomlarni yodlash :: Imtihon qo‘llash darajasini tekshiradi.
+= Eng ko‘p ball «sizib chiqayotgan» bo‘limga e’tibor — eng katta o‘sish.
+
+## M8-D1-12 | Y1 | b | Kognitiv darajalar | | M8-D1 | 9
+Spetsifikatsiya bo‘yicha qo‘llash darajasidagi topshiriqlar soni nechta?
++ 35 ta
+- 8 ta :: Bu bilish darajasi.
+- 7 ta :: Bu mulohaza darajasi.
+- 50 ta :: Bu jami topshiriqlar.
+= Bilish — 8, qo‘llash — 35, mulohaza — 7.
+
+@lesson M8-D2
+
+## M8-D2-01 | Y1 | q | Kompleks: bosim va harorat | | M8-D2 | 7
+Etakda (400 m) bosim 725 mm, harorat +24 °C. Cho‘qqida bosim 620 mm. Cho‘qqidagi harorat taxminan qancha?
++ ≈ +17,4 °C
+- ≈ +15,0 °C :: Cho‘qqining mutlaq balandligi (≈ 1502 m) bo‘yicha hisoblangan — harorat farqi etakdan nisbiy balandlik bo‘yicha olinadi.
+- ≈ +30,6 °C :: Balandlikda harorat pasayadi.
+- ≈ +23,4 °C :: Bosim farqi metrga aylantirilmagan.
+= (725 − 620) × 10,5 = 1102,5 m → 1102,5 × 6 : 1000 ≈ 6,6 °C → 24 − 6,6 ≈ +17,4 °C.
+
+## M8-D2-02 | Y1 | q | Kompleks: parvoz | | M8-D2 | 7
+Samolyot Nyu-Yorkdan (UTC−5) mahalliy vaqt bilan 18:00 da uchib, 12 soatdan so‘ng Toshkentga (UTC+5) qo‘ndi. Toshkent vaqti bilan qo‘nish vaqti?
++ Ertasi kuni 16:00
+- 06:00 :: Bu Nyu-York vaqti bilan qo‘nish.
+- Ertasi kuni 04:00 :: Parvoz davomiyligi qo‘shilmagan: 18:00 + 10 soat farq = 04:00.
+- Uchgan kuni 20:00 :: Mintaqa farqi qo‘shilish o‘rniga ayirilgan (06:00 − 10 soat).
+= 18:00 + 12 = 06:00 (NY) → +10 soat = 16:00 (Toshkent, ertasi kun).
+
+## M8-D2-03 | Y1 | q | Masshtab va vaqt | | M8-D2 | 7
+1 : 50 000 xaritada yo‘l uzunligi 18 sm. Sayyoh soatiga 4,5 km tezlikda yursa, yo‘lga qancha vaqt ketadi?
++ 2 soat
+- 20 soat :: 1 sm = 0,5 km, 5 km emas.
+- 4 soat :: Yo‘l uzunligi ikki baravar ortiq hisoblangan.
+- 0,5 soat :: Tezlik masofaga bo‘lingan.
+= 18 × 0,5 = 9 km → 9 : 4,5 = 2 soat.
+
+## M8-D2-04 | Y1 | q | Resurs ta’minlanganligi | | M8-D2 | 7
+Ko‘mir zaxirasi 900 mln t, yillik qazib olish 15 mln t. Agar qazib olish 20 mln t ga oshsa, ta’minlanganlik necha yilga qisqaradi?
++ 15 yilga
+- 5 yilga :: Qazib olish farqi yillar farqi bilan adashtirilgan.
+- 45 yilga :: Bu yangi ta’minlanganlik.
+- 60 yilga :: Bu avvalgi ta’minlanganlik.
+= 900 : 15 = 60 yil; 900 : 20 = 45 yil → 15 yilga qisqaradi.
+
+## M8-D2-05 | Y3 | q | Natijalar tartibi | | M8-D2 | 7
+Uch daryoning nishabligini oshib borish tartibida joylang: A — 2000 m dan 400 m gacha, 800 km; B — 3200 m dan 1200 m gacha, 250 km; C — 900 m dan 300 m gacha, 600 km.
+1) A  2) B  3) C
++ 3, 1, 2
+- 1, 3, 2 :: A — 2 m/km, C — 1 m/km.
+- 3, 2, 1 :: B — 8 m/km, eng katta.
+- 2, 1, 3 :: Tartib teskari.
+= C 1 m/km < A 2 m/km < B 8 m/km.
+
+## M8-D2-06 | Y1 | q | Ikki bosqichli zichlik | | M8-D2 | 7
+Tuman maydoni 2 500 km², aholi zichligi 180 kishi/km². Shahar aholisi 135 000. Urbanizatsiya darajasi qancha?
++ 30 %
+- 3 % :: Aholi soni (450 000) bir xona kam olingan.
+- 70 % :: Bu qishloq aholisi ulushi.
+- 54 % :: Zichlik maydon bilan noto‘g‘ri bog‘langan.
+= Aholi = 2 500 × 180 = 450 000 → 135 000 : 450 000 × 100 = 30 %.
+
+## M8-D2-07 | Y1 | q | Quyosh va kenglik | | M8-D2 | 7
+Ikki joyda 21-martda tushdagi Quyosh balandligi 64° va 46°. Ular bir meridianda, shimoliy yarimsharda. Masofa taxminan qancha?
++ ≈ 1998 km
+- ≈ 12 210 km :: Balandliklar yig‘indisi olingan.
+- ≈ 18 km :: Gradus km ga aylantirilmagan.
+- ≈ 1000 km :: 1° = 55,5 km deb olingan.
+= Kengliklar 26° va 44° → farq 18° × 111 = 1998 km.
+
+## M8-D2-08 | Y1 | m | Grafikdan xulosa | | M8-D2 | 8
+Gidrografda daryo suv sarfi yanvar–martda 40 m³/s, mayda 300 m³/s, iyulda 520 m³/s, sentabrda 120 m³/s. Qaysi xulosa asosli?
++ Daryo asosan muzlik va doimiy qor suvidan to‘yinadi
+- Daryo asosan yomg‘irdan to‘yinadi :: Yozda yog‘in deyarli yo‘q, maksimum iyulda.
+- Daryo faqat yer osti suvidan to‘yinadi :: Unda suv sarfi yil bo‘yi barqaror bo‘lardi.
+- Daryo qishda to‘lib oqadi :: Qishda minimum.
+= Iyul maksimumi — muzlik to‘yinishining belgisi.
+
+## M8-D2-09 | Y1 | q | Nisbiy namlik va harorat | | M8-D2 | 7
+Kechqurun +20 °C da (maksimal namlik 17 g/m³) havoda 8,5 g/m³ suv bug‘i bor. Nisbiy namlik qancha?
++ 50 %
+- 200 % :: Teskari nisbat.
+- 8,5 % :: Absolyut namlik foiz deb olingan.
+- 85 % :: Bir xona ortiq.
+= 8,5 : 17 × 100 = 50 %.
+
+## M8-D2-10 | Y1 | q | Ixtisoslashuv | | M8-D2 | 7
+Viloyat aholisi respublika aholisining 8 % i, paxta yetishtirishda ulushi 12 %, sanoatda — 4 %. Qaysi xulosa to‘g‘ri (aholi ulushiga nisbatan)?
++ Paxtachilik bo‘yicha koeffitsiyent 1,5 — ixtisoslashgan; sanoat bo‘yicha 0,5 — ixtisoslashmagan
+- Ikkala tarmoq bo‘yicha ixtisoslashgan :: Sanoat koeffitsiyenti 1 dan kichik.
+- Hech qaysi tarmoqqa ixtisoslashmagan :: Paxta bo‘yicha 1,5 > 1.
+- Sanoatga ixtisoslashgan :: 4 : 8 = 0,5 < 1.
+= 12 : 8 = 1,5; 4 : 8 = 0,5.
+
+## M8-D2-11 | Y1 | q | Sho‘rlik | | M8-D2 | 7
+Ko‘ldan olingan 2,5 l suvdan 30 g tuz chiqdi. Sho‘rlik qancha va okean o‘rtacha sho‘rligidan qanchaga farq qiladi?
++ 12 ‰, okeandan 23 ‰ ga kam
+- 12 ‰, okeandan 23 ‰ ga ko‘p :: 12 < 35.
+- 75 ‰, okeandan 40 ‰ ga ko‘p :: Ko‘paytirilgan.
+- 1,2 ‰, okeandan 33,8 ‰ ga kam :: Bir xona kam.
+= 30 : 2,5 = 12 ‰; 35 − 12 = 23 ‰.
+
+## M8-D2-12 | Y1 | m | Klimatogramma va xo‘jalik | | M8-D2 | 8
+Shahar klimatogrammasi: iyun–sentabrda yog‘in 2–15 mm, yanvar +4,6 °C, iyul +30,8 °C. Bu hududda qaysi xo‘jalik yo‘nalishi tabiiy sharoitga eng mos?
++ Sug‘oriladigan subtropik dehqonchilik (anor, xurmo, ertapishar sabzavot)
+- Lalmikor bug‘doy, sug‘orishsiz :: Yozda yog‘in juda kam.
+- Sholi, faqat yomg‘ir suvi bilan :: Sholi ko‘p suv talab qiladi, yog‘in yetmaydi.
+- Bug‘u chorvachiligi :: Juda issiq iqlim.
+= Iliq qish va issiq yoz (Termiz tipi) — subtropik ekinlar, lekin sug‘orish shart.
+
+@lesson M8-D3
+
+## M8-D3-01 | Y1 | q | Tipik xato: oqim | | M8-D3 | 2
+O‘quvchi: «Sovuq oqim bo‘yida havo sovuq, demak yog‘in ko‘p bo‘ladi». Bu fikrdagi xato nimada?
++ Sovuq oqim havoni pastdan sovitib barqarorlashtiradi — yog‘in kam, qirg‘oq cho‘llari hosil bo‘ladi
+- Xato yo‘q, fikr to‘g‘ri :: Atakama, Namib — sovuq oqim bo‘yidagi cho‘llar.
+- Sovuq oqim yog‘inga umuman ta’sir qilmaydi :: Ta’sir qiladi — yog‘inni kamaytiradi.
+- Sovuq oqimlar faqat qutblarda bo‘ladi :: Ular tropiklargacha yetadi.
+= Sovuq oqim → barqaror havo → yog‘in yo‘q.
+
+## M8-D3-02 | Y1 | q | Tipik xato: davlat tuzilishi | | M8-D3 | 5
+«Buyuk Britaniya — monarxiya, demak u federativ davlat bo‘la olmaydi» degan fikr qaysi tushunchalar adashtirilganini ko‘rsatadi?
++ Boshqaruv shakli va ma’muriy-hududiy tuzilish
+- Respublika va demokratiya :: Bu mavzu boshqa.
+- Unitar va konfederatsiya :: Gap monarxiya va federatsiya haqida.
+- Siyosiy xarita va iqtisodiy xarita :: Bog‘liq emas.
+= Monarxiya/respublika — hokimiyat; unitar/federativ — hudud. Ular mustaqil belgilar.
+
+## M8-D3-03 | Y2 | q | Mavzular bog‘liqligi | | M8-D3 | 3
+Sabab va oqibatni moslashtiring.
+1) baland tog‘ muzliklari  2) okeanlardan uzoqlik  3) haddan ortiq sug‘orish  4) qadimgi Buyuk ipak yo‘li
+a) tuproqning ikkilamchi sho‘rlanishi  b) daryolarning yozgi to‘lin suvi  c) Samarqand, Buxoro kabi savdo shaharlarining yuksalishi  d) keskin kontinental iqlim
++ 1–b, 2–d, 3–a, 4–c
+- 1–d, 2–b, 3–a, 4–c :: Muzlik — to‘lin suv, uzoqlik — kontinentallik.
+- 1–b, 2–d, 3–c, 4–a :: Sug‘orish — sho‘rlanish, savdo yo‘li — shaharlar.
+- 1–b, 2–a, 3–d, 4–c :: Okeandan uzoqlik sho‘rlanishning bevosita sababi emas.
+= Har bir oqibatni uning bevosita sababi bilan bog‘lang.
+
+## M8-D3-04 | Y1 | m | Kompleks mulohaza | | M8-D3 | 3
+Agar Pomir muzliklari keskin qisqarsa, O‘zbekistonda o‘rta muddatda qaysi oqibat eng ehtimolli?
++ Amudaryoda yozgi suv kamayib, sug‘orma dehqonchilikda suv taqchilligi kuchayadi
+- Daryolar suvi yil bo‘yi ko‘payadi :: Muzlik tugasa, uzoq muddatda yozgi oqim kamayadi.
+- Iqlim musson iqlimiga aylanadi :: Muzlik iqlim tipini bunday o‘zgartirmaydi.
+- Orol dengizi tezda to‘ladi :: Suv kamayadi, ko‘paymaydi.
+= Muzlik — yozgi oqimning asosiy manbai; uning qisqarishi sug‘orishga xavf.
+
+## M8-D3-05 | Y1 | q | Tipik xato: ‰ | | M8-D3 | 7
+O‘quvchi aholisi 600 000 bo‘lgan tumanda tabiiy o‘sishni 15 ‰ bo‘yicha 90 000 kishi deb hisobladi. Xato nimada va to‘g‘ri javob qancha?
++ ‰ o‘rniga % ishlatilgan; to‘g‘ri javob 9 000 kishi
+- Xato yo‘q :: 600 000 × 15 : 1000 = 9 000.
+- To‘g‘ri javob 900 kishi :: Bir xona kam.
+- To‘g‘ri javob 40 000 kishi :: Aholi koeffitsiyentga bo‘lingan.
+= ‰ — 1000 ga bo‘linadi: 600 000 × 15 : 1000 = 9 000.
+
+## M8-D3-06 | Y1 | q | Tipik xato: baholash | | M8-D3 | 9
+O‘qituvchi: «Formativ baholash — chorak yakunidagi nazorat ishi». Bu fikrni qanday tuzatish kerak?
++ Chorak yakunidagi nazorat — summativ; formativ baholash jarayon davomida o‘qitishni yaxshilash uchun o‘tkaziladi
+- Fikr to‘g‘ri :: Yakuniy baholash formativ emas.
+- Formativ baholash faqat yil boshida o‘tkaziladi :: Bu diagnostik baholash.
+- Formativ baholash baho qo‘yishni taqiqlaydi :: Asosiy maqsad qayta aloqa, baho qo‘yish taqiqlanmagan.
+= Formativ — jarayonda, summativ — yakunda, diagnostik — boshida.
+
+## M8-D3-07 | Y1 | m | Bog‘liqlik: relyef → aholi | | M8-D3 | 4
+Farg‘ona vodiysida aholi zichligining yuqoriligini tabiiy omillar zanjiri bilan qaysi javob eng to‘liq tushuntiradi?
++ Tog‘lar bilan o‘ralgan botiq → tog‘lardan ko‘p daryo oqib tushadi → unumdor yerlar va sug‘orish → qadimiy dehqonchilik va zich aholi
+- Okeanga yaqinlik → sernam iqlim → zich aholi :: Vodiy okeandan juda uzoq.
+- Cho‘l → neft-gaz → zich aholi :: Vodiy cho‘l emas, aholi dehqonchilik bilan bog‘liq.
+- Baland tog‘ yaylovlari → ko‘chmanchi chorvachilik → zich aholi :: Ko‘chmanchilik zich aholiga olib kelmaydi.
+= Relyef → suv → tuproq → dehqonchilik → aholi zanjiri.
+
+## M8-D3-08 | Y1 | q | Tipik xato: teskari azimut | | M8-D3 | 7
+O‘quvchi azimut 230° ga teskari azimutni 410° deb topdi. To‘g‘ri javob?
++ 50°
+- 410° :: Azimut 360° dan oshmaydi.
+- 130° :: 360 dan ayirilgan.
+- 320° :: 90 qo‘shilgan.
+= 230 − 180 = 50° (230 + 180 = 410 > 360 bo‘lgani uchun ayiriladi).
+
+## M8-D3-09 | Y1 | q | Tipik xato: to‘lin suv | | M8-D3 | 3
+O‘quvchi: «Zarafshon daryosi qor erishi bilan to‘yinadi, demak to‘lin suv mart–aprelda». Xato nimada?
++ Zarafshon muzlikdan to‘yinadi — to‘lin suv iyul–avgustda
+- Xato yo‘q :: Muzlikdan to‘yinadigan daryoning to‘lin suvi yozda.
+- Zarafshon yomg‘irdan to‘yinadi :: Asosiy manba — muzlik.
+- Zarafshonda to‘lin suv qishda :: Qishda kam suv.
+= Baland tog‘ muzligi yozning eng issiq oylarida eriydi.
+
+## M8-D3-10 | Y3 | m | Sabab–oqibat zanjiri | | M8-D3 | 1
+Geografik qobiq yaxlitligini ko‘rsatuvchi zanjirni tartiblang (tog‘ yonbag‘ridagi o‘rmon kesilgandan keyin).
+1) daryoda sel va loyqa ko‘payadi  2) tuproq yuvilib, eroziya kuchayadi  3) o‘simlik qoplami yo‘qoladi  4) pastdagi ekinzorlar va suv omborlari zarar ko‘radi
++ 3, 2, 1, 4
+- 2, 3, 1, 4 :: Eroziya o‘simlik yo‘qolgandan keyin kuchayadi.
+- 3, 1, 2, 4 :: Sel va loyqa eroziya oqibati.
+- 3, 2, 4, 1 :: Ekinzorlar zarari daryo orqali keladi.
+= O‘simlik yo‘qolishi → eroziya → sel va loyqa → xo‘jalikka zarar.
+
+## M8-D3-11 | Y1 | q | Tipik xato: pedagogik vaziyat | | M8-D3 | 10
+Darsda o‘quvchi qo‘pol gapirdi. Ko‘p talabgorlar «darhol sinfdan chiqarib yuborish» variantini tanlaydi. Eng maqbul yondashuv qaysi?
++ Xotirjam chegarani belgilash, keyin alohida suhbatda sababini aniqlash va kelishuvga erishish
+- Darhol sinfdan chiqarib yuborish :: O‘quvchi ta’limdan mahrum bo‘ladi, sabab aniqlanmaydi.
+- Sinf oldida qattiq tanbeh berish :: Qadr-qimmat kamsitiladi, ziddiyat kuchayadi.
+- Umuman e’tibor bermaslik :: Qoidabuzarlik takrorlanadi.
+= Takt + chegara + sababni aniqlash — maqbul strategiya.
+
+## M8-D3-12 | Y1 | b | Formula tanlash | | M8-D3 | 7
+Qaysi formula noto‘g‘ri yozilgan?
++ Nisbiy namlik = maksimal namlik : absolyut namlik × 100 %
+- Aholi zichligi = aholi soni : maydon :: To‘g‘ri formula.
+- Suv sarfi = oqim tezligi × ko‘ndalang kesim yuzasi :: To‘g‘ri formula.
+- Urbanizatsiya darajasi = shahar aholisi : jami aholi × 100 % :: To‘g‘ri formula.
+= Nisbiy namlik = absolyut : maksimal × 100 % (nisbat teskari yozilgan).

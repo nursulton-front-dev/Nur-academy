@@ -1,0 +1,369 @@
+@pool Oddiy mock
+@variant O3
+
+## O3-01 | Y1 | b | Siyosiy xarita | | M5-D1
+Qaysi davlat federativ prezidentlik respublikasi?
++ AQSH
+- Fransiya :: Unitar davlat.
+- Buyuk Britaniya :: Konstitutsion monarxiya.
+- Italiya :: Unitar parlament respublikasi.
+= AQSH — 50 shtatdan iborat federativ prezidentlik respublikasi.
+
+## O3-02 | Y1 | q | Siyosiy xarita | | M5-D1
+1990-yilda Germaniya Federativ Respublikasi va Germaniya Demokratik Respublikasi birlashdi. Bu siyosiy xaritadagi qanday o‘zgarish?
++ Miqdoriy o‘zgarish — davlatlarning birlashishi
+- Mustamlakaning mustaqillikka erishishi :: Ikkala davlat ham mustaqil edi.
+- Boshqaruv shaklining monarxiyaga o‘zgarishi :: Monarxiya o‘rnatilmagan.
+- O‘zgarish bo‘lmagan :: Davlatlar soni kamaygan.
+= Ikki davlatning birlashishi — miqdoriy o‘zgarish.
+
+## O3-03 | Y1 | q | Resurslar | | M5-D2
+Mamlakatda gaz zaxirasi 1,2 trln m³, yillik qazib olish 50 mlrd m³. Resurs ta’minlanganligi qancha?
++ 24 yil
+- 2,4 yil :: Trln va mlrd to‘g‘ri o‘tkazilmagan.
+- 240 yil :: Bir xona ortiq.
+- 60 yil :: Ko‘paytirilgan.
+= 1200 mlrd : 50 mlrd = 24 yil.
+
+## O3-04 | Y2 | q | Global muammolar | | M5-D2
+Muammoni unga qarshi xalqaro hujjat yoki chora bilan moslashtiring.
+1) ozon qatlamining yemirilishi  2) iqlim o‘zgarishi  3) Antarktidani harbiylashtirish xavfi
+a) Antarktika shartnomasi (1959)  b) Monreal protokoli (1987)  c) Parij kelishuvi (2015)
++ 1–b, 2–c, 3–a
+- 1–c, 2–b, 3–a :: Ozon — Monreal, iqlim — Parij.
+- 1–b, 2–a, 3–c :: Antarktida — Antarktika shartnomasi.
+- 1–a, 2–c, 3–b :: Ozon muammosi — Monreal protokoli.
+= Monreal — ozon; Parij — iqlim; Antarktika shartnomasi — tinch maqom.
+
+## O3-05 | Y1 | q | Aholi | | M5-D3
+Mamlakat aholisi 25 mln, shahar aholisi 21 mln. Urbanizatsiya darajasi va mamlakat tipi haqida qaysi xulosa to‘g‘ri?
++ 84 % — yuqori urbanizatsiyalashgan mamlakat
+- 16 % — qishloq mamlakati :: 16 % — qishloq aholisi ulushi.
+- 84 % — past urbanizatsiya :: 84 % juda yuqori.
+- 119 % — ma’lumot xato :: Nisbat teskari hisoblangan.
+= 21 : 25 × 100 = 84 %.
+
+## O3-06 | Y1 | m | Demografik o‘tish | | M5-D3
+Nigerda tug‘ilish juda yuqori, o‘lim tez kamaymoqda. Kelgusi 20 yilda qaysi muammo eng dolzarb bo‘ladi?
++ Ta’lim, sog‘liqni saqlash va oziq-ovqatga talabning keskin oshishi
+- Aholining qarishi va pensiya xarajatlari :: Bu past tug‘ilishli mamlakatlarga xos.
+- Mehnat resurslarining yetishmasligi :: Aksincha, yosh aholi ko‘p.
+- Shaharlarning kamayishi :: Urbanizatsiya o‘smoqda.
+= «Demografik portlash» ijtimoiy infratuzilmaga yuk keltiradi.
+
+## O3-07 | Y1 | q | Jahon xo‘jaligi | | M5-D4
+Alyuminiy eritish zavodlari ko‘pincha yirik GESlar yaqinida quriladi. Sababi nima?
++ Ishlab chiqarish juda ko‘p elektr energiyasini talab qiladi
+- Alyuminiy rudasi faqat daryolarda topiladi :: Boksit konlari quruqlikda.
+- Iste’molchilar daryo bo‘yida yashaydi :: Asosiy omil — energiya.
+- Suv transporti yagona yo‘l :: Asosiy omil emas.
+= Energiya sig‘imi yuqori — arzon elektr manbaiga yaqinlik.
+
+## O3-08 | Y2 | q | Davlatlar | | M5-D4
+Davlatni uning eng mashhur xo‘jalik ixtisosi bilan moslashtiring.
+1) Shri-Lanka  2) Avstraliya  3) Shveysariya  4) Saudiya Arabistoni
+a) neft eksporti  b) choy eksporti  c) bank xizmatlari, soat va farmatsevtika  d) temir ruda va ko‘mir eksporti
++ 1–b, 2–d, 3–c, 4–a
+- 1–d, 2–b, 3–c, 4–a :: Choy — Shri-Lanka, temir ruda — Avstraliya.
+- 1–b, 2–d, 3–a, 4–c :: Shveysariya — moliya va aniq mexanika.
+- 1–b, 2–c, 3–d, 4–a :: Avstraliya — mineral xomashyo.
+= Shri-Lanka, Avstraliya, Shveysariya, Saudiya Arabistoni.
+
+## O3-09 | Y1 | b | Kanallar | | M5-D4
+Suvaysh kanali qaysi ikki suv havzasini tutashtiradi?
++ O‘rta Yer dengizi va Qizil dengiz
+- Atlantika va Tinch okeani :: Bu Panama kanali.
+- Qora va Kaspiy dengizi :: Bog‘liq emas.
+- Shimoliy va Boltiq dengizi :: Bu Kil kanali.
+= Suvaysh — Misr hududida, Yevropa–Osiyo dengiz yo‘lining qisqa yo‘li.
+
+## O3-10 | Y1 | q | Amaliy geografiya | | M5-D5
+Daryo havzasida bir yil davomida yog‘in, bug‘lanish va daryo oqimini hisoblab, suv zaxirasi o‘zgarishini aniqlash qaysi usul?
++ Balans usuli
+- So‘rovnoma :: Fikr o‘rganiladi.
+- Kartografik usul :: Joylashuv tahlili.
+- Paleogeografik usul :: O‘tmish sharoiti.
+= Kirim (yog‘in) va chiqim (bug‘lanish, oqim) hisobi — balans usuli.
+
+## O3-11 | Y1 | m | Geosiyosat | | M5-D5
+Malakka bo‘g‘ozining geosiyosiy ahamiyati nimada?
++ Hind va Tinch okeanlari o‘rtasidagi eng qisqa dengiz yo‘li — Sharqiy Osiyo savdosi va neft tashishining asosiy yo‘lagi
+- U eng chuqur bo‘g‘oz :: Chuqurlik asosiy omil emas.
+- U Yevropa va Afrikani ajratadi :: Bu Gibraltar.
+- U yerda neft qazib olinadi :: Ahamiyati — transport yo‘li sifatida.
+= Strategik dengiz «tor joyi».
+
+## O3-12 | Y1 | q | Masshtab | | M6-D1
+1 : 2 000 000 masshtabli xaritada ikki shahar orasidagi masofa 7,5 sm. Joydagi masofa qancha?
++ 150 km
+- 15 km :: Bir xona kam.
+- 1500 km :: Bir xona ortiq.
+- 26,7 km :: Bo‘lingan.
+= 1 sm = 20 km → 7,5 × 20 = 150 km.
+
+## O3-13 | Y1 | q | Vaqt | | M6-D2
+Toshkentda (UTC+5) 22:00. Shu paytda Nyu-Yorkda (UTC−5) soat necha?
++ 12:00 (shu kuni)
+- 08:00 (ertasi kuni) :: G‘arbdagi shaharda vaqt orqada.
+- 17:00 :: Faqat 5 soat ayirilgan.
+- 03:00 :: Farq 10 soat, 5+? emas.
+= Farq 10 soat → 22:00 − 10 = 12:00.
+
+## O3-14 | Y3 | q | Quyosh balandligi | | M6-D2
+21-martda shaharlarni tushdagi Quyosh balandligi oshib borish tartibida joylang.
+1) Termiz (37° sh.k.)  2) Nukus (42,5° sh.k.)  3) Moskva (55,8° sh.k.)  4) Qohira (30° sh.k.)
++ 3, 2, 1, 4
+- 4, 1, 2, 3 :: Bu kamayish tartibi.
+- 2, 3, 1, 4 :: Moskva eng shimolda — Quyosh eng past.
+- 3, 1, 2, 4 :: Nukus Termizdan shimolroq — Quyosh pastroq.
+= Shimolroq — pastroq: Moskva (34,2°) < Nukus (47,5°) < Termiz (53°) < Qohira (60°).
+
+## O3-15 | Y1 | q | Bosim | | M6-D3
+Samolyot bortidagi barometr 600 mm ni ko‘rsatmoqda, yerda 760 mm. Samolyot balandligi taxminan qancha (pastki qatlam qoidasi bo‘yicha)?
++ ≈ 1680 m
+- ≈ 160 m :: Bosim farqi metrga aylantirilmagan.
+- ≈ 6300 m :: 600 × 10,5 hisoblangan.
+- ≈ 15 m :: Bo‘lingan.
+= (760 − 600) × 10,5 = 1680 m.
+
+## O3-16 | Y1 | q | Namlik | | M6-D3
+Absolyut namlik 12 g/m³, nisbiy namlik 60 %. Shu haroratdagi maksimal namlik qancha?
++ 20 g/m³
+- 7,2 g/m³ :: 12 × 0,6 hisoblangan.
+- 72 g/m³ :: Ko‘paytirilgan.
+- 5 g/m³ :: 60 : 12 hisoblangan.
+= A = a : 0,6 = 12 : 0,6 = 20 g/m³.
+
+## O3-17 | Y1 | q | Iqtisodiy masala | | M6-D4
+Shaharning aholisi 1 200 000, tug‘ilish 18 ‰, o‘lim 6 ‰, mexanik o‘sish −4 000. Umumiy o‘sish qancha?
++ 10 400 kishi
+- 14 400 kishi :: Mexanik o‘sish hisobga olinmagan.
+- 18 400 kishi :: Mexanik o‘sish ishorasi xato.
+- 140 000 kishi :: ‰ o‘rniga % ishlatilgan.
+= 1 200 000 × 12 : 1000 = 14 400; 14 400 − 4 000 = 10 400.
+
+## O3-18 | Y1 | m | Iqtisodiy masala | | M6-D4
+A viloyat: aholi 3 mln, shahar aholisi 1,5 mln. B viloyat: aholi 2 mln, shahar aholisi 1,2 mln. Qaysi xulosa to‘g‘ri?
++ B viloyatda urbanizatsiya darajasi yuqoriroq (60 % ga nisbatan 50 %)
+- A da yuqoriroq, chunki shahar aholisi ko‘proq :: Daraja ulush bilan o‘lchanadi.
+- Ikkalasi teng :: 50 % va 60 %.
+- B da 120 % :: Hisoblash xatosi.
+= A: 50 %, B: 60 %.
+
+## O3-19 | Y2 | b | Tasvirlash usullari | | M6-D5
+Xaritadagi tasvirlash usulini misol bilan moslashtiring.
+1) izochiziqlar  2) harakat chiziqlari  3) shartli belgilar  4) kartogramma
+a) okean oqimlarining yo‘nalishi  b) viloyatlarni zichlik bo‘yicha bo‘yash  c) bir xil haroratli nuqtalarni tutashtirish  d) konlar va shaharlar belgilari
++ 1–c, 2–a, 3–d, 4–b
+- 1–a, 2–c, 3–d, 4–b :: Izochiziq — bir xil qiymat; harakat chizig‘i — yo‘nalish.
+- 1–c, 2–a, 3–b, 4–d :: Kartogramma — hududlarni bo‘yash.
+- 1–c, 2–d, 3–a, 4–b :: Harakat chiziqlari — oqimlar.
+= Izoterma, oqim strelkalari, belgilar, kartogramma.
+
+## O3-20 | Y1 | q | Klimatogramma | R-13 | M6-D5
+R-13 klimatogramma (Termiz) bo‘yicha eng ko‘p yog‘in qaysi oyga to‘g‘ri keladi?
++ Mart (≈ 31,5 mm)
+- Iyul (≈ 0,2 mm) :: Eng quruq oylardan.
+- Yanvar (≈ 22,9 mm) :: Martdan kam.
+- Oktabr (≈ 3,0 mm) :: Juda kam.
+= Termizda yog‘in maksimumi — mart oyi.
+
+## O3-21 | Y1 | q | Profil | R-09 | M6-D5
+R-09 relyef profilida 4-km va 6-km nuqtalari orasida yonbag‘ir tikligi qancha (m/km)?
++ ≈ 265 m/km
+- ≈ 530 m/km :: Balandlik farqi masofaga bo‘linmagan.
+- ≈ 1215 m/km :: Balandliklar qo‘shilgan.
+- ≈ 2 m/km :: Masofa farq bilan adashtirilgan.
+= R-09: 4-km — 1480 m, 6-km — 950 m → (1480 − 950) : 2 = 265 m/km.
+
+## O3-22 | Y1 | m | Grafik | R-12 | M6-D5
+R-12 grafigiga ko‘ra O‘zbekiston aholisi 2000-yilda ≈ 24,7 mln, 2024-yilda ≈ 37,5 mln. 2000–2024-yillardagi o‘rtacha yillik o‘sish taxminan qancha?
++ ≈ 530 ming kishi/yil
+- ≈ 5,3 mln kishi/yil :: Bir xona ortiq.
+- ≈ 12,8 mln kishi/yil :: Umumiy o‘sish yillarga bo‘linmagan.
+- ≈ 1,5 mln kishi/yil :: Hisoblash xatosi.
+= (37,5 − 24,7) : 24 ≈ 0,53 mln.
+
+@variant O4
+
+## O4-01 | Y1 | b | Kasb standarti | | M7-D1
+Kasb standartiga ko‘ra «tarbiyaviy faoliyatni tashkil etish»ga qaysi misol mos?
++ Mustaqillik bayrami oldidan o‘quvchilar bilan «Vatanim xaritasi» loyihasini o‘tkazish
+- Choraklik nazorat ishini tekshirish :: Baholash.
+- Tematik reja tuzish :: Rejalashtirish.
+- Malaka oshirish sertifikatini olish :: Kasbiy o‘sish.
+= Qadriyatlarni shakllantiruvchi tadbir — tarbiyaviy faoliyat.
+
+## O4-02 | Y1 | q | Baholash | | M7-D1
+Darsning o‘rtasida o‘qituvchi «Barmoqlar bilan baholang: 1 — tushunmadim, 5 — to‘liq tushundim» deb so‘radi va natijaga qarab tushuntirishni qayta takrorladi. Bu qanday baholash?
++ Formativ baholash
+- Summativ baholash :: Natija qayd etilmaydi, jarayon tuzatiladi.
+- Diagnostik baholash :: O‘quv boshidagi tekshiruv emas.
+- Tashqi baholash :: O‘qituvchining o‘zi o‘tkazmoqda.
+= Jarayonda qayta aloqa olib, o‘qitishni moslash — formativ.
+
+## O4-03 | Y2 | q | Kasb standarti | | M7-D1
+Harakatni yo‘nalish bilan moslashtiring.
+1) o‘quvchilarga baholash mezonlarini oldindan tushuntirish  2) sinfda nogironligi bor o‘quvchi uchun moslashtirilgan joy  3) maktab metodik kengashida tajriba almashish  4) ota-onalar uchun o‘quvchi yutuqlari haqida xabarnoma
+a) xavfsiz va inklyuziv muhit  b) baholash va qayta aloqa  c) hamkorlik (ota-onalar)  d) kasbiy o‘sish (hamkasblar)
++ 1–b, 2–a, 3–d, 4–c
+- 1–a, 2–b, 3–d, 4–c :: Mezonlar — baholash; moslashtirilgan joy — inklyuziv muhit.
+- 1–b, 2–a, 3–c, 4–d :: Metodik kengash — hamkasblar, xabarnoma — ota-onalar.
+- 1–d, 2–a, 3–b, 4–c :: Mezonlar baholashga oid.
+= Har bir harakat tegishli kasbiy yo‘nalishga mos.
+
+## O4-04 | Y1 | q | Ta’lim muhiti | | M7-D1
+Laboratoriya ishida o‘quvchi kimyoviy reaktivlardan foydalanmoqchi (tuproq tahlili). O‘qituvchining birinchi vazifasi?
++ Xavfsizlik qoidalarini tushuntirish va himoya vositalarini ta’minlash
+- O‘quvchilarni mustaqil qoldirish :: Xavfli.
+- Tajribani videoda ko‘rsatib, amaliy ishni bekor qilish :: Ko‘nikma shakllanmaydi; xavfsizlik ta’minlanishi mumkin.
+- Faqat a’lochilarga ruxsat berish :: Kamsitish.
+= Xavfsiz muhit — amaliy ishning birinchi sharti.
+
+## O4-05 | Y1 | m | Reflektiv amaliyot | | M7-D1
+O‘qituvchi bir xil mavzuni ikki sinfda o‘tdi: birida natija yaxshi, ikkinchisida past. Kasbiy o‘sish nuqtai nazaridan eng foydali qadam?
++ Ikki darsni solishtirib (metod, vaqt, sinf xususiyati), farq sababini aniqlash va rejani moslashtirish
+- Past natijali sinfni «qobiliyatsiz» deb hisoblash :: Sabab tahlil qilinmaydi.
+- Hech narsani o‘zgartirmaslik :: O‘sish yo‘q.
+- Mavzuni bekor qilish :: Muammo hal qilinmaydi.
+= Refleksiya va ma’lumotga asoslangan moslashtirish.
+
+## O4-06 | Y1 | b | Didaktika | | M7-D2
+«Ko‘rgazmalilik» tamoyili qaysi pedagog nomi bilan klassik tarzda bog‘lanadi va nimani talab qiladi?
++ Yan Amos Komenskiy; bilimni iloji boricha sezgi a’zolari orqali berish
+- Aristotel; faqat og‘zaki bayon :: Ko‘rgazmalilik «oltin qoidasi» Komenskiyga tegishli.
+- Montessori; faqat o‘yin :: Montessori o‘z tizimiga ega, klassik ko‘rgazmalilik qoidasi Komenskiyniki.
+- Pestalotsi; faqat yodlash :: Yodlash ko‘rgazmalilik emas.
+= Komenskiyning «oltin qoidasi» — hamma narsani sezgi a’zolari orqali taqdim etish.
+
+## O4-07 | Y1 | q | Tarbiya | | M7-D2
+O‘quvchilar maktab hovlisida daraxt ekish va parvarish qilish ishlarida qatnashdi. Bu asosan qaysi tarbiya turlari?
++ Mehnat va ekologik tarbiya
+- Huquqiy tarbiya :: Qonunlar bilan bog‘liq emas.
+- Aqliy tarbiya :: Asosiy maqsad emas.
+- Jinsiy tarbiya :: Bog‘liq emas.
+= Amaliy mehnat va tabiatga g‘amxo‘rlik.
+
+## O4-08 | Y3 | q | Dars bosqichlari | | M7-D2
+Nazorat darsining bosqichlarini tartiblang.
+1) natijalarni tahlil qilish va xatolar ustida ishlashni rejalashtirish  2) topshiriq shartlari va baholash mezonlarini tushuntirish  3) o‘quvchilar mustaqil bajaradi  4) tashkiliy qism
++ 4, 2, 3, 1
+- 2, 4, 3, 1 :: Dars tashkiliy qismdan boshlanadi.
+- 4, 3, 2, 1 :: Shartlar bajarishdan oldin tushuntiriladi.
+- 4, 2, 1, 3 :: Tahlil bajarilgandan keyin.
+= Tashkiliy → shartlar → bajarish → tahlil.
+
+## O4-09 | Y1 | q | Pedagogik qobiliyat | | M7-D3
+O‘qituvchi murakkab «litosfera plitalari» mavzusini oddiy model (qog‘oz bo‘laklari) bilan oson tushuntirdi. Qaysi qobiliyat?
++ Didaktik qobiliyat
+- Avtoritar qobiliyat :: Irodaviy ta’sir emas.
+- Perseptiv qobiliyat :: Holatni sezish emas.
+- Tashkilotchilik qobiliyati :: Uyushtirish emas.
+= Murakkab mazmunni tushunarli qilish — didaktik qobiliyat.
+
+## O4-10 | Y1 | b | Sinf rahbari | | M7-D3
+Sinf rahbarining ota-onalar bilan ishlash shakllaridan biri qaysi?
++ Individual suhbat
+- Fan olimpiadasi :: O‘quvchilar musobaqasi.
+- Laboratoriya ishi :: O‘quv mashg‘uloti.
+- Metodik birlashma :: O‘qituvchilar uyushmasi.
+= Individual suhbat — ota-ona bilan hamkorlikning asosiy shakli.
+
+## O4-11 | Y1 | q | Pedagogik vaziyat | | M7-D3
+Darsda ikki o‘quvchi baland ovozda tortishib qoldi. O‘qituvchining taktga mos birinchi harakati?
++ Xotirjam ohangda darsni davom ettirib, ularni vaziyatdan chiqarish va keyinroq alohida gaplashish
+- Ikkalasini sinfdan chiqarib yuborish :: Ta’limdan mahrum qilish, sabab aniqlanmaydi.
+- Baqirib tanbeh berish :: Takt buziladi, ziddiyat kuchayadi.
+- Darsni to‘xtatib, butun sinfni ayblash :: Adolatsiz.
+= Xotirjamlik, dars ritmini saqlash va keyin alohida suhbat.
+
+## O4-12 | Y2 | b | Ta’lim texnologiyalari | | M7-D4
+Texnologiyani uning asosiy g‘oyasi bilan moslashtiring.
+1) evristik  2) loyiha  3) inklyuziv  4) integral
+a) bir necha fan mazmunini birlashtirish  b) savollar orqali kashfiyotga yetaklash  c) real mahsulot yaratish  d) alohida ehtiyojli o‘quvchilarni umumiy jarayonga jalb qilish
++ 1–b, 2–c, 3–d, 4–a
+- 1–c, 2–b, 3–d, 4–a :: Evristik — kashfiyot, loyiha — mahsulot.
+- 1–b, 2–c, 3–a, 4–d :: Inklyuziv — jalb qilish, integral — fanlararo.
+- 1–b, 2–d, 3–c, 4–a :: Loyiha — mahsulot.
+= Evristik, loyiha, inklyuziv, integral.
+
+## O4-13 | Y1 | q | Interfaol metod | | M7-D4
+Mavzu boshida o‘quvchilar jadvalga «Bilaman» va «Bilishni xohlayman» ustunlarini, dars oxirida «Bildim» ustunini to‘ldirishdi. Bu qaysi metod?
++ BBB
+- FSMU :: Fikr–sabab–misol–umumlashtirish.
+- Klaster :: Tarmoq sxemasi.
+- Venn :: Taqqoslash.
+= BBB — bilim dinamikasini ko‘rsatadi.
+
+## O4-14 | Y1 | q | Bloom taksonomiyasi | | M7-D4
+«O‘quvchi ikki shaharning klimatogrammasini taqqoslab, qaysi biri sug‘orma dehqonchilik uchun qulayroq ekanini asoslaydi». Bu Bloom taksonomiyasining qaysi darajasi?
++ Baholash
+- Eslab qolish :: Faktni eslash emas.
+- Tushunish :: Shunchaki tushuntirish emas, asoslangan xulosa.
+- Qo‘llash :: Algoritm qo‘llashdan yuqori — mezon bo‘yicha qaror.
+= Mezon asosida asoslangan qaror chiqarish — baholash darajasi.
+
+## O4-15 | Y1 | m | Texnologiya tanlash | | M7-D4
+O‘quvchilar Orol muammosini real holatda o‘rganib, mahalliy hokimlikka taklif tayyorlashi kerak. Qaysi yondashuv bu maqsadga eng mos va nima uchun?
++ Loyiha ta’limi — real muammo bo‘yicha amaliy mahsulot (taklif) yaratiladi
+- Ma’ruza — o‘qituvchi barcha faktlarni beradi :: Mahsulot va mustaqil izlanish yo‘q.
+- Faqat test — bilim tekshiriladi :: Taklif tayyorlanmaydi.
+- Dikta — matn yoziladi :: Faol izlanish yo‘q.
+= Real muammo + mahsulot = loyiha ta’limi.
+
+## O4-16 | Y1 | b | Metodika | | M7-D5
+Geografiya o‘qitishda «kartografik metod»ning mohiyati nimada?
++ Xarita orqali bilim olish va geografik qonuniyatlarni aniqlash
+- Faqat rasm chizish :: Xarita tahlili rasm chizish emas.
+- Faqat matn o‘qish :: Bu og‘zaki metod.
+- Faqat kompyuter o‘yinlari :: Bog‘liq emas.
+= Xarita — bilim manbai va tahlil vositasi.
+
+## O4-17 | Y1 | q | Metodika | | M7-D5
+O‘qituvchi «Aholi zichligi» mavzusida o‘quvchilarga o‘z tumani ma’lumotlari asosida zichlikni hisoblashni topshirdi. Bu qaysi tamoyil va metod?
++ O‘lkashunoslik tamoyili va statistik metod
+- Faqat ko‘rgazmalilik :: Hisob-kitob va mahalliy ma’lumot asosiy.
+- Faqat o‘yinli ta’lim :: O‘yin elementi yo‘q.
+- Faqat kartografik metod :: Asosan hisob-kitob.
+= Mahalliy ma’lumot + hisob — o‘lkashunoslik va statistik metod.
+
+## O4-18 | Y3 | q | Metodika | | M7-D5
+«Geografik nomenklatura» darsida ish tartibini to‘g‘ri tuzing.
+1) kontur xaritada mustaqil belgilash  2) ob’yektning ahamiyati haqida qisqa hikoya va devoriy xaritada ko‘rsatish  3) juftlikda «xarita diktanti» bilan tekshirish  4) atlasda ob’yektni topish
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Avval ob’yekt va ahamiyati ko‘rsatiladi.
+- 2, 1, 4, 3 :: Atlasda topish mustaqil belgilashdan oldin.
+- 2, 4, 3, 1 :: Tekshirish bajarilgan ishdan keyin.
+= Tanishtirish → atlas → kontur xarita → tekshirish.
+
+## O4-19 | Y1 | q | Pedagogik etika | | M7-D3
+O‘qituvchi ijtimoiy tarmoqda o‘quvchining nazorat ishidagi xatolarini kulgili izoh bilan joyladi. Bu harakat qanday baholanadi?
++ Pedagogik etika va o‘quvchi shaxsiy ma’lumotlari maxfiyligiga zid
+- Pedagogik takt namunasi :: O‘quvchi kamsitilgan.
+- Samarali qayta aloqa :: Ommaviy masxara qayta aloqa emas.
+- Ota-onalar bilan hamkorlik :: Bog‘liq emas.
+= O‘quvchi qadr-qimmati va maxfiyligi — pedagogik etikaning asosi.
+
+## O4-20 | Y1 | m | Metodik qaror | | M7-D5
+O‘qituvchi 7-sinfda «O‘zbekiston iqlimi» mavzusini o‘quvchilar maktab ob-havo stansiyasida bir hafta to‘plagan ma’lumotlar bilan boshladi. Bu qarorning asosiy afzalligi nimada?
++ Mavzu o‘quvchining shaxsiy tajribasiga bog‘lanib, qiziqish va tushunish ortadi
+- Darslik keraksiz bo‘lib qoladi :: Darslik baribir kerak.
+- O‘qituvchiga tayyorgarlik kerak emas :: Tayyorgarlik talab qilinadi.
+- Baholash talab qilinmaydi :: Baholash saqlanadi.
+= O‘lkashunoslik va kuzatish o‘rganishni mazmunli qiladi.
+
+## O4-21 | Y1 | q | Ta’lim texnologiyalari | | M7-D4
+O‘qituvchi sinfni «Iqlim omillari» bo‘yicha 4 guruhga bo‘ldi; har guruh bitta omilni o‘rganib, keyin aralash guruhlarda boshqalarga tushuntirdi. Qaysi metod?
++ «Arra» (zig-zag)
+- Aqliy hujum :: G‘oya to‘plash.
+- Insert :: Matnni belgilash.
+- BBB :: Bilim jadvali.
+= Ekspert guruhlar va o‘zaro o‘qitish — «Arra».
+
+## O4-22 | Y1 | q | Kasb standarti | | M7-D1
+O‘qituvchi chorak oxirida o‘quvchilar natijalarini tahlil qilib, keyingi chorak rejasiga o‘zgartirish kiritdi. Bu qaysi kasbiy ko‘nikma?
++ Baholash natijalaridan rejalashtirishda foydalanish
+- Tarbiyaviy tadbir o‘tkazish :: Bog‘liq emas.
+- Ota-onalar bilan hamkorlik :: Asosiy harakat — reja tuzatish.
+- Xavfsiz muhit yaratish :: Bog‘liq emas.
+= Ma’lumotga asoslangan rejalashtirish.

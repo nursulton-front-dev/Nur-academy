@@ -1,0 +1,507 @@
+@pool Mashq
+@variant M7
+
+@lesson M7-D1
+
+## M7-D1-01 | Y1 | q | Formativ baholash
+O‘qituvchi har dars oxirida 3 ta qisqa savol beradi va javoblarga qarab keyingi darsni rejalashtiradi. Bu qanday baholash?
++ Formativ baholash
+- Summativ baholash :: Summativ — bo‘lim yoki chorak yakunida natijani qayd etish.
+- Diagnostik baholash :: Diagnostik — o‘qitish boshlanishidan oldin darajani aniqlash.
+- Reyting baholash :: Reyting — natijalarni tartiblash, o‘qitishni moslashtirish emas.
+= Jarayon davomida o‘qitishni yaxshilash uchun ma’lumot to‘plash — formativ baholash.
+
+## M7-D1-02 | Y1 | q | Natijalar tahlili
+Nazorat ishida sinfning 60 % i masshtab bo‘yicha masalalarda xato qildi. O‘qituvchining eng to‘g‘ri harakati qaysi?
++ Xatolar turini tahlil qilib, mavzuni boshqa usulda qayta tushuntirish va qayta tekshirish
+- Baholarni jurnalga qo‘yib, keyingi mavzuga o‘tish :: Ma’lumot o‘qitishni yaxshilashga ishlatilmaydi.
+- Past baho olganlarni sinf oldida tanqid qilish :: O‘quvchi qadr-qimmatini kamsitadi, motivatsiyani pasaytiradi.
+- Nazorat ishini qiyin deb bekor qilish :: Muammo hal qilinmaydi.
+= Baholash natijasi o‘qitishni tuzatish uchun ishlatiladi.
+
+## M7-D1-03 | Y2 | b | Kasb standarti yo‘nalishlari
+Harakatni kasb standarti yo‘nalishi bilan moslashtiring.
+1) yillik mavzuli reja tuzish  2) rubrika bilan loyiha ishini baholash  3) ota-onalar bilan individual suhbat  4) hamkasbning darsini kuzatib tahlil qilish
+a) hamkorlik  b) rejalashtirish  c) baholash va qayta aloqa  d) kasbiy o‘sish
++ 1–b, 2–c, 3–a, 4–d
+- 1–c, 2–b, 3–a, 4–d :: Reja tuzish — rejalashtirish, rubrika — baholash.
+- 1–b, 2–c, 3–d, 4–a :: Ota-onalar bilan suhbat — hamkorlik.
+- 1–b, 2–a, 3–c, 4–d :: Rubrika — baholash vositasi.
+= Reja — rejalashtirish; rubrika — baholash; ota-ona — hamkorlik; dars kuzatish — kasbiy o‘sish.
+
+## M7-D1-04 | Y1 | q | Qayta aloqa
+Qaysi qayta aloqa eng samarali?
++ «Iqlim omillarini to‘g‘ri sanabsiz. Endi har birini Toshkent misolida bitta dalil bilan izohlang»
+- «Yaxshi, lekin yanada harakat qiling» :: Aniq emas — nima qilish kerakligini ko‘rsatmaydi.
+- «Bu javob yomon» :: Baho beradi, yo‘l ko‘rsatmaydi.
+- «Boshqalar sizdan yaxshiroq yozdi» :: Taqqoslash motivatsiyani pasaytiradi.
+= Samarali qayta aloqa aniq, ijobiy jihatni ko‘rsatadi va keyingi qadamni belgilaydi.
+
+## M7-D1-05 | Y1 | b | Dars maqsadi
+Qaysi dars maqsadi o‘lchanadigan shaklda yozilgan?
++ «O‘quvchi klimatogrammadan yillik amplitudani hisoblay oladi»
+- «O‘quvchi iqlim haqida bilib oladi» :: «Bilib oladi» o‘lchanmaydi.
+- «O‘quvchi geografiyani sevadi» :: Hissiy natija, o‘lchash qiyin.
+- «O‘qituvchi iqlimni tushuntiradi» :: Bu o‘qituvchi harakati, o‘quvchi natijasi emas.
+= O‘lchanadigan maqsad o‘quvchining aniq harakatini ko‘rsatadi.
+
+## M7-D1-06 | Y1 | q | Xavfsiz muhit
+Tanaffusda bir o‘quvchini tengdoshlari muntazam masxara qilayotganini o‘qituvchi bildi. Birinchi navbatdagi to‘g‘ri harakat?
++ Vaziyatni darhol to‘xtatish, jabrlanuvchi bilan alohida gaplashish va maktab psixologi, sinf rahbari bilan birga choralar ko‘rish
+- E’tibor bermaslik — bolalar o‘zlari hal qiladi :: Bulling o‘z-o‘zidan to‘xtamaydi, xavfsiz muhit buziladi.
+- Barcha sinfni jazolash :: Jamoaviy jazo adolatsiz va samarasiz.
+- Jabrlanuvchiga boshqa maktabga o‘tishni maslahat berish :: Muammo hal qilinmaydi, jabrlanuvchi jazolanadi.
+= Xavfsiz muhit — tezkor aralashuv, himoya va mutaxassislar bilan hamkorlik.
+
+## M7-D1-07 | Y1 | q | O‘z-o‘zini rivojlantirish
+Darsdan keyin o‘qituvchi o‘ziga «Qaysi bosqichda o‘quvchilar zerikdi va nima uchun?» degan savollarni beradi. Bu nima?
++ Pedagogik refleksiya
+- Summativ baholash :: Bu o‘quvchilarni baholash.
+- Diagnostika :: Diagnostika o‘quvchi darajasini aniqlaydi.
+- Attestatsiya :: Rasmiy baholash jarayoni.
+= Refleksiya — o‘z faoliyatini tahlil qilish, kasbiy o‘sishning asosi.
+
+## M7-D1-08 | Y1 | m | Differensiatsiya
+Sinfda kuchli va qiynalayotgan o‘quvchilar bor. O‘qituvchi barcha uchun bitta topshiriq berdi: kuchlilar 5 daqiqada tugatib zerikdi, qiynalayotganlar tugata olmadi. Bu qaysi kasbiy talab buzilganini ko‘rsatadi?
++ O‘quvchilar ehtiyoji va darajasini hisobga olib ta’lim samaradorligini ta’minlash
+- Ota-onalar bilan hamkorlik :: Vaziyat dars ichidagi tabaqalashtirish haqida.
+- Sinf hujjatlarini yuritish :: Hujjatlar bu muammoga bog‘liq emas.
+- Tarbiyaviy tadbirlarni o‘tkazish :: Bu o‘quv jarayonidagi muammo.
+= Daraja bo‘yicha topshiriqlar (differensiatsiya) samaradorlikni oshiradi.
+
+## M7-D1-09 | Y1 | q | Ota-onalar bilan hamkorlik
+O‘quvchining o‘zlashtirishi keskin pasaydi. Ota-ona bilan muloqotni qanday boshlash maqbul?
++ Individual uchrashuvda aniq dalillar (ishlar, kuzatuvlar) bilan va yechimni birga izlash taklifi bilan
+- Ota-onalar majlisida hamma oldida muhokama qilish :: Shaxsiy ma’lumot ommaviy muhokama qilinmaydi.
+- Faqat bahoni SMS bilan yuborish :: Muloqot va yechim izlash yo‘q.
+- Ota-onani ayblab, qattiq choralar talab qilish :: Hamkorlik o‘rniga qarama-qarshilik yaratadi.
+= Hamkorlik — dalilga asoslangan, hurmatli, yechimga yo‘naltirilgan muloqot.
+
+## M7-D1-10 | Y3 | q | Rejalashtirish
+Darsni rejalashtirish bosqichlarini tartiblang.
+1) metod va resurslarni tanlash  2) o‘lchanadigan maqsadni belgilash  3) baholash usulini belgilash  4) o‘quvchilarning boshlang‘ich bilimini aniqlash
++ 4, 2, 1, 3
+- 2, 4, 1, 3 :: Maqsad o‘quvchilarning boshlang‘ich darajasiga tayanadi.
+- 4, 1, 2, 3 :: Metod maqsadga qarab tanlanadi.
+- 3, 4, 2, 1 :: Baholash usuli o‘quvchilar holati va maqsad aniqlanmasdan belgilanmaydi.
+= Boshlang‘ich holat → maqsad → metod/resurs → baholash.
+
+## M7-D1-11 | Y1 | b | Baholash turlari
+Chorak yakunida o‘quvchilar natijasini qayd etish uchun o‘tkaziladigan baholash qanday ataladi?
++ Summativ baholash
+- Formativ baholash :: Jarayon davomida, yaxshilash uchun.
+- Diagnostik baholash :: Boshida, darajani aniqlash uchun.
+- O‘z-o‘zini baholash :: O‘quvchining o‘z ishini baholashi.
+= Yakuniy natijani qayd etish — summativ baholash.
+
+## M7-D1-12 | Y1 | m | Rubrika
+Loyiha ishini baholashda rubrikadan foydalanishning asosiy afzalligi nimada?
++ Mezonlar oldindan ma’lum — baholash xolis va o‘quvchi nimani yaxshilashini biladi
+- O‘qituvchi vaqtini butunlay tejaydi, ishni o‘qish shart emas :: Rubrika bilan ham ish o‘qiladi.
+- Barcha o‘quvchilar bir xil baho oladi :: Rubrika darajalarni farqlaydi.
+- Faqat a’lochilarga mo‘ljallangan :: Rubrika hamma uchun.
+= Shaffof mezonlar xolislik va o‘rganishni ta’minlaydi.
+
+@lesson M7-D2
+
+## M7-D2-01 | Y1 | q | Didaktik tamoyil
+O‘qituvchi tuproq mavzusida sinfga turli tuproq namunalarini olib kelib, o‘quvchilarga rangi va tarkibini solishtirishni topshirdi. Qaysi tamoyil asosan amalga oshirilgan?
++ Ko‘rgazmalilik
+- Ilmiylik :: Ilmiylik — ma’lumotning ishonchliligi.
+- Tizimlilik :: Tizimlilik — mavzular ketma-ketligi.
+- Mustahkamlik :: Mustahkamlik — takrorlash orqali eslab qolish.
+= Bilimni bevosita ko‘rish va sezish orqali berish — ko‘rgazmalilik.
+
+## M7-D2-02 | Y2 | q | Tamoyillar
+Vaziyatni tamoyil bilan moslashtiring.
+1) o‘qituvchi eskirgan aholi ma’lumotini stat.uz dagi yangisiga almashtirdi  2) avval iqlim omillari, keyin iqlim tiplari o‘rganildi  3) o‘quvchilar o‘z mahallasining xaritasini tuzdi  4) 5-sinfda Yer harakati globus va chiroq modeli orqali tushuntirildi
+a) nazariya va amaliyot birligi  b) ilmiylik  c) tushunarlilik (yoshga moslik)  d) tizimlilik va izchillik
++ 1–b, 2–d, 3–a, 4–c
+- 1–d, 2–b, 3–a, 4–c :: Yangi ma’lumot — ilmiylik; ketma-ketlik — tizimlilik.
+- 1–b, 2–d, 3–c, 4–a :: Mahalla xaritasi — amaliy qo‘llash; model — yoshga moslik.
+- 1–b, 2–a, 3–d, 4–c :: Ketma-ketlik tizimlilikka xos.
+= Ilmiylik, tizimlilik, nazariya-amaliyot birligi, tushunarlilik.
+
+## M7-D2-03 | Y1 | b | Dars turlari
+Maktab amaliyotida eng ko‘p uchraydigan dars turi qaysi?
++ Aralash (kombinatsiyalashgan) dars
+- Nazorat darsi :: Davriy o‘tkaziladi.
+- Dars-konferensiya :: Noan’anaviy, kam uchraydi.
+- Takrorlash-umumlashtirish darsi :: Bo‘lim oxirida o‘tkaziladi.
+= Aralash dars bir necha didaktik vazifani birlashtiradi.
+
+## M7-D2-04 | Y3 | q | Aralash dars bosqichlari
+Aralash dars bosqichlarini tartiblang.
+1) yangi mavzu bayoni  2) tashkiliy qism  3) mustahkamlash  4) uy vazifasini tekshirish va bilimni faollashtirish  5) baholash va uyga vazifa
++ 2, 4, 1, 3, 5
+- 4, 2, 1, 3, 5 :: Dars tashkiliy qismdan boshlanadi.
+- 2, 1, 4, 3, 5 :: Avvalgi bilim yangi mavzudan oldin faollashtiriladi.
+- 2, 4, 3, 1, 5 :: Mustahkamlash yangi mavzudan keyin.
+= Tashkiliy → faollashtirish → yangi mavzu → mustahkamlash → baholash va uy vazifasi.
+
+## M7-D2-05 | Y1 | q | Tarbiya turi
+Geografiya darsida o‘quvchilar maktabdagi suv sarfini hisoblab, uni tejash rejasini tuzishdi. Bu asosan qaysi tarbiya turiga xizmat qiladi?
++ Ekologik tarbiya
+- Jismoniy tarbiya :: Jismoniy rivojlanishga oid.
+- Estetik tarbiya :: Go‘zallikni idrok etishga oid.
+- Huquqiy tarbiya :: Qonunlarni bilishga oid.
+= Tabiat resurslariga mas’uliyatli munosabat — ekologik tarbiya.
+
+## M7-D2-06 | Y1 | q | Yosh psixologiyasi
+6-sinf o‘quvchilariga materiklarni o‘rgatishda qaysi yondashuv yosh xususiyatiga eng mos?
++ Ko‘rgazmali, o‘yin elementlari bo‘lgan topshiriqlar (sayohat o‘yini, rasmli kartochkalar)
+- Faqat uzun ma’ruza va konspekt :: Bu yoshda diqqat qisqa, aniq-ko‘rgazmali tafakkur ustun.
+- Mavhum nazariy modellar bilan ishlash :: Mavhum tafakkur kattaroq yoshda rivojlanadi.
+- Mustaqil ilmiy maqola yozish :: Yoshga mos emas.
+= 10–12 yoshda aniq, ko‘rgazmali tafakkur va o‘yin samarali.
+
+## M7-D2-07 | Y1 | b | Didaktika
+Didaktika nimani o‘rganadi?
++ Ta’lim (o‘qitish) nazariyasini: maqsad, mazmun, metod, shakl
+- Faqat tarbiya usullarini :: Tarbiya nazariyasi alohida.
+- Faqat bolalar fiziologiyasini :: Bu tibbiy-biologik fan.
+- Faqat maktab boshqaruvini :: Bu maktabshunoslik.
+= Didaktika — ta’lim nazariyasi.
+
+## M7-D2-08 | Y1 | m | Tamoyil buzilishi
+O‘qituvchi 7-sinfda Orol muammosini o‘tib, uni avval o‘rganilmagan daryo to‘yinishi va sug‘orish mavzulari bilan bog‘lamadi. O‘quvchilar sabablarni tushunmadi. Qaysi tamoyil buzilgan?
++ Tizimlilik va izchillik (avvalgi bilimga tayanish)
+- Ko‘rgazmalilik :: Muammo vizual vositalarda emas, mantiqiy ketma-ketlikda.
+- Ilmiylik :: Ma’lumot noto‘g‘ri berilmagan.
+- Mustahkamlik :: Eslab qolish emas, tushunish asoslari yetishmagan.
+= Yangi bilim avvalgi bilimga tayanmasa, tushunish buziladi.
+
+## M7-D2-09 | Y1 | q | Tarbiya metodi
+O‘qituvchi darsga doim o‘z vaqtida kelib, so‘zida turishi orqali o‘quvchilarda mas’uliyatni shakllantiradi. Bu qaysi tarbiya metodi?
++ Shaxsiy namuna
+- Ishontirish :: Ishontirish — so‘z orqali ta’sir.
+- Jazolash :: Salbiy rag‘batlantirish.
+- Musobaqa :: Raqobat orqali rag‘batlantirish.
+= O‘qituvchining xulqi — eng kuchli tarbiyaviy namuna.
+
+## M7-D2-10 | Y1 | q | Noan’anaviy dars
+O‘quvchilar guruhlarga bo‘linib, «sayyohlar» sifatida Afrikaning tabiat zonalari bo‘ylab «yo‘l» bosib, har bir bekatda topshiriq bajarishdi. Bu qanday dars turi?
++ Dars-sayohat (noan’anaviy dars)
+- Nazorat darsi :: Asosiy maqsad tekshirish emas.
+- Ma’ruza darsi :: O‘quvchilar faol, o‘qituvchi ma’ruza qilmayapti.
+- Laboratoriya ishi :: Tajriba o‘tkazilmayapti.
+= Sayohat syujeti asosidagi dars — noan’anaviy dars-sayohat.
+
+## M7-D2-11 | Y1 | b | Onglilik va faollik
+«Onglilik va faollik» tamoyiliga eng mos harakat qaysi?
++ O‘quvchi muammoli savolga xaritadan dalil izlab, o‘zi javob topadi
+- O‘quvchi ta’rifni yod oladi :: Tushunmasdan yodlash — onglilik emas.
+- O‘qituvchi barcha javoblarni o‘zi aytadi :: O‘quvchi passiv.
+- O‘quvchi darslikdan matn ko‘chiradi :: Faollik past.
+= Tushunib va faol izlanib o‘rganish — onglilik va faollik.
+
+## M7-D2-12 | Y1 | m | Dars turi tanlash
+Bo‘lim («Materiklar») tugadi, keyingi hafta nazorat ishi. O‘qituvchi qaysi turdagi darsni rejalashtirishi maqsadga eng mos?
++ Takrorlash-umumlashtiruvchi dars (materiklarni taqqoslash jadvali bilan)
+- Yangi bilim beruvchi dars :: Bo‘lim tugagan, yangi mavzu emas.
+- Faqat nazorat darsi, takrorlashsiz :: Takrorlashsiz natija past bo‘ladi.
+- Dars o‘tkazmaslik :: Pedagogik jihatdan asossiz.
+= Bo‘lim oxirida bilimni tizimlashtirish — takrorlash-umumlashtirish darsi.
+
+@lesson M7-D3
+
+## M7-D3-01 | Y1 | q | Perseptiv qobiliyat
+O‘qituvchi darsda bir o‘quvchining odatdagidan jim va tushkun ekanini sezib, tanaffusda u bilan alohida gaplashdi. Bu qaysi pedagogik qobiliyat?
++ Perseptiv (idrok etish) qobiliyati
+- Akademik qobiliyat :: Fanni chuqur bilish.
+- Nutq qobiliyati :: Fikrni aniq ifodalash.
+- Tashkilotchilik qobiliyati :: Jamoani uyushtirish.
+= O‘quvchining ichki holatini sezish — perseptiv qobiliyat.
+
+## M7-D3-02 | Y2 | b | Qobiliyatlar
+Qobiliyatni mazmuni bilan moslashtiring.
+1) didaktik  2) kommunikativ  3) tashkilotchilik  4) avtoritar
+a) o‘quvchilar bilan to‘g‘ri munosabat o‘rnatish  b) sinfni va tadbirlarni uyushtirish  c) murakkab materialni tushunarli yetkazish  d) irodaviy ta’sir va hurmat qozonish
++ 1–c, 2–a, 3–b, 4–d
+- 1–a, 2–c, 3–b, 4–d :: Didaktik — tushuntirish, kommunikativ — munosabat.
+- 1–c, 2–b, 3–a, 4–d :: Tashkilotchilik — uyushtirish.
+- 1–c, 2–a, 3–d, 4–b :: Avtoritar — irodaviy ta’sir.
+= Didaktik — tushuntirish; kommunikativ — muloqot; tashkilotchilik — uyushtirish; avtoritar — ta’sir.
+
+## M7-D3-03 | Y1 | q | Pedagogik takt
+O‘quvchi darsda noto‘g‘ri javob berdi va sinf kuldi. O‘qituvchining qaysi munosabati pedagogik taktga mos?
++ Sinfni tinchlantirib, javobdagi to‘g‘ri qismni ta’kidlash va savolni boshqacha qo‘yish
+- O‘zi ham kulib, keyingi o‘quvchiga o‘tish :: O‘quvchi qadr-qimmati kamsitiladi.
+- O‘quvchiga «2» qo‘yib, sinf oldida tanbeh berish :: Takt yo‘q, qo‘rquv shakllanadi.
+- Hech narsa demasdan darsni davom ettirish :: Kulgini e’tiborsiz qoldirish sinf muhitini yomonlashtiradi.
+= Takt — o‘quvchi qadr-qimmatini saqlagan holda vaziyatni boshqarish.
+
+## M7-D3-04 | Y1 | b | Sinf rahbari
+Quyidagilardan qaysi biri sinf rahbarining asosiy vazifasi emas?
++ Barcha fanlardan dars berish
+- Sinf jamoasini shakllantirish :: Asosiy vazifa.
+- Ota-onalar bilan hamkorlik :: Asosiy vazifa.
+- O‘quvchilarning davomati va o‘zlashtirishini kuzatish :: Asosiy vazifa.
+= Sinf rahbari fan o‘qituvchilari bilan muvofiqlashadi, lekin barcha fanni o‘zi o‘tmaydi.
+
+## M7-D3-05 | Y3 | m | Muammoli vaziyat
+Ikki o‘quvchi o‘rtasida janjal chiqdi. Sinf rahbarining maqbul harakatlarini tartiblang.
+1) natijani kuzatib borish  2) vaziyatni xotirjam aniqlash (faktlar)  3) tomonlarni alohida tinglash  4) qadr-qimmatni saqlagan holda yechimni birga topish
++ 2, 3, 4, 1
+- 3, 2, 4, 1 :: Avval nima bo‘lganini aniqlash kerak.
+- 2, 4, 3, 1 :: Tomonlarni tinglamasdan yechim adolatsiz.
+- 2, 3, 1, 4 :: Kuzatish yechimdan keyin.
+= Faktlar → tinglash → yechim → kuzatish.
+
+## M7-D3-06 | Y1 | q | Pedagogik etika
+Qaysi harakat pedagogik etikaga zid?
++ Hamkasbning ish uslubini o‘quvchilar oldida tanqid qilish
+- O‘quvchi shaxsiy ma’lumotini maxfiy saqlash :: Etikaga mos.
+- Baholashda barcha o‘quvchilarga bir xil mezon qo‘llash :: Etikaga mos.
+- Ota-onalar bilan hurmat bilan muloqot :: Etikaga mos.
+= Hamkasblarni o‘quvchilar oldida tanqid qilish obro‘ga va jamoaga zarar.
+
+## M7-D3-07 | Y1 | q | Nutq texnikasi
+O‘qituvchi ovozini balandlatmasdan, intonatsiya va pauza bilan sinf e’tiborini jamlay oladi. Bu pedagogik mahoratning qaysi tarkibiy qismi?
++ Pedagogik texnika (nutq va o‘zini boshqarish)
+- Akademik bilim :: Fan bilimi bilan bog‘liq emas.
+- Kasbiy refleksiya :: O‘z faoliyatini tahlil qilish.
+- Pedagogik odob :: Axloqiy normalar.
+= Ovoz, intonatsiya, mimika — pedagogik texnika.
+
+## M7-D3-08 | Y1 | b | Sinf hujjatlari
+Sinf rahbari yuritadigan hujjatlarga nima kiradi?
++ Sinf jurnali (elektron jurnal) va sinfning tarbiyaviy ish rejasi
+- Maktab byudjeti :: Ma’muriyat hujjati.
+- Viloyat ta’lim boshqarmasi hisobotlari :: Yuqori tashkilot hujjati.
+- Maktab binosi texnik pasporti :: Xo‘jalik hujjati.
+= Sinf rahbari sinfga oid o‘quv va tarbiyaviy hujjatlarni yuritadi.
+
+## M7-D3-09 | Y1 | m | Avtoritet
+O‘quvchilar o‘qituvchini hurmat qiladi, chunki u adolatli, fanni yaxshi biladi va va’dasiga sodiq. Bunday avtoritet qanday shakllangan?
++ Kasbiy bilim va shaxsiy fazilatlar orqali (haqiqiy avtoritet)
+- Qo‘rquv va jazolash orqali :: Qo‘rquvga asoslangan avtoritet soxta va beqaror.
+- Yuqori lavozim tufayli :: Lavozim o‘z-o‘zidan hurmat keltirmaydi.
+- O‘quvchilarga hamma narsaga ruxsat berish orqali :: Bu «yolg‘on demokratiya», avtoritet emas.
+= Haqiqiy avtoritet bilim, adolat va izchillikka tayanadi.
+
+## M7-D3-10 | Y1 | q | Ota-onalar bilan ishlash shakli
+Sinfdagi barcha ota-onalarga yangi baholash tizimini tushuntirish kerak. Eng mos shakl?
++ Sinf ota-onalar majlisi (taqdimot va savol-javob bilan)
+- Har bir ota-onaning uyiga tashrif :: Ko‘p vaqt talab qiladi, umumiy ma’lumot uchun samarasiz.
+- Faqat o‘quvchilar orqali og‘zaki xabar :: Ma’lumot buzilishi mumkin.
+- Hech qanday tushuntirishsiz yangi tizimni qo‘llash :: Ishonchsizlik yaratadi.
+= Umumiy ma’lumot — sinf majlisi; shaxsiy masala — individual suhbat.
+
+## M7-D3-11 | Y1 | q | Kreativlik
+Qaysi harakat o‘qituvchi kreativligini eng yaxshi ko‘rsatadi?
++ Mavzuni mahalliy muammo asosidagi muammoli vaziyat va o‘yin bilan yangicha tashkil etish
+- Har yili bir xil konspektdan o‘qib berish :: Kreativlik yo‘q.
+- Darslikni so‘zma-so‘z qayta aytish :: Ijodiy yondashuv yo‘q.
+- O‘quvchilarga faqat test berish :: Bir xil shakl.
+= Kreativlik — yangicha, samarali yechimlar topish.
+
+## M7-D3-12 | Y1 | m | Qobiliyatni aniqlash
+O‘qituvchi yangi mavzuni qanday qiyinchiliklar tug‘dirishini oldindan ko‘rib, shunga mos savollar va topshiriqlar tayyorladi. Bu qaysi qobiliyat?
++ Konstruktiv-bashoratlash qobiliyati
+- Perseptiv :: Hozirgi holatni sezish, oldindan rejalash emas.
+- Avtoritar :: Irodaviy ta’sir.
+- Nutq :: Ifoda qilish.
+= Natija va qiyinchiliklarni oldindan ko‘ra bilish — bashoratlash.
+
+@lesson M7-D4
+
+## M7-D4-01 | Y1 | q | Texnologiya tanlash
+O‘quvchilar 3 hafta davomida «Mahallamizda suvni tejash» bo‘yicha tadqiqot o‘tkazib, xarita, so‘rov natijalari va taklif taqdimotini tayyorlashdi. Qaysi texnologiya?
++ Loyihaga asoslangan ta’lim
+- O‘yinli ta’lim :: O‘yin syujeti yo‘q.
+- Differensial ta’lim :: Asosiy g‘oya — daraja bo‘yicha tabaqalash emas.
+- Integral ta’lim :: Fanlararo bog‘lanish bo‘lishi mumkin, lekin asosiy belgi — real mahsulot.
+= Real muammo bo‘yicha mahsulot yaratish — loyiha ta’limi.
+
+## M7-D4-02 | Y2 | b | Interfaol metodlar
+Metodni uning maqsadi bilan moslashtiring.
+1) Venn diagrammasi  2) klaster  3) insert  4) BBB
+a) matnni belgilar bilan faol o‘qish  b) ikki ob’yektning o‘xshash va farqli jihatlarini ko‘rsatish  c) oldingi va yangi bilimni aniqlash  d) markaziy tushunchadan bog‘lanishlar tarmog‘ini tuzish
++ 1–b, 2–d, 3–a, 4–c
+- 1–d, 2–b, 3–a, 4–c :: Venn — taqqoslash, klaster — tarmoq.
+- 1–b, 2–d, 3–c, 4–a :: Insert — matn bilan ishlash, BBB — bilim darajasi.
+- 1–b, 2–a, 3–d, 4–c :: Klaster — bog‘lanishlar tarmog‘i.
+= Venn — taqqoslash; klaster — bog‘lanish; insert — matn; BBB — bilaman/bilishni xohlayman/bildim.
+
+## M7-D4-03 | Y1 | q | Muammoli ta’lim
+O‘qituvchi savol qo‘ydi: «Toshkent va Pekin bir kenglikda, lekin nima uchun Pekinda yozda yomg‘ir ko‘p, Toshkentda esa deyarli yo‘q?» Bu qaysi texnologiya?
++ Muammoli ta’lim
+- Dasturlashtirilgan ta’lim :: Qadam-baqadam tayyor dastur bo‘yicha.
+- Ma’ruza :: Tayyor bilim beriladi.
+- O‘yinli ta’lim :: O‘yin elementi yo‘q.
+= Ziddiyatli savol orqali izlanishga undash — muammoli ta’lim.
+
+## M7-D4-04 | Y3 | b | Bloom taksonomiyasi
+Bloom taksonomiyasi (yangilangan) darajalarini quyidan yuqoriga tartiblang.
+1) qo‘llash  2) baholash  3) eslab qolish  4) tahlil  5) tushunish
++ 3, 5, 1, 4, 2
+- 5, 3, 1, 4, 2 :: Eslab qolish — eng quyi daraja.
+- 3, 5, 4, 1, 2 :: Qo‘llash tahlildan oldin.
+- 3, 1, 5, 4, 2 :: Tushunish qo‘llashdan oldin.
+= Eslab qolish → tushunish → qo‘llash → tahlil → baholash (→ yaratish).
+
+## M7-D4-05 | Y1 | q | Hamkorlikda o‘qitish
+Har guruh bitta materikni o‘rganadi, so‘ng guruhlar aralashtirilib, har kim o‘z materigini boshqalarga o‘rgatadi. Bu qaysi metod?
++ «Arra» (zig-zag) metodi
+- Aqliy hujum :: G‘oyalarni tanqidsiz to‘plash.
+- Insert :: Matnni belgilab o‘qish.
+- Klaster :: Bog‘lanishlar sxemasi.
+= Ekspert guruhlar va o‘zaro o‘qitish — «Arra».
+
+## M7-D4-06 | Y1 | q | Inklyuziv ta’lim
+Sinfda ko‘rish qobiliyati past o‘quvchi bor. Geografiya darsida inklyuziv yondashuvga eng mos qaror qaysi?
++ Relyefli (bo‘rtma) xarita, yirik shriftli materiallar va audio tavsifdan foydalanish
+- O‘quvchini xarita bilan ishlashdan ozod qilish :: Ishtirokdan chetlashtirish inklyuzivlikka zid.
+- Uni alohida xonada o‘qitish :: Inklyuziv ta’lim umumiy sinfda o‘qitishni nazarda tutadi.
+- Faqat og‘zaki so‘rab, xarita bermaslik :: Kompetensiya to‘liq rivojlanmaydi.
+= Moslashtirilgan materiallar bilan umumiy faoliyatga jalb qilish.
+
+## M7-D4-07 | Y1 | b | FSMU
+FSMU metodi qaysi ko‘nikmani rivojlantiradi?
++ Fikrni sabab va misol bilan asoslab, umumlashtirish
+- Matnni tez o‘qish :: Bu insert yoki o‘qish texnikasi.
+- Xaritani chizish :: Kartografik ko‘nikma.
+- Yodlash :: FSMU tushunishga qaratilgan.
+= Fikr — Sabab — Misol — Umumlashtirish: argumentatsiya ko‘nikmasi.
+
+## M7-D4-08 | Y1 | m | Differensial ta’lim
+Sinfda uch darajadagi o‘quvchilar bor. Qaysi topshiriq to‘plami differensial yondashuvga mos?
++ A: xaritada daryolarni belgilash; B: daryo to‘yinish turini aniqlash; C: to‘lin suv vaqtini grafikdan tahlil qilib, xo‘jalikka ta’sirini baholash
+- Hammaga bir xil 20 savollik test :: Darajalar hisobga olinmagan.
+- Faqat kuchli o‘quvchilarga topshiriq berish :: Qolganlar chetda qoladi.
+- Qiynalayotganlarga topshiriq bermaslik :: Rivojlanish imkoni yo‘qoladi.
+= Darajalar bo‘yicha ortib boruvchi murakkablik — differensiatsiya.
+
+## M7-D4-09 | Y1 | q | Integral ta’lim
+«Tabiat zonalari» mavzusi biologiya o‘qituvchisi bilan birga o‘simliklar moslashuvi orqali o‘tildi. Bu qanday yondashuv?
++ Integratsiyalashgan (fanlararo) ta’lim
+- Evristik ta’lim :: Savollar orqali kashf etish.
+- Masofaviy ta’lim :: Shakl, mazmun emas.
+- Summativ baholash :: Baholash turi.
+= Bir nechta fan mazmunini birlashtirish — integratsiya.
+
+## M7-D4-10 | Y1 | q | Evristik suhbat
+O‘qituvchi tayyor javob aytmay, ketma-ket yo‘naltiruvchi savollar bilan o‘quvchilarni sovuq oqim va qirg‘oq cho‘li o‘rtasidagi bog‘liqlikni o‘zlari topishiga olib keldi. Bu qaysi metod?
++ Evristik suhbat
+- Ma’ruza :: Bilim tayyor holda beriladi.
+- Reproduktiv metod :: Namuna bo‘yicha takrorlash.
+- Insert :: Matn bilan ishlash.
+= Savollar orqali kashfiyotga yetaklash — evristik metod.
+
+## M7-D4-11 | Y1 | b | Aqliy hujum
+«Aqliy hujum» metodining asosiy qoidasi qaysi?
++ G‘oyalarni dastlab tanqidsiz to‘plash, keyin saralash
+- Faqat eng yaxshi o‘quvchi gapiradi :: Hamma ishtirok etadi.
+- Har bir g‘oya darhol baholanadi :: Tanqid keyinga qoldiriladi.
+- G‘oyalar yozib olinmaydi :: G‘oyalar qayd etiladi.
+= Erkin g‘oya oqimi tanqidsiz, keyin tahlil.
+
+## M7-D4-12 | Y1 | m | Texnologiya va maqsad
+Dars maqsadi: «O‘quvchilar Afrika va Janubiy Amerika tabiatining o‘xshash va farqli jihatlarini aniqlaydi». Qaysi vosita maqsadga eng mos?
++ Venn diagrammasi
+- Klaster :: Bitta tushuncha atrofidagi bog‘lanishlar uchun.
+- BBB jadvali :: Bilim darajasini aniqlash uchun.
+- Aqliy hujum :: G‘oya to‘plash, taqqoslash emas.
+= Ikki ob’yektni taqqoslash — Venn diagrammasi.
+
+@lesson M7-D5
+
+## M7-D5-01 | Y1 | q | Kartografik metod
+O‘quvchilar relyef va aholi zichligi xaritalarini ustma-ust solishtirib, aholi tekislik va vodiylarda zichligini aniqlashdi. Qaysi metod?
++ Kartografik metod
+- Statistik metod :: Jadval va hisob-kitob bilan ishlash.
+- Kuzatish :: Bevosita tabiatda kuzatish.
+- Ekskursiya :: Joyga borish.
+= Xaritalar tahlili orqali qonuniyat topish — kartografik metod.
+
+## M7-D5-02 | Y1 | b | O‘lkashunoslik tamoyili
+O‘lkashunoslik tamoyilining mohiyati nima?
++ Yangi bilimni o‘quvchining o‘z hududi misolida, yaqindan uzoqqa tomon berish
+- Faqat xorijiy davlatlarni o‘rganish :: Aksincha, yaqin hududdan boshlanadi.
+- Barcha mavzularni faqat darslik bo‘yicha o‘tish :: Mahalliy misol nazarda tutilgan.
+- Faqat poytaxt haqida gapirish :: O‘quvchi yashaydigan hudud muhim.
+= Mahalliy misol bilimni tushunarli va hayotiy qiladi.
+
+## M7-D5-03 | Y3 | q | Ko‘nikma shakllantirish
+Masshtab bo‘yicha masofa o‘lchash ko‘nikmasini shakllantirish bosqichlarini tartiblang.
+1) mustaqil mashq  2) o‘qituvchi algoritmni namunada ko‘rsatadi  3) yangi vaziyatda (topografik xaritada) qo‘llash  4) o‘quvchilar bilan birgalikda bajarish
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Avval namuna ko‘rsatiladi.
+- 2, 1, 4, 3 :: Birgalikda bajarish mustaqil mashqdan oldin.
+- 2, 4, 3, 1 :: Yangi vaziyat — oxirgi bosqich.
+= Namuna → birgalikda → mustaqil → yangi vaziyat.
+
+## M7-D5-04 | Y1 | q | Nomenklatura
+Geografik nomenklaturani o‘rgatishning eng samarali usuli qaysi?
++ Nomni ob’yektning ahamiyati va xususiyati bilan bog‘lab, kontur xaritada mashq qildirish
+- 100 ta nomni ro‘yxat bo‘yicha yodlatish :: Mexanik yodlash tez unutiladi.
+- Nomlarni faqat og‘zaki aytib o‘tish :: Ko‘rgazmalilik va mashq yo‘q.
+- Nomenklaturani umuman o‘rgatmaslik :: Xarita savodxonligi buziladi.
+= Mazmun bilan bog‘langan va xaritada mustahkamlangan nom esda qoladi.
+
+## M7-D5-05 | Y1 | q | Kuzatish metodi
+5-sinfda Quyosh balandligining yil davomida o‘zgarishini o‘rgatish uchun qaysi amaliy usul eng mos?
++ Gnomon (tayoqcha) soyasining uzunligini oyma-oy o‘lchab borish
+- Faqat darslik rasmini ko‘rsatish :: Faol kuzatish yo‘q.
+- Mavzuni o‘tkazib yuborish :: Dastur mazmuni.
+- Faqat test yechish :: Ko‘nikma shakllanmaydi.
+= Gnomon bilan kuzatish nazariyani amaliyot bilan bog‘laydi.
+
+## M7-D5-06 | Y2 | q | Metod va vaziyat
+Ta’limiy vaziyatni eng mos metod bilan moslashtiring.
+1) ikki viloyat xo‘jaligini solishtirish  2) mahalladagi tuproq kesmasini o‘rganish  3) aholi dinamikasini grafikda tahlil qilish  4) dunyo bo‘yicha vulqonlar joylashuvini plitalar chegarasi bilan bog‘lash
+a) ekskursiya / dala amaliyoti  b) statistik metod  c) qiyosiy metod  d) kartografik metod
++ 1–c, 2–a, 3–b, 4–d
+- 1–b, 2–a, 3–c, 4–d :: Solishtirish — qiyosiy, grafik — statistik.
+- 1–c, 2–d, 3–b, 4–a :: Tuproq kesmasi — dala ishi; joylashuv — xarita.
+- 1–c, 2–a, 3–d, 4–b :: Grafik — statistik; joylashuv — kartografik.
+= Qiyosiy, dala, statistik, kartografik.
+
+## M7-D5-07 | Y1 | m | Qarorni baholash
+O‘qituvchi 32 kishilik sinfda «Iqlim tiplari» mavzusini 45 daqiqa davomida faqat ma’ruza bilan o‘tdi; dars oxirida o‘quvchilar klimatogrammani o‘qiy olmadi. Qarorni qanday baholash mumkin?
++ Samarasiz: maqsad ko‘nikma bo‘lsa, o‘quvchilar klimatogramma bilan amaliy ishlashi kerak edi
+- Samarali: barcha materialni aytib ulgurgan :: Material aytilgani o‘zlashtirilganini anglatmaydi.
+- Samarali: ma’ruza har doim eng yaxshi metod :: Metod maqsadga qarab tanlanadi.
+- Baholab bo‘lmaydi :: Natija (klimatogrammani o‘qiy olmaslik) baholash uchun yetarli dalil.
+= Metod maqsadga mos kelmasa, natija past bo‘ladi.
+
+## M7-D5-08 | Y1 | b | Kartografik metod tarkibi
+Quyidagilardan qaysi biri kartografik metodga kiradi?
++ Kontur xaritani to‘ldirish
+- So‘rovnoma o‘tkazish :: Sotsiologik usul.
+- Laboratoriya tajribasi :: Eksperimental usul.
+- Insho yozish :: Yozma ish turi.
+= Kontur xarita bilan ishlash — kartografik metodning asosiy shakli.
+
+## M7-D5-09 | Y1 | q | Fanlararo bog‘lanish
+Masshtab bo‘yicha masala yechishda geografiya qaysi fan bilan bevosita bog‘lanadi?
++ Matematika
+- Musiqa :: Bog‘liqlik yo‘q.
+- Jismoniy tarbiya :: Bog‘liqlik yo‘q.
+- Kimyo :: Bevosita emas.
+= Nisbat, ko‘paytirish va birliklarni o‘tkazish — matematika.
+
+## M7-D5-10 | Y1 | q | Raqamli vositalar
+O‘quvchilar onlayn xaritada o‘z maktabidan uyigacha bo‘lgan masofa va yo‘nalishni o‘lchashdi. Bu qaysi yondashuvni ko‘rsatadi?
++ Raqamli kartografiya (GAT elementlari) bilan amaliy ishlash
+- Faqat nazariy bilim berish :: Amaliy faoliyat bor.
+- Reproduktiv takrorlash :: O‘quvchi mustaqil o‘lchaydi.
+- Fanlarni ajratib o‘qitish :: Bog‘liq emas.
+= Zamonaviy raqamli xarita vositalari geografik ko‘nikmalarni rivojlantiradi.
+
+## M7-D5-11 | Y1 | m | Ekskursiya tashkil etish
+Zarafshon qo‘riqxonasiga ekskursiya rejalashtirilmoqda. Qaysi qaror metodik jihatdan eng asosli?
++ Ekskursiyadan oldin maqsad va kuzatish varag‘ini berish, keyin natijalarni darsda tahlil qilish
+- Maqsadsiz sayr qilish :: O‘quv natijasi noaniq.
+- Ekskursiyadan keyin hech qanday tahlil qilmaslik :: Tajriba bilimga aylanmaydi.
+- Faqat fotosuratlarni internetdan ko‘rish :: Ekskursiyaning afzalligi yo‘qoladi.
+= Tayyorgarlik → kuzatish → tahlil — ekskursiyaning to‘liq sikli.
+
+## M7-D5-12 | Y1 | q | Geografik madaniyat
+Geografiya o‘qitishning yakuniy maqsadi qanday ifodalanadi?
++ Geografik madaniyatni shakllantirish: hududni «o‘qish», tabiat va jamiyat bog‘liqligini tushunish, ekologik mas’uliyat
+- Faqat geografik nomlarni yodlatish :: Tor maqsad.
+- Faqat imtihonga tayyorlash :: Ta’lim maqsadi kengroq.
+- Faqat xarita chizishni o‘rgatish :: Bitta ko‘nikma.
+= Kompleks geografik madaniyat — o‘qitishning asosiy maqsadi.

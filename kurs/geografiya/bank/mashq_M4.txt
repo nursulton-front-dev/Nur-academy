@@ -1,0 +1,406 @@
+@pool Mashq
+@variant M4
+
+@lesson M4-D1
+
+## M4-D1-01 | Y1 | b | Ma’muriy tuzilish
+O‘zbekistonning ma’muriy-hududiy tuzilishi qaysi javobda to‘g‘ri berilgan?
++ Qoraqalpog‘iston Respublikasi, 12 viloyat va Toshkent shahri
+- 14 viloyat :: Qoraqalpog‘iston — respublika, Toshkent shahri — alohida birlik.
+- Qoraqalpog‘iston Respublikasi va 13 viloyat :: Viloyatlar soni 12 ta; Toshkent shahri viloyat emas.
+- 12 viloyat va 2 respublika :: O‘zbekiston tarkibida bitta respublika — Qoraqalpog‘iston.
+= 1 respublika + 12 viloyat + Toshkent shahri.
+
+## M4-D1-02 | Y1 | q | Aholi zichligi
+Viloyat aholisi 3 150 000 kishi, maydoni 4 200 km². Aholi zichligi qancha?
++ 750 kishi/km²
+- 1333 kishi/km² :: Maydon aholiga bo‘lingan — teskari nisbat.
+- 75 kishi/km² :: Bir xona kam hisoblangan.
+- 7500 kishi/km² :: Bir xona ortiq hisoblangan.
+= 3 150 000 : 4 200 = 750 kishi/km².
+
+## M4-D1-03 | Y1 | m | Aholi joylashuvi
+O‘zbekistonda aholi zichligi eng yuqori va eng past hududlarni taqqoslang. Farqni eng to‘g‘ri tushuntiruvchi omil qaysi?
++ Sug‘oriladigan yerlar va suv manbalarining mavjudligi
+- Hududning maydoni :: Maydon zichlikni hisoblashda ishlatiladi, lekin farqning sababi emas.
+- Okeanga yaqinlik :: Hech bir viloyat okeanga yaqin emas.
+- Foydali qazilmalar zaxirasi :: Cho‘l hududlari qazilmalarga boy, lekin siyrak.
+= Aholi suv va sug‘oriladigan yer bor vodiylarda zich joylashgan.
+
+## M4-D1-04 | Y2 | b | Viloyat markazlari
+Ma’muriy birlikni uning markazi bilan moslashtiring.
+1) Qoraqalpog‘iston Respublikasi  2) Xorazm viloyati  3) Surxondaryo viloyati  4) Qashqadaryo viloyati
+a) Termiz  b) Qarshi  c) Nukus  d) Urganch
++ 1–c, 2–d, 3–a, 4–b
+- 1–d, 2–c, 3–a, 4–b :: Nukus — Qoraqalpog‘iston, Urganch — Xorazm.
+- 1–c, 2–d, 3–b, 4–a :: Termiz — Surxondaryo, Qarshi — Qashqadaryo.
+- 1–c, 2–a, 3–d, 4–b :: Urganch — Xorazm markazi.
+= Nukus, Urganch, Termiz, Qarshi.
+
+## M4-D1-05 | Y1 | q | Aholi soni
+2025-yil 1-iyul holatiga O‘zbekiston doimiy aholisi taxminan qancha (stat.uz)?
++ ≈ 37,9 mln kishi
+- ≈ 25 mln kishi :: Bu 2000-yillar boshidagi qiymatga yaqin.
+- ≈ 50 mln kishi :: Haqiqiy qiymatdan ancha ko‘p.
+- ≈ 20 mln kishi :: Bu 1990-yil atrofidagi qiymat.
+= 2025-yil 1-iyul holatiga 37 859 698 kishi (Milliy statistika qo‘mitasi).
+
+## M4-D1-06 | Y1 | b | Hududlar maydoni
+Maydoni bo‘yicha O‘zbekistondagi eng katta ma’muriy birlik qaysi?
++ Qoraqalpog‘iston Respublikasi
+- Navoiy viloyati :: Navoiy ikkinchi o‘rinlarda, Qoraqalpog‘istondan kichik.
+- Qashqadaryo viloyati :: Ancha kichik.
+- Toshkent viloyati :: Ancha kichik.
+= Qoraqalpog‘iston hududning taxminan 1/3 qismini egallaydi.
+
+## M4-D1-07 | Y1 | q | O‘rtacha zichlik
+O‘zbekiston maydoni ≈ 448,9 ming km², aholisi ≈ 37,86 mln. O‘rtacha zichlik taxminan qancha?
++ ≈ 84 kishi/km²
+- ≈ 8,4 kishi/km² :: Ming km² ni km² ga o‘tkazishda xato.
+- ≈ 840 kishi/km² :: Xona noto‘g‘ri — 37 860 000 : 448 900 ≈ 84.
+- ≈ 12 kishi/km² :: Maydon aholiga bo‘lingan.
+= 37 860 000 : 448 900 ≈ 84 kishi/km².
+
+## M4-D1-08 | Y1 | q | Iqtisodiy-geografik o‘rin
+O‘zbekistonning iqtisodiy-geografik o‘rnining afzalligi qaysi?
++ O‘rta Osiyoning barcha davlatlari bilan chegaradosh, mintaqaviy transport tugunida joylashgan
+- Okeanga to‘g‘ridan-to‘g‘ri chiqish imkoni bor :: O‘zbekiston ikki karra dengizga chiqa olmaydi.
+- Hududi asosan tog‘lardan iborat :: Hududning ko‘pi tekislik; bu afzallik ham emas.
+- Arktika dengizlariga yaqin :: Juda uzoq.
+= Markaziy joylashuv tranzit va savdo uchun qulay.
+
+## M4-D1-09 | Y3 | q | Zichlik bo‘yicha tartiblash
+Hududlarni aholi zichligi oshib borish tartibida joylang.
+1) Andijon viloyati  2) Qoraqalpog‘iston Respublikasi  3) Samarqand viloyati
++ 2, 3, 1
+- 3, 2, 1 :: Qoraqalpog‘iston — eng siyrak.
+- 2, 1, 3 :: Andijon — eng zich.
+- 1, 3, 2 :: Tartib teskari berilgan.
+= Qoraqalpog‘iston (cho‘l) < Samarqand < Andijon (eng zich viloyat).
+
+## M4-D1-10 | Y1 | q | Tabiiy o‘sish
+O‘zbekiston aholisining yosh tarkibida bolalar va yoshlar ulushi katta. Bu qaysi omil bilan bevosita bog‘liq?
++ Tug‘ilishning o‘limdan sezilarli ko‘pligi (yuqori tabiiy o‘sish)
+- Katta mexanik o‘sish :: Mehnat migratsiyasi aksincha, chiqib ketishni oshiradi.
+- Aholining qarishi :: Qarish — keksalar ulushining ortishi.
+- Urbanizatsiyaning 90 % dan yuqoriligi :: Shahar aholisi ulushi taxminan yarmi.
+= Yuqori tug‘ilish yosh aholi ulushini oshiradi.
+
+## M4-D1-11 | Y1 | b | Poytaxt
+Toshkent shahrining ma’muriy maqomi qanday?
++ Poytaxt, respublika ahamiyatidagi alohida ma’muriy-hududiy birlik
+- Toshkent viloyatining markazi :: Toshkent viloyatining ma’muriy markazi — Nurafshon.
+- Viloyat tarkibidagi tuman :: Toshkent shahri viloyat tarkibiga kirmaydi.
+- Qoraqalpog‘iston tarkibidagi shahar :: Bog‘liqlik yo‘q.
+= Toshkent shahri — poytaxt va alohida ma’muriy birlik.
+
+## M4-D1-12 | Y1 | m | Sanoat shaharlari
+Navoiy, Zarafshon, Olmaliq kabi shaharlarning o‘sishiga asosan qaysi omil sabab bo‘lgan?
++ Foydali qazilmalar va ularga asoslangan sanoat
+- Qadimgi savdo yo‘llari :: Bu omil Samarqand, Buxoroga xos.
+- Dengiz porti :: O‘zbekistonda dengiz porti yo‘q.
+- Faqat qishloq xo‘jaligi :: Bu shaharlar sanoat bilan bog‘liq.
+= Konlar atrofida ishlab chiqarish va aholi to‘plangan.
+
+@lesson M4-D2
+
+## M4-D2-01 | Y2 | q | Sanoat markazlari
+Sanoat markazini uning yetakchi tarmog‘i bilan moslashtiring.
+1) Olmaliq  2) Bekobod  3) Asaka  4) Chirchiq
+a) qora metallurgiya (po‘lat)  b) rangli metallurgiya (mis, rux)  c) azotli o‘g‘itlar  d) avtomobilsozlik
++ 1–b, 2–a, 3–d, 4–c
+- 1–a, 2–b, 3–d, 4–c :: Olmaliq — rangli, Bekobod — qora metallurgiya.
+- 1–b, 2–a, 3–c, 4–d :: Asaka — avtomobil, Chirchiq — kimyo.
+- 1–b, 2–d, 3–a, 4–c :: Bekobodda po‘lat ishlab chiqariladi.
+= Olmaliq — mis/rux; Bekobod — po‘lat; Asaka — avtomobil; Chirchiq — azotli o‘g‘it.
+
+## M4-D2-02 | Y1 | q | Oltin
+Muruntov koni va Zarafshon shahri qaysi korxona bilan bog‘liq?
++ Navoiy kon-metallurgiya kombinati (oltin)
+- Olmaliq KMK :: Olmaliq — Toshkent viloyatida, mis-rux.
+- Bekobod metallurgiya kombinati :: Po‘lat ishlab chiqaradi.
+- Sho‘rtan gaz-kimyo majmuasi :: Gaz qayta ishlash.
+= Muruntov — Navoiy KMKning yirik oltin koni.
+
+## M4-D2-03 | Y1 | b | Gaz rayonlari
+O‘zbekistonning asosiy gaz qazib olinadigan rayonlari qaysilar?
++ Buxoro-Xiva va Ustyurt
+- Farg‘ona va Toshkent :: Farg‘onada kam neft bor, asosiy gaz rayonlari g‘arbda.
+- Chotqol va Qurama :: Bu tog‘lar rudali konlarga boy.
+- Surxondaryo va Zarafshon tog‘lari :: Asosiy gaz konlari Buxoro-Xiva va Ustyurtda.
+= G‘arbiy platforma hududlari — gaz va neft rayonlari.
+
+## M4-D2-04 | Y1 | m | Joylashuv omili
+Bekobod metallurgiya kombinati asosan metallolomdan po‘lat ishlab chiqaradi va katta miqdorda elektr energiyasi talab qiladi. Joylashuvi uchun qaysi omil muhim bo‘lgan?
++ Energiya manbai (Farhod GES) va temir yo‘l orqali xomashyo yetkazish
+- Temir ruda konining shaharda bo‘lishi :: Bekobodda yirik temir ruda koni yo‘q; xomashyo — lom.
+- Dengiz portiga yaqinlik :: Port yo‘q.
+- Paxta xomashyosi :: Metallurgiyaga aloqasi yo‘q.
+= Elektr po‘lat eritish energiya va transportga yaqinlikni talab qiladi.
+
+## M4-D2-05 | Y1 | q | Ko‘mir
+O‘zbekistonda qo‘ng‘ir ko‘mir qazib olinadigan asosiy kon qaysi?
++ Angren
+- Muruntov :: Oltin koni.
+- Gazli :: Gaz koni.
+- Qalmoqqir :: Mis koni.
+= Angren — qo‘ng‘ir ko‘mirning asosiy koni (Toshkent viloyati).
+
+## M4-D2-06 | Y1 | b | GES
+Chirchiq daryosidagi yirik GES qaysi?
++ Chorvoq GES
+- Tolimarjon IES :: Issiqlik elektr stansiyasi, Qashqadaryoda.
+- Sirdaryo IES :: Issiqlik stansiyasi, Sirdaryo viloyatida.
+- Navoiy IES :: Issiqlik stansiyasi.
+= Chorvoq GES — Chirchiq daryosida.
+
+## M4-D2-07 | Y1 | q | Qayta tiklanuvchi energiya
+O‘zbekistonda so‘nggi yillarda quyosh elektr stansiyalari tez qurilmoqda. Buning geografik asosi nima?
++ Yil davomida quyoshli kunlar ko‘p, bulutlilik kam
+- Hududda okean qirg‘oqlari uzun :: Quyosh energiyasi uchun okean shart emas.
+- Iqlim sernam va bulutli :: Bulutlilik quyosh energiyasini kamaytiradi.
+- Hudud qutb doirasida :: O‘zbekiston subtropik kengliklarga yaqin.
+= Quyosh radiatsiyasi yuqori va quruq iqlim quyosh energetikasi uchun qulay.
+
+## M4-D2-08 | Y1 | q | Kimyo
+Qo‘ng‘irot soda zavodi qayerda joylashgan?
++ Qoraqalpog‘iston Respublikasida
+- Farg‘ona viloyatida :: Farg‘onada neftni qayta ishlash va azot zavodi bor.
+- Toshkent shahrida :: Toshkentda soda zavodi yo‘q.
+- Samarqand viloyatida :: Bog‘liq emas.
+= Qo‘ng‘irot — Qoraqalpog‘istondagi tuman; soda zavodi tuz konlariga asoslangan.
+
+## M4-D2-09 | Y3 | q | Ishlab chiqarish zanjiri
+Paxta to‘qimachilik klasteridagi bosqichlarni to‘g‘ri tartiblang.
+1) ip yigirish  2) paxta tozalash  3) tikuv-trikotaj mahsuloti  4) gazlama to‘qish
++ 2, 1, 4, 3
+- 1, 2, 4, 3 :: Avval paxta chigitdan tozalanadi.
+- 2, 4, 1, 3 :: Gazlama ipdan to‘qiladi.
+- 2, 1, 3, 4 :: Kiyim gazlamadan tikiladi.
+= Paxta tozalash → ip → gazlama → tayyor mahsulot.
+
+## M4-D2-10 | Y1 | m | Sanoat joylashuvi
+Yangi meva-sabzavotni qayta ishlash korxonasi uchun qaysi joy eng maqbul?
++ Bog‘dorchilik rivojlangan, transport yo‘li yaqin bo‘lgan tuman
+- Ustyurt platosi markazi :: Xomashyo va aholi yo‘q.
+- Baland tog‘ yaylovi :: Meva yetishtirilmaydi, transport qiyin.
+- Qizilqumning ichki qismi :: Xomashyo uzoq, suv yo‘q.
+= Tez buziladigan xomashyo yetishtiriladigan joyga yaqin qayta ishlanadi.
+
+## M4-D2-11 | Y1 | b | Gaz-kimyo
+Qashqadaryo viloyatidagi yirik gaz-kimyo majmuasi qaysi?
++ Sho‘rtan gaz-kimyo majmuasi
+- Ustyurt gaz-kimyo majmuasi :: U Qoraqalpog‘istonda.
+- Olmaliq KMK :: Rangli metallurgiya.
+- Navoiyazot :: Navoiy viloyatida, o‘g‘it ishlab chiqaradi.
+= Sho‘rtan GKM — Qashqadaryo viloyatida.
+
+## M4-D2-12 | Y1 | q | Mashinasozlik
+Samarqand shahridagi mashinasozlikning yetakchi yo‘nalishi qaysi?
++ Avtobus va yuk avtomobillari ishlab chiqarish
+- Yengil avtomobillar :: Ularning asosiy markazi Asaka.
+- Samolyot ishlab chiqarish :: Samarqandga xos emas.
+- Kema qurish :: Dengiz yo‘q.
+= Samarqandda avtobus va yuk mashinalari zavodi bor.
+
+@lesson M4-D3
+
+## M4-D3-01 | Y1 | q | Qorako‘lchilik
+Qorako‘l qo‘ychiligi asosan qaysi hududlarda rivojlangan?
++ Buxoro, Navoiy va Qashqadaryoning cho‘l yaylovlarida
+- Farg‘ona vodiysining sug‘oriladigan yerlarida :: Sug‘oriladigan yerlar dehqonchilik uchun.
+- Baland tog‘ yaylovlarida :: Qorako‘l zoti cho‘l sharoitiga moslashgan.
+- Toshkent shahri atrofida :: Shahar atrofida sut-go‘sht chorvachiligi.
+= Qorako‘l qo‘ylari issiq cho‘l yaylovlariga moslashgan.
+
+## M4-D3-02 | Y2 | q | Hudud va ixtisoslashuv
+Hududni qishloq xo‘jaligidagi o‘ziga xos yo‘nalishi bilan moslashtiring.
+1) Surxondaryo  2) Farg‘ona vodiysi  3) Buxoro cho‘l yaylovlari  4) Xorazm
+a) sholikorlik va pillachilik  b) subtropik ekinlar (anor, xurmo)  c) bog‘dorchilik va pillachilik  d) qorako‘lchilik
++ 1–b, 2–c, 3–d, 4–a
+- 1–c, 2–b, 3–d, 4–a :: Subtropik ekinlar — eng issiq Surxondaryoda.
+- 1–b, 2–c, 3–a, 4–d :: Qorako‘lchilik — cho‘l yaylovlari.
+- 1–b, 2–a, 3–d, 4–c :: Xorazmda sholikorlik rivojlangan.
+= Surxondaryo — subtropik; Farg‘ona — bog‘ va ipak; cho‘l — qorako‘l; Xorazm — sholi va ipak.
+
+## M4-D3-03 | Y1 | q | Qamchiq tunneli
+Angren–Pop temir yo‘li va Qamchiq tunneli qurilishining asosiy ahamiyati nima?
++ Farg‘ona vodiysini respublikaning boshqa qismi bilan boshqa davlat hududiga chiqmasdan temir yo‘l orqali bog‘ladi
+- Toshkentni Samarqand bilan bog‘ladi :: Bu yo‘l Toshkent–Samarqand yo‘nalishida emas.
+- O‘zbekistonga okeanga chiqish imkonini berdi :: Tunnel ichki aloqani ta’minlaydi.
+- Afg‘oniston bilan chegarada qurildi :: Qamchiq dovoni Qurama tizmasida.
+= Avval vodiyga temir yo‘l Tojikiston hududi orqali o‘tardi.
+
+## M4-D3-04 | Y1 | b | Transport turlari
+O‘zbekistonda yuk tashishda yetakchi transport turi qaysi?
++ Temir yo‘l
+- Dengiz transporti :: Dengiz yo‘q.
+- Havo transporti :: Qimmat, asosan yo‘lovchi va qimmatbaho yuk.
+- Daryo transporti :: Daryolar sayoz, faqat Termiz porti cheklangan ahamiyatga ega.
+= Uzoq masofaga og‘ir yuklarni temir yo‘l tashiydi.
+
+## M4-D3-05 | Y1 | q | Lalmikor dehqonchilik
+Lalmikor dehqonchilik qayerda va nimaga asoslangan?
++ Adirlarda, tabiiy yog‘in suvi bilan (g‘alla, no‘xat)
+- Cho‘llarda, sug‘orish bilan :: Sug‘oriladigan dehqonchilik — boshqa tur.
+- Baland tog‘ yaylovlarida, muzlik suvi bilan :: Yaylovlar chorvachilik uchun.
+- Shaharlarda, issiqxonalarda :: Bu yopiq grunt.
+= Adirlarda yog‘in nisbatan ko‘p — sug‘orishsiz ekin ekiladi.
+
+## M4-D3-06 | Y1 | m | Tuzilma o‘zgarishi
+So‘nggi yillarda paxta maydonlarining bir qismi bog‘, uzumzor va sabzavotga berilmoqda. Buning iqtisodiy-geografik maqsadi nima?
++ Yuqori qo‘shilgan qiymatli eksportbop mahsulotlarni ko‘paytirish va suvni tejash
+- Paxta yetishtirishni to‘liq to‘xtatish :: Paxta asosiy ekinlardan biri bo‘lib qolmoqda.
+- Chorvachilikni yo‘q qilish :: Bog‘dorchilik chorvachilikka qarshi emas.
+- Sug‘oriladigan yerlarni qisqartirish :: Gap ekin tuzilmasi haqida, yerni qisqartirish haqida emas.
+= Diversifikatsiya daromad va eksportni oshiradi.
+
+## M4-D3-07 | Y1 | b | Termiz porti
+Termiz xalqaro porti qaysi daryo bo‘yida joylashgan?
++ Amudaryo
+- Sirdaryo :: Sirdaryo shimolroqda.
+- Zarafshon :: Zarafshon Samarqand–Buxoro hududida.
+- Surxondaryo :: Surxondaryo Termiz yonida Amudaryoga quyiladi, port Amudaryoda.
+= Termiz porti Amudaryoda, Afg‘oniston bilan savdo uchun.
+
+## M4-D3-08 | Y1 | q | Eksport
+Quyidagilardan qaysi biri O‘zbekiston eksportining an’anaviy asosiy mahsulotlaridan emas?
++ Dengiz baliqlari
+- Oltin :: Muhim eksport mahsuloti.
+- Tabiiy gaz :: Muhim eksport mahsuloti.
+- To‘qimachilik mahsulotlari :: Muhim eksport mahsuloti.
+= Dengiz yo‘q — dengiz baliqlari eksport qilinmaydi.
+
+## M4-D3-09 | Y1 | q | Gaz quvuri
+O‘zbekiston hududidan o‘tuvchi Markaziy Osiyo – Xitoy gaz quvuri qaysi transport turiga kiradi?
++ Quvur transporti
+- Temir yo‘l :: Gaz quvur orqali haydaladi.
+- Avtomobil :: Bog‘liq emas.
+- Havo :: Bog‘liq emas.
+= Quvur transporti suyuq va gazsimon yuklarni uzluksiz tashiydi.
+
+## M4-D3-10 | Y1 | b | Xalqaro tashkilotlar
+O‘zbekiston qaysi xalqaro tashkilotga a’zo?
++ Shanxay hamkorlik tashkiloti (ShHT)
+- Yevropa Ittifoqi :: O‘zbekiston YeI a’zosi emas.
+- NATO :: A’zo emas.
+- ASEAN :: Janubi-Sharqiy Osiyo davlatlari tashkiloti.
+= O‘zbekiston ShHT, MDH, Turkiy davlatlar tashkiloti a’zosi.
+
+## M4-D3-11 | Y3 | q | Agroklaster
+Agroklaster zanjirini to‘g‘ri tartiblang.
+1) qayta ishlash  2) yetishtirish  3) sotish va eksport  4) saralash va qadoqlash
++ 2, 4, 1, 3
+- 2, 1, 4, 3 :: Qayta ishlashdan oldin saralash keladi (yangi mahsulot uchun).
+- 4, 2, 1, 3 :: Yetishtirmasdan saralash mumkin emas.
+- 2, 4, 3, 1 :: Sotish zanjirning oxirida.
+= Yetishtirish → saralash → qayta ishlash → sotish.
+
+## M4-D3-12 | Y1 | m | Transport va dengizsizlik
+Dengizga chiqish yo‘qligi O‘zbekiston tashqi savdosiga qanday ta’sir qiladi va qanday javob choralar ko‘rilmoqda?
++ Yuk tashish qimmatlashadi; muqobil koridorlar (Trans-Afg‘on, Xitoy–Qirg‘iziston–O‘zbekiston temir yo‘li) rivojlantirilmoqda
+- Ta’sir qilmaydi, chunki havo transporti arzon :: Havo transporti eng qimmat.
+- Barcha savdo Orol dengizi orqali amalga oshiriladi :: Orol transport yo‘li emas.
+- Eksport faqat qo‘shni davlatlarga mumkin :: Tranzit orqali uzoq davlatlarga ham eksport qilinadi.
+= Tranzit xarajatlari yuqori — yangi transport koridorlari muhim.
+
+@lesson M4-D4
+
+## M4-D4-01 | Y2 | b | Iqtisodiy rayonlar tarkibi
+Iqtisodiy rayonni uning tarkibi bilan moslashtiring.
+1) Zarafshon  2) Janubiy  3) Quyi Amudaryo  4) Mirzacho‘l
+a) Sirdaryo va Jizzax viloyatlari  b) Samarqand, Navoiy, Buxoro viloyatlari  c) Qoraqalpog‘iston va Xorazm  d) Qashqadaryo va Surxondaryo
++ 1–b, 2–d, 3–c, 4–a
+- 1–d, 2–b, 3–c, 4–a :: Janubiy rayon — Qashqadaryo va Surxondaryo.
+- 1–b, 2–d, 3–a, 4–c :: Quyi Amudaryo — Qoraqalpog‘iston va Xorazm.
+- 1–b, 2–c, 3–d, 4–a :: Janubiy rayon Amudaryoning quyi oqimida emas.
+= Zarafshon — Samarqand, Navoiy, Buxoro; Janubiy — Qashqadaryo, Surxondaryo; Quyi Amudaryo — Qoraqalpog‘iston, Xorazm; Mirzacho‘l — Sirdaryo, Jizzax.
+
+## M4-D4-02 | Y1 | q | Rayon tavsifi
+Tavsif: «Aholi eng zich, avtomobilsozlik va neftni qayta ishlash rivojlangan, ipakchilik va bog‘dorchilik an’anaviy». Bu qaysi iqtisodiy rayon?
++ Farg‘ona
+- Toshkent :: Toshkent rayonida avtomobilsozlik markazi (Asaka) yo‘q.
+- Zarafshon :: Zarafshon rayoni oltin va turizm bilan ajralib turadi.
+- Quyi Amudaryo :: Bu rayonda avtomobilsozlik yo‘q.
+= Asaka avtomobil, Farg‘ona neftni qayta ishlash, Marg‘ilon ipagi — Farg‘ona rayoni.
+
+## M4-D4-03 | Y3 | q | Regional tavsif rejasi
+Viloyatni regional tavsiflash rejasining dastlabki to‘rt bandini to‘g‘ri tartiblang.
+1) aholisi va shaharlari  2) geografik o‘rni va chegaralari  3) sanoati  4) tabiiy sharoiti va resurslari
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Tavsif geografik o‘rindan boshlanadi.
+- 2, 1, 4, 3 :: Tabiiy sharoit aholidan oldin.
+- 2, 4, 3, 1 :: Aholi sanoatdan oldin tavsiflanadi.
+= O‘rni → tabiiy sharoiti → aholisi → sanoati → …
+
+## M4-D4-04 | Y1 | m | Quyi Amudaryo muammolari
+Quyi Amudaryo iqtisodiy rayonining eng o‘tkir muammolari to‘plami qaysi?
++ Suv taqchilligi, tuproq sho‘rlanishi va Orol bo‘yi ekologik vaziyati
+- Zilzilalar va qor ko‘chkilari :: Bular tog‘li hududlarga xos.
+- Aholi zichligining haddan ortiq pastligi va sanoatning ko‘pligi :: Sanoat ko‘p emas, aholi vohalarda zich.
+- Dengiz portlarining ko‘pligi :: Port yo‘q.
+= Daryoning quyi oqimida suv kamayishi va sho‘rlanish asosiy muammo.
+
+## M4-D4-05 | Y1 | q | Mirzacho‘l
+Mirzacho‘l iqtisodiy rayonining o‘ziga xos xususiyati qaysi?
++ XX asrda o‘zlashtirilgan yangi sug‘oriladigan yerlar, paxta va g‘alla
+- Qadimgi tarixiy shaharlar va turizm :: Bu Zarafshon rayoniga xos.
+- Gaz qazib olishning asosiy markazi :: Bu Janubiy va Buxoro hududlari.
+- Avtomobilsozlik :: Bu Farg‘ona rayoni.
+= Mirzacho‘l (Sirdaryo, Jizzax) — o‘zlashtirilgan cho‘l yerlari.
+
+## M4-D4-06 | Y1 | b | Toshkent rayoni
+Toshkent iqtisodiy rayoni tarkibiga nima kiradi?
++ Toshkent shahri va Toshkent viloyati
+- Toshkent va Sirdaryo viloyatlari :: Sirdaryo — Mirzacho‘l rayonida.
+- Toshkent va Namangan viloyatlari :: Namangan — Farg‘ona rayonida.
+- Faqat Toshkent shahri :: Viloyat ham kiradi.
+= Toshkent rayoni = Toshkent shahri + Toshkent viloyati.
+
+## M4-D4-07 | Y1 | q | Ixtisoslashuv
+Qaysi iqtisodiy rayonda rangli metallurgiya, qora metallurgiya, ko‘mir va kimyo sanoati birga joylashgan?
++ Toshkent
+- Janubiy :: Janubiy rayon gaz va gaz-kimyo bilan ajralib turadi.
+- Mirzacho‘l :: Asosan qishloq xo‘jaligi va energetika.
+- Quyi Amudaryo :: Bu tarmoqlar u yerda rivojlanmagan.
+= Olmaliq, Bekobod, Angren, Chirchiq — barchasi Toshkent viloyatida.
+
+## M4-D4-08 | Y1 | q | Xorazm tavsifi
+Xorazm viloyatining turizm salohiyatini eng ko‘p belgilovchi ob’yekt qaysi?
++ Xivadagi Ichan qal’a
+- Registon maydoni :: Registon — Samarqandda.
+- Chorvoq suv ombori :: Toshkent viloyatida.
+- Shohimardon :: Farg‘ona viloyatining eksklavi.
+= Ichan qal’a — Xivaning tarixiy-me’moriy markazi.
+
+## M4-D4-09 | Y1 | m | Rayonlar taqqoslash
+Janubiy va Zarafshon iqtisodiy rayonlarining umumiy jihati qaysi?
++ Ikkalasida ham gaz yoki tog‘-kon sanoati va qadimiy sug‘orma dehqonchilik vohalari bor
+- Ikkalasi ham Orol dengiziga tutash :: Faqat Quyi Amudaryo tutash.
+- Ikkalasi ham asosan avtomobilsozlikka ixtisoslashgan :: Avtomobilsozlik Asakada.
+- Ikkalasida ham sanoat yo‘q :: Muruntov, Sho‘rtan, Muborak kabi yirik korxonalar bor.
+= Ikkala rayon ham mineral resurslar va voha dehqonchiligiga tayanadi.
+
+## M4-D4-10 | Y1 | b | Iqtisodiy rayon tushunchasi
+Iqtisodiy rayon deganda nima tushuniladi?
++ Tabiiy sharoiti, aholisi va xo‘jalik ixtisoslashuvi o‘xshash, o‘zaro bog‘langan hudud
+- Bitta viloyat :: Rayon odatda bir nechta viloyatni birlashtiradi.
+- Faqat sanoat korxonalari to‘plami :: Rayon — kompleks hudud.
+- Davlat chegarasi bo‘ylab joylashgan hudud :: Bu chegaraoldi hudud.
+= Iqtisodiy rayon — xo‘jalik jihatdan yaxlit hudud.
+
+## M4-D4-11 | Y1 | q | Shohimardon
+Farg‘ona viloyatiga qarashli, ammo Qirg‘iziston hududi bilan o‘ralgan Shohimardon qanday hudud?
++ Eksklav
+- Anklav (boshqa davlat ichida joylashgan mustaqil davlat) :: Shohimardon mustaqil davlat emas.
+- Erkin iqtisodiy zona :: Bu ma’muriy-iqtisodiy rejim, geografik joylashuv emas.
+- Qo‘riqxona :: Bu muhofaza maqomi.
+= Asosiy hududdan ajralgan, boshqa davlat bilan o‘ralgan qism — eksklav.
+
+## M4-D4-12 | Y1 | q | Viloyatni aniqlash
+Tavsif: «Viloyatning katta qismi Qizilqum cho‘li, oltin va uran qazib olinadi, markazida yirik kimyo va kon-metallurgiya korxonalari bor». Qaysi viloyat?
++ Navoiy
+- Samarqand :: Samarqand viloyati asosan sug‘oriladigan voha va tog‘oldi.
+- Andijon :: Kichik, aholisi zich, cho‘l yo‘q.
+- Sirdaryo :: Mirzacho‘l, oltin koni yo‘q.
+= Navoiy viloyati — Qizilqum, Muruntov, Navoiy KMK, Navoiyazot.

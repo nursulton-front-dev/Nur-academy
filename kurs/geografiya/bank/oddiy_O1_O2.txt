@@ -1,0 +1,370 @@
+@pool Oddiy mock
+@variant O1
+
+## O1-01 | Y1 | b | Geografiya fani | | M1-D1
+Qaysi fan tabiiy geografiya tarmoqlariga kiradi?
++ Biogeografiya
+- Siyosiy geografiya :: Iqtisodiy va ijtimoiy geografiya tarmog‘i.
+- Transport geografiyasi :: Iqtisodiy geografiya tarmog‘i.
+- Aholi geografiyasi :: Ijtimoiy geografiya tarmog‘i.
+= Biogeografiya o‘simlik va hayvonlarning tarqalishini o‘rganadi.
+
+## O1-02 | Y1 | q | Tadqiqot usuli | | M1-D1
+Geograf o‘tgan 100 yillik xaritalar va yilnomalarni solishtirib, Orol qirg‘oq chizig‘ining o‘zgarishini tikladi. Bu asosan qaysi usul?
++ Tarixiy-kartografik (qiyosiy) usul
+- Laboratoriya tajribasi :: Tajriba o‘tkazilmagan.
+- Statsionar kuzatish :: Bir joyda muntazam o‘lchov emas.
+- Aerokosmik usul :: 100 yil oldin sun’iy yo‘ldosh suratlari bo‘lmagan.
+= Turli davr xaritalari va manbalarini taqqoslash — tarixiy-kartografik usul.
+
+## O1-03 | Y1 | q | Quyosh balandligi | | M1-D2
+22-iyunda 50° sh.k. dagi shaharda tushdagi Quyosh balandligi qancha?
++ 63,5°
+- 40° :: Kun-tun tengligi uchun hisoblangan.
+- 16,5° :: Qishki Quyosh turishi uchun hisoblangan.
+- 73,5° :: 23,5° kenglikdan ayirilib, keyin 90 dan ayirilgan.
+= 90 − 50 + 23,5 = 63,5°.
+
+## O1-04 | Y2 | q | Yer harakati | | M1-D2
+Kenglikni 22-iyundagi hodisa bilan moslashtiring.
+1) 66,5° sh.k. dan shimolda  2) 23,5° sh.k.  3) 0°  4) 66,5° j.k. dan janubda
+a) Quyosh tushda zenitda  b) qutb kuni  c) qutb tuni  d) kun va tun ≈ 12 soatdan
++ 1–b, 2–a, 3–d, 4–c
+- 1–c, 2–a, 3–d, 4–b :: Iyunda shimolda qutb kuni, janubda qutb tuni.
+- 1–b, 2–d, 3–a, 4–c :: Iyunda Quyosh zenitda Shimoliy tropikda.
+- 1–a, 2–b, 3–d, 4–c :: Qutb doirasidan shimolda Quyosh botmaydi, zenitda emas.
+= Qutb kuni — shimolda, zenit — 23,5° sh.k., ekvatorda kun = tun, janubda qutb tuni.
+
+## O1-05 | Y1 | q | Relyef | | M1-D3
+Qaysi relyef shakli asosan tashqi (ekzogen) kuchlar natijasida hosil bo‘lgan?
++ Daryo deltasi
+- Vulqon konusi :: Ichki kuch.
+- Burmali tog‘ tizmasi :: Tektonik harakat.
+- Rift vodiysi :: Yer po‘stining yorilishi — ichki kuch.
+= Delta — daryo yotqiziqlari to‘planishidan hosil bo‘ladi.
+
+## O1-06 | Y1 | m | Plitalar tektonikasi | | M1-D3
+Yaponiyada zilzila va vulqonlar ko‘p. Qaysi tushuntirish eng to‘liq?
++ Yaponiya bir nechta litosfera plitalari tutashgan, okean plitasi botadigan zonada joylashgan
+- Yaponiya ekvatorda joylashgan :: Yaponiya mo‘tadil va subtropik kengliklarda.
+- Yaponiya atrofida iliq oqimlar bor :: Oqimlar zilzila sababi emas.
+- Yaponiyada aholi zich :: Aholi zichligi tektonik faollikka ta’sir qilmaydi.
+= Subduksiya zonasi — zilzila va vulkanizm manbai.
+
+## O1-07 | Y1 | q | Harorat va balandlik | | M1-D4
+Qishloq 1200 m balandlikda, harorat +16 °C. 3700 m balandlikdagi dovonda harorat qancha bo‘ladi?
++ +1 °C
+- −6,2 °C :: 3700 m to‘liq olingan.
+- +31 °C :: Balandlikda harorat pasayadi.
+- +10 °C :: Faqat 1000 m uchun tuzatish.
+= Farq 2500 m → 15 °C → 16 − 15 = +1 °C.
+
+## O1-08 | Y3 | q | Atmosfera | | M1-D4
+Bosim mintaqalarini ekvatordan Shimoliy qutbga qarab tartiblang.
+1) qutb yuqori bosimi  2) ekvatorial past bosim  3) mo‘tadil past bosim  4) subtropik yuqori bosim
++ 2, 4, 3, 1
+- 2, 3, 4, 1 :: Subtropik maksimum mo‘tadil minimumdan oldin.
+- 4, 2, 3, 1 :: Ekvatorda past bosim.
+- 2, 4, 1, 3 :: Qutb maksimumi eng oxirda.
+= Ekvatorial past → subtropik yuqori → mo‘tadil past → qutb yuqori.
+
+## O1-09 | Y1 | b | Gidrosfera | | M1-D4
+Chuchuk suvning eng katta zaxirasi qayerda to‘plangan?
++ Muzliklarda (asosan Antarktida va Grenlandiya)
+- Daryolarda :: Daryolarda chuchuk suvning juda kichik qismi.
+- Ko‘llarda :: Muzliklardan ancha kam.
+- Atmosferada :: Juda kam.
+= Chuchuk suvning asosiy qismi muzliklarda.
+
+## O1-10 | Y1 | q | Yer shakli | | M1-D2
+Yer qutblardan siqilganligi sababli qaysi o‘lcham kattaroq?
++ Ekvatorial radius
+- Qutbiy radius :: Qutbiy radius ≈ 21 km kichik.
+- Ikkalasi teng :: Yer ideal shar emas.
+- Meridian uzunligi ekvatordan katta :: Meridian aylanasi ekvatordan biroz qisqa.
+= Ekvatorial ≈ 6378 km > qutbiy ≈ 6357 km.
+
+## O1-11 | Y1 | b | Okeanlar | | M2-D1
+Qaysi bo‘g‘oz Fors qo‘ltig‘ini Ummon qo‘ltig‘i bilan tutashtiradi?
++ Hurmuz
+- Bab-al-Mandab :: Qizil dengizni Aden qo‘ltig‘i bilan.
+- Gibraltar :: O‘rta Yer dengizini Atlantika bilan.
+- Malakka :: Andaman dengizini Janubiy Xitoy dengizi bilan.
+= Hurmuz — Fors qo‘ltig‘idan chiqish yo‘li.
+
+## O1-12 | Y1 | q | Okean tubi | | M2-D1
+Tinch okeani chekkalarida chuqur botiqlar ko‘p, Atlantika o‘rtasida esa uzun suv osti tizmasi bor. Bu farqni nima tushuntiradi?
++ Tinch okeani chekkasida plitalar botadi, Atlantika o‘rtasida ajraladi
+- Tinch okeani sho‘rroq :: Sho‘rlik relyef shaklini belgilamaydi.
+- Atlantika sovuqroq :: Harorat bog‘liq emas.
+- Tinch okeanida daryolar ko‘p quyiladi :: Daryolar botiqlarni hosil qilmaydi.
+= Botiq — subduksiya, tizma — plitalar ajralishi.
+
+## O1-13 | Y1 | q | Sho‘rlik | | M2-D2
+Sho‘rligi 12 ‰ bo‘lgan 50 kg suvda qancha tuz bor?
++ 600 g
+- 60 g :: Bir xona kam.
+- 4,2 g :: Bo‘lingan.
+- 6 kg :: Bir xona ortiq.
+= 12 × 50 = 600 g.
+
+## O1-14 | Y2 | q | Oqimlar va qirg‘oqlar | | M2-D2
+Qirg‘oqni unga ta’sir qiluvchi oqim bilan moslashtiring.
+1) Namib cho‘li  2) G‘arbiy Yevropa  3) Yaponiyaning janubi  4) Peru va Chili qirg‘og‘i
+a) Shimoliy Atlantika iliq oqimi  b) Bengela sovuq oqimi  c) Kuro-Sio iliq oqimi  d) Peru sovuq oqimi
++ 1–b, 2–a, 3–c, 4–d
+- 1–d, 2–a, 3–c, 4–b :: Namib — Afrika (Bengela), Peru — Janubiy Amerika.
+- 1–b, 2–c, 3–a, 4–d :: G‘arbiy Yevropa — Atlantika oqimi; Yaponiya — Kuro-Sio.
+- 1–b, 2–a, 3–d, 4–c :: Kuro-Sio — Yaponiya qirg‘og‘ida.
+= Namib — Bengela; Yevropa — Shimoliy Atlantika; Yaponiya — Kuro-Sio; Peru — Peru oqimi.
+
+## O1-15 | Y1 | m | Okean va iqlim | | M2-D2
+Agar Golfstrim kuchsizlansa, G‘arbiy Yevropa iqlimida qanday o‘zgarish kutiladi?
++ Qishlar sovuqroq, iqlim kontinentalroq bo‘ladi
+- Iqlim tropik iqlimga aylanadi :: Iliq oqim kamaysa, isimaydi.
+- Yog‘in keskin ko‘payadi :: Iliq suv kamayishi bug‘lanishni kamaytiradi.
+- Hech narsa o‘zgarmaydi :: Golfstrim — muhim isituvchi omil.
+= Iliq oqim kuchsizlansa, qirg‘oq qishi sovuqlashadi.
+
+## O1-16 | Y1 | b | Afrika | | M2-D3
+Sahroi Kabir qaysi materikda joylashgan?
++ Afrika
+- Osiyo :: Osiyoda Gobi, Arabiston cho‘llari.
+- Avstraliya :: Avstraliyada Katta Qumli cho‘l.
+- Janubiy Amerika :: Atakama, Patagoniya.
+= Sahroi Kabir — Afrikaning shimolida.
+
+## O1-17 | Y1 | q | Janubiy Amerika | | M2-D3
+And tog‘larining g‘arbiy yonbag‘ri (Peru, Chili shimoli) quruq, sharqiy yonbag‘ri esa sernam. Sababi nima?
++ Sharqdan keladigan passatlar namini sharqiy yonbag‘irda qoldiradi, g‘arbda esa sovuq oqim ta’siri
+- G‘arbda ekvatorial past bosim :: G‘arbiy qirg‘oq tropik kenglikda, sovuq oqim bilan.
+- Sharqda sovuq oqim :: Sharqda iliq Braziliya oqimi.
+- And tog‘lari past :: And juda baland.
+= Passatlar va tog‘ to‘sig‘i + Peru oqimi.
+
+## O1-18 | Y3 | b | Okeanlar maydoni | | M2-D1
+Okeanlarni maydoni oshib borish tartibida joylang.
+1) Atlantika  2) Hind  3) Tinch  4) Shimoliy Muz
++ 4, 2, 1, 3
+- 4, 1, 2, 3 :: Hind okeani Atlantikadan kichik.
+- 2, 4, 1, 3 :: Shimoliy Muz — eng kichik.
+- 4, 2, 3, 1 :: Tinch okeani — eng katta.
+= Shimoliy Muz < Hind < Atlantika < Tinch.
+
+## O1-19 | Y1 | q | Yevrosiyo | | M2-D4
+Baykal ko‘li qanday kelib chiqishga ega?
++ Tektonik — yer po‘stining yorig‘ida hosil bo‘lgan
+- Muzlik o‘yib ketgan :: Baykal juda chuqur va cho‘ziq — tektonik.
+- Vulqon krateri :: Krater ko‘llari kichik.
+- Sun’iy suv ombori :: Tabiiy ko‘l.
+= Baykal rift havzasida — tektonik ko‘l.
+
+## O1-20 | Y1 | q | Shimoliy Amerika | | M2-D4
+Shimoliy Amerikaning qaysi qismida tundra zonasi joylashgan?
++ Shimoliy qirg‘oqlari va Arktika orollarida
+- Meksika qo‘ltig‘i bo‘yida :: Subtropik hudud.
+- Kaliforniyada :: O‘rta Yer dengizi tipidagi iqlim.
+- Buyuk tekisliklarda :: Dasht va preriyalar.
+= Tundra — Arktika qirg‘oqlari.
+
+## O1-21 | Y1 | m | Materiklarni taqqoslash | | M2-D3
+Afrika va Avstraliya ikkalasi tropik kengliklarda joylashgan, lekin Avstraliyada yirik daryo tizimlari kam. Sababi?
++ Avstraliya kichik va asosan quruq — ichki qismida yog‘in juda kam, bug‘lanish yuqori
+- Avstraliya qutbga yaqin :: Tropik va subtropik kengliklarda.
+- Avstraliyada tog‘lar yo‘q :: Sharqda tog‘ tizmasi bor.
+- Avstraliyani okean o‘ramaydi :: Materik okean bilan o‘ralgan.
+= Kam yog‘in va katta bug‘lanish — daryo tarmog‘i siyrak.
+
+## O1-22 | Y1 | q | Antarktida | | M2-D3
+Antarktidada «Vostok» stansiyasi yaqinida qayd etilgan rekord past harorat taxminan qancha?
++ −89,2 °C
+- −40 °C :: Bu Sibirda ham kuzatiladigan qiymat.
+- −15 °C :: Juda yuqori.
+- −120 °C :: Yer yuzasida bunday harorat qayd etilmagan.
+= 1983-yilda «Vostok» stansiyasida −89,2 °C qayd etilgan.
+
+@variant O2
+
+## O2-01 | Y1 | b | O‘zbekiston o‘rni | | M3-D1
+O‘zbekiston nechta davlat bilan chegaradosh?
++ 5 ta
+- 4 ta :: Afg‘oniston ham qo‘shni.
+- 6 ta :: Xitoy bilan chegara yo‘q.
+- 3 ta :: Qozog‘iston, Qirg‘iziston, Tojikiston, Turkmaniston, Afg‘oniston — 5 ta.
+= 5 qo‘shni: Qozog‘iston, Qirg‘iziston, Tojikiston, Afg‘oniston, Turkmaniston.
+
+## O2-02 | Y1 | q | Geologiya | | M3-D1
+Olmaliq va Angren atrofida rudali va ko‘mir konlari ko‘p. Bu qaysi geologik tuzilma bilan bog‘liq?
++ Tyan-Shanning burmali tog‘ tuzilmalari (Qurama va Chotqol)
+- Turon plitasining cho‘kindi qatlamlari :: Ular g‘arbda.
+- Okean shelfi :: O‘zbekistonda yo‘q.
+- Vulqon orollari :: Bog‘liq emas.
+= Burmali tog‘ tuzilmalari rudali konlarga boy.
+
+## O2-03 | Y2 | b | Daryolar va havzalar | | M3-D3
+Daryoni u quyiladigan yoki tugaydigan joy bilan moslashtiring.
+1) Chirchiq  2) Surxondaryo  3) Zarafshon  4) Sirdaryo
+a) Sirdaryo  b) Orol dengizi (Kichik Orol)  c) Amudaryo  d) cho‘lda tugaydi (Amudaryoga yetmaydi)
++ 1–a, 2–c, 3–d, 4–b
+- 1–c, 2–a, 3–d, 4–b :: Chirchiq — Sirdaryoga, Surxondaryo — Amudaryoga quyiladi.
+- 1–a, 2–c, 3–b, 4–d :: Zarafshon Orolga yetmaydi; Sirdaryo Kichik Orolga quyiladi.
+- 1–a, 2–d, 3–c, 4–b :: Surxondaryo Amudaryoga quyiladi.
+= Chirchiq → Sirdaryo; Surxondaryo → Amudaryo; Zarafshon — cho‘lda; Sirdaryo → Kichik Orol.
+
+## O2-04 | Y1 | q | Iqlim | | M3-D2
+O‘zbekistonda qishda harorat −20 °C dan pastga tushishi mumkinligining asosiy sababi qaysi?
++ Shimoldan ochiq hudud orqali Arktika va Sibir sovuq havo massalarining kirib kelishi
+- Baland tog‘lar ustidagi muzliklar :: Tekisliklardagi sovuqni tushuntirmaydi.
+- Okeanning sovituvchi ta’siri :: Okean juda uzoq.
+- Yozgi mussonlar :: Musson O‘zbekistonga xos emas.
+= Shimolda tog‘ to‘sig‘i yo‘q — sovuq havo erkin kiradi.
+
+## O2-05 | Y1 | q | Iqlim | R-01 | M3-D2
+R-01 klimatogrammasi (Toshkent) bo‘yicha yillik harorat amplitudasi qancha?
++ 26,0 °C
+- 30,6 °C :: Qiymatlar qo‘shilgan.
+- 28,3 °C :: Faqat iyul harorati.
+- 15,3 °C :: O‘rtacha qiymat hisoblangan.
+= 28,3 − 2,3 = 26,0 °C.
+
+## O2-06 | Y3 | q | Daryo to‘yinishi | | M3-D3
+Muzlikdan to‘yinadigan daryoda suv sarfining yil davomidagi o‘zgarishini (kamdan ko‘pga) tartiblang.
+1) iyul  2) yanvar  3) may  4) aprel
++ 2, 4, 3, 1
+- 4, 2, 3, 1 :: Yanvarda suv eng kam.
+- 2, 3, 4, 1 :: Aprelda suv maydan kam.
+- 2, 4, 1, 3 :: Iyulda maksimum.
+= Qish (minimum) → bahor → yoz boshi → iyul (maksimum).
+
+## O2-07 | Y1 | m | Orol muammosi | | M3-D3
+Orol dengizining qurigan tubidan ko‘tarilgan tuz va chang qaysi hududlarga ko‘proq zarar yetkazadi?
++ Qoraqalpog‘iston va Xorazmdagi ekinzorlar va aholi salomatligiga
+- Faqat Farg‘ona vodiysiga :: Farg‘ona juda uzoqda.
+- Faqat Toshkent shahriga :: Asosiy ta’sir Orolbo‘yida.
+- Hech qaysi hududga :: Tuz-chang bo‘ronlari jiddiy zarar keltiradi.
+= Orolbo‘yi — tuz-chang chiqindilari eng ko‘p tushadigan hudud.
+
+## O2-08 | Y1 | q | Balandlik mintaqalari | | M3-D4
+Yong‘oq-mevali o‘rmonlar va archazorlar O‘zbekiston tog‘larining qaysi mintaqasiga xos?
++ Tog‘ mintaqasi (≈ 1200–2800 m)
+- Cho‘l :: Tekislik.
+- Adir :: Bo‘z tuproqli qirlar, efemerlar.
+- Yaylov :: O‘tloqlar.
+= Tog‘ mintaqasi — jigarrang tuproq, o‘rmonlar.
+
+## O2-09 | Y1 | b | Tuproq | | M3-D4
+Adirlar va tog‘oldi tekisliklarining asosiy tuproq turi qaysi?
++ Bo‘z tuproq
+- Qora tuproq (chernozyom) :: Dasht zonasiga xos, O‘zbekistonda deyarli yo‘q.
+- Taqir :: Cho‘lning gilli yuzasi.
+- Podzol :: Tayga tuprog‘i.
+= Bo‘z tuproq — adir va tog‘oldi tuprog‘i.
+
+## O2-10 | Y1 | q | Tabiiy okrug | | M3-D4
+Tavsif: «O‘zbekistonning eng issiq hududi, yanvar o‘rtacha harorati musbat, anor va xurmo yetishtiriladi, janubda Amudaryo». Qaysi okrug?
++ Surxondaryo
+- Ustyurt :: Quruq plato, qishi sovuq.
+- Farg‘ona :: Bu ta’rifga mos emas — eng issiq hudud emas.
+- Quyi Amudaryo :: Qishi sovuq.
+= Surxondaryo — eng janubiy va issiq hudud.
+
+## O2-11 | Y1 | m | Muhofaza | | M3-D4
+Nima uchun to‘qaylarni muhofaza qilish O‘zbekiston uchun muhim?
++ To‘qaylar daryo qirg‘oqlarini mustahkamlaydi, cho‘lda bioxilma-xillik va mikroiqlim manbai
+- To‘qaylar faqat yog‘och manbai :: Ekologik vazifasi muhimroq.
+- To‘qaylar cho‘lni kengaytiradi :: Aksincha, cho‘llanishga to‘sqinlik qiladi.
+- To‘qaylar tog‘larda o‘sadi :: Daryo bo‘ylarida, tekislikda.
+= To‘qay — cho‘l zonasidagi muhim ekotizim.
+
+## O2-12 | Y1 | b | Ma’muriy tuzilish | | M4-D1
+Navoiy viloyatining ma’muriy markazi qaysi shahar?
++ Navoiy
+- Zarafshon :: Viloyatdagi sanoat shahri.
+- Buxoro :: Buxoro viloyati markazi.
+- Qarshi :: Qashqadaryo markazi.
+= Navoiy viloyati markazi — Navoiy shahri.
+
+## O2-13 | Y1 | q | Aholi | | M4-D1
+Viloyat aholisi 4,2 mln, maydoni 16,8 ming km². Aholi zichligi qancha?
++ 250 kishi/km²
+- 25 kishi/km² :: Ming km² hisobga olinmagan.
+- 2500 kishi/km² :: Bir xona ortiq.
+- 4 kishi/km² :: Nisbat teskari.
+= 4 200 000 : 16 800 = 250 kishi/km².
+
+## O2-14 | Y2 | q | Konlar | | M4-D2
+Konni uning foydali qazilmasi bilan moslashtiring.
+1) Muruntov  2) Gazli  3) Angren  4) Qalmoqqir
+a) mis  b) qo‘ng‘ir ko‘mir  c) oltin  d) tabiiy gaz
++ 1–c, 2–d, 3–b, 4–a
+- 1–a, 2–d, 3–b, 4–c :: Muruntov — oltin, Qalmoqqir — mis.
+- 1–c, 2–b, 3–d, 4–a :: Gazli — gaz, Angren — ko‘mir.
+- 1–c, 2–d, 3–a, 4–b :: Angren — ko‘mir.
+= Muruntov, Gazli, Angren, Qalmoqqir.
+
+## O2-15 | Y1 | q | Sanoat | | M4-D2
+Marg‘ilon shahri an’anaviy ravishda qaysi tarmoq bilan mashhur?
++ Ipakchilik (atlas, adras)
+- Avtomobilsozlik :: Asakada.
+- Rangli metallurgiya :: Olmaliqda.
+- Gaz qazib olish :: Buxoro va Qashqadaryoda.
+= Marg‘ilon — ipak to‘qimachiligi markazi.
+
+## O2-16 | Y3 | q | Transport | | M4-D3
+Toshkentdan Xivaga temir yo‘l bo‘ylab ketayotganda shaharlarning uchrash tartibini joylang.
+1) Buxoro  2) Samarqand  3) Urganch  4) Navoiy
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Samarqand Navoiydan oldin.
+- 2, 1, 4, 3 :: Navoiy Buxorodan oldin.
+- 2, 4, 3, 1 :: Urganch Buxorodan keyin.
+= Toshkent → Samarqand → Navoiy → Buxoro → Urganch → Xiva.
+
+## O2-17 | Y1 | q | Qishloq xo‘jaligi | | M4-D3
+Shahar atrofida sut chorvachiligi va issiqxona sabzavotchiligi rivojlanishining sababi nima?
++ Tez buziladigan mahsulot uchun iste’molchiga yaqinlik
+- Shahar atrofida yaylovlar ko‘p :: Asosiy omil — iste’molchi.
+- Shahar atrofi cho‘l :: Bog‘liq emas.
+- Shahar atrofida gaz konlari :: Bog‘liq emas.
+= Iste’molchiga yaqinlik — tez buziladigan mahsulotlar uchun asosiy omil.
+
+## O2-18 | Y1 | m | Tashqi iqtisodiy aloqalar | | M4-D3
+O‘zbekiston eksportida xomashyo ulushini kamaytirib, tayyor mahsulot ulushini oshirish nima uchun muhim?
++ Qo‘shilgan qiymat va ish o‘rinlari mamlakatda qoladi, jahon narxlari tebranishiga bog‘liqlik kamayadi
+- Xomashyo eksporti taqiqlangan :: Taqiqlanmagan.
+- Tayyor mahsulot tashish arzon :: Asosiy sabab emas.
+- Xomashyo zaxiralari tugagan :: Zaxiralar mavjud.
+= Chuqur qayta ishlash — barqaror va daromadli iqtisodiyot.
+
+## O2-19 | Y2 | b | Iqtisodiy rayonlar | | M4-D4
+Viloyatni iqtisodiy rayon bilan moslashtiring.
+1) Jizzax  2) Buxoro  3) Surxondaryo  4) Namangan
+a) Farg‘ona  b) Mirzacho‘l  c) Janubiy  d) Zarafshon
++ 1–b, 2–d, 3–c, 4–a
+- 1–d, 2–b, 3–c, 4–a :: Jizzax — Mirzacho‘l, Buxoro — Zarafshon.
+- 1–b, 2–d, 3–a, 4–c :: Surxondaryo — Janubiy, Namangan — Farg‘ona.
+- 1–b, 2–c, 3–d, 4–a :: Buxoro Zarafshon rayonida.
+= Jizzax, Buxoro, Surxondaryo, Namangan rayonlari.
+
+## O2-20 | Y1 | q | Regional tavsif | | M4-D4
+Tavsif: «Viloyat Toshkent viloyati va Jizzax orasida, Mirzacho‘lda; respublikadagi eng yirik IES shu yerda; asosan paxta va g‘alla». Qaysi viloyat?
++ Sirdaryo
+- Samarqand :: Zarafshon vohasida.
+- Qashqadaryo :: Janubda.
+- Xorazm :: Quyi Amudaryoda.
+= Sirdaryo viloyati — Sirdaryo IES, Mirzacho‘l.
+
+## O2-21 | Y1 | b | Aholi | | M4-D1
+2025-yil 1-iyul holatiga O‘zbekiston aholisi qaysi qiymatga eng yaqin (stat.uz)?
++ 37,86 mln
+- 33,9 mln :: Bu 2019-yil oxiridagi qiymatga yaqin.
+- 40,5 mln :: Haqiqiy qiymatdan yuqori.
+- 30,0 mln :: Bu taxminan 2012–2013-yillar qiymatiga yaqin.
+= 37 859 698 kishi (Milliy statistika qo‘mitasi).
+
+## O2-22 | Y1 | m | Rayon muammosi | | M4-D4
+Farg‘ona iqtisodiy rayonining rivojlanish istiqbolida eng dolzarb muammo qaysi?
++ Yer resurslarining tanqisligi va aholining yuqori zichligi — yangi ish o‘rinlari, sanoat va xizmatlarni rivojlantirish zarur
+- Aholining juda kamligi :: Aksincha, eng zich hudud.
+- Suv manbalarining umuman yo‘qligi :: Daryolar ko‘p.
+- Dengiz bo‘yida joylashganligi :: Dengiz yo‘q.
+= Aholi ko‘p, yer kam — bandlik asosiy masala.

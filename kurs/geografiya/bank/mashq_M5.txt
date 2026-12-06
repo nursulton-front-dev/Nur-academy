@@ -1,0 +1,509 @@
+@pool Mashq
+@variant M5
+
+@lesson M5-D1
+
+## M5-D1-01 | Y2 | q | Boshqaruv shakli
+Davlatni boshqaruv shakli bilan moslashtiring.
+1) Buyuk Britaniya  2) Saudiya Arabistoni  3) Vatikan  4) Fransiya
+a) mutlaq monarxiya  b) konstitutsion monarxiya  c) respublika  d) teokratik monarxiya
++ 1–b, 2–a, 3–d, 4–c
+- 1–a, 2–b, 3–d, 4–c :: Buyuk Britaniyada monarx hokimiyati konstitutsiya bilan cheklangan.
+- 1–b, 2–a, 3–c, 4–d :: Vatikan — teokratik, Fransiya — respublika.
+- 1–c, 2–a, 3–d, 4–b :: Buyuk Britaniya — monarxiya.
+= Buyuk Britaniya — konstitutsion, Saudiya — mutlaq, Vatikan — teokratik monarxiya, Fransiya — respublika.
+
+## M5-D1-02 | Y1 | b | Federativ davlat
+Quyidagilardan qaysi biri federativ davlat?
++ Germaniya
+- Fransiya :: Fransiya — unitar davlat.
+- Yaponiya :: Yaponiya — unitar davlat.
+- Xitoy :: Xitoy — unitar davlat (avtonom rayonlari bor).
+= Germaniya 16 ta yerdan (federal sub’yektlar) iborat.
+
+## M5-D1-03 | Y1 | q | Siyosiy xaritadagi o‘zgarishlar
+1991-yilda SSSRning parchalanishi natijasida 15 mustaqil davlat paydo bo‘ldi. Bu qanday o‘zgarish?
++ Miqdoriy va sifat o‘zgarishi (yangi suveren davlatlar paydo bo‘lishi)
+- Faqat hududiy qo‘shilish :: Davlat bo‘lingan, qo‘shilmagan.
+- Boshqaruv shaklining monarxiyaga o‘zgarishi :: Monarxiya o‘rnatilmagan.
+- Siyosiy xaritaga ta’sir qilmagan :: Yangi chegaralar paydo bo‘lgan.
+= Davlatlar soni o‘zgardi (miqdoriy) va ular suverenitetga ega bo‘ldi (sifat).
+
+## M5-D1-04 | Y1 | m | Unitar va federativ
+Qaysi xulosa to‘g‘ri?
++ Respublika ham, monarxiya ham federativ yoki unitar bo‘lishi mumkin — bular turli belgilar
+- Barcha monarxiyalar unitar bo‘ladi :: Kanada, Avstraliya — federativ va konstitutsion monarxiya.
+- Barcha respublikalar federativ bo‘ladi :: Fransiya, O‘zbekiston — unitar respublikalar.
+- Federativ davlatda prezident bo‘lmaydi :: AQSH — federativ prezidentlik respublikasi.
+= Boshqaruv shakli va hududiy tuzilish — mustaqil tasnif belgilari.
+
+## M5-D1-05 | Y1 | b | Xalqaro tashkilotlar
+OPEK qanday tashkilot?
++ Neft eksport qiluvchi mamlakatlar tashkiloti
+- Yevropa davlatlarining iqtisodiy ittifoqi :: Bu Yevropa Ittifoqi.
+- Janubi-Sharqiy Osiyo davlatlari uyushmasi :: Bu ASEAN.
+- Harbiy-siyosiy blok :: OPEK iqtisodiy tashkilot.
+= OPEK neft qazib olish va narxlarni muvofiqlashtiradi.
+
+## M5-D1-06 | Y1 | q | Davlatlar guruhi
+Koreya Respublikasi, Singapur kabi davlatlar qisqa vaqtda sanoatni rivojlantirib, eksportga yo‘naltirdi. Ular qaysi guruhga kiradi?
++ Yangi industrial mamlakatlar
+- Eng kam rivojlangan mamlakatlar :: Ular yuqori texnologiyali iqtisodiyotga ega.
+- O‘tish iqtisodiyotidagi mamlakatlar :: Bu odatda sobiq sotsialistik davlatlar.
+- G7 davlatlari :: G7 tarkibida ular yo‘q.
+= Yangi industrial mamlakatlar — XX asr ikkinchi yarmida tez sanoatlashganlar.
+
+## M5-D1-07 | Y1 | q | Parlament respublikasi
+Davlat boshlig‘i — prezident, lekin hukumatni parlamentdagi ko‘pchilik shakllantiradi va asosiy hokimiyat hukumat rahbarida. Bu qaysi boshqaruv shakli?
++ Parlament respublikasi
+- Prezidentlik respublikasi :: Unda hukumatni prezident boshqaradi.
+- Mutlaq monarxiya :: Davlat boshlig‘i saylanadi — monarxiya emas.
+- Teokratik monarxiya :: Diniy rahbar boshqarmaydi.
+= Germaniya, Italiya, Hindiston — parlament respublikalari.
+
+## M5-D1-08 | Y1 | b | BMT
+BMTga a’zo davlatlar soni qancha?
++ 193
+- 150 :: Bu raqam kam.
+- 210 :: Bu dunyodagi barcha davlat va hududlar soniga yaqin, BMT a’zolari emas.
+- 50 :: 1945-yilda asos solgan davlatlar soni 51 ta edi.
+= Hozir BMT 193 a’zo davlatni birlashtiradi.
+
+## M5-D1-09 | Y3 | q | Kengayish tartibi
+Davlatlarni maydoni oshib borish tartibida joylang.
+1) Rossiya  2) Vatikan  3) O‘zbekiston  4) Kanada
++ 2, 3, 4, 1
+- 3, 2, 4, 1 :: Vatikan — dunyodagi eng kichik davlat.
+- 2, 3, 1, 4 :: Rossiya Kanadadan katta.
+- 2, 4, 3, 1 :: Kanada O‘zbekistondan ko‘p marta katta.
+= Vatikan < O‘zbekiston < Kanada < Rossiya.
+
+## M5-D1-10 | Y1 | q | Mintaqaviy tashkilotlar
+MERCOSUR qaysi mintaqa davlatlarining iqtisodiy birlashmasi?
++ Janubiy Amerika
+- Shimoliy Afrika :: Bunday tarkib yo‘q.
+- Markaziy Osiyo :: Bog‘liq emas.
+- Yevropa :: Yevropada YeI bor.
+= MERCOSUR — Janubiy Amerika umumiy bozori.
+
+## M5-D1-11 | Y1 | m | Davlatning siyosiy-geografik o‘rni
+Qaysi omil davlatning siyosiy-geografik o‘rnini yaxshilaydi?
++ Muhim xalqaro transport yo‘llari tutashgan joyda bo‘lish va qo‘shnilar bilan barqaror munosabat
+- Faqat hududning kattaligi :: Katta hudud o‘z-o‘zidan ustunlik bermaydi.
+- Qo‘shnilar bilan chegara nizolarining ko‘pligi :: Nizo o‘rnini yomonlashtiradi.
+- Tashqi dunyodan yopiqlik :: Yopiqlik iqtisodiy aloqalarni kamaytiradi.
+= Tranzit imkoniyati va tinch qo‘shnichilik — siyosiy-geografik o‘rinning afzalliklari.
+
+## M5-D1-12 | Y1 | q | Davlat tuzilishi
+Kanadaning davlat tuzilishi to‘g‘ri tavsiflangan javobni toping.
++ Federativ davlat, konstitutsion monarxiya
+- Unitar davlat, mutlaq monarxiya :: Kanada provinsiyalardan iborat federatsiya.
+- Federativ prezidentlik respublikasi :: Kanadada davlat boshlig‘i — monarx.
+- Unitar parlament respublikasi :: Kanada federativ va monarxiya.
+= Kanada — provinsiyalardan iborat federatsiya, rasmiy davlat boshlig‘i — Britaniya monarxi.
+
+@lesson M5-D2
+
+## M5-D2-01 | Y1 | q | Resurs ta’minlanganligi
+Mamlakatda tasdiqlangan neft zaxirasi 2,4 mlrd t, yillik qazib olish 80 mln t. Resurs ta’minlanganligi qancha?
++ 30 yil
+- 3 yil :: Mlrd va mln birliklari to‘g‘ri o‘tkazilmagan.
+- 300 yil :: Bir xona ortiq.
+- 192 yil :: Ko‘paytirilgan, bo‘linmagan.
+= 2 400 mln t : 80 mln t = 30 yil.
+
+## M5-D2-02 | Y2 | b | Resurslar tasnifi
+Resursni uning turi bilan moslashtiring.
+1) tabiiy gaz  2) o‘rmon  3) quyosh energiyasi  4) mis rudasi
+a) tugaydigan, tiklanmaydigan  b) tugaydigan, tiklanadigan  c) tugamaydigan
++ 1–a, 2–b, 3–c, 4–a
+- 1–b, 2–a, 3–c, 4–a :: Gaz tiklanmaydi, o‘rmon tiklanadi.
+- 1–a, 2–b, 3–a, 4–c :: Quyosh energiyasi tugamaydi, ruda tiklanmaydi.
+- 1–a, 2–c, 3–c, 4–a :: O‘rmon kesilsa tugashi mumkin — tiklanadigan, lekin tugaydigan resurs.
+= Mineral resurslar — tiklanmaydi; o‘rmon — tiklanadi; Quyosh — tugamaydi.
+
+## M5-D2-03 | Y1 | q | Konlar joylashuvi
+Temir ruda va boshqa rudali konlarning katta qismi qayerda to‘plangan?
++ Qadimgi qalqonlar va burmali tog‘larda
+- Okean tubining loji qismida :: Asosiy konlar quruqlikda.
+- Qalin cho‘kindi qatlamli pasttekisliklarda :: Bu yoqilg‘i konlariga xos.
+- Faqat cho‘llarda :: Iqlim zonasi rudaning sababi emas.
+= Rudalar magmatik va metamorfik jinslar bilan bog‘liq.
+
+## M5-D2-04 | Y1 | b | Ozon
+Ozon qatlamini yemiruvchi moddalar ishlatilishini cheklagan xalqaro hujjat qaysi?
++ Monreal protokoli (1987)
+- Parij kelishuvi (2015) :: Iqlim o‘zgarishiga, issiqxona gazlariga qaratilgan.
+- Antarktika shartnomasi (1959) :: Antarktidaning maqomiga oid.
+- Kioto protokoli (1997) :: Issiqxona gazlari chiqarishni cheklashga oid.
+= Monreal protokoli freonlarni bosqichma-bosqich taqiqladi.
+
+## M5-D2-05 | Y1 | m | Global muammo
+Tropik o‘rmonlarning kesilishi nima uchun global muammo hisoblanadi?
++ Karbonat angidridni yutuvchi va bioxilma-xillikka boy ekotizimlar yo‘qoladi
+- Faqat mahalliy aholining yog‘ochga ehtiyoji kamayadi :: Ta’sir mahalliy emas, global.
+- O‘rmonlar o‘rnida darhol yangi tog‘lar paydo bo‘ladi :: Relyef bunday o‘zgarmaydi.
+- Okean sho‘rligi keskin oshadi :: Bevosita bog‘liqlik yo‘q.
+= Iqlim va biologik xilma-xillikka ta’sir butun sayyorani qamraydi.
+
+## M5-D2-06 | Y1 | q | Chuchuk suv
+Qaysi mintaqa chuchuk suv taqchilligidan eng ko‘p aziyat chekadi?
++ Shimoliy Afrika va Yaqin Sharq
+- Shimoliy Yevropa :: Yog‘in yetarli, daryolar ko‘p.
+- Amazonka havzasi :: Dunyodagi eng sersuv hudud.
+- Kanada :: Ko‘llar va daryolarga juda boy.
+= Quruq iqlim va aholining o‘sishi suv taqchilligini kuchaytiradi.
+
+## M5-D2-07 | Y1 | q | Neft zaxirasi
+Neftning tasdiqlangan zaxiralari bo‘yicha yetakchi mamlakatlar qatorida qaysilar turadi?
++ Venesuela va Saudiya Arabistoni
+- Yaponiya va Italiya :: Bu davlatlar neftni import qiladi.
+- Shveysariya va Avstriya :: Neft zaxirasi deyarli yo‘q.
+- Singapur va Malta :: Kichik orol davlatlar, zaxira yo‘q.
+= Venesuela va Fors qo‘ltig‘i davlatlari eng katta tasdiqlangan zaxiralarga ega (manba: OPEK, yillik statistika).
+
+## M5-D2-08 | Y1 | b | Tugamaydigan resurslar
+Qaysi resurs tugamaydigan resurslarga kiradi?
++ Shamol energiyasi
+- Ko‘mir :: Tugaydigan, tiklanmaydigan.
+- Tuproq :: Tugaydigan, sekin tiklanadigan.
+- Ichimlik suvi zaxirasi :: Tugaydigan (ifloslanishi va tugashi mumkin).
+= Shamol energiyasi doimo qayta hosil bo‘ladi.
+
+## M5-D2-09 | Y1 | q | Cho‘llanish
+Afrikaning Sahel mintaqasida cho‘llanishning asosiy antropogen sababi qaysi?
++ Yaylovlardan haddan ortiq foydalanish va daraxtlarni kesish
+- Okean sathining pasayishi :: Sahel okeandan uzoq, bu omil emas.
+- Ozon qatlamining yemirilishi :: Bevosita sabab emas.
+- Vulqon otilishlari :: Sahelda faol vulqonlar deyarli yo‘q.
+= O‘simlik qoplami yo‘qolsa, tuproq yemiriladi va cho‘l kengayadi.
+
+## M5-D2-10 | Y3 | m | Resurs tugashi zanjiri
+Tiklanadigan resursdan nooqilona foydalanish oqibatlarini tartiblang (o‘rmon misolida).
+1) tuproq eroziyasi kuchayadi  2) o‘rmon tiklanish tezligidan tez kesiladi  3) daryolar loyqalanib, suv toshqinlari ko‘payadi  4) o‘simlik qoplami yo‘qoladi
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Avval kesish, keyin qoplamning yo‘qolishi.
+- 2, 1, 4, 3 :: Eroziya qoplam yo‘qolgandan keyin kuchayadi.
+- 2, 4, 3, 1 :: Daryolar loyqalanishi eroziya natijasi.
+= Kesish → qoplam yo‘qolishi → eroziya → daryo loyqalanishi va toshqinlar.
+
+## M5-D2-11 | Y1 | q | Yoqilg‘i konlari
+Shimoliy dengiz (Yevropa) shelfida qaysi foydali qazilmalar qazib olinadi?
++ Neft va gaz
+- Olmos :: Olmos asosan qalqonlardagi kimberlit trubkalarida.
+- Oltin :: Shelfda emas, tog‘li hududlarda.
+- Temir ruda :: Ruda qalqon va tog‘larda.
+= Shimoliy dengiz shelfi — Yevropaning yirik neft-gaz rayoni.
+
+## M5-D2-12 | Y1 | b | Resurs tushunchasi
+«Tabiiy resurslar» deganda nima tushuniladi?
++ Jamiyat ehtiyojlari uchun foydalaniladigan yoki foydalanish mumkin bo‘lgan tabiat boyliklari
+- Faqat mineral xomashyo :: Suv, yer, o‘rmon ham resurs.
+- Faqat qishloq xo‘jaligi mahsulotlari :: Bu tabiiy emas, ishlab chiqarilgan mahsulot.
+- Faqat qayta tiklanadigan energiya :: Tiklanmaydigan resurslar ham bor.
+= Tabiiy resurs — inson foydalanadigan tabiat ne’mati.
+
+@lesson M5-D3
+
+## M5-D3-01 | Y1 | q | Tabiiy o‘sish
+Mamlakatda tug‘ilish 30 ‰, o‘lim 8 ‰, aholisi 5 mln. Bir yillik tabiiy o‘sish necha kishi?
++ 110 000
+- 11 000 :: Bir xona kam — 5 000 000 × 22 : 1000 = 110 000.
+- 1 100 000 :: % deb 100 ga bo‘lingan.
+- 190 000 :: Tug‘ilish va o‘lim qo‘shilgan (38 ‰).
+= 30 − 8 = 22 ‰ → 5 000 000 × 22 : 1000 = 110 000 kishi.
+
+## M5-D3-02 | Y1 | b | Aholi soni
+BMT ma’lumotiga ko‘ra jahon aholisi qachon 8 milliardga yetgan?
++ 2022-yil noyabr
+- 2000-yil :: 2000-yilda ≈ 6 mlrd edi.
+- 2011-yil :: 2011-yilda 7 mlrd ga yetgan.
+- 2030-yil :: 8 mlrd allaqachon (2022) qayd etilgan.
+= BMT 2022-yil 15-noyabrni «8 milliardinchi kun» deb e’lon qilgan.
+
+## M5-D3-03 | Y2 | q | Demografik o‘tish bosqichlari
+Bosqichni tavsif bilan moslashtiring.
+1) birinchi  2) ikkinchi  3) to‘rtinchi
+a) tug‘ilish ham, o‘lim ham past, aholi qarimoqda
+b) tug‘ilish va o‘lim yuqori, o‘sish sekin
+c) o‘lim keskin kamaygan, tug‘ilish yuqori — «demografik portlash»
++ 1–b, 2–c, 3–a
+- 1–c, 2–b, 3–a :: Demografik portlash ikkinchi bosqichda.
+- 1–b, 2–a, 3–c :: To‘rtinchi bosqich — past ko‘rsatkichlar va qarish.
+- 1–a, 2–c, 3–b :: Birinchi bosqichda o‘lim ham yuqori.
+= 1 — yuqori/yuqori; 2 — portlash; 4 — past/past, qarish.
+
+## M5-D3-04 | Y1 | q | Urbanizatsiya
+Mamlakat aholisi 12 mln, shaharlarda 7,2 mln kishi yashaydi. Urbanizatsiya darajasi qancha?
++ 60 %
+- 40 % :: Bu qishloq aholisi ulushi.
+- 6 % :: Xona noto‘g‘ri.
+- 167 % :: Umumiy aholi shahar aholisiga bo‘lingan.
+= 7,2 : 12 × 100 = 60 %.
+
+## M5-D3-05 | Y1 | m | Aholi piramidasi
+Aholi piramidasining asosi tor, o‘rta va yuqori qismi keng. Bu mamlakat haqida qaysi xulosa to‘g‘ri?
++ Tug‘ilish past, aholi qarimoqda — mehnat resurslari kelajakda kamayishi mumkin
+- Tug‘ilish juda yuqori, aholi tez o‘smoqda :: Bunda asos keng bo‘lar edi.
+- O‘lim juda yuqori, keksalar kam :: Yuqori qism keng — keksalar ko‘p.
+- Aholining yosh tarkibi muvozanatli va o‘smoqda :: Tor asos o‘sish emasligini ko‘rsatadi.
+= Tor asos + keng yuqori qism — qariyotgan aholi (Yaponiya, Italiya tipi).
+
+## M5-D3-06 | Y1 | b | Eng ko‘p aholi
+BMT baholariga ko‘ra 2023-yildan aholi soni bo‘yicha birinchi o‘rindagi mamlakat qaysi?
++ Hindiston
+- Xitoy :: Xitoy 2023-yilda ikkinchi o‘ringa tushdi.
+- AQSH :: Uchinchi o‘rinda.
+- Indoneziya :: To‘rtinchi o‘rinlarda.
+= Hindiston 2023-yilda Xitoyni ortda qoldirgan (BMT, World Population Prospects).
+
+## M5-D3-07 | Y1 | q | Megalopolis
+Boston–Nyu-York–Vashington yo‘lagidagi qo‘shilib ketgan aglomeratsiyalar qanday ataladi?
++ Megalopolis
+- Agrar rayon :: Bu qishloq xo‘jaligi hududi.
+- Erkin iqtisodiy zona :: Bu iqtisodiy rejim.
+- Eksklav :: Bu ajralgan hudud.
+= Bir nechta aglomeratsiyaning qo‘shilishidan megalopolis hosil bo‘ladi.
+
+## M5-D3-08 | Y1 | q | Mexanik o‘sish
+Shahar aholisi 800 000. Yil davomida 12 000 kishi kelib, 15 000 kishi ketdi, tabiiy o‘sish 9 600 kishi. Umumiy o‘sish qancha?
++ 6 600 kishi
+- 12 600 kishi :: Mexanik o‘sish ishorasi xato (−3 000 o‘rniga +3 000).
+- 36 600 kishi :: Kelgan va ketganlar qo‘shilgan.
+- −3 000 kishi :: Faqat mexanik o‘sish hisoblangan.
+= Mexanik: 12 000 − 15 000 = −3 000; umumiy: 9 600 − 3 000 = 6 600.
+
+## M5-D3-09 | Y1 | m | Soxta urbanizatsiya
+Rivojlanayotgan mamlakatlarda shaharlarning tez o‘sishi ko‘pincha «soxta urbanizatsiya» deyiladi. Sababi nima?
++ Qishloqdan ko‘chish tez, lekin ish o‘rinlari va infratuzilma yetishmaydi — xarobazorlar o‘sadi
+- Shahar aholisi aslida kamaymoqda :: Aholi o‘smoqda.
+- Shaharlar faqat qog‘ozda shahar maqomini olgan :: Gap o‘sish sifatida.
+- Shaharlarda tug‘ilish nolga teng :: Asosiy sabab migratsiya.
+= Shahar o‘sishi iqtisodiy rivojlanishdan oldinda ketadi.
+
+## M5-D3-10 | Y1 | b | Aholi zich hududlar
+Quyidagi hududlardan qaysi biri dunyoda aholi eng zich joylashgan hududlardan emas?
++ Sahroi Kabirning ichki qismi
+- Nil vodiysi :: Cho‘l ichida bo‘lsa ham, vodiy juda zich.
+- Gang daryosi vodiysi :: Dunyodagi eng zich hududlardan.
+- G‘arbiy Yevropa :: Aholi zich, urbanizatsiya yuqori.
+= Cho‘l ichki qismi suvsiz — aholi juda siyrak.
+
+## M5-D3-11 | Y3 | q | Urbanizatsiya tartibi
+Mamlakatlarni urbanizatsiya darajasi oshib borish tartibida joylang: A — 3 mln shahar / 12 mln jami; B — 9 mln / 10 mln; C — 6 mln / 10 mln.
+1) A  2) B  3) C
++ 1, 3, 2
+- 3, 1, 2 :: A — 25 %, C — 60 %.
+- 1, 2, 3 :: B — 90 %, eng yuqori.
+- 2, 3, 1 :: Tartib teskari.
+= A 25 % < C 60 % < B 90 %.
+
+## M5-D3-12 | Y1 | q | Demografik siyosat
+Yevropa davlatlarida tug‘ilishni rag‘batlantiruvchi demografik siyosat yuritilishining sababi nima?
++ Tug‘ilish past va aholi qarib, mehnat resurslari kamaymoqda
+- Aholi juda tez o‘smoqda :: Aksincha, o‘sish juda sekin yoki manfiy.
+- Shaharlarda joy yetishmaydi :: Bu rag‘batlantirish sababi emas.
+- Migratsiya taqiqlangan :: Yevropada migratsiya bor.
+= Aholi qarishi va kamayishi davlatni rag‘batlantirishga undaydi.
+
+@lesson M5-D4
+
+## M5-D4-01 | Y2 | q | Ekin va mamlakat
+Ekinni uni yetishtirishda yetakchi mamlakatlar guruhi bilan moslashtiring.
+1) sholi  2) kofe  3) bug‘doy
+a) Braziliya, Vyetnam  b) Xitoy, Hindiston, Indoneziya  c) Xitoy, Hindiston, Rossiya, AQSH
++ 1–b, 2–a, 3–c
+- 1–a, 2–b, 3–c :: Kofe — Braziliya; sholi — musson Osiyosi.
+- 1–b, 2–c, 3–a :: Bug‘doy mo‘tadil kengliklarda.
+- 1–c, 2–a, 3–b :: Indoneziya sholi bo‘yicha yetakchilar qatorida.
+= Sholi — musson Osiyosi; kofe — Braziliya, Vyetnam; bug‘doy — Xitoy, Hindiston, Rossiya, AQSH.
+
+## M5-D4-02 | Y1 | q | Xo‘jalik tuzilishi
+Doiraviy diagrammada YaIM tarkibi: xizmatlar — 78 %, sanoat — 20 %, qishloq xo‘jaligi — 2 %. Bu qaysi tipdagi mamlakatga mos?
++ Rivojlangan postindustrial mamlakat
+- Kam rivojlangan agrar mamlakat :: Agrar mamlakatda qishloq xo‘jaligi ulushi katta.
+- Faqat neft eksport qiluvchi mamlakat :: Unda sanoat (qazib olish) ulushi yuqori bo‘lardi.
+- Sanoatlashishning boshlang‘ich bosqichidagi mamlakat :: Xizmatlar ulushi bunchalik yuqori bo‘lmaydi.
+= Xizmatlar ulushi juda yuqori — postindustrial iqtisodiyot (AQSH, G‘arbiy Yevropa).
+
+## M5-D4-03 | Y1 | b | Kanallar
+Atlantika va Tinch okeanlarini tutashtiruvchi kanal qaysi?
++ Panama kanali
+- Suvaysh kanali :: O‘rta Yer va Qizil dengizlarni tutashtiradi.
+- Kil kanali :: Shimoliy va Boltiq dengizlari.
+- Volga–Don kanali :: Ichki suv yo‘li.
+= Panama kanali Markaziy Amerikada ikki okeanni bog‘laydi.
+
+## M5-D4-04 | Y1 | m | Yaponiya
+Yaponiya mineral resurslarga kambag‘al bo‘lsa-da, yirik sanoat davlati. Buning asosiy sababi qaysi?
++ Xomashyoni dengiz orqali import qilib, yuqori texnologiyali tayyor mahsulot eksport qiladi
+- Ichki konlar dunyoda eng boy :: Yaponiyada mineral resurslar kam.
+- Qishloq xo‘jaligi YaIMning asosiy qismi :: Qishloq xo‘jaligi ulushi kichik.
+- Aholisi juda kam :: Aholisi ko‘p (≈ 120 mln dan ortiq).
+= Qirg‘oq bo‘yi joylashuvi va texnologiya — Yaponiya sanoatining asosi.
+
+## M5-D4-05 | Y1 | q | Joylashuv omili
+Silikon vodiysi (AQSH) kabi yuqori texnologiyali hududlar joylashuvida eng muhim omil qaysi?
++ Ilm-fan va universitetlar, malakali kadrlar
+- Ko‘mir konlariga yaqinlik :: Bu XIX asr og‘ir sanoati omili.
+- Arzon qishloq mehnat kuchi :: Yuqori texnologiya malaka talab qiladi.
+- Dengiz porti :: Mahsulot yengil, port hal qiluvchi emas.
+= Texnopolislar ilm-fan markazlari atrofida shakllanadi.
+
+## M5-D4-06 | Y1 | q | Choy
+Choy asosan qanday tabiiy sharoitda yetishtiriladi?
++ Tropik va subtropik tog‘ yonbag‘irlarida, yog‘in ko‘p
+- Mo‘tadil dashtlarda :: Dashtlar g‘alla uchun.
+- Cho‘l vohalarida, sug‘orish bilan :: Choy nam iqlimni talab qiladi.
+- Tundrada :: Juda sovuq.
+= Choy — sernam, issiq tog‘ yonbag‘irlari ekini (Xitoy, Hindiston, Shri-Lanka, Keniya).
+
+## M5-D4-07 | Y1 | b | Transport
+Xalqaro savdo yuklarining eng katta qismini qaysi transport turi tashiydi?
++ Dengiz transporti
+- Havo transporti :: Qimmat, hajm bo‘yicha kam.
+- Avtomobil :: Asosan ichki va qo‘shni davlatlar o‘rtasida.
+- Quvur :: Faqat suyuq va gaz yuklar.
+= Dengiz transporti hajm bo‘yicha xalqaro savdoning asosiy qismini tashiydi.
+
+## M5-D4-08 | Y1 | q | Davlat tavsifi
+Tavsif: «Federativ respublika, Yevropaning yetakchi sanoat davlati, mashinasozlik va kimyo rivojlangan, Reyn–Rur hududi». Qaysi davlat?
++ Germaniya
+- Fransiya :: Unitar davlat; Reyn–Rur Germaniyada.
+- Italiya :: Unitar davlat.
+- Ispaniya :: Konstitutsion monarxiya.
+= Rur — Germaniyaning sanoat rayoni.
+
+## M5-D4-09 | Y3 | q | Sektorlar tartibi
+Rivojlangan postindustrial mamlakat YaIMida sektorlarni ulushi oshib borish tartibida joylang.
+1) xizmatlar  2) qishloq xo‘jaligi  3) sanoat
++ 2, 3, 1
+- 3, 2, 1 :: Qishloq xo‘jaligi ulushi eng kichik.
+- 2, 1, 3 :: Xizmatlar eng katta.
+- 1, 3, 2 :: Tartib teskari.
+= Qishloq xo‘jaligi < sanoat < xizmatlar.
+
+## M5-D4-10 | Y1 | m | Braziliya
+Braziliyaning tashqi savdoda soya va temir rudasi eksporti bilan ajralib turishiga qaysi omillar sabab?
++ Katta qishloq xo‘jaligi yerlari va qadimgi qalqondagi boy temir ruda konlari
+- Arktika iqlimi :: Braziliya tropik mamlakat.
+- Okeanga chiqish yo‘qligi :: Braziliyaning uzun okean qirg‘og‘i bor.
+- Aholisining juda kamligi :: Aholi ko‘p.
+= Tabiiy resurslar va yer fondi eksport ixtisoslashuvini belgilaydi.
+
+## M5-D4-11 | Y1 | q | Yashil inqilob
+«Yashil inqilob» nima?
++ Yangi hosildor navlar, o‘g‘it va sug‘orishni joriy etib, hosildorlikni oshirish
+- O‘rmonlarni ko‘paytirish dasturi :: Bu o‘rmonchilik.
+- Faqat organik dehqonchilikka o‘tish :: Yashil inqilob kimyoviy o‘g‘itlarni ham keng qo‘llagan.
+- Shaharlarda ko‘kalamzorlashtirish :: Bog‘liq emas.
+= Hindiston, Meksika kabi mamlakatlarda don hosildorligini keskin oshirgan.
+
+## M5-D4-12 | Y1 | b | Avstraliya xo‘jaligi
+Avstraliya eksportining asosiy qismini nimalar tashkil etadi?
++ Mineral xomashyo (temir ruda, ko‘mir) va qishloq xo‘jaligi mahsulotlari (jun, go‘sht)
+- Avtomobillar va elektronika :: Avstraliya ularni asosan import qiladi.
+- Kemalar va samolyotlar :: Bu ixtisoslashuv emas.
+- Choy va kofe :: Bular tropik tog‘ mamlakatlariga xos.
+= Avstraliya — xomashyo eksport qiluvchi rivojlangan davlat.
+
+@lesson M5-D5
+
+## M5-D5-01 | Y3 | q | Tadqiqot bosqichlari
+Amaliy geografik tadqiqot bosqichlarini tartiblang.
+1) ma’lumot to‘plash  2) muammo va maqsadni aniqlash  3) tavsiyalar ishlab chiqish  4) ma’lumotni qayta ishlash va tahlil
++ 2, 1, 4, 3
+- 1, 2, 4, 3 :: Maqsadsiz ma’lumot to‘plash samarasiz.
+- 2, 4, 1, 3 :: Tahlil ma’lumot to‘plangandan keyin.
+- 2, 1, 3, 4 :: Tavsiya tahlil natijasida chiqariladi.
+= Muammo → ma’lumot → qayta ishlash va tahlil → tavsiya.
+
+## M5-D5-02 | Y1 | q | Monitoring
+Orol bo‘yidagi havo changlanishini 10 yil davomida muntazam kuzatib borish qaysi usul?
++ Geoekologik monitoring
+- Balans usuli :: Balans — kirim va chiqim hisobi.
+- Kartografik usul :: Monitoring natijalari xaritaga tushirilishi mumkin, lekin kuzatishning o‘zi monitoring.
+- Tarixiy usul :: O‘tmish ma’lumotlarini tahlil qilish.
+= Atrof-muhit holatini muntazam kuzatish — monitoring.
+
+## M5-D5-03 | Y1 | b | Global muammolar
+Quyidagilardan qaysi biri insoniyatning global muammolariga kiradi?
++ Oziq-ovqat muammosi
+- Bitta shahardagi yo‘l tirbandligi :: Mahalliy muammo.
+- Qishloqdagi maktab ta’miri :: Mahalliy muammo.
+- Viloyat chegarasini o‘zgartirish :: Ma’muriy masala.
+= Global muammo butun insoniyatga taalluqli va xalqaro hamkorlikni talab qiladi.
+
+## M5-D5-04 | Y1 | q | Masofaviy zondlash
+O‘tgan 20 yilda Amazonkada kesilgan o‘rmon maydonini aniqlashning eng samarali usuli qaysi?
++ Turli yillardagi sun’iy yo‘ldosh suratlarini GATda solishtirish
+- Mahalliy aholidan so‘rovnoma :: Maydonni aniq o‘lchab bo‘lmaydi.
+- Faqat darslikdagi xaritani ko‘rish :: Darslik xaritasi yangilanmagan bo‘lishi mumkin.
+- Tuproq namunalarini laboratoriyada tahlil qilish :: Maydonni ko‘rsatmaydi.
+= Masofaviy zondlash katta hududlardagi o‘zgarishlarni aniq o‘lchaydi.
+
+## M5-D5-05 | Y1 | m | Geosiyosat
+Hurmuz bo‘g‘ozi nima uchun muhim geosiyosiy nuqta hisoblanadi?
++ Fors qo‘ltig‘i neft eksportining katta qismi shu tor yo‘l orqali o‘tadi
+- Bu dunyodagi eng chuqur bo‘g‘oz :: Chuqurlik emas, transport ahamiyati.
+- U ikki okeanni tutashtiradi :: Fors va Ummon qo‘ltiqlarini tutashtiradi.
+- U yerda yirik muzliklar bor :: Tropik hudud.
+= Strategik transport «tor joyi» — geosiyosiy ahamiyat manbai.
+
+## M5-D5-06 | Y2 | q | Usul va vazifa
+Vazifani mos usul bilan moslashtiring.
+1) daryo havzasining yillik suv kirim–chiqimini hisoblash  2) aholining turizmga munosabatini aniqlash  3) shahar issiqlik orollarini xaritalash  4) havo sifatini doimiy kuzatish
+a) so‘rovnoma  b) balans usuli  c) monitoring  d) sun’iy yo‘ldosh suratlari va GAT
++ 1–b, 2–a, 3–d, 4–c
+- 1–c, 2–a, 3–d, 4–b :: Kirim–chiqim hisobi — balans usuli.
+- 1–b, 2–d, 3–a, 4–c :: Fikrni so‘rovnoma aniqlaydi.
+- 1–b, 2–a, 3–c, 4–d :: Xaritalash uchun surat va GAT, doimiy kuzatish — monitoring.
+= Balans — kirim/chiqim; so‘rov — fikr; GAT — xarita; monitoring — doimiy kuzatish.
+
+## M5-D5-07 | Y1 | q | Antropogen landshaft
+Qaysi biri antropogen landshaft?
++ Sug‘oriladigan voha
+- Baland tog‘ muzligi :: Tabiiy landshaft.
+- Tayga o‘rmoni :: Tabiiy landshaft.
+- Barxanli qumli cho‘l :: Tabiiy landshaft.
+= Inson faoliyati natijasida shakllangan voha — antropogen landshaft.
+
+## M5-D5-08 | Y1 | b | Barqaror rivojlanish
+BMTning Barqaror rivojlanish maqsadlari nechta va qachongacha mo‘ljallangan?
++ 17 ta, 2030-yilgacha
+- 8 ta, 2015-yilgacha :: Bu avvalgi Ming yillik rivojlanish maqsadlari.
+- 10 ta, 2050-yilgacha :: Noto‘g‘ri soni va muddat.
+- 25 ta, 2025-yilgacha :: Noto‘g‘ri.
+= 2015-yilda qabul qilingan 17 ta maqsad 2030-yilgacha.
+
+## M5-D5-09 | Y1 | q | Tabiatdan oqilona foydalanish
+Qaysi misol tabiatdan oqilona foydalanishga mos?
++ Kon qazib bo‘lingach, yerni rekultivatsiya qilish
+- Yaylovda chorva sonini sig‘imdan oshirish :: Bu yaylov degradatsiyasiga olib keladi.
+- Zovursiz ortiqcha sug‘orish :: Sho‘rlanish keltirib chiqaradi.
+- Daryodan barcha suvni sug‘orishga olish :: Quyi oqim ekotizimini yo‘q qiladi (Orol tajribasi).
+= Rekultivatsiya buzilgan yerni qayta tiklaydi.
+
+## M5-D5-10 | Y1 | m | Tibbiy geografiya
+Tibbiy geografiya mutaxassisi bezgak tarqalgan hududlarni o‘rganmoqda. U qaysi omillarni birinchi navbatda tahlil qiladi?
++ Harorat, namlik, suv havzalari va aholi zichligi
+- Faqat konlar joylashuvi :: Kasallik tashuvchilarga bog‘liq emas.
+- Faqat davlat boshqaruv shakli :: Asosiy omillar tabiiy va ijtimoiy.
+- Faqat tog‘larning balandligi :: Balandlik bitta omil xolos.
+= Bezgak chivinlari issiq, nam joylarda ko‘payadi; aholi zichligi tarqalishni kuchaytiradi.
+
+## M5-D5-11 | Y1 | q | Rekreatsiya
+Hududning rekreatsion salohiyatini baholashda qaysi ko‘rsatkich asosiy hisoblanadi?
++ Tabiiy va madaniy-tarixiy ob’yektlar, transport qulayligi, iqlim
+- Faqat sanoat korxonalari soni :: Sanoat rekreatsiyaga to‘sqinlik qilishi mumkin.
+- Faqat qazilma boyliklar :: Bular turizm uchun asosiy emas.
+- Faqat aholi soni :: Bir o‘zi yetarli emas.
+= Rekreatsiya tabiat, madaniy meros va qulaylikka asoslanadi.
+
+## M5-D5-12 | Y1 | m | Global muammolar bog‘liqligi
+Qaysi juftlikda bir global muammo boshqasini bevosita kuchaytiradi?
++ Aholining tez o‘sishi → oziq-ovqat va suvga talabning ortishi
+- Kosmosni o‘zlashtirish → okean sho‘rligining ortishi :: Bevosita bog‘liqlik yo‘q.
+- Qurolsizlanish → cho‘llanishning kuchayishi :: Qurolsizlanish cho‘llanishga sabab emas.
+- Ozon qatlamining tiklanishi → aholi o‘sishi :: Bog‘liq emas.
+= Demografik o‘sish oziq-ovqat va suv muammolarini kuchaytiradi.

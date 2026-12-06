@@ -1,0 +1,416 @@
+@pool Real mock
+@variant C
+
+## RC-01 | Y1 | b | Tadqiqot usullari | | M1-D1
+Geografik axborot tizimlarining (GAT) asosiy xususiyati qaysi?
++ Raqamli xarita qatlamlarini ustma-ust qo‘yib, hududiy tahlil qilish imkoniyati
+- Faqat qog‘oz xaritalarni chop etish :: GAT raqamli tahlil vositasi.
+- Faqat ob-havoni bashorat qilish :: Bu meteorologiya vazifasi.
+- Faqat aholini ro‘yxatga olish :: GAT ma’lumotlardan foydalanadi, ro‘yxat o‘tkazmaydi.
+= GAT — joylashuvga bog‘liq ma’lumotlarni yig‘ish, saqlash va tahlil qilish tizimi.
+
+## RC-02 | Y1 | q | Quyosh balandligi | R-08 | M1-D2
+Qaysi kenglikda 21-martda tush paytida Quyosh balandligi 48° bo‘ladi?
++ 42° sh.k. (yoki j.k.)
+- 48° sh.k. :: Balandlik kenglik bilan adashtirilgan.
+- 18,5° sh.k. :: 22-iyun uchun formula ishlatilgan.
+- 65,5° sh.k. :: 22-dekabr uchun formula ishlatilgan.
+= Kun-tun tengligida h = 90 − φ → φ = 90 − 48 = 42°.
+
+## RC-03 | Y1 | q | Yer ichki tuzilishi | | M1-D3
+Seysmik to‘lqinlar tahlili ko‘rsatadiki, ko‘ndalang (S) to‘lqinlar Yerning tashqi yadrosidan o‘tmaydi. Bu nimani bildiradi?
++ Tashqi yadro suyuq holatda
+- Tashqi yadro qattiq va sovuq :: S-to‘lqinlar qattiq jismlarda tarqaladi.
+- Tashqi yadro bo‘shliq :: Yadro zich moddadan iborat.
+- Tashqi yadro granitdan iborat :: Granit yer po‘stiga xos.
+= Ko‘ndalang to‘lqinlar suyuqlikda tarqalmaydi — tashqi yadro suyuq.
+
+## RC-04 | Y2 | q | Gidrosfera | | M1-D4
+Suv ob’yektini uning tavsifi bilan moslashtiring.
+1) daryo  2) muzlik  3) yer osti suvi  4) botqoq
+a) ortiqcha namlangan, torf to‘planadigan yer  b) o‘zan bo‘ylab doimiy oqadigan suv  c) tog‘ jinslari g‘ovaklaridagi suv  d) qor to‘planib zichlashgan, sekin harakatlanuvchi muz massasi
++ 1–b, 2–d, 3–c, 4–a
+- 1–b, 2–c, 3–d, 4–a :: Muzlik — muz massasi; jinslardagi suv — yer osti suvi.
+- 1–a, 2–d, 3–c, 4–b :: Daryo — o‘zandagi oqim; botqoq — namlangan yer.
+- 1–b, 2–d, 3–a, 4–c :: Yer osti suvi g‘ovaklarda.
+= Daryo, muzlik, yer osti suvi, botqoq.
+
+## RC-05 | Y1 | m | Kenglik zonalligi | | M1-D4
+Ekvatordan qutbga qarab tabiat zonalari almashinuvining asosiy sababi nima?
++ Quyosh radiatsiyasi (issiqlik) va namlik nisbatining kenglik bo‘yicha o‘zgarishi
+- Okean oqimlarining yo‘nalishi :: Oqimlar zonallikni buzadi (azonal omil).
+- Tog‘larning balandligi :: Bu balandlik mintaqalanishi.
+- Aholi zichligi :: Tabiat zonalari tabiiy omillarga bog‘liq.
+= Issiqlik va namlik kenglik bo‘yicha o‘zgarib, zonalarni belgilaydi.
+
+## RC-06 | Y1 | b | Okean qismlari | R-05 | M2-D1
+R-05 kontur xaritada 3 raqami bilan belgilangan okean qaysi?
++ Hind okeani
+- Atlantika okeani :: 2 raqami.
+- Tinch okeani :: 1 raqami.
+- Shimoliy Muz okeani :: 4 raqami.
+= R-05 da 3 — Afrika, Osiyo va Avstraliya orasidagi Hind okeani.
+
+## RC-07 | Y1 | q | Okean harorati | | M2-D2
+Bir xil kenglikda Afrikaning g‘arbiy qirg‘og‘idagi suv harorati sharqiy qirg‘oqqa qaraganda past. Sababi nima?
++ G‘arbiy qirg‘oq bo‘ylab sovuq (Bengela, Kanar), sharqiy qirg‘oq bo‘ylab iliq oqimlar o‘tadi
+- G‘arbiy qirg‘oq chuqurroq :: Chuqurlik yuza haroratini asosan belgilamaydi.
+- Sharqiy qirg‘oqda vulqonlar ko‘p :: Vulqonlar okean haroratini belgilamaydi.
+- G‘arbiy qirg‘oqqa Quyosh kam tushadi :: Bir kenglikda radiatsiya bir xil.
+= Oqimlar qirg‘oq suvlari haroratini belgilaydi.
+
+## RC-08 | Y1 | q | Avstraliya | | M2-D3
+Avstraliyaning ichki qismida daryolar yilning katta qismida qurib qoladi (kriklar). Buning sababi nima?
++ Yog‘in kam va notekis, bug‘lanish juda yuqori
+- Materik qutb doirasida :: Avstraliya tropik va subtropik kengliklarda.
+- Daryolar okeandan to‘yinadi :: Daryolar okeanga quyiladi.
+- Yer osti suvlari umuman yo‘q :: Artezian havzalari bor.
+= Quruq iqlim — vaqtinchalik daryolar.
+
+## RC-09 | Y2 | q | Tabiat zonalari va materiklar | | M2-D4
+Tabiat zonasini uning tipik misoli bilan moslashtiring.
+1) tayga  2) savanna  3) ekvatorial nam o‘rmon  4) tundra
+a) Amazonka pasttekisligi  b) Sharqiy Afrika yassitog‘ligi  c) Sibir va Kanada  d) Arktika qirg‘oqlari
++ 1–c, 2–b, 3–a, 4–d
+- 1–d, 2–b, 3–a, 4–c :: Tayga — Sibir va Kanada, tundra — Arktika qirg‘oqlari.
+- 1–c, 2–a, 3–b, 4–d :: Savanna — Sharqiy Afrika, nam o‘rmon — Amazonka.
+- 1–c, 2–b, 3–d, 4–a :: Ekvatorial o‘rmon Arktikada bo‘lmaydi.
+= Tayga — Sibir/Kanada; savanna — Sharqiy Afrika; selva — Amazonka; tundra — Arktika.
+
+## RC-10 | Y1 | q | Yevrosiyo | | M2-D4
+Hindiston yarimorolining shimolidagi Himolay tog‘lari mamlakat iqlimiga qanday ta’sir qiladi?
++ Qishda shimoldan keladigan sovuq havoni to‘sadi va yozgi musson namini ushlab qoladi
+- Iqlimni sovuqlashtiradi va qurg‘oqchil qiladi :: Himolay aksincha, sovuqdan himoya qiladi.
+- Ta’sir qilmaydi :: Himolay — kuchli iqlim to‘sig‘i.
+- Okean oqimlarini o‘zgartiradi :: Tog‘lar okean oqimlariga ta’sir qilmaydi.
+= Himolay — sovuq havoga to‘siq va musson yog‘inlarini kuchaytiruvchi omil.
+
+## RC-11 | Y1 | m | Afrika va Janubiy Amerika | | M2-D3
+Afrika va Janubiy Amerika qirg‘oq chiziqlarining shakli bir-biriga mos kelishi qaysi g‘oyani qo‘llab-quvvatlaydi?
++ Materiklar bir vaqtlar yagona (Gondvana) bo‘lib, keyin plitalar harakati bilan ajralgan
+- Materiklar har doim hozirgi joyida bo‘lgan :: Qirg‘oqlar mosligi va qazilmalar bunga zid.
+- Okean sathi o‘zgarmagan :: Bu qirg‘oqlar mosligini tushuntirmaydi.
+- Ikkalasi bir xil iqlimda :: Iqlim o‘xshashligi qirg‘oq shaklini tushuntirmaydi.
+= Qirg‘oqlar va geologik tuzilmalar mosligi — materiklar siljishi (plitalar tektonikasi) dalili.
+
+## RC-12 | Y1 | b | O‘zbekiston relyefi | | M3-D1
+O‘zbekistonning eng past nuqtasi — Mingbuloq botig‘i qaysi hududda joylashgan?
++ Qizilqum cho‘lida
+- Farg‘ona vodiysida :: Vodiy dengiz sathidan ancha baland.
+- Ustyurt platosida :: Ustyurtda ham pastqamliklar bor, lekin Mingbuloq Qizilqumda.
+- Surxondaryo vodiysida :: Bu janubiy vodiy.
+= Mingbuloq botig‘i (≈ −12 m) — Qizilqumda, Navoiy viloyati hududida.
+
+## RC-13 | Y1 | q | Iqlim | | M3-D2
+Nima uchun Toshkentda yillik yog‘in (≈ 458 mm) Nukusdagidan (≈ 104 mm) to‘rt baravarcha ko‘p?
++ Toshkent tog‘oldi hududida — g‘arbiy nam havo tog‘larga yaqinlashib ko‘tariladi va yog‘in beradi
+- Toshkent okeanga yaqin :: Ikkala shahar ham okeandan juda uzoq.
+- Toshkent shimolroqda :: Nukus shimolroqda joylashgan.
+- Nukusda doim musson esadi :: Musson O‘zbekistonga xos emas.
+= Tog‘lar oldida havo ko‘tarilishi yog‘inni oshiradi.
+
+## RC-14 | Y3 | q | Daryolar | | M3-D3
+Sirdaryo suvining manbadan quyilish joyiga tomon yo‘lini tartiblang.
+1) Chordara suv ombori  2) Norin va Qoradaryoning qo‘shilishi  3) Farg‘ona vodiysi  4) Orol dengizining shimoliy qismi
++ 2, 3, 1, 4
+- 3, 2, 1, 4 :: Daryo Norin va Qoradaryo qo‘shilishidan boshlanadi.
+- 2, 1, 3, 4 :: Farg‘ona vodiysi Chordaradan oldin.
+- 2, 3, 4, 1 :: Chordara Orolga yetmasdan oldin.
+= Norin+Qoradaryo → Farg‘ona vodiysi → Chordara → Kichik Orol.
+
+## RC-15 | Y1 | q | Tabiiy okruglar | | M3-D4
+Tavsif: «Amudaryoning quyi oqimidagi delta tekisligi; to‘qaylar, sholi va paxta; yer osti suvi yaqin, tuproq sho‘rlanishga moyil; Orol dengizi qurishining ta’siri kuchli». Bu qaysi okrug?
++ Quyi Amudaryo
+- Farg‘ona :: Tog‘lararo botiq, Orolga uzoq.
+- Surxondaryo :: Janubiy vodiy.
+- Toshkent :: Tog‘oldi hududi.
+= Delta, to‘qay, sho‘rlanish va Orol ta’siri — Quyi Amudaryo.
+
+## RC-16 | Y1 | m | Ekologik muammo | | M3-D3
+Agar Sirdaryo va Amudaryo havzasida suvni tejovchi sug‘orish keng joriy etilsa, eng ehtimolli ijobiy oqibat qaysi?
++ Daryolarning quyi oqimiga va Orolbo‘yiga ko‘proq suv yetadi, sho‘rlanish kamayadi
+- Daryolarning suvi butunlay yo‘qoladi :: Tejash suvni ko‘paytiradi.
+- Yog‘in miqdori darhol 2 baravar oshadi :: Iqlim tez o‘zgarmaydi.
+- Tog‘ muzliklari tez o‘sadi :: Sug‘orish muzliklarga ta’sir qilmaydi.
+= Suvni tejash — quyi oqim ekotizimlari uchun asosiy zaxira.
+
+## RC-17 | Y1 | b | Viloyatlar | R-04 | M4-D1
+R-04 kontur xaritada 12 raqami bilan belgilangan viloyat qaysi?
++ Namangan viloyati
+- Andijon viloyati :: 13 raqami.
+- Farg‘ona viloyati :: 14 raqami.
+- Toshkent viloyati :: 10 raqami.
+= R-04 da 12 — Farg‘ona vodiysining shimolidagi Namangan viloyati.
+
+## RC-18 | Y1 | q | Metallurgiya | | M4-D2
+Olmaliq kon-metallurgiya kombinati qaysi omil tufayli aynan Olmaliq shahri yonida qurilgan?
++ Qalmoqqir, Qo‘rg‘oshinkon kabi mis va polimetall ruda konlariga yaqinlik
+- Dengiz portiga yaqinlik :: Port yo‘q.
+- Paxta xomashyosiga yaqinlik :: Metallurgiyaga aloqasi yo‘q.
+- Turistik markazga yaqinlik :: Joylashuv omili emas.
+= Rangli metallurgiya ruda konlari yonida joylashadi.
+
+## RC-19 | Y1 | q | Qishloq xo‘jaligi | | M4-D3
+Adirlarda (tog‘oldi qirlari) qaysi dehqonchilik turi keng tarqalgan va nima sababdan?
++ Lalmikor g‘allachilik — yog‘in tekislikka nisbatan ko‘p, sug‘orish imkoni cheklangan
+- Sholikorlik — suv ko‘p :: Sholi ko‘p sug‘orishni talab qiladi.
+- Subtropik ekinlar — eng issiq hudud :: Adirlar eng issiq emas.
+- Bug‘u chorvachiligi :: O‘zbekistonda yo‘q.
+= Adirlarda bahorgi yog‘in lalmikor ekinlarga yetarli.
+
+## RC-20 | Y2 | q | Iqtisodiy rayonlar | | M4-D4
+Iqtisodiy rayonni uning asosiy muammosi bilan moslashtiring.
+1) Quyi Amudaryo  2) Farg‘ona  3) Mirzacho‘l  4) Toshkent
+a) sanoat va transportdan havo ifloslanishi, shahar o‘sishi  b) Orol bo‘yi ekologik vaziyati, suv taqchilligi  c) yer resurslari tanqisligi va aholi zichligining juda yuqoriligi  d) sug‘oriladigan yerlarda sho‘rlanish
++ 1–b, 2–c, 3–d, 4–a
+- 1–d, 2–c, 3–b, 4–a :: Orol muammosi — Quyi Amudaryo; Mirzacho‘lda sho‘rlanish.
+- 1–b, 2–a, 3–d, 4–c :: Farg‘ona — yer tanqisligi; Toshkent — sanoat ifloslanishi.
+- 1–b, 2–c, 3–a, 4–d :: Mirzacho‘l — sho‘rlanish.
+= Har bir rayonning tabiiy-xo‘jalik xususiyatidan kelib chiqqan muammo.
+
+## RC-21 | Y1 | m | Xo‘jalik va resurs | | M4-D2
+Nima uchun Ustyurt gaz-kimyo majmuasi Qoraqalpog‘istonning olis cho‘l hududida qurilgan?
++ Surgil gaz koniga (xomashyo manbaiga) yaqinlik muhim, chunki xomashyo hajmi katta
+- Qoraqalpog‘istonda aholi zichligi eng yuqori :: Aholi siyrak.
+- Hududda iste’molchi bozori eng katta :: Iste’molchi asosan boshqa hududlarda va eksportda.
+- Hududda sernam iqlim :: Juda quruq.
+= Katta hajmli xomashyo bilan ishlovchi korxonalar kon yonida quriladi.
+
+## RC-22 | Y1 | b | Boshqaruv shakli | | M5-D1
+Qaysi davlat mutlaq monarxiya hisoblanadi?
++ Ummon
+- Buyuk Britaniya :: Konstitutsion monarxiya.
+- Ispaniya :: Konstitutsion monarxiya.
+- Shvetsiya :: Konstitutsion monarxiya.
+= Ummonda monarx hokimiyati konstitutsiya bilan sezilarli cheklanmagan.
+
+## RC-23 | Y1 | q | Mineral resurslar | | M5-D2
+Nima uchun Fors qo‘ltig‘i hududi neft va gazga juda boy?
++ Qalin cho‘kindi jinslar qatlami bo‘lgan platforma va shelf hududi
+- Qadimgi kristall qalqon hududi :: Qalqonlarda rudali konlar.
+- Faol vulqonlar zonasi :: Vulkanizm neft hosil bo‘lishining sababi emas.
+- Muzliklar to‘plangan hudud :: Bog‘liq emas.
+= Yoqilg‘i konlari cho‘kindi qatlamlarda to‘planadi.
+
+## RC-24 | Y2 | q | Davlatlar tavsifi | | M5-D4
+Davlatni tavsifi bilan moslashtiring.
+1) Hindiston  2) Xitoy  3) AQSH  4) Misr
+a) aholisi asosan Nil vodiysi va deltasida  b) dunyoning eng ko‘p aholili davlati (2023-yildan), «yashil inqilob» o‘tkazgan  c) po‘lat va elektronika ishlab chiqarishda yetakchi, aholi bo‘yicha ikkinchi  d) federativ respublika, Silikon vodiysi, megalopolislar
++ 1–b, 2–c, 3–d, 4–a
+- 1–c, 2–b, 3–d, 4–a :: 2023-yildan aholi bo‘yicha birinchi — Hindiston.
+- 1–b, 2–c, 3–a, 4–d :: Misr aholisi Nil bo‘yida, Silikon vodiysi — AQSH.
+- 1–b, 2–d, 3–c, 4–a :: Xitoy — po‘lat va elektronika yetakchisi.
+= Hindiston, Xitoy, AQSH, Misr tavsiflari.
+
+## RC-25 | Y1 | q | Aholi | | M5-D3
+Aholi soni 60 mln, tug‘ilish 9 ‰, o‘lim 11 ‰. Agar migratsiya bo‘lmasa, 1 yilda aholi qanday o‘zgaradi?
++ 120 ming kishiga kamayadi
+- 120 ming kishiga ko‘payadi :: Tug‘ilish o‘limdan kam — tabiiy kamayish.
+- 1,2 mln kishiga kamayadi :: ‰ o‘rniga % ishlatilgan.
+- 1,2 ming kishiga kamayadi :: 1000 o‘rniga 100 000 ga bo‘lingan.
+= (9 − 11) × 60 000 000 : 1000 = −120 000.
+
+## RC-26 | Y1 | q | Transport | | M5-D4
+Suvaysh kanali yopilsa, Yevropa va Janubiy Osiyo o‘rtasidagi dengiz yuklari qanday yo‘l bilan tashilishi kerak bo‘ladi?
++ Afrika atrofidan, Yaxshi Umid burni orqali
+- Panama kanali orqali :: Panama Amerika qit’asida, Yevropa–Osiyo uchun qisqa emas.
+- Bering bo‘g‘ozi orqali :: Juda uzoq va muzli.
+- Kaspiy dengizi orqali :: Kaspiy okeanga tutashmagan.
+= Suvayshsiz yo‘l Afrika atrofidan o‘tadi — masofa va vaqt keskin oshadi.
+
+## RC-27 | Y1 | m | Demografik siyosat | | M5-D3
+Yaponiyada aholining qarishi davom etmoqda. Qaysi oqibat iqtisodiy jihatdan eng ehtimolli?
++ Mehnatga layoqatli aholi kamayib, pensiya va sog‘liqni saqlash xarajatlari oshadi
+- Maktablarga ehtiyoj keskin oshadi :: Bolalar soni kamaymoqda.
+- Ishsizlik keskin oshadi :: Ishchi kuchi aksincha, yetishmaydi.
+- Aholi soni tez o‘sadi :: Qarish va past tug‘ilish o‘sishni to‘xtatadi.
+= Qarish — mehnat resurslari tanqisligi va ijtimoiy xarajatlar o‘sishi.
+
+## RC-28 | Y1 | q | Amaliy geografiya | | M5-D5
+Viloyatda yangi sanoat zonasi uchun joy tanlashda ekologik ekspertiza nimani baholaydi?
++ Korxonaning havo, suv, tuproq va aholi salomatligiga ta’sirini
+- Faqat korxona foydasini :: Iqtisodiy hisob alohida.
+- Faqat ishchilar maoshini :: Ekspertiza mavzusi emas.
+- Faqat binoning arxitekturasini :: Asosiy maqsad emas.
+= Ekologik ekspertiza — loyihaning atrof-muhitga ta’sirini baholash.
+
+## RC-29 | Y3 | q | Global muammolar | | M5-D5
+Cho‘llanish jarayonining zanjirini tartiblang.
+1) shamol va suv eroziyasi kuchayadi  2) yaylov va o‘rmonlardan haddan ortiq foydalanish  3) unumdor qatlam yo‘qolib, cho‘l kengayadi  4) o‘simlik qoplami siyraklashadi
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Sabab — inson faoliyati, keyin qoplam siyraklashadi.
+- 2, 1, 4, 3 :: Eroziya qoplam siyraklashgandan keyin.
+- 2, 4, 3, 1 :: Cho‘l kengayishi — zanjir oxiri.
+= Ortiqcha foydalanish → qoplam siyraklashishi → eroziya → cho‘llanish.
+
+## RC-30 | Y1 | q | Masshtab va azimut | R-14 | M6-D1
+R-14 sxemada (masshtab 1 : 50 000) O dan C nuqtagacha 5 sm, azimut 240°. Joydagi masofa va C dan O ga azimut qancha?
++ 2,5 km; 60°
+- 25 km; 60° :: 1 sm = 0,5 km.
+- 2,5 km; 420° :: 360° dan oshgan — 180 ayiriladi.
+- 2,5 km; 120° :: 360 dan ayirilgan.
+= 5 × 0,5 = 2,5 km; 240 − 180 = 60°.
+
+## RC-31 | Y1 | q | Daryo nishabligi | | M6-D3
+Daryo 2400 m balandlikdan boshlanib, 1800 m balandlikda boshqa daryoga quyiladi; uzunligi 120 km. Nishablik necha sm/km?
++ 500 sm/km
+- 5 sm/km :: m ni sm ga aylantirish unutilgan (5 m/km = 500 sm/km).
+- 3500 sm/km :: Balandliklar qo‘shilgan.
+- 50 sm/km :: Bir xona kam.
+= (2400 − 1800) : 120 = 5 m/km = 500 sm/km.
+
+## RC-32 | Y1 | q | Iqtisodiy masala | | M6-D4
+Ikki tumanni taqqoslang: A — 180 000 kishi, 600 km²; B — 210 000 kishi, 1 400 km². A tumanning zichligi B nikidan necha marta katta?
++ 2 marta
+- 1,17 marta :: Faqat aholi soni solishtirilgan.
+- 0,5 marta :: Nisbat teskari.
+- 150 marta :: Zichliklar ayirilgan.
+= A: 300, B: 150 kishi/km² → 2 marta.
+
+## RC-33 | Y1 | q | Klimatogramma | R-02 | M6-D5
+R-02 klimatogrammasi (Nukus) bo‘yicha qaysi oylarda o‘rtacha harorat 0 °C dan past?
++ Yanvar, fevral, dekabr
+- Faqat yanvar :: Fevral (−1,4 °C) va dekabr (−2,0 °C) ham manfiy.
+- Noyabr–mart :: Noyabr (+3,6 °C) va mart (+6,4 °C) musbat.
+- Hech qaysi oyda :: Yanvar −3,7 °C.
+= Yanvar −3,7, fevral −1,4, dekabr −2,0 °C.
+
+## RC-34 | Y1 | q | Diagramma | R-11 | M6-D5
+R-11 diagrammasi (2022, stat.uz) bo‘yicha Surxondaryo va Toshkent viloyati tabiiy o‘sish koeffitsiyentlari farqi qancha?
++ 10,8 ‰
+- 36,0 ‰ :: Qiymatlar qo‘shilgan.
+- 9,2 ‰ :: Toshkent shahri (+14,2 ‰) bilan adashtirilgan.
+- 5,4 ‰ :: Farq ikkiga bo‘lingan.
+= 23,4 − 12,6 = 10,8 ‰.
+
+## RC-35 | Y1 | m | Grafik va xulosa | R-12 | M6-D5
+R-12 grafigi bo‘yicha O‘zbekiston aholisi 2010-yilda ≈ 28,6 mln, 2020-yilda ≈ 34,6 mln. Bu sur’at saqlansa, qaysi xulosa asosli?
++ Aholining yillik o‘sishi o‘rtacha ≈ 600 ming kishi; maktab, ish o‘rni va uy-joyga talab yuqoriligicha qoladi
+- Aholi kamaya boshlaydi :: Grafik o‘sishni ko‘rsatmoqda.
+- Yillik o‘sish ≈ 6 mln kishi :: 10 yilda 6 mln, yiliga ≈ 0,6 mln.
+- O‘sish faqat migratsiya hisobiga :: Grafik o‘sish manbaini ko‘rsatmaydi; asosiy manba — tabiiy o‘sish.
+= (34,6 − 28,6) : 10 ≈ 0,6 mln/yil.
+
+## RC-36 | Y1 | b | Kasb standarti | | M7-D1
+Kasb standartida «o‘z-o‘zini rivojlantirish va kasbiy o‘sish» yo‘nalishiga qaysi harakat mos?
++ Malaka oshirish kursida o‘qib, yangi metodni darsda sinab ko‘rish
+- Faqat sinf jurnalini to‘ldirish :: Hujjat yuritish.
+- Ota-onalar majlisini o‘tkazish :: Hamkorlik.
+- Navbatchilik jadvalini tuzish :: Tashkiliy ish.
+= O‘qish va yangi tajribani sinash — kasbiy o‘sish.
+
+## RC-37 | Y1 | q | Baholash | | M7-D1
+O‘qituvchi o‘quvchilarga loyiha boshlanishidan oldin baholash rubrikasini tarqatdi. Bu qarorning asosiy afzalligi nima?
++ O‘quvchilar talablarni oldindan bilib, ishini mezonlarga moslay oladi
+- O‘qituvchi ishni o‘qimasdan baho qo‘yadi :: Rubrika baholashni bekor qilmaydi.
+- Barcha o‘quvchi a’lo baho oladi :: Rubrika darajalarni farqlaydi.
+- Baholash sub’ektiv bo‘ladi :: Aksincha, xolisroq bo‘ladi.
+= Oldindan ma’lum mezonlar — shaffof va rivojlantiruvchi baholash.
+
+## RC-38 | Y2 | q | Kasb standarti | | M7-D1
+Muammoni kasb standartiga mos yechim bilan moslashtiring.
+1) o‘quvchi darsda tez-tez charchoq ko‘rsatadi  2) sinfda bir o‘quvchi kamsitilmoqda  3) yangi o‘quv dasturi joriy etildi  4) ko‘p o‘quvchi uy vazifasini tushunmayapti
+a) metodik birlashmada dasturni o‘rganib, rejani yangilash  b) uy vazifasini differensiatsiya qilib, namunaviy yechim berish  c) ota-ona va maktab shifokori bilan muloqot  d) zudlik bilan aralashib, xavfsiz muhit choralarini ko‘rish
++ 1–c, 2–d, 3–a, 4–b
+- 1–d, 2–c, 3–a, 4–b :: Kamsitish — zudlik bilan aralashuv; charchoq — ota-ona va shifokor.
+- 1–c, 2–d, 3–b, 4–a :: Yangi dastur — rejalashtirish; uy vazifasi — differensiatsiya.
+- 1–a, 2–d, 3–c, 4–b :: Charchoq sababi sog‘liq yoki oila bilan bog‘liq bo‘lishi mumkin.
+= Har bir muammoga mos kasbiy javob.
+
+## RC-39 | Y1 | q | Tarbiyaviy faoliyat | | M7-D1
+Sinf soatida o‘qituvchi «Suvni tejaylik» mavzusida o‘quvchilar bilan uy xo‘jaligidagi suv sarfini hisoblab, tejash rejasini tuzdi. Bu kasb standartining qaysi yo‘nalishi?
++ Tarbiyaviy faoliyatni tashkil etish (ekologik tarbiya)
+- Summativ baholash :: Natijani qayd etish emas.
+- O‘z-o‘zini rivojlantirish :: O‘qituvchining kasbiy o‘sishi emas.
+- Sinf hujjatlarini yuritish :: Hujjat bilan bog‘liq emas.
+= Qadriyatlarni shakllantiruvchi faoliyat — tarbiyaviy ish.
+
+## RC-40 | Y1 | q | Qayta aloqa | | M7-D1
+O‘quvchi kontur xaritada 10 ta ob’yektdan 6 tasini to‘g‘ri belgiladi. Qaysi qayta aloqa eng samarali?
++ «6 ta ob’yekt to‘g‘ri; daryolarni belgilashda irmoq va asosiy daryoni adashtirgansan — atlasdagi Amudaryo havzasini yana bir bor ko‘rib chiq»
+- «6 ball, keyingi safar yaxshiroq bo‘lsin» :: Nima qilish kerakligi ko‘rsatilmagan.
+- «Yomon natija» :: Rivojlantiruvchi emas.
+- Hech qanday izoh bermaslik :: Qayta aloqa yo‘q.
+= Aniq xato va keyingi qadamni ko‘rsatuvchi izoh.
+
+## RC-41 | Y1 | b | Dars turlari | | M7-D2
+Bilim va ko‘nikmalarni tekshirish va baholashga bag‘ishlangan dars qanday ataladi?
++ Nazorat darsi
+- Yangi bilim beruvchi dars :: Asosiy maqsad yangi mavzu.
+- Aralash dars :: Bir necha vazifani birlashtiradi.
+- Dars-sayohat :: Noan’anaviy shakl.
+= Nazorat darsi — bilimni tekshirish.
+
+## RC-42 | Y1 | b | Pedagogik mahorat | | M7-D3
+Pedagogik takt nima?
++ O‘quvchiga munosabatda vaziyatga mos me’yor, odob va hurmatni saqlash mahorati
+- Darsni tez o‘tish :: Bu temp.
+- Faqat qattiqqo‘llik :: Takt mutanosib munosabat.
+- Darslikni yod bilish :: Bu bilim.
+= Takt — muloqotdagi nazokat va me’yor.
+
+## RC-43 | Y1 | q | Ta’lim texnologiyasi | | M7-D4
+O‘qituvchi «Kim tezroq?» viktorinasi orqali materiklar mavzusini takrorlatdi. Bu qaysi texnologiya?
++ O‘yinli ta’lim
+- Loyiha ta’limi :: Mahsulot yaratilmaydi.
+- Muammoli ta’lim :: Muammoli vaziyat yo‘q.
+- Inklyuziv ta’lim :: Gap maxsus ehtiyojlar haqida emas.
+= O‘yin elementlari bilan takrorlash — o‘yinli ta’lim.
+
+## RC-44 | Y3 | q | Muammoli ta’lim | | M7-D4
+Muammoli ta’lim bosqichlarini tartiblang.
+1) gipotezalarni tekshirish  2) muammoli vaziyat yaratish  3) xulosa chiqarish  4) gipotezalar ilgari surish
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Avval muammo qo‘yiladi.
+- 2, 1, 4, 3 :: Tekshiruvdan oldin gipoteza kerak.
+- 2, 4, 3, 1 :: Xulosa tekshiruvdan keyin.
+= Muammo → gipoteza → tekshirish → xulosa.
+
+## RC-45 | Y1 | q | Tarbiya metodi | | M7-D2
+O‘qituvchi ekologik aksiyada eng faol qatnashgan o‘quvchilarni maktab yig‘ilishida taqdirladi. Bu qaysi tarbiya metodi?
++ Rag‘batlantirish
+- Jazolash :: Salbiy ta’sir.
+- Ishontirish :: So‘z orqali ta’sir.
+- Majburlash :: Pedagogik jihatdan noto‘g‘ri.
+= Ijobiy xulqni e’tirof etish — rag‘batlantirish.
+
+## RC-46 | Y1 | q | Sinf rahbari | | M7-D3
+Sinfda ikki guruh o‘rtasida doimiy ziddiyat bor. Sinf rahbarining eng samarali strategiyasi qaysi?
++ Ikkala guruh vakillarini umumiy maqsadli loyihaga birlashtirib, hamkorlikni shakllantirish
+- Guruhlarni turli sinflarga ajratish :: Muammoni hal qilmaydi.
+- Faqat bir guruhni qo‘llab-quvvatlash :: Ziddiyat kuchayadi.
+- Ziddiyatni e’tiborsiz qoldirish :: Sinf muhiti yomonlashadi.
+= Umumiy maqsad jamoani birlashtiradi.
+
+## RC-47 | Y1 | m | Qarorni baholash | | M7-D4
+O‘qituvchi inklyuziv sinfda eshitish qobiliyati past o‘quvchi uchun barcha ko‘rsatmalarni yozma ravishda va slaydlarda takrorladi, uni old partaga o‘tqazdi. Bu qarorni qanday baholash mumkin?
++ To‘g‘ri — o‘quvchi umumiy jarayonda qatnashishi uchun axborotni qulay shaklda taqdim etgan
+- Noto‘g‘ri — o‘quvchini alohida xonada o‘qitish kerak edi :: Inklyuziv yondashuvga zid.
+- Noto‘g‘ri — boshqa o‘quvchilarga zarar :: Yozma ko‘rsatma hammaga foydali.
+- Ahamiyatsiz — hech narsa o‘zgarmaydi :: Ishtirok imkoniyati oshadi.
+= Moslashtirish orqali teng ishtirok — inklyuziv ta’lim mohiyati.
+
+## RC-48 | Y1 | q | Geografiya metodikasi | | M7-D5
+«O‘zbekiston iqtisodiy rayonlari» mavzusi uchun eng samarali metodik qaror qaysi?
++ Guruhlarga bitta rayonni berib, xarita va statistik jadval asosida tavsif tuzdirish va taqdimot qildirish
+- Rayonlar ro‘yxatini yozdirib, uyda yodlatish :: Tahlil ko‘nikmasi rivojlanmaydi.
+- Faqat video ko‘rsatish :: O‘quvchilar passiv.
+- Mavzuni o‘qituvchi ma’ruzasi bilan tugatish :: Faol o‘rganish yo‘q.
+= Kartografik va statistik ma’lumot bilan guruhli tadqiqot.
+
+## RC-49 | Y3 | q | Geografiya metodikasi | | M7-D5
+Klimatogramma tahlilini o‘rgatish darsining tuzilishini tartiblang.
+1) o‘quvchilar o‘z shahri klimatogrammasini mustaqil tahlil qiladi  2) o‘qituvchi Toshkent klimatogrammasini o‘qish algoritmini namoyish etadi  3) natijalar asosida iqlim tiplarini taqqoslash  4) guruhlarda boshqa shahar klimatogrammasini birgalikda tahlil qilish
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Avval namuna ko‘rsatiladi.
+- 2, 1, 4, 3 :: Birgalikda ishlash mustaqil ishdan oldin.
+- 2, 4, 3, 1 :: Taqqoslash tahlillardan keyin.
+= Namuna → guruhda → mustaqil → umumlashtirish.
+
+## RC-50 | Y1 | q | Geografiya metodikasi | | M7-D5
+O‘qituvchi topografik xarita bo‘yicha darsni maktab atrofida joy rejasini (ko‘z bilan chamalab syomka) tuzish bilan yakunladi. Bu qaror qaysi metodik tamoyilni amalga oshiradi?
++ Nazariya va amaliyot birligi hamda o‘lkashunoslik
+- Faqat ko‘rgazmalilik :: Asosiy g‘oya — amaliy qo‘llash.
+- Faqat tizimlilik :: Ketma-ketlik emas, amaliyot.
+- Faqat mustahkamlik :: Yangi vaziyatda qo‘llash muhim.
+= Xarita bilimini o‘z hududida amaliy qo‘llash.

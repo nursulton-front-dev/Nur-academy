@@ -1,0 +1,417 @@
+@pool Mashq
+@variant M3
+
+@lesson M3-D1
+
+## M3-D1-01 | Y1 | b | O‘zbekiston chegaralari
+O‘zbekiston bilan eng uzun chegaraga ega qo‘shni davlat qaysi?
++ Qozog‘iston
+- Turkmaniston :: Turkmaniston bilan chegara uzun, lekin Qozog‘istonnikidan qisqa.
+- Tojikiston :: Chegara tog‘li va qisqaroq.
+- Afg‘oniston :: Afg‘oniston bilan chegara eng qisqa (Amudaryo bo‘ylab).
+= Shimol va shimoli-g‘arbdagi Qozog‘iston bilan chegara eng uzun.
+
+## M3-D1-02 | Y1 | q | Ikki karra dengizga chiqa olmaslik
+O‘zbekistonni «ikki karra dengizga chiqa olmaydigan» davlat deyilishining sababi nima?
++ O‘zi ham, barcha qo‘shnilari ham okeanga chiqish imkoniga ega emas
+- Hududida ikki yirik ko‘l bor :: Ko‘llar soni bu atamaga aloqador emas.
+- Ikki daryosi okeanga quyilmaydi :: Atama davlatlarning dengizga chiqishiga oid.
+- Kaspiy va Orolga chiqmaydi :: O‘zbekiston Orol dengizi sohiliga ega; atama okeanga chiqishga oid.
+= Okeanga chiqish uchun kamida ikki davlat chegarasini kesib o‘tish kerak.
+
+## M3-D1-03 | Y1 | q | Geologik tuzilish
+Nima uchun neft va gaz konlari asosan O‘zbekistonning g‘arbiy qismida joylashgan?
++ G‘arbda qalin cho‘kindi jinslar bilan qoplangan Turon plitasi bor
+- G‘arbda yosh burmali baland tog‘lar ko‘p :: Burmali tog‘larda rudali konlar ko‘proq.
+- G‘arbda yog‘in ko‘p :: Yog‘in miqdori neft hosil bo‘lishini belgilamaydi.
+- G‘arbda magmatik jinslar yer yuzasiga chiqqan :: Magmatik jinslar ruda bilan bog‘liq.
+= Yoqilg‘i konlari cho‘kindi qatlamli platformalarda to‘planadi.
+
+## M3-D1-04 | Y2 | b | Relyef ob’yektlari
+Ob’yektni uning tavsifi bilan moslashtiring.
+1) Hazrati Sulton  2) Mingbuloq botig‘i  3) Ustyurt  4) Farg‘ona vodiysi
+a) O‘zbekistonning eng past joyi
+b) uch tomondan tog‘lar bilan o‘ralgan botiq
+c) O‘zbekistonning eng baland cho‘qqisi (Hisor tizmasi)
+d) toshloq-shag‘alli plato
++ 1–c, 2–a, 3–d, 4–b
+- 1–c, 2–b, 3–d, 4–a :: Mingbuloq — eng past nuqta; Farg‘ona — tog‘lar bilan o‘ralgan botiq.
+- 1–a, 2–c, 3–d, 4–b :: Eng baland va eng past joylar almashtirilgan.
+- 1–c, 2–a, 3–b, 4–d :: Ustyurt — plato, Farg‘ona — vodiy.
+= Hazrati Sulton ≈ 4643 m; Mingbuloq ≈ −12 m; Ustyurt — plato; Farg‘ona — tog‘lararo botiq.
+
+## M3-D1-05 | Y1 | b | Relyef ulushi
+O‘zbekiston hududining taxminan qancha qismini tekisliklar egallaydi?
++ ≈ 4/5 (80 %)
+- ≈ 1/5 (20 %) :: Bu tog‘ va tog‘oldi hududlarning ulushi.
+- ≈ 1/2 (50 %) :: Tekisliklar ulushi ancha katta.
+- Deyarli 100 % :: Sharqda va janubi-sharqda tog‘lar bor.
+= Hududning ≈ 80 % i tekislik va pasttekislik, ≈ 20 % i tog‘ va tog‘oldi.
+
+## M3-D1-06 | Y1 | q | Zilzila xavfi
+O‘zbekistonning qaysi hududlarida zilzila ehtimoli eng yuqori?
++ Sharqiy tog‘li va tog‘oldi hududlarida (Toshkent, Farg‘ona vodiysi)
+- Ustyurt platosida :: Plato — barqaror platforma hududi.
+- Qizilqum markazida :: Platforma, seysmiklik nisbatan past.
+- Quyi Amudaryo deltasida :: Tekislik va platforma hududi.
+= Tyan-Shan va Pomir-Oloy — faol burmali tog‘ tizimlari, zilzila ehtimoli yuqori.
+
+## M3-D1-07 | Y1 | m | Vodiylarning ahamiyati
+Nima uchun O‘zbekiston aholisining katta qismi tog‘lararo vodiylar va tog‘oldi tekisliklarida yashaydi?
++ Tog‘lardan oqib tushuvchi daryolar suv, bo‘z tuproq esa sug‘orma dehqonchilik imkonini beradi
+- Vodiylarda yog‘in eng ko‘p — sug‘orish kerak emas :: Vodiylarda ham sug‘orma dehqonchilik asosiy.
+- Vodiylar zilziladan butunlay xavfsiz :: Aksincha, tog‘oldi hududlarida zilzila xavfi bor.
+- Vodiylarda neft-gaz konlari ko‘p :: Asosiy omil — suv va tuproq.
+= Aholi joylashuvining asosiy omili — suv va unumdor tuproq.
+
+## M3-D1-08 | Y1 | q | Koordinatalar
+Qaysi koordinatalar O‘zbekiston hududiga to‘g‘ri keladi?
++ 41° sh.k., 64° sh.u.
+- 52° sh.k., 64° sh.u. :: 52° sh.k. — Qozog‘iston shimoli/Rossiya.
+- 41° sh.k., 84° sh.u. :: 84° sh.u. — Xitoyning Shinjon hududi.
+- 41° j.k., 64° sh.u. :: Janubiy kenglik — janubiy yarimshar.
+= O‘zbekiston ≈ 37–45° sh.k. va 56–73° sh.u. oralig‘ida.
+
+## M3-D1-09 | Y2 | q | Tog‘lar va tog‘ tizimlari
+Tog‘ tizmasini tog‘ tizimi bilan moslashtiring.
+1) Chotqol  2) Hisor  3) Qurama  4) Zarafshon
+a) Tyan-Shan  b) Pomir-Oloy
++ 1–a, 2–b, 3–a, 4–b
+- 1–b, 2–a, 3–a, 4–b :: Chotqol — Tyan-Shan, Hisor — Pomir-Oloy.
+- 1–a, 2–b, 3–b, 4–a :: Qurama — Tyan-Shan, Zarafshon — Pomir-Oloy.
+- 1–a, 2–a, 3–a, 4–b :: Hisor tizmasi Pomir-Oloy tizimiga kiradi.
+= Chotqol va Qurama — G‘arbiy Tyan-Shan; Hisor va Zarafshon — Pomir-Oloy.
+
+## M3-D1-10 | Y1 | q | Masofa
+O‘zbekiston hududining g‘arbdan sharqqa uzunligi taxminan qancha?
++ ≈ 1400 km
+- ≈ 400 km :: Bu ancha kam — hudud keng cho‘zilgan.
+- ≈ 900 km :: Bu shimoldan janubga uzunlik.
+- ≈ 3000 km :: Bu O‘rta Osiyoning umumiy kengligiga yaqin.
+= G‘arbdan sharqqa ≈ 1400 km, shimoldan janubga ≈ 900 km.
+
+## M3-D1-11 | Y1 | b | Qizilqum
+Qizilqum cho‘li qaysi daryolar oralig‘ida joylashgan?
++ Amudaryo va Sirdaryo
+- Zarafshon va Qashqadaryo :: Bu daryolar Qizilqumning janubi-sharqidagi vohalarda.
+- Chirchiq va Ohangaron :: Ular Toshkent viloyatida.
+- Surxondaryo va Sherobod :: Ular O‘zbekistonning janubida.
+= Qizilqum — Amudaryo va Sirdaryo oralig‘idagi yirik cho‘l.
+
+## M3-D1-12 | Y1 | m | Relyef va iqlim
+Agar O‘zbekistonning janubi-sharqidagi baland tog‘lar bo‘lmaganida, iqlimga qanday ta’sir bo‘lishi mumkin edi?
++ Janubdan namroq havo kirib, tog‘oldi hududlarda yog‘in taqsimoti o‘zgarar va daryolar muzlik suvidan mahrum bo‘lar edi
+- Iqlim o‘zgarmas edi :: Tog‘lar havo massalariga to‘siq va daryolar manbai.
+- Hudud okeanga chiqish imkoniga ega bo‘lardi :: Relyef chegaralarni va okeanga chiqishni o‘zgartirmaydi.
+- Qishda Arktika havosi kira olmas edi :: Arktika havosi shimoldan keladi, janubiy tog‘lar unga ta’sir qilmaydi.
+= Tog‘lar — iqlim to‘sig‘i va daryolarning muzlik manbai.
+
+@lesson M3-D2
+
+## M3-D2-01 | Y1 | q | Amplituda
+Nukusda yanvarning o‘rtacha harorati −3,7 °C, iyulniki +29,4 °C. Yillik harorat amplitudasi qancha?
++ 33,1 °C
+- 25,7 °C :: Manfiy son ayirilganda ishora hisobga olinmagan (29,4 − 3,7).
+- 29,4 °C :: Bu faqat iyul harorati.
+- 12,9 °C :: O‘rtacha qiymat hisoblangan.
+= 29,4 − (−3,7) = 33,1 °C.
+
+## M3-D2-02 | Y1 | b | Iqlim tipi
+O‘zbekiston iqlimi qanday tipga mansub?
++ Keskin kontinental, quruq
+- Musson :: Musson fasliy almashadigan nam shamollarga xos, O‘zbekistonda yo‘q.
+- Dengiz (okean) iqlimi :: Hudud okeandan juda uzoq.
+- Ekvatorial :: Hudud mo‘tadil mintaqada.
+= Okeandan uzoqlik va tog‘ to‘siqlari keskin kontinental iqlimni shakllantiradi.
+
+## M3-D2-03 | Y1 | q | Yog‘in rejimi
+O‘zbekistonning tekislik qismida yog‘inning asosiy qismi qaysi fasllarga to‘g‘ri keladi?
++ Qish va bahor
+- Yoz :: Yoz juda quruq va issiq.
+- Faqat kuz :: Kuzda yog‘in ko‘paya boshlaydi, lekin asosiy qismi qish-bahorda.
+- Yil bo‘yi teng :: Yog‘in rejimi notekis.
+= G‘arbiy siklonlar qish-bahorda faol — yog‘in shu davrda ko‘p.
+
+## M3-D2-04 | Y2 | q | Iqlim omillari
+Omilni uning ta’siri bilan moslashtiring.
+1) okeanlardan uzoqlik  2) shimolning ochiqligi  3) janubi-sharqdagi baland tog‘lar  4) mo‘tadil mintaqaning janubida joylashuv
+a) qishda Arktika va Sibir sovuq havosi kirib keladi
+b) yozda radiatsiya ko‘p — issiq va uzun yoz
+c) havo massalari namini yo‘qotib keladi — quruqlik
+d) Hind okeanining nam havosi o‘tmaydi
++ 1–c, 2–a, 3–d, 4–b
+- 1–a, 2–c, 3–d, 4–b :: Sovuq havo kirishi — shimolning ochiqligi oqibati.
+- 1–c, 2–a, 3–b, 4–d :: Tog‘lar to‘siq vazifasini bajaradi; radiatsiya — kenglik omili.
+- 1–d, 2–a, 3–c, 4–b :: Hind okeani havosini to‘suvchi — tog‘lar.
+= Uzoqlik — quruqlik; shimol ochiqligi — sovuq havo; tog‘lar — to‘siq; kenglik — issiq yoz.
+
+## M3-D2-05 | Y1 | m | Kontinentallik o‘zgarishi
+Toshkentda amplituda 26,0 °C, Nukusda 33,1 °C, yillik yog‘in mos ravishda ≈ 458 mm va ≈ 104 mm. Qaysi xulosa to‘g‘ri?
++ Shimoli-g‘arbga qarab kontinentallik kuchayadi va quruqlik ortadi
+- Toshkent iqlimi Nukusnikiga qaraganda kontinentalroq :: Amplituda kichik va yog‘in ko‘p — kontinentallik kamroq.
+- Har ikkala shahar iqlimi bir xil :: Ko‘rsatkichlar sezilarli farq qiladi.
+- Nukus okeanga yaqinroq :: Nukus ham okeandan juda uzoq; farq tog‘lardan uzoqlik va ochiq tekislik bilan bog‘liq.
+= Katta amplituda va kam yog‘in — kuchliroq kontinentallik belgisi.
+
+## M3-D2-06 | Y1 | b | Mahalliy shamollar
+Garmsel qanday shamol?
++ Quruq, issiq shamol; ekinlarni quritadi
+- Sovuq, nam qishki shamol :: Garmsel yozgi issiq shamol.
+- Dengizdan esadigan briz :: O‘zbekistonda dengiz brizi ahamiyatsiz.
+- Tog‘dan tushadigan sovuq shamol :: Garmsel issiq va quruq.
+= Garmsel — yozda esadigan, namlikni keskin pasaytiradigan issiq shamol.
+
+## M3-D2-07 | Y1 | q | Klimatogramma
+Klimatogrammada: yanvar +4,6 °C, iyul +30,8 °C, yillik yog‘in ≈ 160 mm, yoz oylarida yog‘in deyarli 0. Bu qaysi shaharga mos?
++ Termiz
+- Toshkent :: Toshkentda yanvar ≈ +2,3 °C va yillik yog‘in ≈ 458 mm.
+- Nukus :: Nukusda yanvar manfiy (≈ −3,7 °C).
+- Moskva :: Moskvada qish ancha sovuq va yoz yog‘inli.
+= Iliq qish, juda issiq yoz va kam yog‘in — O‘zbekistonning eng janubi, Termiz.
+
+## M3-D2-08 | Y1 | q | Sug‘orish zarurati
+Nima uchun O‘zbekistonda dehqonchilik asosan sug‘orishga tayanadi?
++ Yoz issiq va uzun, lekin o‘sish davrida yog‘in juda kam
+- Tuproq unumsiz :: Bo‘z tuproq sug‘orilganda unumdor.
+- Qish juda uzun :: Vegetatsiya davri uzun.
+- Daryolar faqat qishda oqadi :: Ko‘p daryolar yozda to‘lin suvli.
+= Issiqlik yetarli, namlik yetishmaydi — sug‘orish zarur.
+
+## M3-D2-09 | Y1 | q | Bekobod shamoli
+«Bekobod shamoli» qayerdan qayerga esadi?
++ Farg‘ona vodiysidan Qo‘qon darvozasi orqali g‘arbga
+- Qizilqumdan Orol tomonga :: Bekobod Toshkent viloyati janubida, Farg‘ona vodiysi chiqishida.
+- Afg‘onistondan Surxondaryoga :: Bu «Afg‘on shamoli».
+- Chotqol tog‘laridan Toshkentga :: Bekobod shamoli vodiy chiqishi bilan bog‘liq.
+= Vodiydan tor «darvoza» orqali havo oqimi kuchayadi.
+
+## M3-D2-10 | Y1 | m | Yog‘in va tog‘ yonbag‘irlari
+Tog‘ yonbag‘irlarida yog‘in tekislikdagiga qaraganda bir necha baravar ko‘p. Sabab nima?
++ Nam havo yonbag‘ir bo‘ylab ko‘tarilib soviydi va namini yog‘dirib tushiradi
+- Tog‘larda Quyosh ko‘proq isitadi :: Isish bug‘lanishni oshiradi, yog‘in sababi emas.
+- Tog‘larda bosim yuqori :: Balandlikda bosim pasayadi.
+- Tog‘larda shamol bo‘lmaydi :: Shamol va havo ko‘tarilishi yog‘in sababi.
+= Havoning majburiy ko‘tarilishi (orografik effekt) bulut va yog‘in hosil qiladi.
+
+## M3-D2-11 | Y3 | q | Shaharlar amplitudasi
+Shaharlarni yillik harorat amplitudasi oshib borish tartibida joylang (1991–2020 me’yorlari): yanvar/iyul — Termiz +4,6/+30,8; Toshkent +2,3/+28,3; Nukus −3,7/+29,4.
+1) Nukus  2) Toshkent  3) Termiz
++ 2, 3, 1
+- 3, 2, 1 :: Termiz amplitudasi 26,2 °C, Toshkentniki 26,0 °C — Toshkentniki kichikroq, u birinchi turadi.
+- 1, 2, 3 :: Nukus amplitudasi eng katta (33,1 °C).
+- 3, 1, 2 :: Nukus amplitudasi eng katta.
+= Toshkent 26,0 < Termiz 26,2 < Nukus 33,1 °C — demak to‘g‘ri tartib: Toshkent, Termiz, Nukus.
+
+## M3-D2-12 | Y1 | q | Qora sovuq
+Bahorda kunduz iliq, tunda harorat 0 °C dan pastga tushadi. Bu hodisa qaysi tarmoqqa eng katta zarar yetkazadi?
++ Bog‘dorchilik (gullagan meva daraxtlari)
+- Gaz qazib olish :: Ob-havoga kam bog‘liq.
+- Temir yo‘l transporti :: Qora sovuq unga deyarli ta’sir qilmaydi.
+- Qorako‘lchilik :: Qo‘ylar qisqa sovuqqa chidamli.
+= Gullash davridagi qora sovuq mevaning hosilini yo‘q qiladi.
+
+@lesson M3-D3
+
+## M3-D3-01 | Y1 | q | To‘yinish turi
+Zarafshon daryosida eng ko‘p suv iyul oyida kuzatiladi. Buning sababi nima?
++ Daryo asosan muzlik va doimiy qor suvidan to‘yinadi
+- Daryo yomg‘ir suvidan to‘yinadi :: Iyulda yog‘in deyarli yo‘q.
+- Daryo yer osti suvlaridan to‘yinadi :: Yer osti to‘yinishi yil bo‘yi bir tekis.
+- Daryo bahorgi qor erishidan to‘yinadi :: Qordan to‘yinadigan daryolarda to‘lin suv bahorda.
+= Baland tog‘ muzliklari yozning eng issiq oylarida jadal eriydi.
+
+## M3-D3-02 | Y1 | b | Daryolar uzunligi
+O‘rta Osiyoning eng uzun daryosi qaysi?
++ Sirdaryo
+- Amudaryo :: Amudaryo eng sersuv, ammo uzunligi (Panj bilan ≈ 2540 km) Sirdaryonikidan (Norin bilan ≈ 3000 km dan ortiq) kichik — «sersuv» va «uzun» tushunchalari adashtirilgan.
+- Zarafshon :: Zarafshon ancha qisqa.
+- Chirchiq :: Chirchiq — Sirdaryoning irmog‘i.
+= Sirdaryo (Norin bilan ≈ 3000 km dan ortiq) — O‘rta Osiyoning eng uzun, Amudaryo — eng sersuv daryosi.
+
+## M3-D3-03 | Y2 | b | Daryolar va manbalar
+Daryoni uni hosil qiluvchi irmoqlar bilan moslashtiring.
+1) Amudaryo  2) Sirdaryo  3) Chirchiq
+a) Norin va Qoradaryo  b) Panj va Vaxsh  c) Chotqol va Piskom
++ 1–b, 2–a, 3–c
+- 1–a, 2–b, 3–c :: Panj va Vaxsh — Amudaryo, Norin va Qoradaryo — Sirdaryo.
+- 1–b, 2–c, 3–a :: Chotqol va Piskom — Chirchiqni hosil qiladi.
+- 1–c, 2–a, 3–b :: Amudaryo Pomirdan boshlanadi (Panj, Vaxsh).
+= Amudaryo — Panj + Vaxsh; Sirdaryo — Norin + Qoradaryo; Chirchiq — Chotqol + Piskom.
+
+## M3-D3-04 | Y3 | m | Orol muammosi
+Orol muammosining sabab–oqibat zanjirini tartiblang.
+1) dengiz sathi pasayib, maydoni qisqardi  2) sug‘oriladigan yerlar keskin kengaytirildi  3) qurigan tubdan tuz-chang bo‘ronlari ko‘tarila boshladi  4) daryolar suvi dengizga yetmay qoldi
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: Suv yetmasligi sug‘orishning kengayishi natijasi.
+- 2, 1, 4, 3 :: Avval daryo suvi kamaydi, keyin sath pasaydi.
+- 2, 4, 3, 1 :: Tuz bo‘ronlari dengiz tubi ochilgandan keyin.
+= Sug‘orish kengaydi → daryo suvi yetmadi → dengiz qisqardi → ochilgan tubdan tuz-chang ko‘tarildi.
+
+## M3-D3-05 | Y1 | q | Berk havza
+O‘rta Osiyo daryolarining aksariyati qaysi xususiyatga ega?
++ Berk havzaga mansub, okeanga quyilmaydi
+- Shimoliy Muz okeaniga quyiladi :: O‘rta Osiyo daryolari Orol yoki cho‘llarda tugaydi.
+- Hind okeaniga quyiladi :: Janubdagi tog‘lar ularni Hind okeanidan ajratadi.
+- Faqat yer osti suvlaridan to‘yinadi :: Asosiy manba — qor va muzliklar.
+= Daryolar Orol, ko‘llar yoki cho‘lda tugaydi — berk havza.
+
+## M3-D3-06 | Y1 | b | Aydar-Arnasoy
+Aydar-Arnasoy ko‘llar tizimi qanday hosil bo‘lgan?
++ Chordara suv omboridan tashlangan suv Arnasoy botig‘iga oqizilgan (1969)
+- Zilzila natijasida daryo to‘silib qolgan :: Bu Sarez ko‘liga xos.
+- Qadimgi muzlik erigan :: Ko‘l XX asrda hosil bo‘lgan.
+- Kaspiy dengizining qismi ajralgan :: Kaspiydan ancha uzoqda.
+= 1969-yilgi sersuv yilda Sirdaryo suvi Arnasoy botig‘iga tashlangan.
+
+## M3-D3-07 | Y1 | q | Gidrograf
+Daryoning oylik suv sarfi grafigida eng yuqori qiymat aprel–mayga to‘g‘ri keladi. Daryo qanday to‘yinadi?
++ Asosan qor va yomg‘ir suvidan (past tog‘lardan boshlanadi)
+- Asosan muzlik suvidan :: Muzlikdan to‘yinganda to‘lin suv iyul–avgustda.
+- Faqat yer osti suvidan :: Bu holda suv sarfi yil bo‘yi bir tekis.
+- Faqat sug‘orish kanallaridan :: Kanallar daryoni to‘yintirmaydi, undan suv oladi.
+= Bahorgi to‘lin suv — qor erishi va bahorgi yomg‘irlar belgisi.
+
+## M3-D3-08 | Y1 | m | Muzlik to‘yinishining afzalligi
+Muzlikdan to‘yinadigan daryolar dehqonchilik uchun nima sababdan ayniqsa qulay?
++ To‘lin suv ekinlarga suv eng ko‘p kerak bo‘lgan yozga to‘g‘ri keladi
+- Ular qishda ham muzlamaydi :: Muzlamaslik asosiy afzallik emas.
+- Ularning suvi sho‘r :: Muzlik suvi chuchuk.
+- Ular yil bo‘yi bir xil suv sarfiga ega :: Suv sarfi fasl bo‘yicha keskin o‘zgaradi.
+= Yozgi to‘lin suv sug‘orish ehtiyoji bilan mos keladi.
+
+## M3-D3-09 | Y1 | q | Suv omborlari
+Chirchiq daryosida qurilgan, Toshkent viloyatidagi eng yirik suv omborlaridan biri qaysi?
++ Chorvoq
+- Tuyamo‘yin :: Amudaryoning quyi oqimida.
+- Kattaqo‘rg‘on :: Zarafshon havzasida.
+- Tolimarjon :: Qashqadaryo viloyatida.
+= Chorvoq suv ombori va GESi Chirchiq daryosida.
+
+## M3-D3-10 | Y1 | b | Sarez ko‘li
+Sarez ko‘li qanday tipdagi ko‘l?
++ Zilzila natijasida tog‘ qulab daryoni to‘sib qo‘yishidan hosil bo‘lgan (to‘siq ko‘l)
+- Vulqon krateridagi ko‘l :: Pomirda vulqon krateri ko‘li emas.
+- Muzlik o‘yib ketgan ko‘l :: Sarez 1911-yilgi zilziladan keyin hosil bo‘lgan.
+- Sun’iy suv ombori :: Tabiiy ko‘l.
+= 1911-yilgi zilzila tog‘ ko‘chkisi Murg‘ob daryosini to‘sib, Sarez ko‘lini hosil qilgan.
+
+## M3-D3-11 | Y1 | q | Orol oqibatlari
+Qaysi chora Orol dengizi qurigan tubida chang-to‘zonni kamaytirishga bevosita qaratilgan?
++ Qurigan tubda saksovul o‘rmonzorlarini barpo etish
+- Paxta maydonlarini kengaytirish :: Bu suv sarfini oshiradi va muammoni chuqurlashtiradi.
+- Yangi suv omborlari qurish :: Suvni ushlab qolib, dengizga oqimni yanada kamaytirishi mumkin.
+- Baliq zavodlarini ko‘paytirish :: Dengizda baliq deyarli qolmagan; chang muammosini hal qilmaydi.
+= Saksovul qumni mustahkamlab, tuz-chang ko‘tarilishini kamaytiradi.
+
+## M3-D3-12 | Y1 | q | Zarafshon
+Zarafshon daryosi bugungi kunda nima uchun Amudaryoga yetib bormaydi?
++ Suvi Samarqand, Navoiy va Buxoro vohalarida sug‘orishga to‘liq sarflanadi
+- Daryo yer ostiga sho‘ng‘iydi :: Asosiy sabab — sug‘orish uchun olinadigan suv.
+- Uning yo‘lini Qizilqum qumlari to‘sgan :: Qum to‘siq emas, suv sarfi asosiy omil.
+- Daryo Sirdaryoga quyiladi :: Zarafshon Sirdaryo havzasiga kirmaydi.
+= Zarafshon suvi vohalarda sug‘orishga to‘liq taqsimlanadi.
+
+@lesson M3-D4
+
+## M3-D4-01 | Y3 | b | Balandlik mintaqalari
+O‘zbekiston tog‘larining balandlik mintaqalarini pastdan yuqoriga tartiblang.
+1) tog‘  2) yaylov  3) cho‘l  4) adir
++ 3, 4, 1, 2
+- 4, 3, 1, 2 :: Cho‘l eng pastda, tekislikda.
+- 3, 1, 4, 2 :: Adir tog‘ mintaqasidan pastda.
+- 3, 4, 2, 1 :: Yaylov eng yuqori mintaqa.
+= Cho‘l → adir → tog‘ → yaylov.
+
+## M3-D4-02 | Y2 | q | Mintaqalar tavsifi
+Mintaqani uning tuprog‘i va o‘simligi bilan moslashtiring.
+1) adir  2) tog‘  3) yaylov
+a) jigarrang tuproq; yong‘oq, archa o‘rmonlari
+b) bo‘z tuproq; efemer o‘tlar, lalmikor dehqonchilik
+c) och-qo‘ng‘ir o‘tloq tuproq; alp va subalp o‘tloqlari
++ 1–b, 2–a, 3–c
+- 1–a, 2–b, 3–c :: Bo‘z tuproq adirga, jigarrang tuproq tog‘ mintaqasiga xos.
+- 1–b, 2–c, 3–a :: O‘rmonlar tog‘ mintaqasida, o‘tloqlar yaylovda.
+- 1–c, 2–a, 3–b :: Adirda o‘tloq emas, efemerlar.
+= Adir — bo‘z tuproq va efemerlar; tog‘ — jigarrang tuproq va o‘rmonlar; yaylov — o‘tloqlar.
+
+## M3-D4-03 | Y1 | q | Ikkilamchi sho‘rlanish
+Sug‘oriladigan yerda yer osti suvi ko‘tarilib, yuzada tuz qatlami paydo bo‘ldi. Bunga eng ko‘p nima sabab bo‘lgan?
++ Haddan ortiq sug‘orish va zovurlarning ishlamasligi
+- Yog‘inning ko‘pligi :: Cho‘l zonasida yog‘in kam.
+- Shamol eroziyasi :: Shamol tuproqni uchiradi, tuz to‘plamaydi.
+- O‘g‘it ishlatilmagani :: O‘g‘itsizlik sho‘rlanishga olib kelmaydi.
+= Ortiqcha suv yer osti suvini ko‘taradi, bug‘lanish tuzni yuzada qoldiradi.
+
+## M3-D4-04 | Y1 | b | To‘qay
+Daryo bo‘ylaridagi yulg‘un, turang‘il va qamishzorlardan iborat landshaft qanday ataladi?
++ To‘qay
+- Adir :: Adir — tog‘oldi qirlari.
+- Taqir :: Taqir — gilli, o‘simliksiz cho‘l yuzasi.
+- Yaylov :: Yaylov — baland tog‘ o‘tloqlari.
+= To‘qay — cho‘l zonasidagi daryo bo‘yi azonal landshafti.
+
+## M3-D4-05 | Y1 | q | Efemerlar
+Cho‘l va adirlardagi efemer o‘simliklarning hayot sikli nima uchun bahor bilan cheklangan?
++ Bahorda namlik yetarli, yozda tuproq qurib qoladi
+- Qishda harorat juda yuqori :: Qish sovuq.
+- Ular faqat soya joyda o‘sadi :: Cho‘lda soya kam; sabab — namlik rejimi.
+- Bahorda tuproq sho‘rlanmaydi :: Asosiy omil — suv.
+= Efemerlar qisqa nam faslda o‘sib, urug‘ berib ulguradi.
+
+## M3-D4-06 | Y1 | m | Ekspozitsiya
+Bir tog‘ning shimoliy yonbag‘rida o‘rmon mintaqasi pastroqdan boshlanadi va kengroq. Sababi nima?
++ Shimoliy yonbag‘ir kam isiydi, namlik ko‘proq saqlanadi
+- Shimoliy yonbag‘irda Quyosh nuri tik tushadi :: Shimoliy yarimsharda janubiy yonbag‘ir ko‘proq yoritiladi.
+- Shimoliy yonbag‘ir balandroq :: Bir tog‘ning yonbag‘irlari balandligi bir xil bo‘lishi mumkin.
+- Shimoliy yonbag‘irda tuproq yo‘q :: Bunda o‘rmon o‘smas edi.
+= Soya yonbag‘ir sovuqroq va namroq — o‘rmon uchun qulay.
+
+## M3-D4-07 | Y1 | q | Tabiiy okrug
+Tavsif: «Toshloq-shag‘alli plato, yog‘in yiliga 100 mm atrofida, aholi juda siyrak, gaz konlari bor». Bu qaysi tabiiy geografik okrug?
++ Ustyurt
+- Farg‘ona :: Farg‘ona — sug‘oriladigan, aholisi zich botiq.
+- Surxondaryo :: Surxondaryo — issiq, sug‘oriladigan vodiy.
+- Toshkent (Chirchiq-Ohangaron) :: Tog‘oldi, sernam va aholisi zich.
+= Ustyurt — Amudaryo va Kaspiy orasidagi toshloq, juda quruq plato.
+
+## M3-D4-08 | Y1 | b | Qo‘riqxonalar
+O‘zbekistondagi qaysi muhofaza etiladigan hudud milliy bog‘ hisoblanadi?
++ Ugom-Chotqol
+- Hisor :: Hisor — qo‘riqxona.
+- Zarafshon :: Zarafshon — qo‘riqxona.
+- Nurota :: Nurota — qo‘riqxona.
+= Ugom-Chotqol — Toshkent viloyatidagi davlat milliy tabiat bog‘i.
+
+## M3-D4-09 | Y1 | q | Bo‘z tuproq
+Nima uchun bo‘z tuproqli adirlar va tog‘oldi tekisliklari paxtachilik va bog‘dorchilikning asosiy hududiga aylangan?
++ Sug‘orilganda unumdor, issiqlik yetarli va daryolarga yaqin
+- Ularda yog‘in yiliga 1000 mm dan ko‘p :: Yog‘in ancha kam, sug‘orish zarur.
+- Ular sho‘rlanishdan butunlay holi :: Noto‘g‘ri sug‘orishda sho‘rlanish xavfi bor.
+- Ularda permafrost (abadiy muzlik) bor :: O‘zbekistonda bunday tuproq yo‘q.
+= Unumdor bo‘z tuproq + issiqlik + sug‘orish suvi — dehqonchilik uchun qulay.
+
+## M3-D4-10 | Y1 | q | Saksovul
+Qumli cho‘llarda saksovulning asosiy ekologik ahamiyati nima?
++ Ko‘chma qumlarni mustahkamlaydi
+- Tuproqni sho‘rlantiradi :: Saksovul sho‘rlanishga sabab emas.
+- Yer osti suvini ko‘taradi :: U suvni chuqurdan oladi, sathni ko‘tarmaydi.
+- Ko‘p yog‘in keltiradi :: O‘simlik iqlimni shu darajada o‘zgartirmaydi.
+= Saksovul ildizlari qumni ushlab qoladi.
+
+## M3-D4-11 | Y1 | m | Balandlik mintaqalari soni
+Nima uchun Hisor tizmasida balandlik mintaqalari soni Nurota tog‘lariga qaraganda ko‘p?
++ Hisor tizmasi ancha baland — ko‘proq iqlim pog‘onalari almashadi
+- Nurota tog‘lari janubroqda joylashgan :: Nurota shimolroqda; asosiy omil balandlik.
+- Hisorda yog‘in kam :: Yog‘in miqdori mintaqalar sonini asosan belgilamaydi.
+- Nurota okeanga yaqin :: Ikkalasi ham okeandan uzoq.
+= Tog‘ qancha baland bo‘lsa, shuncha ko‘p balandlik mintaqasi bo‘ladi.
+
+## M3-D4-12 | Y2 | q | Cho‘l turlari
+Cho‘l turini tuproq va relyefi bilan moslashtiring.
+1) qumli  2) toshloq-shag‘alli  3) gil-taqir  4) sho‘rxok
+a) Ustyurt yuzasi  b) barxan va qum tepalar  c) tekis, yorilgan gilli yuza  d) tuz to‘plangan pastqam joylar
++ 1–b, 2–a, 3–c, 4–d
+- 1–a, 2–b, 3–c, 4–d :: Barxanlar qumli cho‘lga, Ustyurt — toshloq cho‘lga xos.
+- 1–b, 2–a, 3–d, 4–c :: Taqir — gilli yuza, sho‘rxok — tuz to‘plangan joy.
+- 1–b, 2–c, 3–a, 4–d :: Ustyurt toshloq-shag‘alli, gil-taqir emas.
+= Qumli — barxanlar; toshloq — Ustyurt; taqir — gilli yuza; sho‘rxok — tuzli pastqamlik.

@@ -1,0 +1,412 @@
+@pool Mashq
+@variant M2
+
+@lesson M2-D1
+
+## M2-D1-01 | Y1 | b | Okeanlar maydoni
+Maydoni bo‘yicha eng kichik okean qaysi?
++ Shimoliy Muz okeani
+- Hind okeani :: Hind okeani uchinchi o‘rinda (≈ 76 mln km²).
+- Atlantika okeani :: Atlantika ikkinchi eng katta okean.
+- Tinch okeani :: Tinch okeani — eng katta.
+= Shimoliy Muz okeani ≈ 15 mln km² — eng kichik va eng sayoz.
+
+## M2-D1-02 | Y1 | q | Bo‘g‘ozlar
+Qaysi bo‘g‘oz ikki materikni ajratib, ikki okeanni tutashtiradi?
++ Bering bo‘g‘ozi
+- Gibraltar bo‘g‘ozi :: Yevropa va Afrikani ajratadi, lekin dengiz (O‘rta Yer) bilan okeanni tutashtiradi.
+- Bosfor bo‘g‘ozi :: Qora dengiz va Marmar dengizini tutashtiradi, ikki okeanni emas.
+- La-Mansh bo‘g‘ozi :: Yevropa ichidagi bo‘g‘oz, Buyuk Britaniyani materikdan ajratadi.
+= Bering bo‘g‘ozi Yevrosiyo va Shimoliy Amerikani ajratib, Tinch va Shimoliy Muz okeanlarini tutashtiradi.
+
+## M2-D1-03 | Y1 | q | Okean tubi relyefi
+Neft-gaz qazib olish platformalari ko‘pincha okeanning qaysi qismida quriladi?
++ Materik sayozligi (shelf) da
+- Chuqur okean botiqlarida :: Chuqurlik 6–11 km — texnik jihatdan juda murakkab.
+- O‘rta okean tizmalarida :: Ular okean o‘rtasida, plitalar ajraladigan faol hudud.
+- Okean tubining markaziy tekisligida :: Chuqurlik 3–6 km, shelfga nisbatan qimmat va qiyin.
+= Shelf sayoz (≈ 200 m gacha) va cho‘kindi jinslarga boy — neft-gaz konlari ko‘p.
+
+## M2-D1-04 | Y2 | q | Okeanlar xususiyatlari
+Okeanni uning xususiyati bilan moslashtiring.
+1) Tinch  2) Atlantika  3) Hind  4) Shimoliy Muz
+a) yil bo‘yi muz qoplami, eng sayoz
+b) eng chuqur botiq va «olovli halqa»
+c) markazidan uzun suv osti tizmasi o‘tadi, Golfstrim
+d) asosan janubiy yarimsharda, mussonlar ta’siri kuchli
++ 1–b, 2–c, 3–d, 4–a
+- 1–c, 2–b, 3–d, 4–a :: Mariana botig‘i Tinch okeanida; Golfstrim — Atlantikada.
+- 1–b, 2–d, 3–c, 4–a :: Musson — Hind okeani, O‘rta tizma va Golfstrim — Atlantika.
+- 1–b, 2–c, 3–a, 4–d :: Muz qoplami Shimoliy Muz okeaniga xos.
+= Tinch — Mariana botig‘i; Atlantika — O‘rta tizma va Golfstrim; Hind — musson; Shimoliy Muz — muz va sayozlik.
+
+## M2-D1-05 | Y1 | b | Okean qismlari
+Quruqlik ichiga kirib borgan, okean yoki dengiz bilan erkin tutashgan suv qismi qanday ataladi?
++ Qo‘ltiq
+- Bo‘g‘oz :: Bo‘g‘oz — ikki suv havzasini tutashtiruvchi tor suv yo‘li.
+- Ko‘l :: Ko‘l okean bilan bevosita tutashmaydi.
+- Yarimorol :: Yarimorol — suvga kirib borgan quruqlik.
+= Qo‘ltiq (Fors, Meksika, Bengal) — okean suvining quruqlikka kirib borgan qismi.
+
+## M2-D1-06 | Y1 | q | Botiqlar
+Mariana botig‘i qanday jarayon natijasida hosil bo‘lgan?
++ Okean plitasining boshqa plita ostiga botishi
+- Plitalarning ajralishi :: Ajralishda tizma va rift hosil bo‘ladi, botiq emas.
+- Daryo eroziyasi :: Daryo okean tubida botiq hosil qilmaydi.
+- Muzlik ishi :: Okean tubida muzlik bunday chuqurlik yarata olmaydi.
+= Chuqur botiqlar — okean po‘sti mantiyaga botadigan (subduksiya) zonalari.
+
+## M2-D1-07 | Y3 | q | Okean tubi
+Okean tubi shakllarini qirg‘oqdan ochiq okeanga tomon (chuqurlik ortib borishi bo‘yicha) tartiblang.
+1) okean tubi (loji)  2) materik yonbag‘ri  3) shelf  4) chuqur okean botig‘i
++ 3, 2, 1, 4
+- 2, 3, 1, 4 :: Shelf qirg‘oqqa eng yaqin va eng sayoz.
+- 3, 1, 2, 4 :: Materik yonbag‘ri shelfdan keyin, okean tubidan oldin.
+- 3, 2, 4, 1 :: Botiq eng chuqur qism.
+= Shelf (≤200 m) → materik yonbag‘ri → okean tubi (3–6 km) → botiq (6–11 km).
+
+## M2-D1-08 | Y1 | m | Okean va iqlim
+Nima uchun qirg‘oq bo‘yidagi shaharlarda yillik harorat amplitudasi ichki hududlarga qaraganda kichik?
++ Suv sekin isib, sekin soviydi va havo haroratini yumshatadi
+- Qirg‘oqda Quyosh nuri kamroq tushadi :: Nur miqdori kenglikka bog‘liq, qirg‘oq yaqinligiga emas.
+- Okean ustida doim past bosim bo‘ladi :: Bosim fasl va kenglikka qarab o‘zgaradi.
+- Dengiz suvi sho‘r bo‘lgani uchun issiqlik chiqaradi :: Sho‘rlik issiqlik manbai emas.
+= Suvning issiqlik sig‘imi katta — yozda sovitadi, qishda isitadi.
+
+## M2-D1-09 | Y1 | q | Kontur xarita
+Kontur xaritada O‘rta Yer dengizini Atlantika okeani bilan tutashtiruvchi bo‘g‘oz belgilangan. U qaysi?
++ Gibraltar
+- Bab-al-Mandab :: Qizil dengizni Aden qo‘ltig‘i bilan tutashtiradi.
+- Hurmuz :: Fors qo‘ltig‘ini Ummon qo‘ltig‘i bilan tutashtiradi.
+- Malakka :: Hind va Tinch okeanlari orasida, Janubi-Sharqiy Osiyoda.
+= Gibraltar bo‘g‘ozi Yevropa va Afrika orasida.
+
+## M2-D1-10 | Y1 | b | Okean maydoni
+Dunyo okeani Yer yuzasining taxminan qancha qismini egallaydi?
++ ≈ 71 %
+- ≈ 29 % :: Bu quruqlik ulushi.
+- ≈ 96,5 % :: Bu gidrosferadagi suv hajmida okean suvining ulushi.
+- ≈ 50 % :: Okean yer yuzasining yarmidan ancha ko‘p.
+= Okean ≈ 71 %, quruqlik ≈ 29 %.
+
+## M2-D1-11 | Y1 | q | Okean resurslari
+Okean tubidagi temir-marganes konkretsiyalari qaysi resurs turiga kiradi?
++ Mineral resurslar
+- Biologik resurslar :: Biologik resurs — baliq, suv o‘tlari, mollyuskalar.
+- Energetik resurs (qalqish) :: Qalqish energiyasi suv harakatiga asoslangan.
+- Rekreatsion resurslar :: Ular dam olish va turizm uchun.
+= Konkretsiyalar — okean tubidagi metall rudalari, mineral resurslar.
+
+## M2-D1-12 | Y1 | m | Okean ahamiyati
+Shimoliy Muz okeanida muz qoplamining qisqarishi qaysi geografik oqibatni keltirib chiqarishi mumkin?
++ Shimoliy dengiz yo‘lining navigatsiya muddati uzayadi
+- Okean sho‘rligi keskin oshadi :: Muz erishi suvni chuchuklashtiradi.
+- Okean maydoni kichrayadi :: Muz erishi okean maydonini kamaytirmaydi.
+- Mariana botig‘i sayozlashadi :: Botiq Tinch okeanida, muz erishiga bog‘liq emas.
+= Muz kamaysa, kemalar Arktika bo‘ylab uzoqroq muddat suzishi mumkin.
+
+@lesson M2-D2
+
+## M2-D2-01 | Y1 | q | Sho‘rlik hisobi
+4 kg dengiz suvidan bug‘latilganda 152 g tuz qoldi. Suv sho‘rligi qancha?
++ 38 ‰
+- 3,8 ‰ :: Kg ni grammga aylantirish xatosi — 152 g : 4 kg = 38 g/kg.
+- 152 ‰ :: Bu tuzning umumiy massasi, 1 kg ga hisoblanmagan.
+- 608 ‰ :: Bo‘lish o‘rniga ko‘paytirilgan.
+= 152 g : 4 kg = 38 g/kg = 38 ‰.
+
+## M2-D2-02 | Y1 | m | Sho‘rlik omillari
+Qizil dengizning sho‘rligi Boltiq dengizinikidan ancha yuqori. Asosiy sabab qaysi?
++ Qizil dengizda bug‘lanish ko‘p, yog‘in kam va daryo quyilmaydi
+- Qizil dengiz chuqurroq :: Chuqurlik sho‘rlikni bevosita belgilamaydi.
+- Boltiq dengizi sho‘r okean suvi bilan ko‘proq almashadi :: Aksincha, Boltiq okean bilan tor bo‘g‘ozlar orqali kam almashadi va daryo suvi bilan chuchuklashadi.
+- Qizil dengiz tubida tuz konlari eriydi :: Asosiy omil iqlim va suv balansi.
+= Issiq-quruq iqlim + daryosizlik → yuqori sho‘rlik; ko‘p daryo va salqinlik → past sho‘rlik.
+
+## M2-D2-03 | Y2 | q | Oqimlar
+Oqimni uning turi bilan moslashtiring.
+1) Golfstrim  2) Peru (Gumboldt)  3) Kuro-Sio  4) Kanar
+a) iliq  b) sovuq
++ 1–a, 2–b, 3–a, 4–b
+- 1–a, 2–a, 3–b, 4–b :: Peru — sovuq, Kuro-Sio — iliq.
+- 1–b, 2–b, 3–a, 4–a :: Golfstrim — iliq, Kanar — sovuq.
+- 1–a, 2–b, 3–b, 4–a :: Kuro-Sio Yaponiya bo‘ylab iliq suv olib boradi; Kanar — sovuq.
+= Golfstrim va Kuro-Sio — iliq; Peru va Kanar — sovuq.
+
+## M2-D2-04 | Y1 | m | Qirg‘oq cho‘llari
+Atakama cho‘li tropik kenglikda okean bo‘yida joylashgan, ammo dunyodagi eng quruq joylardan biri. Buning asosiy sababi nima?
++ Sovuq Peru oqimi havoni pastdan sovitib, yog‘in hosil bo‘lishiga to‘sqinlik qiladi
+- Okeandan uzoqda joylashgan :: Atakama aynan okean qirg‘og‘ida.
+- Ekvatorga juda yaqin :: Ekvatorial hududlar aksincha, sernam.
+- Yil bo‘yi musson esadi :: Mussonlar odatda ko‘p yog‘in keltiradi.
+= Sovuq oqim ustidagi havo barqaror bo‘ladi — ko‘tarilmaydi, bulut va yog‘in hosil bo‘lmaydi.
+
+## M2-D2-05 | Y1 | q | Golfstrim ta’siri
+Murmansk porti qutb doirasidan shimolda bo‘lsa ham, qishda muzlamaydi. Sababi qaysi?
++ Shimoliy Atlantika iliq oqimining tarmog‘i
+- Kuro-Sio oqimi :: Kuro-Sio Tinch okeanida, Yaponiya yaqinida.
+- Labrador oqimi :: Labrador — sovuq oqim, Shimoliy Amerika qirg‘og‘ida.
+- Yuqori sho‘rlik tufayli suv umuman muzlamaydi :: Sho‘r suv ham muzlaydi (≈ −1,8 °C).
+= Golfstrimning davomi bo‘lgan iliq Shimoliy Atlantika oqimi Barens dengizigacha iliq suv olib keladi.
+
+## M2-D2-06 | Y1 | b | Sho‘rlik birligi
+Okean suvi sho‘rligi qaysi birlikda o‘lchanadi?
++ Promille (‰) — 1 kg suvdagi tuz grammlari
+- Foiz (%) — 100 l suvdagi tuz kilogrammlari :: Sho‘rlik amaliyotda ‰ da, 1 kg (1 l) suvga hisoblanadi.
+- mm simob ustuni :: Bu bosim birligi.
+- Gradus (°) :: Bu harorat yoki burchak birligi.
+= Okean sho‘rligi ‰ da: o‘rtacha 35 ‰ = 1 kg suvda 35 g tuz.
+
+## M2-D2-07 | Y1 | q | Qalqish
+Qalqish-qaytish hodisasining asosiy sababi nima?
++ Oy (va Quyosh) tortish kuchi
+- Shamollar :: Shamol to‘lqinlarni hosil qiladi, qalqishni emas.
+- Zilzilalar :: Zilzila sunamini keltirib chiqaradi.
+- Okean oqimlari :: Oqimlar suvni gorizontal ko‘chiradi, sath tebranishini emas.
+= Oyning tortishi okean sathini davriy ko‘tarib-tushiradi.
+
+## M2-D2-08 | Y1 | q | Sho‘rlik va kenglik
+Ochiq okean yuzasida sho‘rlik eng yuqori bo‘lgan kengliklar qaysi?
++ Tropiklar atrofi (≈ 20–30°)
+- Ekvator :: Ekvatorda yog‘in ko‘p — suv chuchuklashadi.
+- Qutb atrofi :: Muz erishi va daryolar sho‘rlikni pasaytiradi.
+- Mo‘tadil kengliklar :: Yog‘in ko‘p va bug‘lanish o‘rtacha.
+= Tropiklar atrofida yuqori bosim — yog‘in kam, bug‘lanish ko‘p.
+
+## M2-D2-09 | Y3 | m | Oqim va iqlim zanjiri
+Sovuq oqim bo‘yida qirg‘oq cho‘li hosil bo‘lish zanjirini to‘g‘ri tartiblang.
+1) bulut va yog‘in hosil bo‘lmaydi  2) sovuq oqim ustidagi havo pastdan soviydi  3) havo barqaror bo‘lib, yuqoriga ko‘tarilmaydi  4) qirg‘oqda cho‘l landshafti shakllanadi
++ 2, 3, 1, 4
+- 3, 2, 1, 4 :: Avval havo soviydi, keyin barqarorlashadi.
+- 2, 1, 3, 4 :: Yog‘in yo‘qligi havoning ko‘tarilmasligining oqibati.
+- 2, 3, 4, 1 :: Cho‘l — zanjirning oxirgi natijasi.
+= Sovish → barqarorlik → yog‘insizlik → cho‘l.
+
+## M2-D2-10 | Y1 | q | Sho‘rlik hisobi
+Sho‘rligi 35 ‰ bo‘lgan 20 kg dengiz suvida qancha tuz bor?
++ 700 g
+- 70 g :: Bir xona kam — 35 × 20 = 700.
+- 1750 g :: 20 : 35 × 1000 noto‘g‘ri nisbat.
+- 55 g :: Sonlar qo‘shilgan.
+= 35 g/kg × 20 kg = 700 g.
+
+## M2-D2-11 | Y1 | b | Sunami
+Sunami to‘lqinlari odatda nima sababdan paydo bo‘ladi?
++ Okean tubidagi zilzila yoki vulqon otilishi
+- Kuchli passat shamollari :: Shamol to‘lqinlari sunamidek ulkan energiya tashimaydi.
+- Oy tortishi :: Bu qalqish sababi.
+- Iliq va sovuq oqimlarning uchrashuvi :: Bu tuman va baliqqa boy joylar hosil qiladi.
+= Tubdagi keskin siljish suv massasini ko‘tarib, sunamini hosil qiladi.
+
+## M2-D2-12 | Y1 | m | Oqimlar va baliq
+Nyufaundlend oroli yaqinida (Golfstrim va Labrador oqimlari uchrashgan joy) baliq ovi rivojlangan. Buning sababi nima?
++ Iliq va sovuq suvlar aralashib, planktonga boy muhit hosil qiladi
+- U yerda okean juda chuqur :: Aksincha, Nyufaundlend bankasi — sayoz joy.
+- Sho‘rlik nolga teng :: Okean suvi u yerda ham sho‘r.
+- U yerda suv harorati yil bo‘yi +30 °C :: Mo‘tadil-sovuq kengliklarda bunday harorat yo‘q.
+= Oqimlar uchrashgan sayoz joylarda ozuqa moddalar ko‘tarilib, plankton va baliq ko‘payadi.
+
+@lesson M2-D3
+
+## M2-D3-01 | Y1 | q | Afrika zonalari
+Afrikada tabiat zonalari shimol va janubda deyarli simmetrik takrorlanadi. Buning sababi nima?
++ Ekvator materikni deyarli o‘rtasidan kesib o‘tadi
+- Materik okeanlar bilan o‘ralgan :: Barcha materiklar okean bilan o‘ralgan, lekin simmetriya Afrikaga xos.
+- Afrikada baland tog‘lar yo‘q :: Kilimanjaro kabi baland tog‘lar bor; sabab joylashuvda.
+- Sahroi Kabir butun materikni egallagan :: Sahroi Kabir faqat shimolda.
+= Ekvatorning ikki tomonida issiqlik va namlik o‘xshash o‘zgaradi.
+
+## M2-D3-02 | Y2 | b | Materiklar rekordlari
+Materikni uning rekordi bilan moslashtiring.
+1) Afrika  2) Janubiy Amerika  3) Avstraliya  4) Antarktida
+a) eng quruq materik
+b) eng sovuq materik
+c) dunyodagi eng katta cho‘l (Sahroi Kabir)
+d) eng sersuv daryo (Amazonka)
++ 1–c, 2–d, 3–a, 4–b
+- 1–d, 2–c, 3–a, 4–b :: Sahroi Kabir Afrikada, Amazonka — Janubiy Amerikada.
+- 1–c, 2–d, 3–b, 4–a :: Antarktida eng sovuq; eng quruq «yashaladigan» materik — Avstraliya.
+- 1–a, 2–d, 3–c, 4–b :: Sahroi Kabir Afrikada joylashgan.
+= Afrika — Sahroi Kabir; Janubiy Amerika — Amazonka; Avstraliya — eng quruq; Antarktida — eng sovuq.
+
+## M2-D3-03 | Y1 | m | Avstraliya quruqligi
+Avstraliya ichki qismining quruqligini eng to‘liq tushuntiruvchi omillar qaysi?
++ Tropik yuqori bosim mintaqasida joylashuv va Katta Suvayirg‘ich tizmasining nam havoni ushlab qolishi
+- Ekvatorda joylashganligi :: Ekvatorial hududlar sernam bo‘ladi; Avstraliya tropik kengliklarda.
+- Okeandan juda uzoqligi va baland tog‘lar bilan o‘ralganligi :: Avstraliya ixcham va okean bilan o‘ralgan; baland tog‘ faqat sharqda.
+- Iliq oqimlar ta’siri :: Sharqiy qirg‘oqdagi iliq oqim aksincha namlik keltiradi.
+= Tropik bosim maksimumi + sharqdagi tog‘ to‘sig‘i → materik ichida cho‘llar.
+
+## M2-D3-04 | Y1 | q | Janubiy Amerika
+And tog‘lari Janubiy Amerikaning qaysi qismida joylashgan va nima bilan bog‘liq?
++ G‘arbida; Tinch okean plitasining materik ostiga botishi bilan
+- Sharqida; qadimgi qalqon bilan :: Sharqda Braziliya yassitog‘ligi — qadimgi platforma.
+- Markazida; muzlik ishi bilan :: Markazda Amazonka pasttekisligi.
+- Shimolida; shamol yemirishi bilan :: Shamol tog‘ ko‘tarmaydi.
+= And — g‘arbiy chekkadagi yosh burmali tog‘, subduksiya zonasida.
+
+## M2-D3-05 | Y1 | b | Kilimanjaro
+Afrikaning eng baland nuqtasi qaysi?
++ Kilimanjaro
+- Akonkagua :: Janubiy Amerikaning eng baland cho‘qqisi.
+- Kostsyushko :: Avstraliyaning eng baland nuqtasi.
+- Vinson massivi :: Antarktidaning eng baland nuqtasi.
+= Kilimanjaro (≈ 5895 m) — so‘ngan vulqon, Afrikaning eng baland nuqtasi.
+
+## M2-D3-06 | Y1 | q | Endemiklar
+Nima uchun Avstraliyada kenguru, koala kabi endemik hayvonlar ko‘p?
++ Materik juda uzoq vaqt boshqa materiklardan ajralgan holda rivojlangan
+- Avstraliyada iqlim eng sovuq :: Avstraliya issiq va quruq.
+- Materik eng katta :: Avstraliya eng kichik materik.
+- U yerda hayvonlar sun’iy olib kelingan :: Kenguru va koala — mahalliy, tabiiy turlar.
+= Uzoq izolyatsiya o‘ziga xos turlarning shakllanishiga olib keldi.
+
+## M2-D3-07 | Y3 | q | Materiklar maydoni
+Materiklarni maydoni kattadan kichikka tomon tartiblang.
+1) Antarktida  2) Afrika  3) Avstraliya  4) Janubiy Amerika
++ 2, 4, 1, 3
+- 2, 1, 4, 3 :: Janubiy Amerika (≈ 18 mln km²) Antarktidadan (≈ 14 mln km²) katta.
+- 4, 2, 1, 3 :: Afrika (≈ 30 mln km²) Janubiy Amerikadan katta.
+- 2, 4, 3, 1 :: Avstraliya (≈ 7,7 mln km²) eng kichik.
+= Afrika ≈ 30 > Janubiy Amerika ≈ 18 > Antarktida ≈ 14 > Avstraliya ≈ 7,7 mln km².
+
+## M2-D3-08 | Y1 | q | Antarktida
+Antarktidaning o‘rtacha balandligi eng katta bo‘lishining sababi nima?
++ Materikni qalin muz qalqoni qoplagan
+- Materikda eng baland cho‘qqi joylashgan :: Jomolungma Osiyoda; sabab — muz qalinligi.
+- Materik okean tubidan ko‘tarilmoqda :: Asosiy sabab muz qatlami.
+- Ko‘p sonli faol vulqonlar :: Vulqonlar o‘rtacha balandlikni belgilamaydi.
+= Ayrim joylarda 4 km dan qalin muz qalqoni o‘rtacha balandlikni oshiradi.
+
+## M2-D3-09 | Y1 | q | Kongo daryosi
+Qaysi daryo ekvatorni ikki marta kesib o‘tadi va yil bo‘yi sersuv?
++ Kongo
+- Nil :: Nil janubdan shimolga oqib, ekvatorni bir marta kesib o‘tadi.
+- Zambezi :: Zambezi butunlay janubiy yarimsharda.
+- Niger :: Niger shimoliy yarimsharda oqadi.
+= Kongo ekvatorial havzada yil bo‘yi yog‘in oladi va ekvatorni ikki marta kesadi.
+
+## M2-D3-10 | Y1 | b | Antarktika shartnomasi
+Antarktidaning xalqaro huquqiy maqomi qanday?
++ Antarktika shartnomasiga ko‘ra tinch ilmiy tadqiqotlar hududi
+- Bir nechta davlat o‘rtasida bo‘lingan mustamlaka :: Shartnoma hududiy da’volarni muzlatgan.
+- BMT harbiy bazasi :: Harbiy faoliyat taqiqlangan.
+- Avstraliya davlatining bir qismi :: Materik hech bir davlatga tegishli emas.
+= 1959-yilgi Antarktika shartnomasi materikni tinch tadqiqot hududi deb belgilagan.
+
+## M2-D3-11 | Y1 | m | Savanna
+Afrika savannalarida yil ikki faslga — nam va quruq faslga bo‘linadi. Bunga asosiy sabab nima?
++ Yozda ekvatorial (nam), qishda tropik (quruq) havo massalarining kelishi
+- Okean oqimlarining yo‘nalishi o‘zgarishi :: Oqimlar fasliy almashmaydi.
+- Tog‘larning yil davomida qor bilan qoplanishi :: Savannalar asosan tekislik va yassitog‘liklarda.
+- Quyoshning yil bo‘yi bir xil balandlikda turishi :: Quyosh balandligi fasl bo‘yicha o‘zgaradi.
+= Subekvatorial mintaqada havo massalari fasl bo‘yicha almashadi.
+
+## M2-D3-12 | Y1 | q | Afrika ko‘llari
+Tanganika ko‘lining juda chuqur va cho‘ziq shakli nima bilan bog‘liq?
++ Sharqiy Afrika yer po‘sti yoriqlari (rift) bilan
+- Muzlik ishi bilan :: Ekvatorial Afrikada bunday muzlik bo‘lmagan.
+- Shamol yemirishi bilan :: Shamol chuqur ko‘l havzasini hosil qilmaydi.
+- Daryo yotqiziqlari bilan :: Yotqiziq havzani to‘ldiradi, chuqurlashtirmaydi.
+= Rift zonasidagi tektonik yoriqlarda cho‘ziq va chuqur ko‘llar hosil bo‘lgan.
+
+@lesson M2-D4
+
+## M2-D4-01 | Y1 | b | Yevrosiyo rekordlari
+Quruqlikning eng past nuqtasi qayerda?
++ O‘lik dengiz qirg‘og‘ida
+- Kaspiy bo‘yi pasttekisligida :: Kaspiy sathi ≈ −28 m atrofida; O‘lik dengiz ancha past.
+- O‘lim vodiysida :: Shimoliy Amerikaning eng past joyi (≈ −86 m).
+- Mingbuloq botig‘ida :: O‘zbekistonning eng past joyi (≈ −12 m).
+= O‘lik dengiz qirg‘og‘i dengiz sathidan ≈ 430 m past.
+
+## M2-D4-02 | Y1 | q | Musson
+Yevrosiyoning qaysi qismida yozgi musson ko‘p yog‘in keltiradi?
++ Janubiy va Janubi-Sharqiy Osiyoda
+- Markaziy Osiyoda :: Markaziy Osiyo okeandan uzoq, quruq.
+- Shimoliy Yevropada :: U yerda g‘arbiy shamollar ta’siri ustun.
+- Arabiston yarimorolida :: U tropik cho‘l mintaqasida.
+= Hind okeani va Tinch okeani bo‘yidagi hududlarda yozda nam musson esadi.
+
+## M2-D4-03 | Y2 | b | Ob’yektlar va materiklar
+Ob’yektni materik bilan moslashtiring.
+1) Baykal  2) Missisipi  3) Denali  4) Himolay
+a) Yevrosiyo  b) Shimoliy Amerika
++ 1–a, 2–b, 3–b, 4–a
+- 1–b, 2–b, 3–a, 4–a :: Baykal — Sibirda, Denali — Alyaskada.
+- 1–a, 2–a, 3–b, 4–b :: Missisipi — Shimoliy Amerikada, Himolay — Osiyoda.
+- 1–a, 2–b, 3–a, 4–a :: Denali — Shimoliy Amerikaning eng baland cho‘qqisi.
+= Baykal va Himolay — Yevrosiyo; Missisipi va Denali — Shimoliy Amerika.
+
+## M2-D4-04 | Y1 | m | Relyef va havo massalari
+Shimoliy Amerikada Arktika havosi janubga, Meksika qo‘ltig‘i havosi shimolga erkin o‘tadi. Buning sababi nima?
++ Asosiy tog‘ tizimlari meridian yo‘nalishida cho‘zilgan, markazda keng tekisliklar bor
+- Materik ekvatorda joylashgan :: Materik asosan mo‘tadil va subarktik kengliklarda.
+- Materikda tog‘lar umuman yo‘q :: Kordilyera va Appalachi tog‘lari bor.
+- Atlantika okeani muzlagan :: Atlantika muzlamaydi.
+= Kenglik bo‘yicha to‘siq yo‘qligi havo massalarining shimol–janub almashinuviga yo‘l ochadi.
+
+## M2-D4-05 | Y1 | q | Tabiat zonalari
+Yevrosiyoda shimoldan janubga qarab zonalarning to‘g‘ri almashinuvini ko‘rsating (bir qismi).
++ tundra → tayga → aralash o‘rmonlar → dasht
+- tayga → tundra → dasht → aralash o‘rmonlar :: Tundra taygadan shimolda.
+- tundra → dasht → tayga → cho‘l :: Dasht taygadan janubda, o‘rmonlardan keyin.
+- dasht → tundra → tayga → cho‘l :: Dasht tundradan janubda bo‘ladi.
+= Issiqlik ortishi bilan: tundra → tayga → aralash/keng bargli o‘rmon → dasht → cho‘l.
+
+## M2-D4-06 | Y1 | b | Buyuk ko‘llar
+Buyuk ko‘llar tizimidagi maydoni bo‘yicha eng katta chuchuk suvli ko‘l qaysi?
++ Yuqori ko‘l
+- Ontario :: Buyuk ko‘llarning eng kichigi.
+- Baykal :: Eng chuqur, lekin Osiyoda va Buyuk ko‘llarga kirmaydi.
+- Eri :: Buyuk ko‘llarning kichikroqlaridan biri.
+= Yuqori ko‘l — maydoni bo‘yicha dunyodagi eng katta chuchuk suvli ko‘l.
+
+## M2-D4-07 | Y3 | q | Cho‘qqilar balandligi
+Cho‘qqilarni balandligi bo‘yicha oshib borish tartibida joylang.
+1) Denali  2) Jomolungma  3) Kilimanjaro  4) Akonkagua
++ 3, 1, 4, 2
+- 1, 3, 4, 2 :: Kilimanjaro (≈ 5895 m) Denalidan (≈ 6190 m) past.
+- 3, 4, 1, 2 :: Akonkagua (≈ 6961 m) Denalidan baland.
+- 3, 1, 2, 4 :: Jomolungma eng baland.
+= Kilimanjaro ≈ 5895 < Denali ≈ 6190 < Akonkagua ≈ 6961 < Jomolungma ≈ 8849 m.
+
+## M2-D4-08 | Y1 | q | Oymyakon
+Shimoliy yarimsharning «sovuqlik qutbi» Oymyakon qayerda va nima sababdan juda sovuq?
++ Sharqiy Sibirda; okeandan uzoq, qishda yuqori bosim va tog‘ botig‘ida sovuq havo to‘planadi
+- Grenlandiyada; muz qalqoni ustida :: Grenlandiya sovuq, lekin «sovuqlik qutbi» Sibirda.
+- Shimoliy qutbda; Quyosh umuman chiqmaydi :: Shimoliy qutb okeanda, okean haroratni yumshatadi.
+- Alyaskada; sovuq oqim ta’sirida :: Oymyakon Rossiyada.
+= Kontinentallik va botiqda sovuq havoning turib qolishi rekord sovuqqa olib keladi.
+
+## M2-D4-09 | Y1 | m | Ikki materikni taqqoslash
+Yevrosiyoning ichki qismlarida Shimoliy Amerikaning ichki qismiga qaraganda iqlim kontinentalroq. Asosiy sabab nima?
++ Yevrosiyo ancha katta — ichki hududlar okeandan juda uzoq
+- Yevrosiyo ekvatorga yaqinroq :: Ikkalasi ham asosan mo‘tadil kengliklarda.
+- Shimoliy Amerikada tog‘lar yo‘q :: Kordilyera mavjud.
+- Yevrosiyoni okeanlar yuvmaydi :: Yevrosiyo barcha okeanlar bilan yuviladi.
+= Okeandan masofa qancha katta bo‘lsa, kontinentallik shuncha kuchli.
+
+## M2-D4-10 | Y1 | b | Kaspiy
+Kaspiy dengizi nima uchun ko‘l deb ham hisoblanadi?
++ Dunyo okeani bilan tabiiy tutashmagan berk havza
+- Suvi butunlay chuchuk :: Kaspiy suvi sho‘rroq.
+- Maydoni kichik :: Kaspiy — dunyodagi eng katta ko‘l.
+- Tog‘ orasida joylashgan :: Kaspiy pasttekislikda.
+= Okean bilan aloqasi yo‘q berk suv havzasi — ko‘l.
+
+## M2-D4-11 | Y1 | q | Tornado
+Shimoliy Amerikaning Buyuk tekisliklarida tornadolar ko‘p kuzatilishining sababi nima?
++ Sovuq quruq va iliq nam havo massalarining tez-tez to‘qnashuvi
+- Okean qirg‘og‘iga yaqinligi :: Buyuk tekisliklar materik ichkarisida.
+- Baland tog‘ cho‘qqilari ko‘pligi :: Tekislik hududida.
+- Sovuq oqimlar ta’siri :: Oqimlar materik ichki qismida tornado hosil qilmaydi.
+= Meridional to‘siq yo‘q tekislikda turli havo massalari to‘qnashib, kuchli uyurmalar hosil qiladi.
+
+## M2-D4-12 | Y1 | q | Kontur xarita
+Kontur xaritada Yevrosiyo va Afrika orasidagi, Qizil dengizni O‘rta Yer dengizi bilan bog‘lovchi sun’iy suv yo‘li belgilangan. U qaysi?
++ Suvaysh kanali
+- Panama kanali :: Panama Shimoliy va Janubiy Amerika orasida.
+- Gibraltar bo‘g‘ozi :: U tabiiy bo‘g‘oz va O‘rta Yer dengizini Atlantika bilan bog‘laydi.
+- Kil kanali :: Shimoliy va Boltiq dengizlarini bog‘laydi.
+= Suvaysh kanali Qizil va O‘rta Yer dengizlarini tutashtiradi.

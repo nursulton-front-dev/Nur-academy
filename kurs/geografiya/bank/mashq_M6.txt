@@ -1,0 +1,503 @@
+@pool Mashq
+@variant M6
+
+@lesson M6-D1
+
+## M6-D1-01 | Y1 | q | Masshtab
+Xarita masshtabi 1 : 250 000. Ikki qishloq orasidagi masofa xaritada 4,2 sm. Joydagi masofa qancha?
++ 10,5 km
+- 105 km :: Bir xona ortiq — 1 sm = 2,5 km, 1 sm = 25 km emas.
+- 1,05 km :: Bir xona kam.
+- 6,7 km :: Sonlar qo‘shilgan (4,2 + 2,5).
+= 1 sm = 2,5 km → 4,2 × 2,5 = 10,5 km.
+
+## M6-D1-02 | Y1 | q | Masshtabni topish
+Joydagi 18 km masofa xaritada 6 sm ga teng. Xarita masshtabi qanday?
++ 1 : 300 000
+- 1 : 30 000 :: 1 sm = 3 km = 300 000 sm; bir xona kam olingan.
+- 1 : 3 000 000 :: Bir xona ortiq.
+- 1 : 108 :: Masofalar ko‘paytirilgan.
+= 18 km : 6 sm = 3 km/sm = 300 000 sm → 1 : 300 000.
+
+## M6-D1-03 | Y1 | q | Teskari azimut
+Qishloqdan minoraga azimut 75°. Minoradan qishloqqa azimut qancha?
++ 255°
+- 105° :: 180 dan ayirilgan — teskari azimut ±180° bilan topiladi.
+- 285° :: 360 dan ayirilgan.
+- 15° :: 90 dan ayirilgan.
+= 75 + 180 = 255°.
+
+## M6-D1-04 | Y1 | q | Teskari azimut
+A nuqtadan B ga azimut 310°. B dan A ga azimut qancha?
++ 130°
+- 490° :: 360° dan oshib ketgan — bunday holda 180 ni ayirish kerak.
+- 50° :: 360 dan ayirilgan.
+- 220° :: 90 qo‘shilgan.
+= 310 − 180 = 130°.
+
+## M6-D1-05 | Y1 | q | Meridian bo‘yicha masofa
+Ikki shahar bir meridianda: 37° sh.k. va 45° sh.k. Ular orasidagi masofa taxminan qancha?
++ ≈ 888 km
+- ≈ 9102 km :: Kengliklar qo‘shilgan — bir yarimsharda ayiriladi.
+- ≈ 555 km :: 1° = 111 km o‘rniga 69 km olingan (mil bilan adashtirish).
+- ≈ 8 km :: Gradusni km ga aylantirish unutilgan.
+= (45 − 37) × 111 = 888 km.
+
+## M6-D1-06 | Y1 | q | Turli yarimsharlar
+Bir meridiandagi ikki nuqta: 12° sh.k. va 8° j.k. Masofa taxminan qancha?
++ ≈ 2220 km
+- ≈ 444 km :: Kengliklar ayirilgan — turli yarimsharlarda qo‘shiladi.
+- ≈ 1332 km :: Faqat shimoliy kenglik hisobga olingan.
+- ≈ 888 km :: Faqat janubiy kenglik hisobga olingan.
+= (12 + 8) × 111 = 2220 km.
+
+## M6-D1-07 | Y1 | b | Azimut tushunchasi
+Azimut qanday o‘lchanadi?
++ Shimol yo‘nalishidan soat mili bo‘yicha ob’yektgacha bo‘lgan burchak
+- Janub yo‘nalishidan soat miliga teskari :: Azimut shimoldan, soat mili bo‘yicha.
+- Sharq yo‘nalishidan soat mili bo‘yicha :: Boshlang‘ich yo‘nalish — shimol.
+- Ufq chizig‘idan yuqoriga burchak :: Bu ob’yektning balandlik burchagi.
+= Azimut 0° (shimol) dan 360° gacha soat mili bo‘yicha.
+
+## M6-D1-08 | Y2 | b | Yo‘nalish va azimut
+Yo‘nalishni azimut bilan moslashtiring.
+1) sharq  2) janubi-g‘arb  3) shimoli-g‘arb  4) janub
+a) 90°  b) 180°  c) 225°  d) 315°
++ 1–a, 2–c, 3–d, 4–b
+- 1–a, 2–d, 3–c, 4–b :: Janubi-g‘arb 225°, shimoli-g‘arb 315°.
+- 1–b, 2–c, 3–d, 4–a :: Sharq 90°, janub 180°.
+- 1–a, 2–c, 3–b, 4–d :: Janub 180°.
+= Sharq 90°, janub 180°, janubi-g‘arb 225°, shimoli-g‘arb 315°.
+
+## M6-D1-09 | Y1 | m | Masshtab tanlash
+Turistik so‘qmoqning har bir burilishi va bulog‘ini ko‘rsatish kerak. Qaysi masshtabdagi xarita eng mos?
++ 1 : 25 000
+- 1 : 1 000 000 :: Mayda masshtab — mayda ob’yektlar ko‘rinmaydi.
+- 1 : 5 000 000 :: Juda mayda, mamlakat xaritasi uchun.
+- 1 : 500 000 :: Viloyat xaritasi uchun, so‘qmoq tafsilotlari yo‘qoladi.
+= Maxraji kichik — masshtab yirik, tafsilot ko‘p.
+
+## M6-D1-10 | Y1 | q | Masshtab o‘zgarishi
+1 : 100 000 masshtabli xaritada ob’yekt uzunligi 3 sm. Shu ob’yekt 1 : 50 000 xaritada qancha bo‘ladi?
++ 6 sm
+- 1,5 sm :: Yirik masshtabda ob’yekt kattaroq ko‘rinadi.
+- 3 sm :: Masshtab o‘zgarsa, xaritadagi uzunlik ham o‘zgaradi.
+- 9 sm :: Masshtablar nisbati 2, 3 emas.
+= Joyda 3 km; 1 : 50 000 da 1 sm = 0,5 km → 3 : 0,5 = 6 sm.
+
+## M6-D1-11 | Y1 | q | Koordinatalar
+Qaysi juftlikdagi nuqta janubiy yarimshar va g‘arbiy yarimsharda joylashgan?
++ 23° j.k., 46° g‘.u.
+- 23° sh.k., 46° g‘.u. :: Shimoliy kenglik — shimoliy yarimshar.
+- 23° j.k., 46° sh.u. :: Sharqiy uzunlik — sharqiy yarimshar.
+- 0°, 0° :: Ekvator va bosh meridian kesishmasi — hech bir yarimsharga aniq tegishli emas.
+= Janubiy kenglik + g‘arbiy uzunlik (masalan, San-Paulu atrofi).
+
+## M6-D1-12 | Y3 | q | Masofalar tartibi
+Masshtabi 1 : 200 000 xaritada o‘lchangan masofalarni joydagi uzunligi oshib borish tartibida joylang.
+1) 3,5 sm  2) 12 mm  3) 0,8 dm  4) 2 sm
++ 2, 4, 1, 3
+- 4, 2, 1, 3 :: 12 mm = 1,2 sm — 2 sm dan kichik.
+- 2, 4, 3, 1 :: 0,8 dm = 8 sm — eng katta.
+- 3, 1, 4, 2 :: Tartib teskari.
+= 1,2 sm (2,4 km) < 2 sm (4 km) < 3,5 sm (7 km) < 8 sm (16 km).
+
+@lesson M6-D2
+
+## M6-D2-01 | Y1 | q | Mahalliy vaqt
+Samarqand ≈ 67° sh.u., Toshkent ≈ 69° sh.u. Toshkentda mahalliy vaqt 12:00 bo‘lganda Samarqandda mahalliy vaqt qancha?
++ 11:52
+- 12:08 :: Samarqand g‘arbda — vaqt orqada.
+- 11:58 :: 1° = 1 daqiqa deb olingan; to‘g‘ri — 4 daqiqa.
+- 10:00 :: 1° = 1 soat deb olingan.
+= Farq 2° × 4 = 8 daqiqa; g‘arbda → 12:00 − 0:08 = 11:52.
+
+## M6-D2-02 | Y1 | q | Mintaqaviy vaqt
+Toshkentda (UTC+5) soat 15:00. Shu paytda Tokioda (UTC+9) soat necha?
++ 19:00
+- 11:00 :: Sharqdagi shaharda vaqt oldinda — ayirish emas, qo‘shish kerak.
+- 24:00 :: 9 soat qo‘shilgan, farq 4 soat.
+- 15:00 :: Mintaqalar farqi hisobga olinmagan.
+= Farq 9 − 5 = 4 soat → 15:00 + 4 = 19:00.
+
+## M6-D2-03 | Y1 | q | Parvoz vaqti
+Samolyot Toshkentdan (UTC+5) mahalliy vaqt bilan 08:00 da uchib, 6 soatdan so‘ng Parijga (UTC+1) qo‘ndi. Parij vaqti bilan qo‘nish vaqti?
++ 10:00
+- 14:00 :: Bu Toshkent vaqti bilan qo‘nish.
+- 18:00 :: Mintaqa farqi qo‘shilgan — g‘arbga uchilganda ayiriladi.
+- 09:00 :: Parvoz davomiyligi noto‘g‘ri hisoblangan.
+= 08:00 + 6 = 14:00 (Toshkent) → 14:00 − 4 soat = 10:00 (Parij).
+
+## M6-D2-04 | Y1 | q | Quyosh balandligi
+23-sentabrda kengligi 30° sh.k. bo‘lgan joyda tushdagi Quyosh balandligi qancha?
++ 60°
+- 30° :: Kenglik balandlik bilan adashtirilgan.
+- 83,5° :: Yozgi Quyosh turishi uchun +23,5° qo‘shilgan.
+- 36,5° :: Qishki Quyosh turishi uchun −23,5° olingan.
+= Kun-tun tengligida h = 90 − 30 = 60°.
+
+## M6-D2-05 | Y1 | q | Kenglikni topish
+22-iyunda tush paytida Quyosh ufqdan 70° balandlikda kuzatildi (shimoliy yarimshar). Joy kengligi qancha?
++ 43,5° sh.k.
+- 20° sh.k. :: 90 − 70 hisoblangan, Quyosh og‘ishi hisobga olinmagan.
+- 66,5° sh.k. :: 23,5° noto‘g‘ri ishlatilgan.
+- 3,5° sh.k. :: 23,5° ayirilgan, qo‘shilishi kerak edi.
+= 70 = 90 − φ + 23,5 → φ = 43,5°.
+
+## M6-D2-06 | Y1 | b | Vaqt qoidasi
+Yer 1° ga qancha vaqtda buriladi?
++ 4 daqiqada
+- 1 soatda :: 1 soatda 15°.
+- 15 daqiqada :: 15 daqiqada 3,75°.
+- 1 daqiqada :: 1 daqiqada 0,25°.
+= 360° : 24 soat = 15°/soat → 1° = 4 daqiqa.
+
+## M6-D2-07 | Y1 | q | Sana o‘zgarish chizig‘i
+Kema 180° meridianni g‘arbdan sharqqa (Osiyodan Amerikaga) 5-mart kuni kesib o‘tdi. Sanani qanday o‘zgartirish kerak?
++ 4-martga qaytariladi (bir kun orqaga)
+- 6-martga suriladi :: Sharqqa kesib o‘tilganda sana bir kun takrorlanadi.
+- O‘zgarmaydi :: Sana o‘zgarish chizig‘ida o‘zgaradi.
+- 7-martga suriladi :: Ikki kun o‘zgarmaydi.
+= G‘arbdan sharqqa — bir kun orqaga.
+
+## M6-D2-08 | Y1 | m | Quyosh balandligi taqqoslash
+22-dekabrda tush paytida Termizda (≈ 37° sh.k.) va Nukusda (≈ 42,5° sh.k.) Quyosh balandligi farqi qancha va qayerda balandroq?
++ 5,5°, Termizda balandroq
+- 5,5°, Nukusda balandroq :: Shimoliy yarimsharda janubroqdagi joyda Quyosh balandroq.
+- 0°, bir xil :: Kengliklar turlicha.
+- 23,5°, Termizda balandroq :: Farq Quyosh og‘ishiga emas, kengliklar farqiga teng.
+= Bir sanada balandliklar farqi = kengliklar farqi = 5,5°; janubiy shahar — balandroq.
+
+## M6-D2-09 | Y1 | q | Uzunlikni topish
+A shaharda mahalliy vaqt 14:00, Grinvichda (0°) 10:00. A shahar uzunligi qancha?
++ 60° sh.u.
+- 60° g‘.u. :: A da vaqt oldinda — u sharqda.
+- 4° sh.u. :: Soat farqi gradusga aylantirilmagan.
+- 240° sh.u. :: 4 soat × 60 hisoblangan; to‘g‘ri — × 15.
+= 4 soat × 15° = 60°; vaqt oldinda → sharqiy uzunlik.
+
+## M6-D2-10 | Y2 | q | Sana va Quyosh og‘ishi
+Sanani Quyosh tik tushadigan kenglik bilan moslashtiring.
+1) 21-mart  2) 22-iyun  3) 22-dekabr
+a) 23,5° j.k.  b) 0°  c) 23,5° sh.k.
++ 1–b, 2–c, 3–a
+- 1–c, 2–b, 3–a :: 21-martda Quyosh ekvator ustida.
+- 1–b, 2–a, 3–c :: Iyunda — Shimoliy, dekabrda — Janubiy tropik.
+- 1–a, 2–c, 3–b :: Mart — ekvator.
+= 21-mart — ekvator; 22-iyun — Shimoliy tropik; 22-dekabr — Janubiy tropik.
+
+## M6-D2-11 | Y1 | q | Janubiy yarimshar
+22-dekabrda Kanberrada (≈ 35° j.k.) tushdagi Quyosh balandligi qancha?
++ 78,5°
+- 31,5° :: Janubiy yarimsharda dekabrda yoz — Quyosh og‘ishi qo‘shiladi.
+- 55° :: Kun-tun tengligi uchun hisoblangan.
+- 35° :: Kenglik balandlik bilan adashtirilgan.
+= Janubiy yarimsharda 22-dekabrda: h = 90 − 35 + 23,5 = 78,5°.
+
+## M6-D2-12 | Y3 | q | Vaqt tartibi
+Toshkentda (UTC+5) 12:00 bo‘lganda shaharlarni mahalliy (mintaqaviy) vaqt oshib borish tartibida joylang.
+1) London (UTC+0)  2) Pekin (UTC+8)  3) Moskva (UTC+3)  4) Nyu-York (UTC−5)
++ 4, 1, 3, 2
+- 1, 4, 3, 2 :: Nyu-York vaqti eng orqada (02:00).
+- 4, 3, 1, 2 :: Londonda 07:00, Moskvada 10:00.
+- 4, 1, 2, 3 :: Pekinda 15:00 — eng oldinda.
+= Nyu-York 02:00 < London 07:00 < Moskva 10:00 < Pekin 15:00.
+
+@lesson M6-D3
+
+## M6-D3-01 | Y1 | q | Harorat va balandlik
+Tog‘ etagida (800 m) harorat +18 °C. Cho‘qqida (3300 m) harorat taxminan qancha?
++ +3 °C
+- −1,8 °C :: 3300 m to‘liq olingan, balandliklar farqi hisoblanmagan.
+- +33 °C :: Balandlik oshganda harorat pasayadi.
+- +12 °C :: Har 1000 m ga 2,4 °C deb olingan.
+= Farq 2500 m → 2,5 × 6 = 15 °C → 18 − 15 = +3 °C.
+
+## M6-D3-02 | Y1 | q | Bosim va balandlik
+Tog‘ etagida bosim 740 mm, cho‘qqida 620 mm. Cho‘qqining etakdan nisbiy balandligi taxminan qancha?
++ 1260 m
+- 120 m :: Bosim farqi metrga aylantirilmagan.
+- 11,4 m :: Bo‘lish va ko‘paytirish almashtirilgan.
+- 6510 m :: Cho‘qqidagi bosim (620) × 10,5 hisoblangan.
+= (740 − 620) × 10,5 = 120 × 10,5 = 1260 m.
+
+## M6-D3-03 | Y1 | q | Nisbiy namlik
+Havoda 9 g/m³ suv bug‘i bor, shu haroratda maksimal namlik 30 g/m³. Nisbiy namlik qancha?
++ 30 %
+- 333 % :: Maksimal namlik absolyutga bo‘lingan.
+- 21 % :: Ayirma hisoblangan.
+- 3 % :: 100 ga ko‘paytirish unutilgan (0,3 ni 3 deb olingan).
+= 9 : 30 × 100 = 30 %.
+
+## M6-D3-04 | Y1 | q | Daryo nishabligi
+Daryo 1500 m balandlikdan boshlanib, 300 m balandlikda quyiladi; uzunligi 400 km. Nishablik qancha?
++ 3 m/km
+- 0,3 m/km :: Bir xona kam.
+- 3,75 m/km :: Faqat boshlanish balandligi uzunlikka bo‘lingan.
+- 4,5 m/km :: Balandliklar qo‘shilgan.
+= (1500 − 300) : 400 = 3 m/km (= 300 sm/km).
+
+## M6-D3-05 | Y1 | q | Suv sarfi
+Daryoning ko‘ndalang kesim yuzasi 250 m², oqim tezligi 1,2 m/s. Suv sarfi qancha?
++ 300 m³/s
+- 208 m³/s :: Yuza tezlikka bo‘lingan.
+- 251,2 m³/s :: Qo‘shilgan.
+- 30 m³/s :: Bir xona kam.
+= Q = 250 × 1,2 = 300 m³/s.
+
+## M6-D3-06 | Y1 | q | O‘rtacha sutkalik harorat
+Sutka davomida o‘lchangan haroratlar: −4 °C, +2 °C, +10 °C, +4 °C. O‘rtacha sutkalik harorat qancha?
++ +3 °C
+- +5 °C :: Manfiy qiymat musbat deb olingan.
+- +12 °C :: Yig‘indi o‘lchovlar soniga bo‘linmagan.
+- +14 °C :: Bu sutkalik amplituda (10 − (−4)), o‘rtacha harorat emas.
+= (−4 + 2 + 10 + 4) : 4 = 12 : 4 = +3 °C.
+
+## M6-D3-07 | Y1 | q | Amplituda
+Sutkadagi eng yuqori harorat +9 °C, eng past −7 °C. Sutkalik amplituda qancha?
++ 16 °C
+- 2 °C :: Manfiy son ishorasi e’tiborsiz qoldirilgan.
+- 1 °C :: O‘rtacha hisoblangan.
+- 9 °C :: Faqat eng yuqori qiymat.
+= 9 − (−7) = 16 °C.
+
+## M6-D3-08 | Y1 | m | Namlik va harorat
+Kun davomida havodagi suv bug‘i miqdori o‘zgarmadi, ammo harorat oshdi. Nisbiy namlik qanday o‘zgaradi?
++ Kamayadi, chunki maksimal namlik oshadi
+- Oshadi, chunki issiq havo ko‘proq bug‘ ushlaydi :: Ushlash imkoniyati oshadi, lekin haqiqiy bug‘ o‘zgarmagan — nisbat kamayadi.
+- O‘zgarmaydi, chunki bug‘ miqdori bir xil :: Nisbiy namlik maksimal namlikka ham bog‘liq.
+- Har doim 100 % ga yetadi :: Isishda havo to‘yinishdan uzoqlashadi.
+= a o‘zgarmas, A oshadi → a : A kamayadi.
+
+## M6-D3-09 | Y1 | q | Nishablik birligi
+Nishablik 0,5 m/km. Bu necha sm/km?
++ 50 sm/km
+- 5 sm/km :: 1 m = 100 sm.
+- 500 sm/km :: Bir xona ortiq.
+- 0,05 sm/km :: Bo‘lingan.
+= 0,5 m = 50 sm → 50 sm/km.
+
+## M6-D3-10 | Y1 | q | Bosim hisobi
+Dengiz sathida bosim 760 mm. 210 m balandlikdagi tepalikda bosim taxminan qancha?
++ 740 mm
+- 780 mm :: Balandlikda bosim kamayadi.
+- 550 mm :: Har metr uchun 1 mm deb olingan.
+- 758 mm :: 105 m ga 1 mm deb olingan.
+= 210 : 10,5 = 20 mm → 760 − 20 = 740 mm.
+
+## M6-D3-11 | Y1 | m | Harorat inversiyasi
+Qishki tinch kechada Farg‘ona botig‘ining tubida harorat atrofdagi yonbag‘irlardan pastroq bo‘ldi. Bu hodisa nima bilan izohlanadi?
++ Sovuq va og‘ir havo yonbag‘irdan pastga oqib, botiqda to‘planadi (harorat inversiyasi)
+- Balandlik qoidasi har doim aniq ishlaydi :: Inversiyada qoida buziladi — pastda sovuqroq.
+- Botiq tubida Quyosh ko‘proq isitadi :: Kechasi Quyosh yo‘q.
+- Yonbag‘irlarda bosim pastroq bo‘lgani uchun issiqroq :: Bosim bu holatni tushuntirmaydi.
+= Tinch kechalarda sovuq havo botiqlarda to‘planadi — inversiya.
+
+## M6-D3-12 | Y3 | q | Hisoblash qadamlari
+Etakdagi harorat va bosim berilgan; cho‘qqidagi bosim ma’lum. Cho‘qqi haroratini topish qadamlarini tartiblang.
+1) haroratni 6 °C/1000 m bo‘yicha pasaytirish  2) bosim farqini topish  3) farqni 10,5 m ga ko‘paytirib, balandliklar farqini topish
++ 2, 3, 1
+- 3, 2, 1 :: Avval bosim farqi kerak.
+- 1, 2, 3 :: Harorat balandlik ma’lum bo‘lgandan keyin hisoblanadi.
+- 2, 1, 3 :: Balandliksiz haroratni hisoblab bo‘lmaydi.
+= Bosim farqi → balandlik → harorat.
+
+@lesson M6-D4
+
+## M6-D4-01 | Y1 | q | Aholi zichligi
+Tuman aholisi 270 000, maydoni 1 800 km². Aholi zichligi qancha?
++ 150 kishi/km²
+- 1500 kishi/km² :: Bir xona ortiq.
+- 6,7 kishi/km² :: Maydon aholiga bo‘lingan.
+- 15 kishi/km² :: Bir xona kam.
+= 270 000 : 1 800 = 150 kishi/km².
+
+## M6-D4-02 | Y1 | q | Tabiiy o‘sish
+Viloyat aholisi 2 500 000. Tug‘ilish 24 ‰, o‘lim 5 ‰. Yillik tabiiy o‘sish necha kishi?
++ 47 500
+- 475 000 :: ‰ o‘rniga % olingan (100 ga bo‘lingan).
+- 72 500 :: Tug‘ilish va o‘lim qo‘shilgan.
+- 4 750 :: Bir xona kam.
+= 24 − 5 = 19 ‰ → 2 500 000 × 19 : 1000 = 47 500.
+
+## M6-D4-03 | Y1 | q | Urbanizatsiya
+Viloyatda 1 400 000 kishi yashaydi, ulardan 490 000 kishi shaharlarda. Urbanizatsiya darajasi qancha?
++ 35 %
+- 65 % :: Bu qishloq aholisi ulushi.
+- 2,9 % :: Teskari nisbat noto‘g‘ri hisoblangan.
+- 49 % :: Shahar aholisi soni foiz bilan adashtirilgan.
+= 490 000 : 1 400 000 × 100 = 35 %.
+
+## M6-D4-04 | Y1 | q | O‘sish sur’ati
+Shahar aholisi 2015-yilda 400 ming, 2025-yilda 520 ming. O‘sish necha foiz?
++ 30 %
+- 120 % :: Ayirma foiz deb olingan (120 ming).
+- 23 % :: Yangi qiymatga bo‘lingan.
+- 130 % :: Bu yangi qiymatning eskisiga nisbati.
+= (520 − 400) : 400 × 100 = 30 %.
+
+## M6-D4-05 | Y1 | q | Ixtisoslashuv koeffitsiyenti
+Viloyat respublika uzumining 18 % ini, umumiy qishloq xo‘jaligi mahsulotining 9 % ini beradi. Ixtisoslashuv koeffitsiyenti qancha va xulosa qanday?
++ 2; viloyat uzumchilikka ixtisoslashgan
+- 0,5; ixtisoslashmagan :: Nisbat teskari olingan.
+- 9; ixtisoslashgan :: Ayirma hisoblangan.
+- 162; juda yuqori ixtisoslashuv :: Ko‘paytirilgan.
+= 18 : 9 = 2 > 1 → ixtisoslashuv bor.
+
+## M6-D4-06 | Y1 | q | Mexanik o‘sish
+Shaharga yil davomida 25 000 kishi keldi, 31 000 kishi ketdi. Mexanik o‘sish qancha?
++ −6 000 kishi
+- +6 000 kishi :: Ketganlar ko‘p — o‘sish manfiy.
+- 56 000 kishi :: Qo‘shilgan.
+- −56 000 kishi :: Qo‘shilib, minus qo‘yilgan.
+= 25 000 − 31 000 = −6 000.
+
+## M6-D4-07 | Y1 | m | Zichlik va taqqoslash
+A viloyat: 4,2 mln aholi, 16 800 km²; B viloyat: 2,0 mln aholi, 4 000 km². Qaysi xulosa to‘g‘ri?
++ B zichroq: 500 kishi/km², A da 250 kishi/km²
+- A zichroq, chunki aholisi ko‘p :: Zichlik faqat aholi soniga emas, maydonga ham bog‘liq.
+- Ikkalasi teng :: 250 va 500 — teng emas.
+- A zichroq: 4000 kishi/km² :: Hisoblash xatosi.
+= A: 4 200 000 : 16 800 = 250; B: 2 000 000 : 4 000 = 500.
+
+## M6-D4-08 | Y1 | q | Tug‘ilish koeffitsiyenti
+Aholisi 800 000 bo‘lgan tumanda yil davomida 17 600 bola tug‘ildi. Tug‘ilish koeffitsiyenti qancha?
++ 22 ‰
+- 2,2 ‰ :: Bir xona kam.
+- 220 ‰ :: Bir xona ortiq.
+- 45 ‰ :: Aholi tug‘ilganlar soniga bo‘lingan (≈ 45).
+= 17 600 : 800 000 × 1000 = 22 ‰.
+
+## M6-D4-09 | Y3 | q | O‘sish tartibi
+Viloyatlarni tabiiy o‘sish koeffitsiyenti oshib borish tartibida joylang: A — tug‘ilish 20 ‰, o‘lim 6 ‰; B — 26 ‰, 5 ‰; C — 18 ‰, 7 ‰.
+1) A  2) B  3) C
++ 3, 1, 2
+- 1, 3, 2 :: C — 11 ‰, A — 14 ‰.
+- 3, 2, 1 :: B — 21 ‰, eng yuqori.
+- 2, 1, 3 :: Tartib teskari.
+= C 11 ‰ < A 14 ‰ < B 21 ‰.
+
+## M6-D4-10 | Y1 | q | Ulush
+Mamlakat eksporti 25 mlrd dollar, shundan 5 mlrd — tabiiy gaz. Gazning eksportdagi ulushi qancha?
++ 20 %
+- 5 % :: Gaz eksport qiymati ulush deb olingan.
+- 500 % :: Teskari nisbat.
+- 80 % :: Qolgan mahsulotlar ulushi.
+= 5 : 25 × 100 = 20 %.
+
+## M6-D4-11 | Y1 | m | Aholi o‘sishi omili
+Shahar aholisi 2 % ga o‘sdi, tabiiy o‘sish esa 1,2 % edi. Bu haqda qaysi xulosa to‘g‘ri?
++ Mexanik o‘sish musbat — shaharga kelganlar ketganlardan ko‘p
+- Mexanik o‘sish manfiy :: Umumiy o‘sish tabiiydan katta — mexanik musbat.
+- O‘sish faqat tabiiy :: Unda umumiy va tabiiy o‘sish teng bo‘lardi.
+- Aholi kamaygan :: 2 % o‘sish bor.
+= Umumiy (2 %) − tabiiy (1,2 %) = mexanik 0,8 % > 0.
+
+## M6-D4-12 | Y1 | b | Formulalar
+Aholi zichligi qanday hisoblanadi?
++ Aholi soni : maydon
+- Maydon : aholi soni :: Bu bir kishiga to‘g‘ri keladigan maydon.
+- Shahar aholisi : jami aholi :: Bu urbanizatsiya darajasi.
+- Tug‘ilish − o‘lim :: Bu tabiiy o‘sish.
+= Zichlik — 1 km² ga to‘g‘ri keladigan aholi soni.
+
+@lesson M6-D5
+
+## M6-D5-01 | Y1 | q | Klimatogramma
+Klimatogrammada: yanvar +2,3 °C, iyul +28,3 °C, yog‘in noyabr–aprelda 50–72 mm, iyul–sentabrda 2–5 mm. Qaysi xulosa to‘g‘ri?
++ Yog‘in qish-bahorda, yoz quruq — O‘zbekistonning tog‘oldi tekisligi (Toshkent tipi)
+- Yog‘in asosan yozda — musson iqlimi :: Yozda yog‘in deyarli yo‘q.
+- Qish juda sovuq, yanvar −20 °C :: Yanvar musbat.
+- Yil bo‘yi yog‘in teng taqsimlangan :: Fasllar bo‘yicha keskin farq bor.
+= Qish-bahor yog‘inli, yoz quruq — Toshkent klimatogrammasi (R-01).
+
+## M6-D5-02 | Y2 | b | Izochiziqlar
+Izochiziqni u ko‘rsatadigan kattalik bilan moslashtiring.
+1) izoterma  2) izogips (gorizontal)  3) izobara  4) izobata
+a) bir xil chuqurlik  b) bir xil harorat  c) bir xil bosim  d) bir xil mutlaq balandlik
++ 1–b, 2–d, 3–c, 4–a
+- 1–c, 2–d, 3–b, 4–a :: Izoterma — harorat, izobara — bosim.
+- 1–b, 2–a, 3–c, 4–d :: Izogips — balandlik, izobata — chuqurlik.
+- 1–d, 2–b, 3–c, 4–a :: Izogips balandlikni ko‘rsatadi.
+= Izoterma — harorat; izogips — balandlik; izobara — bosim; izobata — chuqurlik.
+
+## M6-D5-03 | Y1 | q | Diagramma turi
+Aholining viloyatlar bo‘yicha tarkibini (ulushlarini) ko‘rsatish uchun qaysi diagramma eng mos?
++ Doiraviy diagramma
+- Chiziqli grafik :: Vaqt bo‘yicha o‘zgarish uchun.
+- Klimatogramma :: Iqlim ko‘rsatkichlari uchun.
+- Relyef profili :: Balandlik kesmasi uchun.
+= Doiraviy diagramma butunning qismlarini (100 %) ko‘rsatadi.
+
+## M6-D5-04 | Y1 | q | Yillik yog‘in
+Klimatogrammada oylik yog‘in: yanvar 10, fevral 9, mart 16, aprel 17, may 12, iyun 3, iyul 3, avgust 2, sentabr 3, oktabr 7, noyabr 13, dekabr 11 mm. Yillik yog‘in va iqlim haqida qaysi xulosa to‘g‘ri?
++ ≈ 106 mm — juda quruq, cho‘l iqlimi
+- ≈ 106 mm — nam o‘rmon iqlimi :: 106 mm juda kam yog‘in.
+- ≈ 17 mm — eng nam oy, demak iqlim nam :: Bitta oy emas, yillik yig‘indi hisoblanadi.
+- ≈ 1060 mm — nam iqlim :: Bir xona ortiq qo‘shilgan.
+= Yig‘indi 106 mm — cho‘l (Nukus tipiga yaqin).
+
+## M6-D5-05 | Y1 | m | Aholi piramidasi
+Ikki piramida: A — asosi keng, yuqoriga keskin torayadi; B — asosi tor, o‘rtasi keng. Qaysi xulosa to‘g‘ri?
++ A — tug‘ilish yuqori, yosh aholi; B — qariyotgan aholi
+- A — qariyotgan aholi :: Keng asos — bolalar ko‘p.
+- B — demografik portlash :: Tor asos — tug‘ilish past.
+- Ikkalasi bir xil :: Shakllar turlicha.
+= Keng asos — yosh aholi; tor asos — qarish.
+
+## M6-D5-06 | Y1 | q | Profil o‘qish
+Relyef profilida: gorizontal masshtab 1 sm — 1 km, vertikal 1 sm — 100 m. Profil chizig‘ida A nuqta 2 sm, B nuqta 9 sm balandlikda chizilgan. B ning A dan nisbiy balandligi qancha?
++ 700 m
+- 7 km :: Gorizontal masshtab ishlatilgan.
+- 70 m :: Vertikal masshtab noto‘g‘ri — 1 sm = 100 m.
+- 1100 m :: Balandliklar qo‘shilgan.
+= (9 − 2) × 100 = 700 m.
+
+## M6-D5-07 | Y1 | b | Xarita turlari
+Kontur xaritaning o‘ziga xos xususiyati nima?
++ Faqat qirg‘oq chiziqlari, chegaralar va daryolar tasviri bor; nomlarni o‘quvchi yozadi
+- Barcha nomlar yozilgan :: Bu umumgeografik xaritaga xos.
+- Faqat relyef bo‘yalgan :: Bu fizik xarita.
+- Faqat iqlim ko‘rsatkichlari :: Bu tematik xarita.
+= Kontur xarita — mashq va bilimni tekshirish uchun.
+
+## M6-D5-08 | Y1 | q | Grafik tahlili
+Chiziqli grafikda (R-12) O‘zbekiston aholisi 1991-yil boshida ≈ 20,5 mln, 2025-yil o‘rtasida ≈ 37,9 mln. Taxminiy o‘sish qancha?
++ ≈ 1,85 baravar (≈ 85 % ga)
+- ≈ 3 baravar :: 20,5 × 3 ≈ 61,5 mln — haddan ortiq.
+- ≈ 17 % ga :: Ayirma mlnda foiz bilan adashtirilgan.
+- O‘sish yo‘q :: Aholi sezilarli o‘sgan.
+= 37,9 : 20,5 ≈ 1,85 → ≈ 85 % ga o‘sish.
+
+## M6-D5-09 | Y1 | q | Kartogramma
+Viloyatlar aholi zichligiga qarab turli rang intensivligida bo‘yalgan. Bu qanday tasvirlash usuli?
++ Kartogramma
+- Izochiziqlar :: Izochiziq bir xil qiymatli nuqtalarni tutashtiradi.
+- Harakat chiziqlari :: Ular oqim va yo‘nalishni ko‘rsatadi.
+- Shartli belgi (nuqta) :: Alohida ob’yektni ko‘rsatadi.
+= Ma’muriy birliklarni ko‘rsatkich bo‘yicha bo‘yash — kartogramma.
+
+## M6-D5-10 | Y3 | q | Klimatogramma tahlili
+Klimatogrammani o‘qish algoritmini tartiblang.
+1) iqlim tipi va joyni aniqlash  2) eng issiq va eng sovuq oyni topib amplitudani hisoblash  3) yillik yog‘in miqdorini baholash  4) yog‘in qaysi faslda ko‘pligini aniqlash
++ 2, 4, 3, 1
+- 1, 2, 4, 3 :: Xulosa (iqlim tipi) oxirida chiqariladi.
+- 2, 3, 1, 4 :: Iqlim tipi barcha ko‘rsatkichlardan keyin.
+- 4, 2, 3, 1 :: Algoritm harorat tahlilidan boshlanadi.
+= Harorat → yog‘in rejimi → yillik yog‘in → iqlim tipi.
+
+## M6-D5-11 | Y1 | m | Ikki klimatogramma
+Ikki shahar: X — yanvar −3,7 °C, iyul +29,4 °C, 104 mm; Y — yanvar +2,3 °C, iyul +28,3 °C, 458 mm. Qaysi xulosa asosli?
++ X kontinentalroq va quruqroq, Y tog‘ to‘sig‘iga yaqin va namroq
+- Y kontinentalroq, chunki iyul issiqroq :: Iyul Y da sovuqroq; amplituda X da katta.
+- X namroq, chunki qishi sovuq :: Yog‘in X da 4 baravar kam.
+- Ikkalasi bir xil iqlimda :: Yog‘in va amplituda keskin farq qiladi.
+= X (Nukus) — amplituda 33,1 °C, 104 mm; Y (Toshkent) — 26,0 °C, 458 mm.
+
+## M6-D5-12 | Y1 | b | Xarita masshtab turi
+Topografik xaritalar odatda qanday masshtabda bo‘ladi?
++ Yirik (1 : 200 000 va undan yirik)
+- Mayda (1 : 1 000 000 dan mayda) :: Mayda masshtab — umumgeografik xaritalar.
+- Faqat 1 : 10 000 000 :: Bu dunyo xaritasi masshtabi.
+- Masshtabsiz :: Topografik xaritada masshtab albatta bo‘ladi.
+= Topografik xarita — joyning batafsil tasviri, yirik masshtab.
