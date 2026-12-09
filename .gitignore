@@ -11,3 +11,17 @@ coverage/
 Nur_Academy_Landing_Redesign/
 artifacts/
 dist-local/
+
+# Geografiya pilot: answer keys, teacher work files and generated local seeds never go to the public repo
+scripts/geografiya-pilot/__pycache__/
+scripts/geografiya-pilot/M6.local-seed.sql
+scripts/geografiya-pilot/M6.source.json
+scripts/geografiya-pilot/course_documents.local-seed.sql
+scripts/geografiya-pilot/question-lock.json
+scripts/geografiya-pilot/exam-rework.source.json
+scripts/geografiya-pilot/approvals.json
+scripts/geografiya-pilot/similar-pairs.json
+scripts/geografiya-pilot/status.json
+scripts/geografiya-pilot/sources/
+scripts/geografiya-pilot/figures/
+__pycache__/

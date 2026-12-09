@@ -9,11 +9,13 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { localEnv } from './localEnv.mjs';
+import { assertLocalStand } from '../test-env/assert-local.mjs';
 
 const BASE = 'http://127.0.0.1:4173';
 const OUT = process.argv[2] || './e2e-local-shots';
 mkdirSync(OUT, { recursive: true });
 const ENV = localEnv();
+assertLocalStand(ENV, process.env.E2E_DIST || 'dist-local'); // exits(3) before the first request
 const COURSE = '/kurs/attestatsiya';
 const NATIJA = `${COURSE}/natija`;
 const RUN = Date.now();
