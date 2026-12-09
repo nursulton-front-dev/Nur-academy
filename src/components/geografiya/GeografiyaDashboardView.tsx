@@ -20,9 +20,12 @@ import {
 import { coursePath, GEOGRAFIYA_SLUG } from '../../lib/courses';
 import { geografiyaService, SectionBreakdown } from '../../lib/geografiyaService';
 import { personalizationService, RouteStep, ReadinessEvaluation } from '../../lib/personalizationService';
+import { useAuth } from '../../contexts/AuthContext';
+import { fetchLatestResults, getCLessons, isPackageCEnabled } from '../../lib/geografiyaPackageC';
 
 export default function GeografiyaDashboardView() {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const [completedLessons, setCompletedLessons] = useState<string[]>([]);
   const [readiness, setReadiness] = useState<ReadinessEvaluation | null>(null);
@@ -46,6 +49,27 @@ export default function GeografiyaDashboardView() {
     const oddiy = geografiyaService.getOddiyMockStatus();
     setOddiyStatus(oddiy);
   }, []);
+
+  // Package C progress lives on the server: a passed graded attempt marks the lesson done,
+  // so a new device or a cleared browser shows the same progress.
+  useEffect(() => {
+    if (!user || !isPackageCEnabled()) return;
+    let active = true;
+    fetchLatestResults(user.id, getCLessons())
+      .then((results) => {
+        if (!active) return;
+        results.forEach((r) => {
+          if (r.passed) geografiyaService.markLessonCompleted(r.lessonKey, user.id);
+        });
+        setCompletedLessons(geografiyaService.getCompletedLessons());
+      })
+      .catch(() => {
+        // Offline or not reachable: local progress stays as it is.
+      });
+    return () => {
+      active = false;
+    };
+  }, [user]);
 
   const modules = geografiyaService.getModules();
   const allLessons = geografiyaService.getLessons();
@@ -97,6 +121,14 @@ export default function GeografiyaDashboardView() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+          <a
+            href="#mundarija"
+            data-testid="toc-link"
+            className="px-6 py-3.5 rounded-xl border border-accent-blue/40 text-accent-blue text-xs font-bold hover:bg-accent-blue/10 transition-all flex items-center justify-center gap-2"
+          >
+            <Layers className="w-4 h-4" />
+            Kurs mundarijasi
+          </a>
           <button
             onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, 'imtihon/A'))}
             className="px-6 py-3.5 rounded-xl bg-accent-blue text-white text-xs font-bold hover:bg-accent-blue/90 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
@@ -110,7 +142,7 @@ export default function GeografiyaDashboardView() {
               className="px-5 py-3.5 rounded-xl border border-border-card text-text-primary text-xs font-bold hover:bg-surface-hover transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <BookOpen className="w-4 h-4" />
-              Davom etish: {nextStep.lessonId}
+              Davom etish: {(() => { const l = allLessons.find((x) => x.id === nextStep.lessonId); return l ? `${l.packageC?.sourceId ?? l.id}. ${l.title}` : nextStep.lessonId; })()}
             </button>
           )}
         </div>
@@ -143,12 +175,12 @@ export default function GeografiyaDashboardView() {
         </div>
       </div>
 
-      {/* Modules & Lessons Curriculum */}
-      <div className="space-y-4">
+      {/* Modules & Lessons Curriculum (table of contents) */}
+      <section id="mundarija" aria-labelledby="mundarija-heading" className="space-y-4 scroll-mt-24" data-testid="toc">
         <div className="flex items-center justify-between border-b border-border-card pb-2">
-          <h2 className="text-base font-serif font-bold text-text-primary uppercase tracking-wider flex items-center gap-2">
+          <h2 id="mundarija-heading" className="text-base font-serif font-bold text-text-primary uppercase tracking-wider flex items-center gap-2">
             <Layers className="w-5 h-5 text-accent-blue" />
-            O‘quv dasturi (8 modul, 33 dars)
+            Kurs mundarijasi ({modules.length} modul, {totalLessons} dars)
           </h2>
           <span className="text-xs text-text-secondary font-mono">
             {doneCount} / {totalLessons} dars
@@ -199,22 +231,40 @@ export default function GeografiyaDashboardView() {
                             : 'bg-primary-bg/60 border-border-card text-text-secondary hover:border-accent-blue/40 hover:text-text-primary'
                         }`}
                       >
-                        <div className="flex items-center justify-between text-[10px] font-mono font-bold">
-                          <span>{l.id}</span>
+                        <div className="flex items-center justify-between text-[11px] font-mono font-bold">
+                          <span>{l.packageC?.sourceId ?? l.id}</span>
                           {isLessonDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
                         </div>
-                        <p className="text-xs font-medium line-clamp-2 leading-snug">
+                        <p className="text-sm font-medium text-text-primary leading-snug">
                           {l.title}
                         </p>
+                        {l.packageC && (
+                          <span className="text-[11px] text-text-secondary">
+                            {l.packageC.practice.status === 'server' ? 'Dars · mashq bor' : 'Dars · mashq tekshiruvda'}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
                 </div>
+                {geografiyaService.getArchivedALessons(mod.id).length > 0 && (
+                  <p className="text-xs text-text-secondary pt-1" data-testid={`archived-a-${mod.id}`}>
+                    A paketidagi avvalgi darslar (arxiv, natijalar o‘sha darslarda qoladi):{' '}
+                    {geografiyaService.getArchivedALessons(mod.id).map((l, i) => (
+                      <span key={l.id}>
+                        {i > 0 && ', '}
+                        <button type="button" className="underline hover:text-text-primary" onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, `dars/${l.id}`))}>
+                          {l.id}
+                        </button>
+                      </span>
+                    ))}
+                  </p>
+                )}
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

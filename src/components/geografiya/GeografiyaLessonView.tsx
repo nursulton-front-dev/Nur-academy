@@ -23,20 +23,39 @@ import {
   GeografiyaQuestion,
   ExerciseResult
 } from '../../lib/geografiyaService';
+import CLessonView from './packageC/CLessonView';
 
 interface GeografiyaLessonViewProps {
   lessonId: string;
 }
 
+/** Package C lessons get their own page; everything else (A lessons, archive) keeps the A view. */
 export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewProps) {
+  const lesson = geografiyaService.getLessonById(lessonId);
+  if (lesson?.packageC) {
+    return (
+      <div key={lesson.packageC.lessonKey}>
+        <CLessonView lesson={lesson.packageC} />
+      </div>
+    );
+  }
+  return (
+    <div key={lessonId}>
+      <ALessonView lessonId={lessonId} />
+    </div>
+  );
+}
+
+function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
   const navigate = useNavigate();
   const lesson = geografiyaService.getLessonById(lessonId);
   const allLessons = geografiyaService.getLessons();
 
   // Navigation: prev / next
-  const currentIndex = allLessons.findIndex((l) => l.id === lessonId);
+  // Resolve by the canonical id: an alias URL ('M6-D5') or an archived A lesson is not in the list.
+  const currentIndex = lesson ? allLessons.findIndex((l) => l.id === lesson.id) : -1;
   const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
-  const nextLesson = currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null;
+  const nextLesson = currentIndex >= 0 && currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null;
 
   // Exercises state
   const questions = geografiyaService.getLessonMashqQuestions(lessonId);
@@ -45,6 +64,7 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
   const [submitted, setSubmitted] = useState(false);
   const [grading, setGrading] = useState(false);
   const [exerciseResult, setExerciseResult] = useState<ExerciseResult | null>(null);
+  const [gradeError, setGradeError] = useState('');
 
   // Asset zoom modal state
   const [zoomAsset, setZoomAsset] = useState<GeografiyaAsset | null>(null);
@@ -75,12 +95,14 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
 
   const handleGradeExercise = async () => {
     setGrading(true);
+    setGradeError('');
     try {
       const res = await geografiyaService.gradeLessonMashq(lessonId, answers);
       setExerciseResult(res);
       setSubmitted(true);
     } catch (err) {
-      console.error('Grading error:', err);
+      // Answers stay selected; nothing is counted as wrong.
+      setGradeError(err instanceof Error ? err.message : 'Tekshiruv hozircha mavjud emas.');
     } finally {
       setGrading(false);
     }
@@ -107,7 +129,7 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
 
         <div className="flex items-center gap-3">
           <span className="text-[11px] font-bold text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
-            Qoralama (Draft) ko‘rinishi
+            {lesson.archivedA ? 'A paketi · arxiv' : 'Qoralama (Draft) ko‘rinishi'}
           </span>
           <span className="text-xs text-text-secondary font-mono">
             {lesson.id}
@@ -141,6 +163,16 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
           )}
         </div>
       </div>
+
+      {lesson.archivedA && (
+        <div role="note" className="flex gap-3 p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-sm text-text-primary">
+          <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+          <span>
+            Bu dars A paketining avvalgi versiyasi. {lesson.moduleId} moduli endi C paketi darslari bilan o‘qitiladi;
+            shu ID dagi C darsi boshqa mazmunga ega bo‘lishi mumkin. Bu yerdagi natijalar faqat shu A darsiga tegishli.
+          </span>
+        </div>
+      )}
 
       {/* Lesson Linked Assets (if any from manifest) */}
       {lesson.assets && lesson.assets.length > 0 && (
@@ -180,13 +212,18 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
 
       {/* Lesson Markdown Body */}
       <div className="bg-surface border border-border-card rounded-2xl p-6 sm:p-8 space-y-4">
+        {/* renderMarkdown returns React elements (as in AttestatsiyaLesson); passing them as an HTML
+            string printed "[object Object]" instead of the lesson text in every Geografiya lesson. */}
         <div
           className="prose dark:prose-invert max-w-none text-text-primary text-sm sm:text-base leading-relaxed space-y-4"
-          dangerouslySetInnerHTML={{ __html: renderMarkdown(lesson.content) }}
-        />
+          data-testid="lesson-body"
+        >
+          {renderMarkdown(lesson.content)}
+        </div>
       </div>
 
-      {/* Lesson Exercises (10 Mashq questions) */}
+      {/* Lesson Exercises (package A Mashq) */}
+      {(
       <div className="bg-surface border border-border-card rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-card pb-4">
           <div>
@@ -312,6 +349,13 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
               )}
             </div>
 
+            {gradeError && (
+              <div role="alert" className="flex gap-3 p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-sm text-text-primary">
+                <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+                <span>{gradeError}</span>
+              </div>
+            )}
+
             {/* Result banner if submitted */}
             {exerciseResult && (
               <div
@@ -355,6 +399,8 @@ export default function GeografiyaLessonView({ lessonId }: GeografiyaLessonViewP
           </div>
         )}
       </div>
+
+      )}
 
       {/* Prev / Next Lesson Navigation Footer */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border-card">

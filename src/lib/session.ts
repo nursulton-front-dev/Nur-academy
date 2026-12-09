@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { resetPackageC } from './geografiyaPackageC';
 
 /**
  * Per-user app data lives in localStorage under these prefixes. It is cleared
@@ -15,6 +16,8 @@ export function clearLocalUserData(): void {
   } catch (err) {
     console.error('[session] could not clear local user data:', err);
   }
+  // Delivered course content (and its object URLs) belongs to the signed-in session only.
+  resetPackageC();
 }
 
 /** Signs out and clears local learner data. Callers navigate afterwards. */

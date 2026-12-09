@@ -13,7 +13,27 @@
 import stagingData from '../data/geografiya/stagingCourseData.json';
 import sanitizedQuestions from '../data/geografiya/sanitizedQuestions.json';
 import { GEOGRAFIYA_COURSE_ID, GEOGRAFIYA_SLUG } from './courses';
-import { supabase } from './supabase';
+import { CLesson, findCLesson, getCLessons, getCModules, isPackageCEnabled, packageCModuleIds } from './geografiyaPackageC';
+
+/** Practice cannot be checked right now; the caller keeps the answers and offers a retry. */
+export class MashqUnavailableError extends Error {}
+
+function toAppLesson(c: CLesson): GeografiyaLesson {
+  return {
+    id: c.lessonKey,
+    moduleId: c.moduleId,
+    moduleTitle: c.moduleTitle,
+    title: c.title,
+    specSection: c.specSection,
+    specPoint: c.specPoint,
+    duration: c.duration,
+    words: '',
+    orderIndex: 0,
+    content: c.blocks.filter((b) => b.type === 'md').map((b) => (b as { markdown: string }).markdown).join('\n\n'),
+    assets: [],
+    packageC: c,
+  };
+}
 
 export interface GeografiyaLesson {
   id: string;
@@ -27,6 +47,10 @@ export interface GeografiyaLesson {
   orderIndex: number;
   content: string;
   assets: GeografiyaAsset[];
+  /** Package C lesson (app key 'C-M6-D1'): own figures and server-graded practice. */
+  packageC?: CLesson;
+  /** Package A lesson of a module now served from package C (old links and progress still resolve). */
+  archivedA?: boolean;
 }
 
 export interface GeografiyaAsset {
@@ -118,11 +142,40 @@ export const geografiyaService = {
     return stagingData.course;
   },
 
-  getModules() {
-    return Object.values(stagingData.modules);
+  /** Table of contents modules: package C (8 modules, own titles) when enabled, else package A. */
+  getModules(): Array<{ id: string; title: string; [k: string]: unknown }> {
+    if (isPackageCEnabled()) return getCModules();
+    return Object.values(stagingData.modules) as Array<{ id: string; title: string }>;
   },
 
+  /** Course lessons in order; with package C enabled its modules replace the A lessons. */
   getLessons(): GeografiyaLesson[] {
+    const base = this.getPackageALessons();
+    if (!isPackageCEnabled()) return base;
+    const replaced = new Set(packageCModuleIds());
+    const out: GeografiyaLesson[] = [];
+    const inserted = new Set<string>();
+    for (const l of base) {
+      if (!replaced.has(l.moduleId)) {
+        out.push(l);
+        continue;
+      }
+      if (!inserted.has(l.moduleId)) {
+        inserted.add(l.moduleId);
+        out.push(...getCLessons().filter((c) => c.moduleId === l.moduleId).map(toAppLesson));
+      }
+    }
+    return out;
+  },
+
+  /** A lessons of modules replaced by package C (kept reachable for old links and progress). */
+  getArchivedALessons(moduleId: string): GeografiyaLesson[] {
+    if (!isPackageCEnabled() || !packageCModuleIds().includes(moduleId)) return [];
+    return this.getPackageALessons().filter((l) => l.moduleId === moduleId).map((l) => ({ ...l, archivedA: true }));
+  },
+
+  /** Lessons of package A (staging import). Their IDs ('M6-D1') never mean package C lessons. */
+  getPackageALessons(): GeografiyaLesson[] {
     const assetsList = stagingData.assets as any[];
     return (stagingData.lessons as any[]).map((l) => {
       const matchedAssets = assetsList
@@ -156,8 +209,13 @@ export const geografiyaService = {
   },
 
   getLessonById(lessonId: string): GeografiyaLesson | null {
-    const all = this.getLessons();
-    return all.find((l) => l.id === lessonId) || null;
+    if (isPackageCEnabled()) {
+      const c = findCLesson(lessonId);
+      if (c) return toAppLesson(c);
+    }
+    const a = this.getPackageALessons().find((l) => l.id === lessonId);
+    if (!a) return null;
+    return isPackageCEnabled() && packageCModuleIds().includes(a.moduleId) ? { ...a, archivedA: true } : a;
   },
 
   getLessonMashqQuestions(lessonId: string): GeografiyaQuestion[] {
@@ -191,84 +249,23 @@ export const geografiyaService = {
     if (questions.length === 0) {
       throw new Error(`Mashq savollari topilmadi: ${lessonId}`);
     }
-
-    // Call server check-answer Edge Function if connected
-    let correctCount = 0;
-    try {
-      const payload = questions.map((q) => ({
-        question_id: q.id,
-        user_answer: answers[q.id]
-      }));
-
-      const { data, error } = await supabase.functions.invoke('check-answer', {
-        body: { batch: payload }
-      });
-
-      if (!error && data?.results) {
-        for (const q of questions) {
-          if (data.results[q.id]?.is_correct) correctCount++;
-        }
-      } else {
-        // Fallback: evaluate locally against known correct formula in staging
-        // (For Mashq: Option with 'dalil bilan xulosa chiqarish' is correct)
-        for (const q of questions) {
-          const userAnsCode = answers[q.id];
-          const chosenOpt = q.options.find((o) => o.code === userAnsCode);
-          if (chosenOpt && chosenOpt.text.includes('dalil bilan xulosa chiqarish')) {
-            correctCount++;
-          }
-        }
-      }
-    } catch {
-      // Offline fallback
-      for (const q of questions) {
-        const userAnsCode = answers[q.id];
-        const chosenOpt = q.options.find((o) => o.code === userAnsCode);
-        if (chosenOpt && chosenOpt.text.includes('dalil bilan xulosa chiqarish')) {
-          correctCount++;
-        }
-      }
-    }
-
-    const totalCount = questions.length;
-    const percentage = Math.round((correctCount / totalCount) * 100);
-    const passed = percentage >= 70; // 70% threshold
-
-    // Save progress if passed
-    if (passed) {
-      this.markLessonCompleted(lessonId, userId);
-    }
-
-    // Record history
-    const history = this.getExerciseHistory();
-    const isRepeat = history.some((h) => h.lessonId === lessonId);
-    history.push({
-      lessonId,
-      date: new Date().toISOString(),
-      score: percentage,
-      passed
-    });
-    getStorage().setItem(EXERCISE_RESULTS_KEY, JSON.stringify(history));
-
-    const feedbackText = passed
-      ? `Ajoyib natija! ${correctCount}/${totalCount} (${percentage}%). Ushbu dars to‘liq o‘zlashtirildi.`
-      : `Natija: ${correctCount}/${totalCount} (${percentage}%). Darsni o‘zlashtirish uchun kamida 70% (7 ta to‘g‘ri javob) kerak. Dars matnini qayta o‘qib chiqishingiz tavsiya etiladi.`;
-
-    return {
-      lessonId,
-      correctCount,
-      totalCount,
-      percentage,
-      passed,
-      repeatRequired: !passed,
-      feedbackText,
-      isRepeatAttempt: isRepeat
-    };
+    // Package A practice has no answer keys on the server, and there is no attempt to
+    // grade against. The former local fallback counted any option containing the phrase
+    // 'dalil bilan xulosa chiqarish' as correct; it is removed. Answers stay with the
+    // caller; package C lessons (geografiyaPackageC.ts) are graded by their own keys.
+    void answers;
+    void userId;
+    throw new MashqUnavailableError(
+      'Bu dars mashqlarini tekshirish hozircha mavjud emas: savollarning server kalitlari hali yuklanmagan. Javoblaringiz saqlanib qoladi.'
+    );
   },
 
   getCompletedLessons(userId?: string): string[] {
     const raw = getStorage().getItem(LESSON_PROGRESS_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const ids: string[] = raw ? JSON.parse(raw) : [];
+    if (!isPackageCEnabled()) return ids;
+    // The pilot stored 'M6-D5' (no package prefix); it was package C's M6-D5.
+    return [...new Set(ids.map((id) => findCLesson(id)?.lessonKey ?? id))];
   },
 
   markLessonCompleted(lessonId: string, userId?: string) {

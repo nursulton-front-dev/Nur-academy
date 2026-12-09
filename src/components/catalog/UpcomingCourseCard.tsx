@@ -1,13 +1,19 @@
 import React from 'react';
-import { Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Clock, Eye } from 'lucide-react';
 import type { UpcomingCourse } from '../../data/upcomingCourses';
 import { resolveSubject, subjectMeta } from '../../lib/subjects';
 import SubjectCover from '../subject/SubjectCover';
+import { isPackageCPreviewBuild } from '../../lib/geografiyaPackageC';
+import { coursePath } from '../../lib/courses';
 
 /** Planned course: status and the description we already have. Not enrollable. */
 export default function UpcomingCourseCard({ course }: { course: UpcomingCourse }) {
   const subject = resolveSubject({ slug: course.id, title: course.title });
   const titleId = `upcoming-${course.id}`;
+  // LOCAL preview builds only (VITE_GEOGRAFIYA_PACKAGE_C=1): open the draft course for review.
+  // The public status stays "Tayyorlanmoqda" and enrollment stays closed.
+  const preview = course.id === 'geografiya' && isPackageCPreviewBuild();
 
   return (
     <article aria-labelledby={titleId} className="rounded-2xl border border-border-card bg-surface overflow-hidden flex flex-col">
@@ -25,6 +31,15 @@ export default function UpcomingCourseCard({ course }: { course: UpcomingCourse 
           <span className="w-2 h-2 rounded-full bg-orange-500" aria-hidden />
           {course.notice}
         </p>
+        {preview && (
+          <Link
+            to={coursePath('geografiya')}
+            data-testid="preview-geografiya"
+            className="inline-flex items-center gap-2 self-start rounded-xl border border-accent-blue/40 px-3.5 py-2 text-sm font-bold text-accent-blue hover:bg-accent-blue/10"
+          >
+            <Eye className="w-4 h-4" aria-hidden /> Mahalliy ko‘rib chiqish: kursni ochish
+          </Link>
+        )}
       </div>
     </article>
   );

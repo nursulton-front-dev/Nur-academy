@@ -1,0 +1,65 @@
+{
+  "_comment": "Pilot edits on top of package C (geografiya-kurs-full-draft-2026-11-18.zip, SHA256 9fa6f265…). Every entry keeps the reason; untouched fields come from C verbatim.",
+  "lesson": "M6-D5",
+  "items": {
+    "M6-D5-M01": {
+      "reason": "C asl variantida A (Yog‘in va harorat) va B (Harorat va yog‘in) bir xil juftlik, faqat tartibi boshqa: ikkala javob ham to‘g‘ri deb himoyalanadi. Savol rasmga bog‘landi va bitta ko‘rsatkich so‘raladi.",
+      "Rasm ID": "R-M6-01",
+      "Savol": "R-M6-01 klimatogrammasida o‘ng vertikal o‘qdagi °C qaysi ko‘rsatkichga tegishli?",
+      "Variantlar": "A. Oylik yog‘in miqdoriga\nB. Oylik o‘rtacha haroratga\nC. Atmosfera bosimiga\nD. Joyning dengiz sathidan balandligiga",
+      "To‘g‘ri javob": "B",
+      "Izoh": "°C — harorat birligi. R-M6-01 da qizil chiziq o‘ng o‘q bo‘yicha oylik o‘rtacha haroratni ko‘rsatadi.",
+      "Xato javoblar izohi": "A: Yog‘in chap o‘qda mm bilan berilgan va ustunlar bilan chizilgan; °C yog‘in birligi emas.\nC: Bosim gPa yoki mm simob ustuni bilan o‘lchanadi; klimatogrammada bosim o‘qi yo‘q.\nD: Balandlik metrda o‘lchanadi va relyef profiliga xos; bu rasmda balandlik o‘qi yo‘q."
+    },
+    "M6-D5-M04": {
+      "reason": "C asl savoli (1,4 mm/kun × 30) to‘g‘ri, lekin manba va rasm bilan bog‘lanmagan. Shu ko‘nikma NASA POWER manbasidagi haqiqiy yanvar qiymati va R-M6-01 dagi yanvar ustuni bilan tekshiriladi.",
+      "Rasm ID": "R-M6-01",
+      "Savol": "NASA POWER manbasida Toshkent yaqinidagi katak uchun yanvar yog‘ini o‘rtacha 1,48 mm/kun. Yanvar 31 kun. R-M6-01 dagi yanvar ustuni taxminan qancha oylik yog‘inni ko‘rsatadi?",
+      "Variantlar": "A. 1,48 mm\nB. 32,48 mm\nC. 45,88 mm\nD. 0,048 mm",
+      "To‘g‘ri javob": "C",
+      "Izoh": "Oylik jami = kunlik o‘rtacha tezlik × oy kunlari: 1,48 × 31 = 45,88 mm. R-M6-01 dagi yanvar ustuni ham taxminan 46 mm.",
+      "Xato javoblar izohi": "A: Kunlik o‘rtacha tezlik (mm/kun) oylik jami deb olingan; oy kunlariga ko‘paytirilmagan.\nB: Ko‘paytirish o‘rniga kun soni qo‘shilgan: 1,48 + 31 = 32,48.\nD: Ko‘paytirish o‘rniga bo‘lingan: 1,48 : 31 ≈ 0,048."
+    },
+    "M6-D5-M05": {
+      "Xato javoblar izohi": "A: Minus belgisi tashlab yuborilgan: 27,5 − 2,5 = 25. To‘g‘risi 27,5 − (−2,5) = 30.\nB: Ayirish tartibi teskari: −2,5 − 27,5 = −30; amplituda manfiy bo‘lmaydi.\nC: Ayirish o‘rniga bo‘lingan va ishora tashlab yuborilgan: 27,5 : 2,5 = 11."
+    },
+    "M6-D5-M02": {
+      "Xato javoblar izohi": "A: m/sek — tezlik birligi (masalan, shamol tezligi), yog‘in miqdori emas.\nB: mm/kun — o‘rtacha sutkalik tezlik; oylik jamini olish uchun uni oy kunlariga ko‘paytirish kerak.\nD: °C — harorat birligi, yog‘in emas."
+    },
+    "M6-D5-M03": {
+      "Xato javoblar izohi": "A: Mavsumiy farqni ko‘rish — ko‘p yillik oylik o‘rtacha aynan beradigan narsa; savol bermaydiganini so‘raydi.\nC: Oylik o‘rtacha sharoit — bu o‘rtachaning asosiy mazmuni.\nD: Davr bo‘yicha umumlashtirilgan qiymat — o‘rtachaning ta’rifi."
+    },
+    "M6-D5-M06": {
+      "Xato javoblar izohi": "B: Chiziq va ustun almashgan: °C chiziq yog‘in, mm ustun harorat deb olingan.\nC: mm ustun oylar deb, I–XII belgilar yog‘in deb olingan.\nD: °C chiziq oylar deb, I–XII belgilar harorat deb olingan."
+    },
+    "M6-D5-M07": {
+      "Xato javoblar izohi": "A: Bir toifa ikki marta sanalgan: 100 + 25 = 125; takrorlanmaydigan toifalar yig‘indisi 100 % dan oshmaydi.\nC: 25 % li toifa tashlab ketilgan: 40 + 35 = 75.\nD: 35 % li toifa tashlab ketilgan: 40 + 25 = 65."
+    },
+    "M6-D5-M09": {
+      "Xato javoblar izohi": "B: O‘q va birlik hisob hamda xulosadan keyin o‘qilgan; hisob noto‘g‘ri shkalada bajarilishi mumkin.\nC: Xulosa manba, o‘q va hisobdan oldin yozilgan — dalilsiz xulosa.\nD: Manba oxirga qolgan, xulosa esa hisobdan oldin yozilgan."
+    },
+    "M6-D5-M10": {
+      "Xato javoblar izohi": "B: O‘qning kesilishi tasvir taassurotini o‘zgartiradi, lekin sonlarning yolg‘onligini isbotlamaydi.\nC: O‘q 90 dan boshlansa, 5 birlik farq ko‘zga 2 baravar ko‘rinadi; shkala talqinga ta’sir qiladi.\nD: Ustunlar balandligi (5 va 10) qiymatlar nisbati deb olingan; aslida 100 : 95 ≈ 1,05."
+    },
+    "M6-D5-M11": {
+      "reason": "C asl savolida yanvar va iyul qiymatlari savolning o‘zida berilgan: rasm yoki jadvalni o‘qish shart emas edi. Endi eng sovuq va eng iliq oyni rasm yoki jadvaldan topish kerak.",
+      "Savol": "R-M6-01 va unga ilova qilingan jadval bo‘yicha Toshkent yaqinidagi katak uchun haroratning yillik amplitudasini toping.",
+      "Variantlar": "A. 27,20 °C\nB. 28,61 °C\nC. 29,15 °C\nD. 28,88 °C",
+      "To‘g‘ri javob": "B",
+      "Izoh": "Eng iliq oy — iyul (28,88 °C), eng sovuq oy — yanvar (0,27 °C): 28,88 − 0,27 = 28,61 °C. Bu 1991–2020 ko‘p yillik katak o‘rtachalari.",
+      "Xato javoblar izohi": "A: Eng sovuq oy sifatida dekabr (1,68 °C) olingan: 28,88 − 1,68 = 27,20. Jadvalda eng sovuq oy — yanvar (0,27 °C).\nC: Farq o‘rniga yig‘indi olingan: 28,88 + 0,27 = 29,15.\nD: Faqat eng iliq oy harorati olingan; amplituda — eng iliq va eng sovuq oy farqi."
+    },
+    "M6-D5-M12": {
+      "Xato javoblar izohi": "B: Faqat eng ko‘p yog‘inli oy (45 mm) butun mavsum deb olingan.\nC: Qo‘shish o‘rniga ko‘paytirilgan: 20 × 35 × 45 = 31 500.\nD: Yig‘indi o‘rniga o‘rtacha olingan: 100 : 3 ≈ 33,3."
+    },
+    "M6-D5-M13": {
+      "Xato javoblar izohi": "A: Bo‘lish o‘rniga ko‘paytirilgan: 31 × 31 = 961.\nB: Oylik jami o‘zgartirilmay kunlik tezlik deb yozilgan.\nD: Teskari nisbat olingan: 1 : 31 ≈ 0,032 (kun mm ga bo‘lingan)."
+    },
+    "M6-D5-M14": {
+      "Xato javoblar izohi": "A: Yilni o‘chirish ma’lumot turi (stansiya yoki katak) va davr farqini yo‘qotmaydi, faqat yashiradi.\nB: Katak qiymati maydon bo‘yicha ko‘p yillik o‘rtacha; u alohida kunlarni ham, shahardagi aniq nuqtani ham bermaydi.\nD: Bir xil sarlavha ostida qo‘shish turli manba va davrlarni bir ma’lumot qilib ko‘rsatadi."
+    },
+    "M6-D5-M15": {
+      "Xato javoblar izohi": "A: Grafik tavsifiy kuzatuv beradi (ikkalasi oshgan); faqat yagona sabab haqidagi xulosa asoslanmagan.\nB: Birliklarning turliligi sabab-oqibat bog‘lanishini isbotlamaydi.\nC: Birga o‘zgarish (korrelyatsiya) sabab deb olingan."
+    }
+  }
+}

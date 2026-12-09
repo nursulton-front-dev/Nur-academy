@@ -62,3 +62,16 @@ export function examExitNotes(answered: number, total: number): ExitNote[] {
     { tone: 'info', text: 'Natija kerak boʻlsa, qoling va «Yakunlash» tugmasini bosing.' },
   ];
 }
+
+/**
+ * Signing out while practice answers were never sent for checking. Sign-out clears this
+ * browser's personal data, drafts included; graded results stay on the server.
+ */
+export function signOutDraftNotes(lessonKeys: string[]): ExitNote[] {
+  const where = lessonKeys.length === 1 ? `${lessonKeys[0]} darsidagi` : `${lessonKeys.join(', ')} darslaridagi`;
+  return [
+    { tone: 'warning', text: `${where} yuborilmagan javoblaringiz bu brauzerdan oʻchiriladi va tiklanmaydi.` },
+    { tone: 'info', text: 'Tekshirilgan natijalaringiz serverda saqlangan va qayta kirganingizda koʻrinadi.' },
+    { tone: 'info', text: 'Javoblarni saqlab qolish uchun «Qolish»ni bosing va mashqni tekshirishga yuboring.' },
+  ];
+}

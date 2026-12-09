@@ -1,0 +1,2644 @@
+{
+ "package": {
+  "name": "geografiya-kurs-full-draft-2026-11-18.zip",
+  "sha256": "9fa6f2659b37bc72b19c63d2bb6e27b6f42f761e2aa44ccbfa3b390c0b7796f2"
+ },
+ "moduleId": "M6",
+ "moduleTitle": "Geografik masalalar va grafik materiallar",
+ "passPercent": 70,
+ "lessons": [
+  {
+   "lessonKey": "C-M6-D1",
+   "sourceId": "M6-D1",
+   "aliases": [],
+   "examIdText": "lesson:C:M6-D1",
+   "legacyExamIds": [],
+   "title": "Masshtab, yo‘nalish va vaqt",
+   "specSection": 7,
+   "specPoint": "1-jadval 7.1",
+   "duration": "25",
+   "content": "**Sonli masshtab** xaritadagi uzunlik bilan joydagi uzunlikning bir xil birlikdagi nisbatidir. 1:200 000 bo‘lsa, xaritadagi 1 sm joyda 200 000 sm, ya’ni 2 km ga teng. Formulaga sonlarni qo‘yishdan oldin sm, m va km ni moslashtiring. Xaritadagi 3,5 sm masofa shu masshtabda 7 km bo‘ladi. Bu xarita tekisligidagi o‘lchov; tog‘ yo‘lining haqiqiy uzunligi va qiyaligini avtomatik bermaydi.\n\n**Yirik masshtab** maxraji kichikroq bo‘lgan nisbatdir. 1:25 000 xarita 1:250 000 ga qaraganda bir xil qog‘oz maydonida kichikroq hududni batafsilroq ko‘rsatadi. Maxraj katta ekan, tasvir ham yirik deb o‘ylamang. Bir xil obyektning xaritadagi uzunligini taqqoslash bu xatoni tekshirishga yordam beradi.\n\n**Azimut** shimol yo‘nalishidan soat mili bo‘yicha o‘lchanadi: sharq 90°, janub 180°, g‘arb 270°. Maktabning tekislik modelida teskari azimut uchun 180° qo‘shing yoki ayiring va natijani 0–360° oralig‘iga keltiring. 65° yo‘nalishning teskarisi 245°. Bu soddalashtirilgan hisobda bir xil shimol turi va mahalliy tekislik qabul qilinadi; uzoq geodezik yo‘llarda qo‘shimcha shartlar kerak.\n\n**Mahalliy quyosh vaqti** uzunlikka bog‘liq: 15° farq 1 soat, 1° farq 4 daqiqa. Sharqdagi nuqta oldinda, g‘arbdagisi orqada. A dan 27° sharqdagi B uchun farq 108 daqiqa. A da 22:40 bo‘lsa, B da keyingi kun 00:28 bo‘ladi. Sutka va sanani ham tekshiring; faqat soat raqamini yozish yetmasligi mumkin.\n\n**Rasmiy vaqt** davlat belgilagan soat mintaqasiga bog‘liq. Uni uzunlikdan hisoblangan quyosh vaqti bilan almashtirmang. Ikki shahar bir rasmiy mintaqada bo‘lsa, ularning soati bir xil yurishi mumkin, garchi Quyosh eng yuqori holatga turli vaqtda kelsa ham. Savolda «mahalliy quyosh» yoki «rasmiy» deb yozilganiga qarang.\n\nO‘zbekistondagi ikki nuqtani yo‘nalish bo‘yicha taqqoslashda ham shu qoidalar ishlaydi. Lekin haqiqiy sayohat uchun yangilangan yo‘l xaritasi va joydagi sharoit kerak. O‘quv xaritasidagi to‘g‘ri chiziqning qisqaligi eng tez yo‘l ekanini isbotlamaydi. Javobdan oldin to‘rt narsani tekshiring: nima topildi, qaysi birlikda, qaysi yo‘nalishda va qaysi sana uchun.\n\n### Esda tuting\n- Masshtab nisbatida birliklar teng bo‘lsin.\n- Kichik maxraj — yirik masshtab.\n- Azimut shimoldan soat mili bo‘yicha.\n- Quyosh vaqti bilan rasmiy vaqtni ajrating.\n\n### Imtihonda qanday so‘raladi\nMasofa, teskari yo‘nalish yoki uzunlikdan vaqt farqi so‘raladi. Natijani taxminiy kattalik va sana bilan tekshiring.\n",
+   "figures": [],
+   "questions": [
+    {
+     "id": "d5aa3110-4e4e-56f2-a1b4-6b52ef051880",
+     "source_id": "M6-D1-M01",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "1:50 000 masshtab nimani bildiradi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "1 sm joyda 50 000 sm"
+      },
+      {
+       "code": "B",
+       "text": "1 sm joyda 50 000 km"
+      },
+      {
+       "code": "C",
+       "text": "50 000 sm xaritada 1 sm joyda"
+      },
+      {
+       "code": "D",
+       "text": "1 km joyda 50 000 sm"
+      }
+     ]
+    },
+    {
+     "id": "13a50510-e7e4-5726-a77a-3cc0b0016292",
+     "source_id": "M6-D1-M02",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Azimut qayerdan va qanday yo‘nalishda o‘lchanadi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Shimoldan soat miliga teskari"
+      },
+      {
+       "code": "B",
+       "text": "Janubdan soat mili bo‘yicha"
+      },
+      {
+       "code": "C",
+       "text": "Shimoldan soat mili bo‘yicha"
+      },
+      {
+       "code": "D",
+       "text": "Sharqdan ixtiyoriy yo‘nalishda"
+      }
+     ]
+    },
+    {
+     "id": "b7ed8edf-f4c4-550b-96eb-fcbf7bc284a8",
+     "source_id": "M6-D1-M03",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Qaysi xarita masshtabi yirikroq?",
+     "options": [
+      {
+       "code": "A",
+       "text": "1:100 000"
+      },
+      {
+       "code": "B",
+       "text": "1:1 000 000"
+      },
+      {
+       "code": "C",
+       "text": "1:10 000"
+      },
+      {
+       "code": "D",
+       "text": "1:10 000 000"
+      }
+     ]
+    },
+    {
+     "id": "4c65a272-b76c-5719-bf51-73234819f163",
+     "source_id": "M6-D1-M04",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "1:250 000 xaritada 4,8 sm. Joydagi masofa?",
+     "options": [
+      {
+       "code": "A",
+       "text": "12 km"
+      },
+      {
+       "code": "B",
+       "text": "1,2 km"
+      },
+      {
+       "code": "C",
+       "text": "120 km"
+      },
+      {
+       "code": "D",
+       "text": "19,2 km"
+      }
+     ]
+    },
+    {
+     "id": "1ccce578-cbdf-5b30-9cd8-f9382c106ec1",
+     "source_id": "M6-D1-M05",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Joydagi 9 km xaritada 3 sm. Masshtab?",
+     "options": [
+      {
+       "code": "A",
+       "text": "1:300 000"
+      },
+      {
+       "code": "B",
+       "text": "1:30 000"
+      },
+      {
+       "code": "C",
+       "text": "1:3"
+      },
+      {
+       "code": "D",
+       "text": "1:3 000 000"
+      }
+     ]
+    },
+    {
+     "id": "d95f4b01-06e4-536d-9882-7dff9afd3217",
+     "source_id": "M6-D1-M06",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Tekislik modelida 310 ° yo‘nalishning teskari azimuti?",
+     "options": [
+      {
+       "code": "A",
+       "text": "130 °"
+      },
+      {
+       "code": "B",
+       "text": "50 °"
+      },
+      {
+       "code": "C",
+       "text": "230 °"
+      },
+      {
+       "code": "D",
+       "text": "490 °"
+      }
+     ]
+    },
+    {
+     "id": "fa997aac-04a1-5e13-8f5f-0be615852f49",
+     "source_id": "M6-D1-M07",
+     "version": 1,
+     "type": "Y2",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Moslashtiring: 1) sharq; 2) janub; 3) g‘arb. a) 270 °; b) 90 °; c) 180 °.",
+     "options": [
+      {
+       "code": "A",
+       "text": "1–c, 2–b, 3–a"
+      },
+      {
+       "code": "B",
+       "text": "1–b, 2–c, 3–a"
+      },
+      {
+       "code": "C",
+       "text": "1–a, 2–c, 3–b"
+      },
+      {
+       "code": "D",
+       "text": "1–b, 2–a, 3–c"
+      }
+     ]
+    },
+    {
+     "id": "8c86c9e3-c6a0-514d-95d5-782e283e110d",
+     "source_id": "M6-D1-M08",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "B A dan 36 ° g‘arbda. A da quyosh vaqti 14:20. B da?",
+     "options": [
+      {
+       "code": "A",
+       "text": "13:44"
+      },
+      {
+       "code": "B",
+       "text": "11:56"
+      },
+      {
+       "code": "C",
+       "text": "12:20"
+      },
+      {
+       "code": "D",
+       "text": "16:44"
+      }
+     ]
+    },
+    {
+     "id": "a5b1885b-b6fe-558b-b5e9-a0cf23cdcca7",
+     "source_id": "M6-D1-M09",
+     "version": 1,
+     "type": "Y3",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Masshtab hisobi: 1) javobni km da yozish; 2) xaritadagi sm ni olish; 3) sm ni masshtab maxrajiga ko‘paytirish; 4) joy sm ini km ga aylantirish.",
+     "options": [
+      {
+       "code": "A",
+       "text": "2–3–4–1"
+      },
+      {
+       "code": "B",
+       "text": "1–2–3–4"
+      },
+      {
+       "code": "C",
+       "text": "3–2–1–4"
+      },
+      {
+       "code": "D",
+       "text": "2–4–3–1"
+      }
+     ]
+    },
+    {
+     "id": "19d50159-3650-50e0-90cf-0a9596abdd2c",
+     "source_id": "M6-D1-M10",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Ikki shahar bir rasmiy mintaqada, uzunliklari farqli. Qaysi xulosa asosli?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Rasmiy soat teng bo‘lishi mumkin, quyosh vaqti farqli"
+      },
+      {
+       "code": "B",
+       "text": "Har bir daraja uchun rasmiy soat majburiy o‘zgaradi"
+      },
+      {
+       "code": "C",
+       "text": "Uzunlik farqi Quyosh holatiga ta’sir qilmaydi"
+      },
+      {
+       "code": "D",
+       "text": "Ikkala vaqt turi albatta teng"
+      }
+     ]
+    },
+    {
+     "id": "e4f3ea9b-382e-5d22-9a3b-1d60caef1d76",
+     "source_id": "M6-D1-M11",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "A da 23:30; B 22,5 ° sharqda. B quyosh vaqti va sanasi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Keyingi kun 01:00"
+      },
+      {
+       "code": "B",
+       "text": "Shu kun 22:00"
+      },
+      {
+       "code": "C",
+       "text": "Shu kun 01:00"
+      },
+      {
+       "code": "D",
+       "text": "Keyingi kun 00:30"
+      }
+     ]
+    },
+    {
+     "id": "5a55f191-f46a-5052-bd4b-20d032bd7879",
+     "source_id": "M6-D1-M12",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "1:80 000 xaritada 6,25 sm. Masofa?",
+     "options": [
+      {
+       "code": "A",
+       "text": "0,5 km"
+      },
+      {
+       "code": "B",
+       "text": "500 km"
+      },
+      {
+       "code": "C",
+       "text": "5 km"
+      },
+      {
+       "code": "D",
+       "text": "50 km"
+      }
+     ]
+    },
+    {
+     "id": "1afd1b74-c16f-5010-a05e-f5fe9f2dffa0",
+     "source_id": "M6-D1-M13",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Tekislikda shimoli-sharqqa aniq 45 ° yurildi. Teskari yo‘nalish?",
+     "options": [
+      {
+       "code": "A",
+       "text": "315 °, shimoli-g‘arb"
+      },
+      {
+       "code": "B",
+       "text": "225 °, janubi-g‘arb"
+      },
+      {
+       "code": "C",
+       "text": "135 °, janubi-sharq"
+      },
+      {
+       "code": "D",
+       "text": "45 °, shimoli-sharq"
+      }
+     ]
+    },
+    {
+     "id": "5e1a3afa-2af1-5095-a1a2-2027cb9792f3",
+     "source_id": "M6-D1-M14",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "A 15 ° g‘arbiy, B 30 ° sharqiy. Quyosh vaqti farqi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "3 soat"
+      },
+      {
+       "code": "B",
+       "text": "12 soat"
+      },
+      {
+       "code": "C",
+       "text": "1 soat"
+      },
+      {
+       "code": "D",
+       "text": "45 daqiqa"
+      }
+     ]
+    },
+    {
+     "id": "b08fa9b4-ebd7-5ec8-8a46-8db0497a9389",
+     "source_id": "M6-D1-M15",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Xaritadagi to‘g‘ri masofa qisqaroq yo‘l tog‘dan o‘tadi. Uni eng tez yo‘l deyish uchun nima yetishmaydi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Faqat chiziq uzunligini yana o‘lchash"
+      },
+      {
+       "code": "B",
+       "text": "Masshtab to‘g‘ri bo‘lsa vaqt ham ma’lum"
+      },
+      {
+       "code": "C",
+       "text": "Tog‘ borligi barcha transportni imkonsiz qiladi"
+      },
+      {
+       "code": "D",
+       "text": "Yo‘l holati, nishablik, tezlik va to‘siqlar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lessonKey": "C-M6-D2",
+   "sourceId": "M6-D2",
+   "aliases": [],
+   "examIdText": "lesson:C:M6-D2",
+   "legacyExamIds": [],
+   "title": "Atmosfera va Quyoshga oid hisoblar",
+   "specSection": 7,
+   "specPoint": "1-jadval 7.1",
+   "duration": "25",
+   "content": "Atmosfera hisobida **model sharti** asosiy o‘rinda. Harorat balandlik bo‘yicha bir xil tezlikda o‘zgarmaydi: namlik, havo qatlamlari va inversiya ta’sir etadi. Agar masalada har 100 metrda 0,6 °C kamayadi deb berilsa, aynan shu nisbatni ishlating. Bu har bir tog‘dagi har kuni amal qiladigan o‘lchov emas.\n\nShartli misol: etakda 500 m balandlikda +24 °C, cho‘qqi 2000 m. Farq 1500 m. Kamayish 1500/100 × 0,6 = 9 °C; cho‘qqida model bo‘yicha +15 °C. Dengiz sathidan 2000 m ni to‘liq ayirish xato: harorat boshlang‘ich 500 m nuqtada berilgan. **Balandlik farqi** bilan **mutlaq balandlik**ni ajrating.\n\n**Atmosfera bosimi** ham balandlik bilan o‘zgaradi, lekin uning haqiqiy bog‘lanishi to‘liq chiziqli emas. Maktab masalasida «har 10 m da 1 mm simob ustuni kamayadi» kabi yaqinlashtirish berilsa, faqat shu oraliq va shart uchun hisoblang. Masalan, 300 m ko‘tarilishda model bo‘yicha 30 mm kamayadi. mm simob ustuni bilan hPa ni koeffitsiyentsiz almashtirmang.\n\n**Nisbiy namlik** mavjud suv bug‘i miqdorining ayni haroratdagi to‘yinish miqdoriga nisbatidir. Sodda model: mavjud bug‘ 8 g/m³, to‘yinish 16 g/m³ bo‘lsa, 8/16 × 100 = 50%. Harorat o‘zgarsa, to‘yinish miqdori ham o‘zgaradi. Shu sabab bir xil mutlaq namlik turli haroratda bir xil nisbiy namlik degani emas.\n\n**Quyoshning tushdagi balandligi** ideal geometrik hisobda h = 90° − |φ − δ|. Bu yerda φ — geografik kenglik, δ — Quyosh og‘ishi; shimol musbat, janub manfiy olinadi. Tengkunlikda δ = 0°. 41° shimoliy kenglikda geometrik balandlik 49°. Quyosh og‘ishi 23,5° shimol deb berilsa, 90 − |41−23,5| = 72,5°. Bu sonlar ufq tekis va refraksiya hisobga olinmagan modelga tegishli.\n\nJanubiy kenglikda ishorani unutish katta xato beradi. Masalan, φ = −20°, δ = +10° bo‘lsa, farq 30°, balandlik 60°. Avval belgilarni yozing, keyin modul ichidagi ayirmani hisoblang. Chiqadigan burchakning fizik ma’nosini ham tekshiring. O‘zbekistondagi real kuzatuvda sana, vaqt, joy balandligi va ufq to‘sig‘i qo‘shimcha ahamiyatga ega.\n\n### Esda tuting\n- Berilgan gradient universal qoida emas.\n- Boshlang‘ich va yakuniy balandlik farqini oling.\n- Namlikda maxraj ayni haroratga tegishli.\n- Kenglik va Quyosh og‘ishi ishorali kattaliklar.\n\n### Imtihonda qanday so‘raladi\nBalandlik, harorat, bosim yoki Quyosh burchagi hisoblanadi. Savolda berilmagan fizik koeffitsiyentni o‘zingizcha kiritmang.\n",
+   "figures": [],
+   "questions": [
+    {
+     "id": "32710582-dbc8-5324-aa2b-592ca13227ca",
+     "source_id": "M6-D2-M01",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "φ va δ formulada nimani bildiradi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Uzunlik va shamol tezligi"
+      },
+      {
+       "code": "B",
+       "text": "Geografik kenglik va Quyosh og‘ishi"
+      },
+      {
+       "code": "C",
+       "text": "Namlik va yog‘in"
+      },
+      {
+       "code": "D",
+       "text": "Balandlik va bosim"
+      }
+     ]
+    },
+    {
+     "id": "155042c8-b876-52b3-bde4-c198e31b7213",
+     "source_id": "M6-D2-M02",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Nisbiy namlik uchun to‘g‘ri nisbat qaysi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Mavjud bug‘+to‘yinish"
+      },
+      {
+       "code": "B",
+       "text": "Mavjud bug‘/ayni haroratdagi to‘yinish×100"
+      },
+      {
+       "code": "C",
+       "text": "Harorat/mavjud bug‘"
+      },
+      {
+       "code": "D",
+       "text": "To‘yinish/mavjud bug‘×100"
+      }
+     ]
+    },
+    {
+     "id": "50e61022-4661-58b6-b0f8-632c89018126",
+     "source_id": "M6-D2-M03",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Balandlik bo‘yicha 0,6 °C/100 m shartli gradient qanday ishlatiladi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Har 1 m uchun 0,6 °C sifatida"
+      },
+      {
+       "code": "B",
+       "text": "Masalada berilgan oraliq uchun model sifatida"
+      },
+      {
+       "code": "C",
+       "text": "Har bir joydagi barcha kun uchun aniq qonun sifatida"
+      },
+      {
+       "code": "D",
+       "text": "Faqat bosim birligi sifatida"
+      }
+     ]
+    },
+    {
+     "id": "15dc5875-429d-5680-b6cc-6dca10568f49",
+     "source_id": "M6-D2-M04",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "600 m da +21 °C. 2600 m gacha har 100 m da 0,6 °C kamayadi. Yakun?",
+     "options": [
+      {
+       "code": "A",
+       "text": "+5,4 °C"
+      },
+      {
+       "code": "B",
+       "text": "+9 °C"
+      },
+      {
+       "code": "C",
+       "text": "+33 °C"
+      },
+      {
+       "code": "D",
+       "text": "−12 °C"
+      }
+     ]
+    },
+    {
+     "id": "6dd99b3e-5206-53f9-80d7-c1322d5df68e",
+     "source_id": "M6-D2-M05",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Shart: har 12 m da bosim 1 mm kamayadi. 480 m ko‘tarilishda 740 mm dan qancha qoladi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "780 mm"
+      },
+      {
+       "code": "B",
+       "text": "260 mm"
+      },
+      {
+       "code": "C",
+       "text": "700 mm"
+      },
+      {
+       "code": "D",
+       "text": "40 mm"
+      }
+     ]
+    },
+    {
+     "id": "de85c7f6-994e-5d38-b409-cebd3077f4ab",
+     "source_id": "M6-D2-M06",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Mavjud bug‘ 9 g/m³, to‘yinish 15 g/m³. Nisbiy namlik?",
+     "options": [
+      {
+       "code": "A",
+       "text": "166,7 %"
+      },
+      {
+       "code": "B",
+       "text": "60 %"
+      },
+      {
+       "code": "C",
+       "text": "24 %"
+      },
+      {
+       "code": "D",
+       "text": "6 %"
+      }
+     ]
+    },
+    {
+     "id": "fe11fdf5-a08e-5424-bb22-52eb2a563ee6",
+     "source_id": "M6-D2-M07",
+     "version": 1,
+     "type": "Y2",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Tengkunlikda moslashtiring: 1) 0 °; 2) 30 ° shimol; 3) 50 ° janub. a) 40 °; b) 90 °; c) 60 ° Quyosh balandligi.",
+     "options": [
+      {
+       "code": "A",
+       "text": "1–c, 2–b, 3–a"
+      },
+      {
+       "code": "B",
+       "text": "1–b, 2–a, 3–c"
+      },
+      {
+       "code": "C",
+       "text": "1–b, 2–c, 3–a"
+      },
+      {
+       "code": "D",
+       "text": "1–a, 2–c, 3–b"
+      }
+     ]
+    },
+    {
+     "id": "0709242f-74cd-5b7f-849f-6751ac2ba7f2",
+     "source_id": "M6-D2-M08",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "φ=40 ° shimol, δ=20 ° shimol. Geometrik tush balandligi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "110 °"
+      },
+      {
+       "code": "B",
+       "text": "70 °"
+      },
+      {
+       "code": "C",
+       "text": "30 °"
+      },
+      {
+       "code": "D",
+       "text": "20 °"
+      }
+     ]
+    },
+    {
+     "id": "5934b6a6-507a-5a12-bd9a-a63a579f1467",
+     "source_id": "M6-D2-M09",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "φ=15 ° janub, δ=10 ° shimol. Geometrik tush balandligi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "115 °"
+      },
+      {
+       "code": "B",
+       "text": "85 °"
+      },
+      {
+       "code": "C",
+       "text": "65 °"
+      },
+      {
+       "code": "D",
+       "text": "25 °"
+      }
+     ]
+    },
+    {
+     "id": "df72595d-d5f8-5131-9d14-f2395bfa3da3",
+     "source_id": "M6-D2-M10",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Bir xil bug‘ miqdoridagi havo isidi. Nisbiy namlikni avvalgi deb olishning muammosi nima?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Harorat hech qachon namlikka ta’sir qilmaydi"
+      },
+      {
+       "code": "B",
+       "text": "Bug‘ miqdori va nisbiy namlik bir xil tushuncha"
+      },
+      {
+       "code": "C",
+       "text": "Barcha isitish darhol yog‘in beradi"
+      },
+      {
+       "code": "D",
+       "text": "To‘yinish miqdori harorat bilan o‘zgaradi"
+      }
+     ]
+    },
+    {
+     "id": "6685beb8-77ae-55e1-a3ce-9b7aa0469f4b",
+     "source_id": "M6-D2-M11",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Yuqori nuqta etakdan 800 m baland. Har 100 m da 0,5 °C kamayadi; yuqorida+10 °C. Etakda?",
+     "options": [
+      {
+       "code": "A",
+       "text": "+18 °C"
+      },
+      {
+       "code": "B",
+       "text": "+14 °C"
+      },
+      {
+       "code": "C",
+       "text": "+6 °C"
+      },
+      {
+       "code": "D",
+       "text": "+4 °C"
+      }
+     ]
+    },
+    {
+     "id": "6e90a653-8008-5bee-955b-5b12c689ccf7",
+     "source_id": "M6-D2-M12",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Bosim modeli har 10 m da 1 mm. 760 dan 735 mm gacha kamayish qanday balandlik farqiga mos?",
+     "options": [
+      {
+       "code": "A",
+       "text": "2500 m"
+      },
+      {
+       "code": "B",
+       "text": "250 m"
+      },
+      {
+       "code": "C",
+       "text": "73,5 m"
+      },
+      {
+       "code": "D",
+       "text": "25 m"
+      }
+     ]
+    },
+    {
+     "id": "550fb5f8-c5ea-5f95-a769-4d1d693acb80",
+     "source_id": "M6-D2-M13",
+     "version": 1,
+     "type": "Y3",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Quyosh balandligi hisobi: 1) 90 ° dan modulni ayirish; 2) φ va δ ishoralarini yozish; 3) φ−δ ni olish; 4) modulini topish.",
+     "options": [
+      {
+       "code": "A",
+       "text": "2–4–3–1"
+      },
+      {
+       "code": "B",
+       "text": "3–1–2–4"
+      },
+      {
+       "code": "C",
+       "text": "2–3–4–1"
+      },
+      {
+       "code": "D",
+       "text": "1–2–3–4"
+      }
+     ]
+    },
+    {
+     "id": "3fd7035f-caa8-53f3-824b-d4c0c699bddf",
+     "source_id": "M6-D2-M14",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Mavjud bug‘ 6 g/m³. To‘yinish 12 dan 20 g/m³ ga o‘zgardi. Nisbiy namliklar?",
+     "options": [
+      {
+       "code": "A",
+       "text": "50 % va 83,3 %"
+      },
+      {
+       "code": "B",
+       "text": "6 % va 6 %"
+      },
+      {
+       "code": "C",
+       "text": "50 % va 30 %"
+      },
+      {
+       "code": "D",
+       "text": "200 % va 333,3 %"
+      }
+     ]
+    },
+    {
+     "id": "47cf52bf-2482-571e-b760-5c0548094a06",
+     "source_id": "M6-D2-M15",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Harorat hisobida gradient berilmagan. O‘quvchi bir doimiy sonni kiritib aniq natija dedi. Eng asosli baho?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Bir javob chiqsa shart yetarli"
+      },
+      {
+       "code": "B",
+       "text": "Model sharti yoki haqiqiy profil kerak; kiritilgan faraz ochiq aytilishi lozim"
+      },
+      {
+       "code": "C",
+       "text": "Har qanday doimiy son barcha joyga mos"
+      },
+      {
+       "code": "D",
+       "text": "Haroratni hech qanday modelda hisoblab bo‘lmaydi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lessonKey": "C-M6-D3",
+   "sourceId": "M6-D3",
+   "aliases": [],
+   "examIdText": "lesson:C:M6-D3",
+   "legacyExamIds": [],
+   "title": "Suv, aholi va xo‘jalik hisoblari",
+   "specSection": 7,
+   "specPoint": "1-jadval 7.1 va 7.2",
+   "duration": "25",
+   "content": "**Daryo nishabligi** balandlik pasayishining o‘zan uzunligiga nisbatidir. Boshlanish 900 m, yakun 300 m, oraliq 200 km bo‘lsa, pasayish 600 m, nishablik 3 m/km. Pasayish bilan nishablik boshqa natijalar: birinchisi metr, ikkinchisi metr/kilometr. Daryo bo‘ylab yo‘l uzunligi kerak; ikki nuqta orasidagi to‘g‘ri chiziq har doim uning o‘rnini bosmaydi.\n\n**Suv sarfi** vaqt birligida o‘tadigan hajm. O‘zgarmas sarf modelida hajm = sarf × vaqt. 2 m³/sek oqim 15 daqiqada 2 × 900 = 1800 m³ beradi. Daqiqani sekundga aylantirmaslik natijani 60 marta kamaytiradi. Sarf o‘zgaruvchan bo‘lsa, vaqt oralig‘idagi o‘zgarishni hisobga olish kerak; bitta oniy o‘lchov butun kun uchun yetarli emas.\n\n**Sho‘rlik**ning massa modelini eslang: tuz grammda, eritma kilogrammda bo‘lsa, nisbat g/kg da chiqadi. Aralashmada avval har bir qismdagi tuz massasini toping, keyin umumiy tuzni umumiy eritma massasiga bo‘ling. 1 kg, 10 g/kg bilan 3 kg, 30 g/kg aralashsa, tuz 10+90=100 g, massa 4 kg, natija 25 g/kg. Oddiy 20 o‘rtacha turli massalarni hisobga olmaydi.\n\n**Aholi zichligi** uchun aholini maydonga bo‘lamiz. **Tabiiy ko‘payish koeffitsiyenti** promilleda berilsa, tug‘ilish koeffitsiyentidan o‘lim koeffitsiyenti ayiriladi. Promille ming kishiga, foiz yuzga tegishli. 12‰ — 1,2%; uni 12% deb olish o‘n baravar xato. Mutlaq o‘sishda esa boshlang‘ich aholi va davr kerak.\n\n**Urbanizatsiya** hisobida shahar/jami × 100 ishlatiladi. Ulush 40% dan 46% ga oshsa, farq 6 foiz punkt; nisbiy o‘sish esa 6/40×100=15%. Ikkala javob turli savolga mos. Savolda «necha foiz punkt» va «necha foizga» iboralarini ajrating.\n\nXo‘jalik masalasida mahsulot massasi, narx va qiymatni alohida yozing. O‘zbekiston hududi haqidagi topshiriqda shartli sonlar bilan hisoblash mumkin, ammo ularni haqiqiy ishlab chiqarish statistikasi deb ko‘rsatish mumkin emas. Har yechimning oxirida birlikni, ishorani va umumiy mantiqni tekshiring: aralashma sho‘rligi boshlang‘ich ikki qiymat oralig‘idami, aholi ulushi 0–100% ichidami, sarf uchun vaqt mosmi?\n\n### Esda tuting\n- Nishablik — pasayish/uzunlik.\n- Hajm hisobida vaqt birliklari mos bo‘lsin.\n- Turli massali aralashmada vaznli nisbat kerak.\n- Foiz, promille va foiz punktni farqlang.\n\n### Imtihonda qanday so‘raladi\nIkki bosqichli suv yoki aholi hisobi, birlikni almashtirish va noto‘g‘ri yechim sababini aniqlash so‘raladi. Yakuniy sonning ma’nosini ham yozing.\n",
+   "figures": [],
+   "questions": [
+    {
+     "id": "b70a6ecb-34d6-5a63-a451-8b34e99f57c4",
+     "source_id": "M6-D3-M01",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Daryo nishabligi qaysi nisbat?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Balandlik pasayishi/o‘zan uzunligi"
+      },
+      {
+       "code": "B",
+       "text": "Sarf/vaqt"
+      },
+      {
+       "code": "C",
+       "text": "Uzunlik/pasayish"
+      },
+      {
+       "code": "D",
+       "text": "Yog‘in/maydon"
+      }
+     ]
+    },
+    {
+     "id": "bf3ee54c-2d94-5b0b-81c7-377448900ca5",
+     "source_id": "M6-D3-M02",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "12 ‰ necha foiz?",
+     "options": [
+      {
+       "code": "A",
+       "text": "1,2 %"
+      },
+      {
+       "code": "B",
+       "text": "12 %"
+      },
+      {
+       "code": "C",
+       "text": "0,12 %"
+      },
+      {
+       "code": "D",
+       "text": "120 %"
+      }
+     ]
+    },
+    {
+     "id": "135b97e0-2e16-509a-9148-ebe6162c5c2c",
+     "source_id": "M6-D3-M03",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "O‘zgarmas sarfda suv hajmini topish formulasi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Sarf+vaqt"
+      },
+      {
+       "code": "B",
+       "text": "Sarf/vaqt"
+      },
+      {
+       "code": "C",
+       "text": "Sarf×vaqt"
+      },
+      {
+       "code": "D",
+       "text": "Vaqt/sarf"
+      }
+     ]
+    },
+    {
+     "id": "d5531e21-ab24-5d49-9e70-74a1d7b843ff",
+     "source_id": "M6-D3-M04",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Daryo 900 m dan 420 m ga 120 km da pasaydi. Nishablik?",
+     "options": [
+      {
+       "code": "A",
+       "text": "11 m/km"
+      },
+      {
+       "code": "B",
+       "text": "480 m/km"
+      },
+      {
+       "code": "C",
+       "text": "0,25 m/km"
+      },
+      {
+       "code": "D",
+       "text": "4 m/km"
+      }
+     ]
+    },
+    {
+     "id": "594dc794-6911-5fa0-8057-f9a125ab6d1a",
+     "source_id": "M6-D3-M05",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "3 m³/sek oqim 20 daqiqa o‘zgarmadi. Hajm?",
+     "options": [
+      {
+       "code": "A",
+       "text": "60 m³"
+      },
+      {
+       "code": "B",
+       "text": "1200 m³"
+      },
+      {
+       "code": "C",
+       "text": "3600 m³"
+      },
+      {
+       "code": "D",
+       "text": "0,15 m³"
+      }
+     ]
+    },
+    {
+     "id": "63955537-6a96-5bd5-8b08-6ce31baca1a9",
+     "source_id": "M6-D3-M06",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "2 kg 20 g/kg va 6 kg 40 g/kg eritmalar qo‘shildi. Sho‘rlik?",
+     "options": [
+      {
+       "code": "A",
+       "text": "60 g/kg"
+      },
+      {
+       "code": "B",
+       "text": "35 g/kg"
+      },
+      {
+       "code": "C",
+       "text": "140 g/kg"
+      },
+      {
+       "code": "D",
+       "text": "30 g/kg"
+      }
+     ]
+    },
+    {
+     "id": "a356573b-bd40-5e35-a77e-4403206532d2",
+     "source_id": "M6-D3-M07",
+     "version": 1,
+     "type": "Y2",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Moslashtiring: 1)6000 kishi/30 km²; 2)15 ‰; 3)120 m/40 km. a)3 m/km; b)200 kishi/km²; c)1,5 %.",
+     "options": [
+      {
+       "code": "A",
+       "text": "1–c, 2–b, 3–a"
+      },
+      {
+       "code": "B",
+       "text": "1–b, 2–c, 3–a"
+      },
+      {
+       "code": "C",
+       "text": "1–b, 2–a, 3–c"
+      },
+      {
+       "code": "D",
+       "text": "1–a, 2–c, 3–b"
+      }
+     ]
+    },
+    {
+     "id": "2d978f34-922e-5705-93be-8d7ada3ed796",
+     "source_id": "M6-D3-M08",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Aholi 200 ming; tabiiy ko‘payish 10 ‰, migratsiya−500. Boshqa o‘zgarishsiz yakuniy aholi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "199500"
+      },
+      {
+       "code": "B",
+       "text": "219500"
+      },
+      {
+       "code": "C",
+       "text": "202500"
+      },
+      {
+       "code": "D",
+       "text": "201500"
+      }
+     ]
+    },
+    {
+     "id": "e0a80502-eb10-5d31-a7ed-b57f6bba82f1",
+     "source_id": "M6-D3-M09",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Shahar ulushi 25 % dan 30 % ga oshdi. Nisbiy o‘sish?",
+     "options": [
+      {
+       "code": "A",
+       "text": "5 %"
+      },
+      {
+       "code": "B",
+       "text": "120 foiz punkt"
+      },
+      {
+       "code": "C",
+       "text": "20 %"
+      },
+      {
+       "code": "D",
+       "text": "5 promille"
+      }
+     ]
+    },
+    {
+     "id": "c36c1afa-e8ab-5ade-951e-124630bcec73",
+     "source_id": "M6-D3-M10",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Aralashma sho‘rligi boshlang‘ich 10 va 30 g/kg dan 42 chiqdi. Yo‘qotish va tuz qo‘shish yo‘q. Qaysi tekshiruv zarur?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Aralashma faqat bug‘lanishdan hosil bo‘ladi"
+      },
+      {
+       "code": "B",
+       "text": "42 shartga mos, tekshiruv kerak emas"
+      },
+      {
+       "code": "C",
+       "text": "Har aralashmada sho‘rlik yig‘iladi"
+      },
+      {
+       "code": "D",
+       "text": "Hisobdagi massalar, birlik va maxrajni qayta tekshirish"
+      }
+     ]
+    },
+    {
+     "id": "b023bbce-07fd-5300-9463-37b84b700984",
+     "source_id": "M6-D3-M11",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Daryo pasayishi 240 m, nishablik 2 m/km. O‘zan uzunligi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "0,0083 km"
+      },
+      {
+       "code": "B",
+       "text": "238 km"
+      },
+      {
+       "code": "C",
+       "text": "120 km"
+      },
+      {
+       "code": "D",
+       "text": "480 km"
+      }
+     ]
+    },
+    {
+     "id": "a60c57df-1c52-5b35-9c71-54e2b75d2c59",
+     "source_id": "M6-D3-M12",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "5000 m³ suv 1000 sek da o‘tdi. O‘rtacha sarf?",
+     "options": [
+      {
+       "code": "A",
+       "text": "4000 m³/sek"
+      },
+      {
+       "code": "B",
+       "text": "0,2 m³/sek"
+      },
+      {
+       "code": "C",
+       "text": "5 mln m³/sek"
+      },
+      {
+       "code": "D",
+       "text": "5 m³/sek"
+      }
+     ]
+    },
+    {
+     "id": "e841bb32-8ef2-5b8e-b794-8160e445ef08",
+     "source_id": "M6-D3-M13",
+     "version": 1,
+     "type": "Y3",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Vaznli sho‘rlik: 1) umumiy tuzni umumiy eritmaga bo‘lish; 2) har qism tuzini hisoblash; 3) tuz va eritma massalarini alohida jamlash; 4) birlik va oraliqni tekshirish.",
+     "options": [
+      {
+       "code": "A",
+       "text": "2–3–1–4"
+      },
+      {
+       "code": "B",
+       "text": "3–2–4–1"
+      },
+      {
+       "code": "C",
+       "text": "2–1–4–3"
+      },
+      {
+       "code": "D",
+       "text": "1–2–3–4"
+      }
+     ]
+    },
+    {
+     "id": "4a3658fd-ff3a-58e6-8c5c-ddb9b4705f53",
+     "source_id": "M6-D3-M14",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Aholi 600 ming, shahar 240 ming. Shahar yana 60 mingga oshdi, jami ham 60 mingga oshdi. Yangi ulush?",
+     "options": [
+      {
+       "code": "A",
+       "text": "45,45 % atrofida"
+      },
+      {
+       "code": "B",
+       "text": "40 %"
+      },
+      {
+       "code": "C",
+       "text": "50 %"
+      },
+      {
+       "code": "D",
+       "text": "10 %"
+      }
+     ]
+    },
+    {
+     "id": "eaff0bc1-fcd1-5438-878f-b1ff4ab9cd01",
+     "source_id": "M6-D3-M15",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Bir sekundlik sarf o‘lchovi butun kun hajmiga ko‘paytirildi. Natija aniq deyish uchun qaysi shart kerak?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Faqat sekund birligi borligi"
+      },
+      {
+       "code": "B",
+       "text": "Sarfning davr davomida o‘zgarmasligi yoki vaqt qatori"
+      },
+      {
+       "code": "C",
+       "text": "Faqat xarita yo‘nalishi"
+      },
+      {
+       "code": "D",
+       "text": "Daryo uzunligi bir xil bo‘lishi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lessonKey": "C-M6-D4",
+   "sourceId": "M6-D4",
+   "aliases": [],
+   "examIdText": "lesson:C:M6-D4",
+   "legacyExamIds": [],
+   "title": "Xarita, topografiya va relyef profili",
+   "specSection": 8,
+   "specPoint": "1-jadval 8.1",
+   "duration": "25",
+   "content": "**Gorizontallar** bir xil mutlaq balandlikdagi nuqtalarni tutashtiradi. Ular orasidagi **kesim balandligi** xarita izohida beriladi. Ketma-ket chiziqlar 800, 850, 900 m bo‘lsa, kesim 50 m. Bitta chiziqdagi turli nuqtalar balandligi teng deb olinadi, lekin ularning orasidagi haqiqiy yer yuzasi tekis degani emas. Xarita relyefni belgilangan aniqlikda umumlashtiradi.\n\nBir xil masshtab va kesimdagi xaritada gorizontallar yaqinlashsa yonbag‘ir tikroq, uzoqlashsa yotiqroq bo‘ladi. Turli masshtabdagi ikki xaritani faqat chiziqlar zichligi bilan solishtirmang. Xaritadagi 1 sm joyda qancha masofa va chiziqlar orasida qancha metr balandlik borligini tekshiring. Ikki shart mos bo‘lmasa, ko‘rinish noto‘g‘ri taassurot berishi mumkin.\n\n**Relyef profili** tanlangan A–B yo‘li bo‘yicha balandlikning masofaga qarab o‘zgarishidir. Gorizontal o‘q masofani, vertikal o‘q balandlikni ko‘rsatadi. Profil tuzish uchun chiziqning gorizontallar bilan kesishgan joylarini ketma-ket yozing yoki haqiqiy raqamli balandlik modelidan namuna oling. Yo‘l buralib borsa, bo‘ylama masofani saqlang; koordinata darajasini to‘g‘ridan-to‘g‘ri kilometr deb olmang.\n\n**Vertikal bo‘rttirish** balandlik va masofa masshtablari farqidan keladi. Profil ekranda juda tik ko‘rinsa, tog‘ning haqiqiy nishabi ham shuncha degani emas. O‘qlar nisbatini tekshiring. Shartli misolda 200 m ko‘tarilish 2 km masofada bo‘lsa, o‘rtacha nishab 200/2000=0,1, ya’ni 10%. Bu burchakning 10 daraja ekanini bildirmaydi.\n\nRaqamli modelda katak o‘lchami va o‘lchash davri muhim. 90 m atrofidagi model kichik devor, tor ariq yoki yangi yo‘lni aniq ko‘rsatishga mo‘ljallanmagan. Interpolyatsiya kataklar orasidagi qiymatni baholaydi; u har nuqtada yangi yer o‘lchovi olingan degani emas. Nuqtaning balandligi noma’lum bo‘lsa, bo‘sh qiymatni nol deb almashtirmang.\n\nO‘zbekiston tog‘laridan olingan profil o‘quv tahliliga xizmat qiladi. Qurilish yoki xavfsiz marshrut uchun topografik o‘lchash va mutaxassis tekshiruvi kerak. Xarita manbasi, proyeksiya, koordinata tizimi va kesim balandligini rasm ostida yozing. Testda nomlar o‘rniga raqamlar berilishi mumkin; raqamlarni asosiy o‘q va belgilar bilan bog‘lang. Javobni rasmning chiroyliligiga emas, o‘lchovlariga tayang.\n\n### Esda tuting\n- Gorizontal — teng balandlik chizig‘i.\n- Zichlikni masshtab va kesim bilan birga o‘qing.\n- Profil o‘qlarining birliklarini tekshiring.\n- Modelning aniqlik chegarasini saqlang.\n\n### Imtihonda qanday so‘raladi\nTik yonbag‘ir, balandlik farqi, profil shakli yoki xaritaga mos xulosa aniqlanadi. Tasvirning ko‘rinishini uning o‘lchovidan ajrating.\n",
+   "figures": [
+    "R-M6-03",
+    "R-M6-04"
+   ],
+   "questions": [
+    {
+     "id": "fcac680d-f6cb-50d4-b31f-2f38b25e7db5",
+     "source_id": "M6-D4-M01",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Gorizontal chiziq qaysi nuqtalarni birlashtiradi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Aholisi teng nuqtalarni"
+      },
+      {
+       "code": "B",
+       "text": "Harorati teng nuqtalarni"
+      },
+      {
+       "code": "C",
+       "text": "Mutlaq balandligi teng nuqtalarni"
+      },
+      {
+       "code": "D",
+       "text": "Daryodan masofasi teng nuqtalarni"
+      }
+     ]
+    },
+    {
+     "id": "8c870387-6c6d-5c8a-a0dc-71d4427dfa35",
+     "source_id": "M6-D4-M02",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Relyef profilining asosiy o‘qlari nima?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Vaqt va harorat"
+      },
+      {
+       "code": "B",
+       "text": "Yog‘in va oy"
+      },
+      {
+       "code": "C",
+       "text": "Yo‘l bo‘ylab masofa va balandlik"
+      },
+      {
+       "code": "D",
+       "text": "Aholi va maydon"
+      }
+     ]
+    },
+    {
+     "id": "170441bd-daeb-584d-a0ad-cb2d00e64670",
+     "source_id": "M6-D4-M03",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Vertikal bo‘rttirish nimadan keladi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Faqat shimol strelkasidan"
+      },
+      {
+       "code": "B",
+       "text": "Vertikal va gorizontal masshtablar farqidan"
+      },
+      {
+       "code": "C",
+       "text": "Har doim balandlik o‘lchovi xato bo‘lganidan"
+      },
+      {
+       "code": "D",
+       "text": "Faqat rasm rangidan"
+      }
+     ]
+    },
+    {
+     "id": "5e55d449-9691-54a5-be27-bf025aea2ed3",
+     "source_id": "M6-D4-M04",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Ketma-ket gorizontallar 700,750,800 m. Kesim balandligi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "750 m"
+      },
+      {
+       "code": "B",
+       "text": "150 m"
+      },
+      {
+       "code": "C",
+       "text": "100 m"
+      },
+      {
+       "code": "D",
+       "text": "50 m"
+      }
+     ]
+    },
+    {
+     "id": "c2836624-b050-5823-9b4b-91c1b9086ca1",
+     "source_id": "M6-D4-M05",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Bir xil masshtab va kesimda A da chiziqlar yaqin, B da uzoq. Qayer tikroq?",
+     "options": [
+      {
+       "code": "A",
+       "text": "A"
+      },
+      {
+       "code": "B",
+       "text": "Chiziqlar zichligi hech narsa bermaydi"
+      },
+      {
+       "code": "C",
+       "text": "B"
+      },
+      {
+       "code": "D",
+       "text": "Ikkalasi doim teng"
+      }
+     ]
+    },
+    {
+     "id": "95ea17ff-1144-50e4-ab65-7af40ccb5611",
+     "source_id": "M6-D4-M06",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Profil 200 m ko‘tarilishni 4 km da ko‘rsatadi. O‘rtacha nishab foizda?",
+     "options": [
+      {
+       "code": "A",
+       "text": "50 %"
+      },
+      {
+       "code": "B",
+       "text": "5 %"
+      },
+      {
+       "code": "C",
+       "text": "0,05 %"
+      },
+      {
+       "code": "D",
+       "text": "20 %"
+      }
+     ]
+    },
+    {
+     "id": "abfd205a-6431-5dc9-a918-005d186bae5e",
+     "source_id": "M6-D4-M07",
+     "version": 1,
+     "type": "Y2",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Moslashtiring: 1) teng balandlik chizig‘i; 2) yo‘l kesimi; 3) qo‘shni gorizontal farqi. a) profil; b) kesim balandligi; c) gorizontal.",
+     "options": [
+      {
+       "code": "A",
+       "text": "1–b, 2–a, 3–c"
+      },
+      {
+       "code": "B",
+       "text": "1–c, 2–a, 3–b"
+      },
+      {
+       "code": "C",
+       "text": "1–c, 2–b, 3–a"
+      },
+      {
+       "code": "D",
+       "text": "1–a, 2–c, 3–b"
+      }
+     ]
+    },
+    {
+     "id": "0d0033c2-a810-5248-a2f4-7094f61628c5",
+     "source_id": "M6-D4-M08",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "90 m modeldan 1 m devor balandligini aniq topish taklif qilindi. Qaysi baho mos?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Katak kattaligi aniqlikka aloqasiz"
+      },
+      {
+       "code": "B",
+       "text": "90 m model barcha 1 m obyektni aniq beradi"
+      },
+      {
+       "code": "C",
+       "text": "Model kichik obyekt uchun yetarli aniqlikni kafolatlamaydi"
+      },
+      {
+       "code": "D",
+       "text": "Bo‘sh qiymatni nol qilsak aniqlash mumkin"
+      }
+     ]
+    },
+    {
+     "id": "67f64670-1514-5c24-a245-05b72258d433",
+     "source_id": "M6-D4-M09",
+     "version": 1,
+     "type": "Y3",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Profil tuzish: 1) nuqtalarni masofa-balandlik o‘qlarida chizish; 2) A–B yo‘lini belgilash; 3) yo‘ldagi balandlik va masofalarni olish; 4) shkalalar va manbani yozish. Dastlab yo‘l tanlansin.",
+     "options": [
+      {
+       "code": "A",
+       "text": "2–1–3–4"
+      },
+      {
+       "code": "B",
+       "text": "3–4–2–1"
+      },
+      {
+       "code": "C",
+       "text": "1–2–3–4"
+      },
+      {
+       "code": "D",
+       "text": "2–3–1–4"
+      }
+     ]
+    },
+    {
+     "id": "7c28ffd4-58b3-59da-a346-6c5dff8628b0",
+     "source_id": "M6-D4-M10",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Ikki xaritada chiziqlar zichligi teng, lekin masshtab va kesim farqli. Nishablar teng deyish mumkinmi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Ha, ko‘rinish teng bo‘lsa nishab teng"
+      },
+      {
+       "code": "B",
+       "text": "Kesim balandligi relyefga aloqasiz"
+      },
+      {
+       "code": "C",
+       "text": "Faqat rangni solishtirish yetarli"
+      },
+      {
+       "code": "D",
+       "text": "Yo‘q, haqiqiy masofa va balandlik nisbatlari kerak"
+      }
+     ]
+    },
+    {
+     "id": "8c5a71eb-41c9-53a1-aa5f-df9bce68851d",
+     "source_id": "M6-D4-M11",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": "R-M6-03",
+     "stem": "R-M6-03 profilida A 1480 m, B 1173 m. Faqat ikki uch orasidagi balandlik farqi qaysi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "2653 m"
+      },
+      {
+       "code": "B",
+       "text": "307 m"
+      },
+      {
+       "code": "C",
+       "text": "1135 m"
+      },
+      {
+       "code": "D",
+       "text": "1850 m"
+      }
+     ]
+    },
+    {
+     "id": "92d25aea-ba4e-575d-9ff3-4ef4e348d405",
+     "source_id": "M6-D4-M12",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "A1000 m, B1300 m; yo‘l 3 km. O‘rtacha nishab?",
+     "options": [
+      {
+       "code": "A",
+       "text": "10 m/km"
+      },
+      {
+       "code": "B",
+       "text": "100 m/km"
+      },
+      {
+       "code": "C",
+       "text": "2300 m/km"
+      },
+      {
+       "code": "D",
+       "text": "300 m/km"
+      }
+     ]
+    },
+    {
+     "id": "06fd3837-ace0-50c8-94c6-7abfd1936c40",
+     "source_id": "M6-D4-M13",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Modelda bir nuqta elevation: null. Nima qilinadi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Nuqtaga tasodifiy qiymat tanlanadi"
+      },
+      {
+       "code": "B",
+       "text": "Yetishmagan qiymat deb qayd etiladi"
+      },
+      {
+       "code": "C",
+       "text": "Dengiz sathi 0 deb chiziladi"
+      },
+      {
+       "code": "D",
+       "text": "Eng baland qo‘shni qiymat beriladi, izohsiz"
+      }
+     ]
+    },
+    {
+     "id": "8849bc8b-0e3d-57b2-820c-4092d4f102b0",
+     "source_id": "M6-D4-M14",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": "R-M6-04",
+     "stem": "R-M6-04 gorizontal fragmenti 11×11 namuna va interpolyatsiyaga tayangan. Qaysi foydalanish mos?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Uy poydevorini aniq loyihalash"
+      },
+      {
+       "code": "B",
+       "text": "Har bir 1 m devorni o‘lchash"
+      },
+      {
+       "code": "C",
+       "text": "Umumiy relyef shakli va gorizontallarni o‘quv tahlil qilish"
+      },
+      {
+       "code": "D",
+       "text": "Joriy surilma xavfsizligini tasdiqlash"
+      }
+     ]
+    },
+    {
+     "id": "0089120f-3590-5205-b47e-1156b294e49a",
+     "source_id": "M6-D4-M15",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Model kataklari orasida interpolyatsiya qilindi. Har nuqtada yangi dala o‘lchovi olingan deyish mumkinmi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Ha, interpolyatsiya barcha xatoni yo‘qotadi"
+      },
+      {
+       "code": "B",
+       "text": "Yo‘q, interpolyatsiyadan hech foydalanib bo‘lmaydi"
+      },
+      {
+       "code": "C",
+       "text": "Ha, har baholangan son yangi kuzatuv"
+      },
+      {
+       "code": "D",
+       "text": "Yo‘q, bu mavjud qiymatlardan baholash"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lessonKey": "C-M6-D5",
+   "sourceId": "M6-D5",
+   "aliases": [
+    "M6-D5"
+   ],
+   "examIdText": "lesson:C:M6-D5",
+   "legacyExamIds": [
+    "lesson:M6-D5"
+   ],
+   "title": "Klimatogramma, jadval va diagramma",
+   "specSection": 8,
+   "specPoint": "1-jadval 8.1",
+   "duration": "25",
+   "content": "**Klimatogramma** odatda oylik harorat va yog‘inni bir rasmda ko‘rsatadi. Harorat chiziq, yog‘in ustun bo‘lishi mumkin, lekin har doim izohni o‘qing. Harorat °C, yog‘in mm da berilsa, ikki vertikal o‘q turli ma’noga ega. Chiziqning balandligini yog‘in o‘qidan o‘qish sonni noto‘g‘ri beradi. Rangning o‘zi birlikni aniqlamaydi.\n\nAvval joy, davr va ma’lumot turini toping. Stansiya kuzatuvi bilan katta katakdagi model yoki qayta tahlil qiymati aynan bir manba emas. Toshkent koordinatasiga olingan katak ma’lumoti shaharning har bir ko‘chasini aniq tasvirlaydi deb bo‘lmaydi. Ko‘p yillik o‘rtacha ham alohida yildagi ob-havoning bashorati emas. Manba yozuvi rasmning bir qismi bo‘lishi kerak.\n\n**Yillik yog‘in yig‘indisi** oylik jami qiymatlarning yig‘indisidir. Biroq manba mm/kun ko‘rsatsa, uni oylik mm bilan aralashtirmang. Kunlik o‘rtacha tezlikni oy kunlariga ko‘paytirish kerak. Ko‘p yillik fevral uchun kabisa kunlari ham hisob usulida ko‘rsatiladi. Yil bo‘yi o‘rtacha sutkalik qiymatni 12 oyga qo‘shish yog‘in yig‘indisini bermaydi.\n\nHaroratning yillik amplitudasi eng iliq va eng sovuq oy o‘rtacha haroratlari farqidir. Yarimsharni taxmin qilishda eng iliq oylar yordam berishi mumkin, lekin past amplitudali ekvatorial hududda bitta oyga tayanmang. Yog‘in mavsumiyligi va geografik o‘rin bilan birga tekshiring. Oylik qiymatlarni yillik rekord maksimum bilan almashtirmang.\n\n**Diagramma o‘qi** qayerdan boshlanishiga qarang. Nolga yaqin boshlanmagan ustunlar kichik farqni ko‘zga juda katta ko‘rsatishi mumkin. Bu sonlar albatta noto‘g‘ri degani emas; tasvirning taassurotini o‘lchov bilan tekshirish kerak. Ulush diagrammasida toifalar bir-birini takrorlamasligi, bir butunni qamrasa yig‘indi 100% bo‘lishi lozim.\n\nJadval va grafikni birga o‘qish odatini qiling. Avval savolni aniqlang, keyin mos ustun yoki qatorni tanlang, hisobni bajaring va xulosani tekshiring. O‘zbekistonga doir statistikada yilni yashirmang. Bir ko‘rsatkich oshsa, boshqa hodisa ham ayni davrda oshgani uning yagona sababi bo‘lganini isbotlamaydi. Ma’lumot cheklovi bo‘lsa, xulosada yozing. O‘quvchi rasmni qayta chiza oladigan darajada manba va boshlang‘ich jadval saqlanishi tekshiruvni osonlashtiradi.\n\n### Esda tuting\n- Har bir o‘qning birlik va shkalasi bor.\n- Oylik jami va kunlik o‘rtacha boshqa qiymatlar.\n- Katak ma’lumoti stansiya o‘lchovi emas.\n- Birga o‘zgarish sababni yolg‘iz isbotlamaydi.\n\n### Imtihonda qanday so‘raladi\nOylik qiymat, amplituda, yig‘indi, ulush yoki noto‘g‘ri grafik talqini so‘raladi. Sonlarni rasm bilan birga berilgan jadvaldan ham tekshiring.\n",
+   "figures": [
+    "R-M6-01",
+    "R-M6-02"
+   ],
+   "questions": [
+    {
+     "id": "62c9cdec-e073-5ab3-befe-719c7c6c3bfd",
+     "source_id": "M6-D5-M01",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": "R-M6-01",
+     "stem": "R-M6-01 klimatogrammasida o‘ng vertikal o‘qdagi °C qaysi ko‘rsatkichga tegishli?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Oylik yog‘in miqdoriga"
+      },
+      {
+       "code": "B",
+       "text": "Oylik o‘rtacha haroratga"
+      },
+      {
+       "code": "C",
+       "text": "Atmosfera bosimiga"
+      },
+      {
+       "code": "D",
+       "text": "Joyning dengiz sathidan balandligiga"
+      }
+     ]
+    },
+    {
+     "id": "ba9f7b17-3a89-5ed9-aa7d-dcd3a4f4de69",
+     "source_id": "M6-D5-M02",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Oylik jami yog‘in qaysi birlikda bo‘lishi mumkin?",
+     "options": [
+      {
+       "code": "A",
+       "text": "m/sek"
+      },
+      {
+       "code": "B",
+       "text": "mm/kun"
+      },
+      {
+       "code": "C",
+       "text": "mm"
+      },
+      {
+       "code": "D",
+       "text": "°C"
+      }
+     ]
+    },
+    {
+     "id": "ce6dfbfe-1398-5cd2-a5bd-a18e11e5f76d",
+     "source_id": "M6-D5-M03",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "bilish",
+     "figure": null,
+     "stem": "Ko‘p yillik oylik o‘rtacha nimani bermaydi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Mavsumiy farqlarni o‘rganish imkonini"
+      },
+      {
+       "code": "B",
+       "text": "Kelasi yilning aynan har kunlik ob-havosini"
+      },
+      {
+       "code": "C",
+       "text": "Oylik o‘rtacha sharoit haqida ma’lumotni"
+      },
+      {
+       "code": "D",
+       "text": "Davr bo‘yicha umumlashtirilgan qiymatni"
+      }
+     ]
+    },
+    {
+     "id": "29ec2f19-0c79-5664-9a5c-c718183708b6",
+     "source_id": "M6-D5-M04",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": "R-M6-01",
+     "stem": "NASA POWER manbasida Toshkent yaqinidagi katak uchun yanvar yog‘ini o‘rtacha 1,48 mm/kun. Yanvar 31 kun. R-M6-01 dagi yanvar ustuni taxminan qancha oylik yog‘inni ko‘rsatadi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "1,48 mm"
+      },
+      {
+       "code": "B",
+       "text": "32,48 mm"
+      },
+      {
+       "code": "C",
+       "text": "45,88 mm"
+      },
+      {
+       "code": "D",
+       "text": "0,048 mm"
+      }
+     ]
+    },
+    {
+     "id": "21028231-0c96-5539-903e-18389f61ebfc",
+     "source_id": "M6-D5-M05",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Oylik harorat minimum−2,5 °C, maksimum 27,5 °C. Amplituda?",
+     "options": [
+      {
+       "code": "A",
+       "text": "25 °C"
+      },
+      {
+       "code": "B",
+       "text": "−30 °C"
+      },
+      {
+       "code": "C",
+       "text": "11 °C"
+      },
+      {
+       "code": "D",
+       "text": "30 °C"
+      }
+     ]
+    },
+    {
+     "id": "a6f9a2d2-074b-51e0-8efb-a5de23ab5165",
+     "source_id": "M6-D5-M06",
+     "version": 1,
+     "type": "Y2",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Moslashtiring: 1) °C chiziq; 2) mm ustun; 3) I–XII belgilar. a) oylar; b) harorat; c) yog‘in. Shu izohli grafik uchun.",
+     "options": [
+      {
+       "code": "A",
+       "text": "1–b, 2–c, 3–a"
+      },
+      {
+       "code": "B",
+       "text": "1–c, 2–b, 3–a"
+      },
+      {
+       "code": "C",
+       "text": "1–b, 2–a, 3–c"
+      },
+      {
+       "code": "D",
+       "text": "1–a, 2–c, 3–b"
+      }
+     ]
+    },
+    {
+     "id": "f1930384-50a5-5e28-9ed1-a1cbc4a8b3f8",
+     "source_id": "M6-D5-M07",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Diagramma toifalari 40 %,35 %,25 %. Ular bir butunni takrorlanmasdan qamrasa yig‘indi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "125 %"
+      },
+      {
+       "code": "B",
+       "text": "100 %"
+      },
+      {
+       "code": "C",
+       "text": "75 %"
+      },
+      {
+       "code": "D",
+       "text": "65 %"
+      }
+     ]
+    },
+    {
+     "id": "8aa413b6-fbcd-5586-aad9-342ea383c84e",
+     "source_id": "M6-D5-M08",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Harorat chizig‘i o‘ng o‘qdan, yog‘in chap o‘qdan o‘qiladi. O‘quvchi chiziqni chap o‘qdan o‘qidi. Xato?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Chiziq har doim yog‘in bo‘ladi"
+      },
+      {
+       "code": "B",
+       "text": "Oylik qiymatni o‘qish umuman mumkin emas"
+      },
+      {
+       "code": "C",
+       "text": "Ko‘rsatkichning o‘qi va birligi almashgan"
+      },
+      {
+       "code": "D",
+       "text": "Rang barcha o‘qni bekor qiladi"
+      }
+     ]
+    },
+    {
+     "id": "e2bf303a-2c73-59cf-8316-54d91c91364b",
+     "source_id": "M6-D5-M09",
+     "version": 1,
+     "type": "Y3",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Grafik tahlili: 1) xulosani dalil bilan yozish; 2) joy, davr va manbani aniqlash; 3) o‘q va birlikni o‘qish; 4) kerakli qiymatni hisoblash.",
+     "options": [
+      {
+       "code": "A",
+       "text": "2–3–4–1"
+      },
+      {
+       "code": "B",
+       "text": "2–4–1–3"
+      },
+      {
+       "code": "C",
+       "text": "1–2–3–4"
+      },
+      {
+       "code": "D",
+       "text": "3–1–4–2"
+      }
+     ]
+    },
+    {
+     "id": "86a7912d-a6e9-5f5b-8049-6531d00942e5",
+     "source_id": "M6-D5-M10",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Ustun o‘qi 90 dan boshlangan, qiymatlar 95 va 100. Ko‘rinish ikki baravar farqdek. To‘g‘ri baho?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Haqiqiy qiymatlar farqi 5; kesilgan o‘q taassurotni kuchaytirgan"
+      },
+      {
+       "code": "B",
+       "text": "Barcha sonlar albatta yolg‘on"
+      },
+      {
+       "code": "C",
+       "text": "O‘q boshlanishi talqinga ta’sir qilmaydi"
+      },
+      {
+       "code": "D",
+       "text": "Ikkinchi qiymat birinchidan ikki baravar"
+      }
+     ]
+    },
+    {
+     "id": "1c0f102c-3ebd-52d7-88b9-42ae38cdd966",
+     "source_id": "M6-D5-M11",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": "R-M6-01",
+     "stem": "R-M6-01 va unga ilova qilingan jadval bo‘yicha Toshkent yaqinidagi katak uchun haroratning yillik amplitudasini toping.",
+     "options": [
+      {
+       "code": "A",
+       "text": "27,20 °C"
+      },
+      {
+       "code": "B",
+       "text": "28,61 °C"
+      },
+      {
+       "code": "C",
+       "text": "29,15 °C"
+      },
+      {
+       "code": "D",
+       "text": "28,88 °C"
+      }
+     ]
+    },
+    {
+     "id": "1e65348e-cc9a-59f0-ad18-472c906a0fea",
+     "source_id": "M6-D5-M12",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Uch oyning jami yog‘ini 20,35,45 mm. Mavsum yig‘indisi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "100 mm"
+      },
+      {
+       "code": "B",
+       "text": "45 mm"
+      },
+      {
+       "code": "C",
+       "text": "31500 mm"
+      },
+      {
+       "code": "D",
+       "text": "33,3 mm"
+      }
+     ]
+    },
+    {
+     "id": "ff402655-63bd-58b8-8e00-0b1145cec163",
+     "source_id": "M6-D5-M13",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Oylik 31 mm qiymatni mm/kun ga aylantirish kerak; oy 31 kun. Natija?",
+     "options": [
+      {
+       "code": "A",
+       "text": "961 mm/kun"
+      },
+      {
+       "code": "B",
+       "text": "31 mm/kun"
+      },
+      {
+       "code": "C",
+       "text": "1 mm/kun"
+      },
+      {
+       "code": "D",
+       "text": "0,032 mm/kun"
+      }
+     ]
+    },
+    {
+     "id": "d86ccb46-9cad-5d6d-80a5-b67f1bddcdea",
+     "source_id": "M6-D5-M14",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "qo‘llash",
+     "figure": null,
+     "stem": "Bir jadval stansiya 2020-yil, ikkinchisi katak 1991–2020 o‘rtacha. Qanday ishlatiladi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Yilni olib tashlash bilan moslashtiriladi"
+      },
+      {
+       "code": "B",
+       "text": "Katak barcha kunlarni aniq beradi deyish"
+      },
+      {
+       "code": "C",
+       "text": "Tur va davr farqi ochiq ko‘rsatiladi, aynan teng ma’lumot deyilmaydi"
+      },
+      {
+       "code": "D",
+       "text": "Ikkalasi bir xil sarlavha bilan qo‘shiladi"
+      }
+     ]
+    },
+    {
+     "id": "583f898c-4b21-522a-b483-7eed83a1e367",
+     "source_id": "M6-D5-M15",
+     "version": 1,
+     "type": "Y1",
+     "cognitive": "mulohaza",
+     "figure": null,
+     "stem": "Harorat va savdo bir davrda oshdi. Grafikdan harorat savdoning yagona sababi deyish mumkinmi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Yo‘q, grafikdan hech qanday kuzatuv olinmaydi"
+      },
+      {
+       "code": "B",
+       "text": "Ha, birliklar turli bo‘lsa sabab yanada aniq"
+      },
+      {
+       "code": "C",
+       "text": "Ha, ikki chiziq oshsa sabab isbotlangan"
+      },
+      {
+       "code": "D",
+       "text": "Yo‘q, boshqa omillar va sabab mexanizmi tekshiriladi"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "figures": {
+  "R-M6-01": {
+   "id": "R-M6-01",
+   "kind": "climograph",
+   "src": "/images/geografiya/c/R-M6-01.png",
+   "title": "Toshkent yaqinidagi katak: iqlim, 1991–2020",
+   "alt": "Klimatogramma: ustunlar — oylik yog‘in, mm (chap o‘q); chiziq — oylik o‘rtacha harorat, °C (o‘ng o‘q); gorizontal o‘q — oylar 1–12.",
+   "note": "Stansiya o‘lchovi emas. Yog‘in: mm/kun × o‘rtacha oy kunlari; boshlang‘ich ma’lumotlar yaxlitlangan.",
+   "pngHeight": 1080,
+   "pngWidth": 1980
+  },
+  "R-M6-02": {
+   "id": "R-M6-02",
+   "kind": "seasonal",
+   "src": "/images/geografiya/c/R-M6-02.png",
+   "title": "Mavsumiy yog‘in — Toshkent yaqinidagi katak, 1991–2020",
+   "alt": "Ustunli diagramma: qish, bahor, yoz va kuz yog‘ini, mm.",
+   "note": "Qish: XII–II. Oylik hosila qiymatlar yig‘indisi; stansiya emas.",
+   "pngHeight": 900,
+   "pngWidth": 1620
+  },
+  "R-M6-03": {
+   "id": "R-M6-03",
+   "kind": "profile",
+   "src": "/images/geografiya/c/R-M6-03.png",
+   "title": "Chimyon atrofi — g‘arbdan sharqqa relyef profili",
+   "alt": "Relyef profili: gorizontal o‘q — A dan masofa, km; vertikal o‘q — balandlik, m; vertikal shkala bo‘rttirilgan.",
+   "note": "SRTM90m v3, 2000; Open Topo Data API. 41 namuna. Vertikal shkala bo‘rttirilgan. O‘quv uchun.",
+   "pngHeight": 900,
+   "pngWidth": 1980
+  },
+  "R-M6-04": {
+   "id": "R-M6-04",
+   "kind": "contour",
+   "src": "/images/geografiya/c/R-M6-04.png",
+   "title": "Chimyon atrofi: balandlik gorizontallari (kesim 100 m)",
+   "alt": "Gorizontallar fragmenti: 41,54–41,58° sh.k., 70,02–70,06° sh.u.; qo‘shni gorizontallar orasidagi kesim 100 m.",
+   "note": "SRTM90m v3 / Open Topo Data, 11×11 namuna, chiziqli interpolyatsiya; rasmiy topografik xarita emas.",
+   "pngHeight": 1260,
+   "pngWidth": 1440
+  }
+ },
+ "data": {
+  "climate": [
+   {
+    "month": 1,
+    "temperature_c": 0.27,
+    "precip_mm_per_day": 1.48,
+    "days": 31.0,
+    "precip_mm": 45.88
+   },
+   {
+    "month": 2,
+    "temperature_c": 2.03,
+    "precip_mm_per_day": 2.08,
+    "days": 28.2667,
+    "precip_mm": 58.79
+   },
+   {
+    "month": 3,
+    "temperature_c": 7.62,
+    "precip_mm_per_day": 1.82,
+    "days": 31.0,
+    "precip_mm": 56.42
+   },
+   {
+    "month": 4,
+    "temperature_c": 13.91,
+    "precip_mm_per_day": 1.78,
+    "days": 30.0,
+    "precip_mm": 53.4
+   },
+   {
+    "month": 5,
+    "temperature_c": 19.92,
+    "precip_mm_per_day": 1.15,
+    "days": 31.0,
+    "precip_mm": 35.65
+   },
+   {
+    "month": 6,
+    "temperature_c": 26.08,
+    "precip_mm_per_day": 0.48,
+    "days": 30.0,
+    "precip_mm": 14.4
+   },
+   {
+    "month": 7,
+    "temperature_c": 28.88,
+    "precip_mm_per_day": 0.15,
+    "days": 31.0,
+    "precip_mm": 4.65
+   },
+   {
+    "month": 8,
+    "temperature_c": 27.34,
+    "precip_mm_per_day": 0.09,
+    "days": 31.0,
+    "precip_mm": 2.79
+   },
+   {
+    "month": 9,
+    "temperature_c": 21.22,
+    "precip_mm_per_day": 0.18,
+    "days": 30.0,
+    "precip_mm": 5.4
+   },
+   {
+    "month": 10,
+    "temperature_c": 13.66,
+    "precip_mm_per_day": 0.73,
+    "days": 31.0,
+    "precip_mm": 22.63
+   },
+   {
+    "month": 11,
+    "temperature_c": 6.67,
+    "precip_mm_per_day": 1.6,
+    "days": 30.0,
+    "precip_mm": 48.0
+   },
+   {
+    "month": 12,
+    "temperature_c": 1.68,
+    "precip_mm_per_day": 1.73,
+    "days": 31.0,
+    "precip_mm": 53.63
+   }
+  ],
+  "seasonal": [
+   {
+    "season": "Qish",
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "precip_mm": 158.3
+   },
+   {
+    "season": "Bahor",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "precip_mm": 145.47
+   },
+   {
+    "season": "Yoz",
+    "months": [
+     6,
+     7,
+     8
+    ],
+    "precip_mm": 21.84
+   },
+   {
+    "season": "Kuz",
+    "months": [
+     9,
+     10,
+     11
+    ],
+    "precip_mm": 76.03
+   }
+  ],
+  "profile": [
+   {
+    "km": 0.0,
+    "m": 1480.0
+   },
+   {
+    "km": 0.208,
+    "m": 1537.0
+   },
+   {
+    "km": 0.416,
+    "m": 1474.0
+   },
+   {
+    "km": 0.624,
+    "m": 1494.0
+   },
+   {
+    "km": 0.832,
+    "m": 1452.0
+   },
+   {
+    "km": 1.04,
+    "m": 1372.0
+   },
+   {
+    "km": 1.248,
+    "m": 1350.0
+   },
+   {
+    "km": 1.4561,
+    "m": 1379.0
+   },
+   {
+    "km": 1.6641,
+    "m": 1409.0
+   },
+   {
+    "km": 1.8721,
+    "m": 1448.0
+   },
+   {
+    "km": 2.0801,
+    "m": 1531.0
+   },
+   {
+    "km": 2.2881,
+    "m": 1599.0
+   },
+   {
+    "km": 2.4961,
+    "m": 1670.0
+   },
+   {
+    "km": 2.7041,
+    "m": 1755.0
+   },
+   {
+    "km": 2.9121,
+    "m": 1850.0
+   },
+   {
+    "km": 3.1201,
+    "m": 1773.0
+   },
+   {
+    "km": 3.3281,
+    "m": 1687.0
+   },
+   {
+    "km": 3.5361,
+    "m": 1625.0
+   },
+   {
+    "km": 3.7441,
+    "m": 1596.0
+   },
+   {
+    "km": 3.9521,
+    "m": 1535.0
+   },
+   {
+    "km": 4.1601,
+    "m": 1481.0
+   },
+   {
+    "km": 4.3682,
+    "m": 1441.0
+   },
+   {
+    "km": 4.5762,
+    "m": 1437.0
+   },
+   {
+    "km": 4.7842,
+    "m": 1397.0
+   },
+   {
+    "km": 4.9922,
+    "m": 1335.0
+   },
+   {
+    "km": 5.2002,
+    "m": 1336.0
+   },
+   {
+    "km": 5.4082,
+    "m": 1320.0
+   },
+   {
+    "km": 5.6162,
+    "m": 1281.0
+   },
+   {
+    "km": 5.8242,
+    "m": 1173.0
+   },
+   {
+    "km": 6.0322,
+    "m": 1135.0
+   },
+   {
+    "km": 6.2402,
+    "m": 1207.0
+   },
+   {
+    "km": 6.4482,
+    "m": 1276.0
+   },
+   {
+    "km": 6.6562,
+    "m": 1343.0
+   },
+   {
+    "km": 6.8642,
+    "m": 1389.0
+   },
+   {
+    "km": 7.0722,
+    "m": 1452.0
+   },
+   {
+    "km": 7.2803,
+    "m": 1467.0
+   },
+   {
+    "km": 7.4883,
+    "m": 1405.0
+   },
+   {
+    "km": 7.6963,
+    "m": 1380.0
+   },
+   {
+    "km": 7.9043,
+    "m": 1317.0
+   },
+   {
+    "km": 8.1123,
+    "m": 1256.0
+   },
+   {
+    "km": 8.3203,
+    "m": 1173.0
+   }
+  ],
+  "grid": {
+   "lats": [
+    41.54,
+    41.544,
+    41.548,
+    41.552,
+    41.556,
+    41.56,
+    41.564,
+    41.568,
+    41.572,
+    41.576,
+    41.58
+   ],
+   "lngs": [
+    70.02,
+    70.024,
+    70.028,
+    70.032,
+    70.036,
+    70.04,
+    70.044,
+    70.048,
+    70.052,
+    70.056,
+    70.06
+   ],
+   "elevation": [
+    [
+     1561.0,
+     1518.0,
+     1541.0,
+     1562.0,
+     1613.0,
+     1669.0,
+     1824.0,
+     1817.0,
+     1684.0,
+     1559.0,
+     1606.0
+    ],
+    [
+     1518.0,
+     1486.0,
+     1517.0,
+     1555.0,
+     1607.0,
+     1681.0,
+     1819.0,
+     1759.0,
+     1765.0,
+     1842.0,
+     1657.0
+    ],
+    [
+     1450.0,
+     1466.0,
+     1509.0,
+     1572.0,
+     1695.0,
+     1849.0,
+     2013.0,
+     2007.0,
+     1922.0,
+     1771.0,
+     1545.0
+    ],
+    [
+     1420.0,
+     1472.0,
+     1551.0,
+     1656.0,
+     1839.0,
+     2049.0,
+     1937.0,
+     1811.0,
+     1678.0,
+     1629.0,
+     1558.0
+    ],
+    [
+     1422.0,
+     1488.0,
+     1591.0,
+     1725.0,
+     1922.0,
+     1895.0,
+     1736.0,
+     1639.0,
+     1543.0,
+     1483.0,
+     1465.0
+    ],
+    [
+     1409.0,
+     1497.0,
+     1613.0,
+     1738.0,
+     1835.0,
+     1687.0,
+     1613.0,
+     1524.0,
+     1446.0,
+     1423.0,
+     1335.0
+    ],
+    [
+     1424.0,
+     1475.0,
+     1577.0,
+     1606.0,
+     1728.0,
+     1621.0,
+     1526.0,
+     1454.0,
+     1404.0,
+     1332.0,
+     1277.0
+    ],
+    [
+     1344.0,
+     1425.0,
+     1459.0,
+     1506.0,
+     1596.0,
+     1661.0,
+     1585.0,
+     1522.0,
+     1479.0,
+     1428.0,
+     1419.0
+    ],
+    [
+     1308.0,
+     1360.0,
+     1398.0,
+     1464.0,
+     1517.0,
+     1519.0,
+     1565.0,
+     1558.0,
+     1476.0,
+     1394.0,
+     1313.0
+    ],
+    [
+     1283.0,
+     1319.0,
+     1385.0,
+     1449.0,
+     1448.0,
+     1420.0,
+     1529.0,
+     1497.0,
+     1451.0,
+     1445.0,
+     1365.0
+    ],
+    [
+     1239.0,
+     1245.0,
+     1298.0,
+     1344.0,
+     1341.0,
+     1446.0,
+     1475.0,
+     1485.0,
+     1413.0,
+     1389.0,
+     1336.0
+    ]
+   ]
+  },
+  "sources": {
+   "climate": {
+    "name": "NASA POWER Climatology API v2.10.1, MERRA-2, 1991–2020",
+    "point": {
+     "lat": 41.3,
+     "lon": 69.24
+    },
+    "url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+    "annual_mean_temperature_c": 14.17
+   },
+   "relief": {
+    "name": "SRTM90m v3 (USGS), Open Topo Data API",
+    "url": "https://www.opentopodata.org/datasets/srtm/"
+   }
+  }
+ },
+ "archive": []
+}

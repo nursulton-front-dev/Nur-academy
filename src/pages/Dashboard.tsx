@@ -18,12 +18,13 @@ import ProgressGoalPanel from '../components/dashboard/ProgressGoalPanel';
 import ModulesSection from '../components/dashboard/ModulesSection';
 import AIMentorRecommendationCard from '../components/dashboard/AIMentorRecommendationCard';
 import GeografiyaDashboardView from '../components/geografiya/GeografiyaDashboardView';
+import PackageCGate from '../components/geografiya/packageC/PackageCGate';
 
 /** Course home ("Bosh sahifa") under /kurs/:slug. */
 export default function Dashboard() {
   const course = useCourseContext();
   // Geografiya has its own staged view; branch before any course hooks run.
-  if (course?.slug === GEOGRAFIYA_SLUG) return <GeografiyaDashboardView />;
+  if (course?.slug === GEOGRAFIYA_SLUG) return <PackageCGate><GeografiyaDashboardView /></PackageCGate>;
   return <CourseHome />;
 }
 
