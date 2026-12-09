@@ -25,3 +25,10 @@ scripts/geografiya-pilot/status.json
 scripts/geografiya-pilot/sources/
 scripts/geografiya-pilot/figures/
 __pycache__/
+
+# Geografiya question bank: answer keys + private seeds never go to the public repo
+kurs/geografiya/04_Savollar_banki.json
+kurs/geografiya/04_Savollar_banki.xlsx
+kurs/geografiya/bank/
+kurs/geografiya/build/ozini_tekshirish_natija.md
+scripts/geografiya-content/private/
