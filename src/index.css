@@ -57,43 +57,61 @@
     --theme-progress-strong: #064947;
     --theme-progress-soft: #E3F2EF;
     --theme-progress-track: #E3EBEA;
+    --theme-panel: #FFFFFF;
+    --theme-focus: #064947;
+
+    /* Brand mark: deep teal book on light, orange star. */
+    --brand-book: #064947;
+    --brand-book-2: #0E7068;
+    --brand-star: #FF820E;
   }
 
   .dark {
-    --nur-bg: #0B1716;
-    --nur-surface: #10201F;
-    --nur-border: #1F3533;
+    /* Night mode (2026-11-21): graphite base, mint for active/focus, orange for the main action.
+       Measured on solid colours: text/card 13.43:1, secondary/card 8.17:1, ink/orange 8.32:1,
+       focus ring/card 8.70:1, field border/card 4.33:1, error/card 6.65:1. Dividers (#394346)
+       are decorative only — interactive fields use --theme-border-strong. */
+    --nur-bg: #131719;
+    --nur-surface: #202729;
+    --nur-border: #394346;
 
-    --theme-primary-bg: #0B1716;
-    --theme-surface: #10201F;
-    --theme-surface-hover: #16292A;
-    --theme-surface-muted: #132625;
-    --theme-surface-elevated: #142625;
-    --theme-text-primary: #E6F0EE;
-    --theme-text-secondary: #A5BAB7;
-    --theme-text-muted: #7E9592;
-    --theme-border-card: #23393A;
-    --theme-border-strong: #557370;
-    --theme-accent-blue: #5FD0C0;
-    --theme-accent-hover: #7FDDD0;
-    --theme-accent-bright: #8BE3D6;
-    --theme-accent-ink: #062120;
-    --theme-link: #7FDDD0;
+    --theme-primary-bg: #131719;
+    --theme-panel: #191E20;
+    --theme-surface: #202729;
+    --theme-surface-hover: #283134;
+    --theme-surface-muted: #1C2224;
+    --theme-surface-elevated: #263033;
+    --theme-text-primary: #EEF2EF;
+    --theme-text-secondary: #B5C1BB;
+    --theme-text-muted: #A3B0AA;
+    --theme-border-card: #394346;
+    --theme-border-strong: #7E8C87;
+    --theme-accent-blue: #65D7C1;
+    --theme-accent-hover: #84E0CE;
+    --theme-accent-bright: #9BE7D8;
+    --theme-accent-ink: #131719;
+    --theme-link: #65D7C1;
+    --theme-focus: #65D7C1;
     --theme-gold-accent: #F2B544;
     --theme-success-green: #4ADE9B;
     --theme-warning-amber: #FBBF24;
     --theme-error-red: #FF8A80;
     --theme-error-soft: rgba(255, 138, 128, 0.12);
-    --theme-blue-glow: rgba(95, 208, 192, 0.18);
+    --theme-blue-glow: rgba(101, 215, 193, 0.18);
     --theme-gold-glow: rgba(242, 181, 68, 0.22);
 
-    --theme-cta: #FF8F2B;
-    --theme-cta-hover: #FFA14D;
-    --theme-cta-ink: #152827;
-    --theme-progress: #5FD0C0;
+    --theme-cta: #FF963F;
+    --theme-cta-hover: #FFA95F;
+    --theme-cta-ink: #131719;
+    --theme-progress: #65D7C1;
     --theme-progress-strong: #8BE3D6;
-    --theme-progress-soft: rgba(95, 208, 192, 0.14);
-    --theme-progress-track: #23393A;
+    --theme-progress-soft: rgba(101, 215, 193, 0.14);
+    --theme-progress-track: #394346;
+
+    /* Brand mark: mint book on dark, orange star. */
+    --brand-book: #65D7C1;
+    --brand-book-2: #9BE7D8;
+    --brand-star: #FF963F;
   }
 
   body {
@@ -150,6 +168,8 @@
   --color-surface-hover: var(--theme-surface-hover);
   --color-surface-muted: var(--theme-surface-muted);
   --color-surface-elevated: var(--theme-surface-elevated);
+  --color-panel: var(--theme-panel);
+  --color-focus: var(--theme-focus);
   --color-cta: var(--theme-cta);
   --color-cta-hover: var(--theme-cta-hover);
   --color-cta-ink: var(--theme-cta-ink);

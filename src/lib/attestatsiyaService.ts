@@ -84,6 +84,34 @@ function mapAttempt(attemptId: string, examId: string): void {
   localStorage.setItem(ATTEMPT_MAP_KEY, JSON.stringify(map));
 }
 
+/** The server refused to start an attempt because of the tier limit (Free: 2 mock exams). */
+export class ExamLimitError extends Error {}
+
+const inFlight = new Map<string, Promise<ExamAttemptResponse>>();
+
+/**
+ * An unfinished attempt of this exam that this browser can resume (its questions are cached
+ * here and the server still has it open). Reloading the exam page then does not start — and
+ * does not count — a new attempt.
+ */
+async function resumableAttempt(userId: string, courseId: string, examId: string): Promise<ExamAttemptResponse | null> {
+  const map = readJson<Record<string, string>>(ATTEMPT_MAP_KEY, {});
+  const local = Object.keys(map).filter((aid) => map[aid] === examId && localStorage.getItem(QUESTIONS_PREFIX + aid));
+  if (local.length === 0) return null;
+  const { data } = await supabase
+    .from('exam_attempts')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('course_id', courseId)
+    .in('id', local)
+    .is('finished_at', null)
+    .order('started_at', { ascending: false })
+    .limit(1);
+  const id = data?.[0]?.id as string | undefined;
+  if (!id) return null;
+  return { attempt_id: id, questions: readJson<ExamQuestion[]>(QUESTIONS_PREFIX + id, []) };
+}
+
 /* ───────────────────── Fallback (bank unavailable) ───────────────────── */
 
 // Adapts the legacy hardcoded mockQuestions into the BankQuestion shape so the
@@ -135,7 +163,20 @@ export const attestatsiyaService = {
    * (zero answer keys), and returns the questions.
    */
   async getExamQuestions(examId: string, userId?: string, courseSlug?: string): Promise<ExamAttemptResponse> {
+    const key = `${userId ?? 'guest'}:${courseSlug ?? ''}:${examId}`;
+    const pending = inFlight.get(key);
+    if (pending) return pending; // a second mount / double click joins the first start
+    const started = this.startExamAttempt(examId, userId, courseSlug).finally(() => inFlight.delete(key));
+    inFlight.set(key, started);
+    return started;
+  },
+
+  async startExamAttempt(examId: string, userId?: string, courseSlug?: string): Promise<ExamAttemptResponse> {
     const isGeografiya = courseSlug === GEOGRAFIYA_SLUG || ['A', 'B', 'C', 'O1', 'O2', 'O3', 'O4'].includes(examId);
+    if (userId) {
+      const resumed = await resumableAttempt(userId, isGeografiya ? GEOGRAFIYA_COURSE_ID : ATTESTATSIYA_COURSE_ID, examId);
+      if (resumed && resumed.questions.length > 0) return resumed;
+    }
     let sanitized: ExamQuestion[] = [];
 
     if (isGeografiya) {
@@ -171,22 +212,28 @@ export const attestatsiyaService = {
     const attemptId = crypto.randomUUID();
     const effectiveCourseId = isGeografiya ? GEOGRAFIYA_COURSE_ID : ATTESTATSIYA_COURSE_ID;
 
-    localStorage.setItem(QUESTIONS_PREFIX + attemptId, JSON.stringify(sanitized));
-    localStorage.setItem(ANSWERS_PREFIX + attemptId, JSON.stringify({}));
-    mapAttempt(attemptId, examId);
-
     if (userId) {
-      supabase.from('exam_attempts').insert({
+      // Awaited: without a server attempt the exam cannot be graded, and the server is the
+      // one that enforces the tier limit.
+      const { error } = await supabase.from('exam_attempts').insert({
         id: attemptId,
         user_id: userId,
         course_id: effectiveCourseId,
         exam_id_text: examId,
         question_ids: sanitized.map((q) => q.id),
         started_at: new Date().toISOString()
-      }).then(({ error }) => {
-        if (error) console.warn('exam_attempts: initial record failed', error.message);
       });
+      if (error) {
+        if (error.message.includes('TIER_LIMIT')) {
+          throw new ExamLimitError('Free tarifda mock imtihonlar soni 2 ta. Yangi urinish uchun Pro tarif kerak.');
+        }
+        throw new Error(`Imtihonni boshlab bo‘lmadi: ${error.message}`);
+      }
     }
+
+    localStorage.setItem(QUESTIONS_PREFIX + attemptId, JSON.stringify(sanitized));
+    localStorage.setItem(ANSWERS_PREFIX + attemptId, JSON.stringify({}));
+    mapAttempt(attemptId, examId);
 
     return { attempt_id: attemptId, questions: sanitized };
   },

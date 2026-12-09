@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ChevronLeft,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { mockExams, completeTestOrExam } from '../data/attestatsiyaMocks';
 import { coursePath, fetchCourseBySlug, CourseMeta, GEOGRAFIYA_SLUG } from '../lib/courses';
-import { attestatsiyaService, ExamQuestion } from '../lib/attestatsiyaService';
+import { ExamLimitError, attestatsiyaService, ExamQuestion } from '../lib/attestatsiyaService';
 import { useAuth } from '../contexts/AuthContext';
 import { xpService } from '../lib/xpService';
 import TestExitGuard from '../components/TestExitGuard';
@@ -132,6 +132,7 @@ export default function AttestatsiyaExam() {
   // 'loading' → questions fetch; 'warning' → pre-exam screen; 'running' → exam; 'finishing' → saving
   const [phase, setPhase] = useState<'loading' | 'warning' | 'running' | 'finishing'>('loading');
   const [finished, setFinished] = useState(false);
+  const [startError, setStartError] = useState<{ limit: boolean; message: string } | null>(null);
 
   useEffect(() => {
     async function loadData() {
@@ -160,7 +161,8 @@ export default function AttestatsiyaExam() {
         setTimeLeft(examMinutes * 60);
         setPhase('warning');
       } catch (err) {
-        console.error("Failed to load exam questions", err);
+        // Limit or server refusal: say so instead of an exam that could never be graded.
+        setStartError({ limit: err instanceof ExamLimitError, message: err instanceof Error ? err.message : 'Imtihonni boshlab bo‘lmadi.' });
         setPhase('warning');
       }
     }
@@ -327,6 +329,21 @@ export default function AttestatsiyaExam() {
   const centered = (children: React.ReactNode) => (
     <div className="flex min-h-full items-center justify-center bg-surface-hover p-4">{children}</div>
   );
+
+  if (startError) {
+    return (
+      <div role="alert" className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 space-y-3 text-left" data-testid="exam-start-error">
+        <h1 className="text-xl font-extrabold text-text-primary">{startError.limit ? 'Urinishlar limiti tugadi' : 'Imtihonni boshlab bo‘lmadi'}</h1>
+        <p className="text-sm text-text-secondary">{startError.message}</p>
+        <div className="flex flex-wrap gap-2">
+          {startError.limit && (
+            <Link to={coursePath(slug, 'obuna')} className="rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-cta-ink">Pro tarif haqida</Link>
+          )}
+          <Link to={coursePath(slug, 'imtihon')} className="rounded-xl border border-border-card px-4 py-2.5 text-sm font-bold text-text-primary">Imtihonlar ro‘yxati</Link>
+        </div>
+      </div>
+    );
+  }
 
   if (phase === 'loading') {
     return centered(

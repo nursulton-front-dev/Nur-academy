@@ -20,6 +20,7 @@ import { lessonStepsService, LessonStep } from '../lib/lessonStepsService';
 import StepLesson from '../components/lessonsteps/StepLesson';
 import { AIMentorBlock } from '../components/AIMentorBlock';
 import GeografiyaLessonView from '../components/geografiya/GeografiyaLessonView';
+import PackageCGate from '../components/geografiya/packageC/PackageCGate';
 import { GEOGRAFIYA_SLUG } from '../lib/courses';
 
 interface DbLessonMeta {
@@ -28,22 +29,64 @@ interface DbLessonMeta {
   moduleTitle?: string;
 }
 
-// Entry point: prefers the step-based (Stepik) model when the DB has steps for
-// this lesson; otherwise falls back to the legacy single-page mock lesson.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+type Access = 'checking' | 'ok' | 'locked_tier' | 'not_found' | 'error';
+
+// Entry point: Geografiya has its own lesson view; every other course uses the step model.
 export default function AttestatsiyaLesson() {
+  const { id, slug = ATTESTATSIYA_SLUG } = useParams<{ id: string; slug: string }>();
+  if (slug === GEOGRAFIYA_SLUG) {
+    return (
+      <PackageCGate>
+        <GeografiyaLessonView lessonId={id || ''} />
+      </PackageCGate>
+    );
+  }
+  return (
+    <div key={id}>
+      <StepModelLesson />
+    </div>
+  );
+}
+
+/** Locked by tier: the server returned no steps on purpose (lesson_access = 'locked_tier'). */
+function LockedLesson({ slug }: { slug: string }) {
+  return (
+    <div className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 space-y-3 text-left" data-testid="lesson-locked">
+      <div className="flex items-center gap-2 text-text-primary">
+        <Lock className="w-5 h-5 text-cta" aria-hidden />
+        <h1 className="text-xl font-extrabold">Bu dars Pro tarifda ochiladi</h1>
+      </div>
+      <p className="text-sm text-text-secondary">Free tarifda dastlabki 2 ta modul darslari ochiq. Qolgan modullar Pro tarifda.</p>
+      <Link to={coursePath(slug, 'obuna')} className="inline-flex rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-cta-ink">Pro tarif haqida</Link>
+    </div>
+  );
+}
+
+// Prefers the step-based (Stepik) model when the DB has steps for this lesson; legacy demo ids
+// (not UUIDs) keep the single-page mock lesson. The server decides access first.
+function StepModelLesson() {
   const { id, slug = ATTESTATSIYA_SLUG } = useParams<{ id: string; slug: string }>();
   const [steps, setSteps] = useState<LessonStep[] | null>(null); // null = loading
   const [meta, setMeta] = useState<DbLessonMeta | null>(null);
-
-  // If Geografiya course, render dedicated GeografiyaLessonView
-  if (slug === GEOGRAFIYA_SLUG) {
-    return <GeografiyaLessonView lessonId={id || ''} />;
-  }
+  const [access, setAccess] = useState<Access>('checking');
 
   useEffect(() => {
     let active = true;
     async function load() {
       if (!id) return;
+      if (UUID_RE.test(id)) {
+        const { data, error } = await supabase.rpc('lesson_access', { p_lesson: id });
+        if (!active) return;
+        const verdict = error ? 'error' : ((data as Access) ?? 'error');
+        setAccess(verdict);
+        if (verdict !== 'ok') {
+          setSteps([]);
+          return;
+        }
+      } else {
+        setAccess('ok');
+      }
       const loaded = await lessonStepsService.getLessonSteps(id);
       if (!active) return;
       if (loaded.length > 0) {
@@ -64,6 +107,16 @@ export default function AttestatsiyaLesson() {
       active = false;
     };
   }, [id]);
+
+  if (access === 'locked_tier') return <LockedLesson slug={slug} />;
+  if (access === 'not_found' || access === 'error') {
+    return (
+      <div role="alert" className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 text-left space-y-2">
+        <h1 className="text-xl font-extrabold text-text-primary">{access === 'error' ? 'Darsni yuklab bo‘lmadi' : 'Dars topilmadi'}</h1>
+        <Link to={coursePath(slug)} className="text-sm font-bold text-accent-blue underline">Kurs bosh sahifasiga qaytish</Link>
+      </div>
+    );
+  }
 
   if (steps === null) {
     return (

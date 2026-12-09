@@ -68,6 +68,7 @@ export default function Diagnostic() {
   const [result, setResult] = useState<ResultData | null>(null);
   const [goalScore, setGoalScore] = useState<number | null>(() => userProgressService.getUserGoal());
   const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
 
   // On entry: if a finished attempt exists and none is active, show its result. Else intro.
   useEffect(() => {
@@ -108,6 +109,7 @@ export default function Diagnostic() {
       return;
     }
     setStarting(true);
+    setStartError(null);
     try {
       // New attempt → un-dismiss the sidebar result banner so the fresh score shows.
       localStorage.removeItem(`nur_diagnostic_banner_dismissed_${user.id}`);
@@ -120,6 +122,8 @@ export default function Diagnostic() {
       // Enter fullscreen for a focused test (same UX as the mock exam). Best-effort.
       document.documentElement.requestFullscreen?.().catch(() => {});
       setState('test');
+    } catch (err) {
+      setStartError(err instanceof Error ? err.message : 'Diagnostikani boshlab bo‘lmadi.');
     } finally {
       setStarting(false);
     }

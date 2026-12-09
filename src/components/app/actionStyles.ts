@@ -3,13 +3,17 @@
  * per view (dark ink on orange), neutral secondary actions.
  */
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-[background-color,border-color,transform,box-shadow] duration-150 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-[background-color,border-color,transform,box-shadow] duration-150 active:scale-[0.98] disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+
+// Disabled = its own colours, not transparency: secondary text on the hover surface stays
+// readable (7.16:1 dark) while clearly inactive; translucent orange measured only 2.40:1.
+const DISABLED_SOLID = 'disabled:bg-surface-hover disabled:text-text-secondary disabled:shadow-none disabled:border disabled:border-border-card';
 
 export const primaryAction =
-  `${BASE} bg-cta text-cta-ink hover:bg-cta-hover shadow-[0_1px_0_rgba(21,40,39,0.12),0_6px_16px_-6px_rgba(255,130,14,0.45)] px-5 py-3 text-sm`;
+  `${BASE} ${DISABLED_SOLID} bg-cta text-cta-ink hover:bg-cta-hover shadow-[0_1px_0_rgba(21,40,39,0.12),0_6px_16px_-6px_rgba(255,130,14,0.45)] px-5 py-3 text-sm`;
 
 export const secondaryAction =
-  `${BASE} border border-border-card bg-surface text-text-primary hover:border-progress/50 hover:bg-progress-soft px-4 py-2.5 text-sm`;
+  `${BASE} ${DISABLED_SOLID} border border-border-strong/60 bg-surface text-text-primary hover:border-progress hover:bg-progress-soft px-4 py-2.5 text-sm`;
 
 /** Small text links: dark teal on white (readable), light teal in dark mode. */
 export const textAction =
