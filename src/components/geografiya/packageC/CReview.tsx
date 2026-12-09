@@ -53,10 +53,11 @@ export default function CReview({ result, questions, restoredFromServer }: Props
                 ) : (
                   <XCircle className="w-5 h-5 text-rose-500 shrink-0" aria-label="Noto‘g‘ri" />
                 )}
-                <p className="text-sm text-text-primary">
+                <p className="text-sm text-text-primary whitespace-pre-line">
                   <span className="font-bold">{idx + 1}.</span> {q.stem}
                 </p>
               </div>
+              {q.image && <img src={q.image} alt="Savolga oid rasm" className="w-full max-h-[320px] object-contain rounded-lg bg-white border border-border-card" />}
               <p className="text-sm text-text-secondary">
                 Sizning javobingiz: <strong className="text-text-primary">{chosen ?? '—'}</strong>
                 {' · '}To‘g‘ri javob: <strong className="text-text-primary">{correct ?? '—'}</strong>

@@ -22,7 +22,29 @@ export type CLessonData = CCourse['lessons'][number];
 export type CBlock = CLessonData['blocks'][number];
 export type CMaterial = CLessonData['materials'][number];
 export type CFigureMeta = CCourse['figures'][keyof CCourse['figures']];
-export type CQuestion = CM6['lessons'][number]['questions'][number];
+export type CQuestion = CM6['lessons'][number]['questions'][number] & {
+  /** Figure shown with the stem (course content of the question bank); package C uses `figure` anchors instead. */
+  image?: string | null;
+};
+
+/**
+ * What the shared server-graded practice UI needs from any lesson: the lesson key, the exact
+ * question set and the exam id its attempts are stored under (exam_attempts.exam_id_text).
+ */
+export interface PracticeSubject {
+  lessonKey: string;
+  examIdText: string;
+  legacyExamIds: string[];
+  questions: CQuestion[];
+}
+
+/** Normalises a package C lesson to the practice contract; null when it has no server practice. */
+export function practiceSubjectOf(l: CLesson | PracticeSubject): PracticeSubject | null {
+  if (!('practice' in l)) return l;
+  if (l.practice.status !== 'server') return null;
+  const p = l.practice as { examIdText: string; legacyExamIds: string[] };
+  return { lessonKey: l.lessonKey, examIdText: p.examIdText, legacyExamIds: p.legacyExamIds, questions: l.questions };
+}
 
 export type CLesson = CLessonData & {
   /** Practice items when the lesson has server-graded practice, otherwise []. */
@@ -141,10 +163,9 @@ export function hasServerPractice(l: CLesson): boolean {
 }
 
 /** All exam_id_text values that belong to this lesson version (current + earlier pilot id). */
-export function examIdsOf(l: CLesson): string[] {
-  if (l.practice.status !== 'server') return [];
-  const p = l.practice as { examIdText: string; legacyExamIds: string[] };
-  return [p.examIdText, ...p.legacyExamIds];
+export function examIdsOf(l: CLesson | PracticeSubject): string[] {
+  const s = practiceSubjectOf(l);
+  return s ? [s.examIdText, ...s.legacyExamIds] : [];
 }
 
 export interface LessonResult {
@@ -157,8 +178,8 @@ export interface LessonResult {
  * Latest graded attempt per lesson from the server. An attempt counts for a lesson only when
  * its exam_id_text is one of that lesson's ids, so A results never show up on C lessons.
  */
-export async function fetchLatestResults(userId: string, lessons: CLesson[]): Promise<LessonResult[]> {
-  const byExamId = new Map<string, CLesson>();
+export async function fetchLatestResults(userId: string, lessons: Array<CLesson | PracticeSubject>): Promise<LessonResult[]> {
+  const byExamId = new Map<string, CLesson | PracticeSubject>();
   lessons.forEach((l) => examIdsOf(l).forEach((id) => byExamId.set(id, l)));
   if (byExamId.size === 0) return [];
   const { data, error } = await supabase

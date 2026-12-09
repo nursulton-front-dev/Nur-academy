@@ -365,9 +365,11 @@ export default function AttestatsiyaExam() {
 
   if (phase === 'warning') {
     const isTopicTest = Boolean(id?.startsWith('t'));
-    const examMinutes = isTopicTest
-      ? Math.ceil(questions.length * MINUTES_PER_QUESTION)
-      : (course?.exam_duration_minutes ?? 120);
+    const examMinutes = timeLeft > 0
+      ? Math.round(timeLeft / 60)
+      : isTopicTest
+        ? Math.ceil(questions.length * MINUTES_PER_QUESTION)
+        : (course?.exam_duration_minutes ?? 120);
 
     return centered(
       <div className="na-sans w-full max-w-lg space-y-6 rounded-2xl border border-border-card bg-surface p-6 text-left shadow-xl sm:p-8">

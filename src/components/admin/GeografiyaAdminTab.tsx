@@ -28,92 +28,60 @@ interface ContentIssue {
 
 const CONTENT_ISSUES: ContentIssue[] = [
   {
-    issue_id: 'ISSUE-POOL-ISOLATION-01',
-    severity: 'P0',
-    entity_type: 'Question',
-    entity_id: 'RM-A-30 / O-O3-009 / O-O4-008',
-    error_code: 'CROSS_POOL_CLONE',
-    description: 'Savol "1:200 000 masshtabli xaritada 4 sm masofa joyda necha km?" bir vaqtning o‘zida Real mock va Oddiy mockda takrorlangan. Pool isolation buzilgan.'
-  },
-  {
-    issue_id: 'ISSUE-MASHQ-CANONICAL-01',
-    severity: 'P0',
-    entity_type: 'Mashq (330 savol)',
-    entity_id: 'M-M1-D1..M-M8-D3',
-    error_code: 'MASHQ_PERMUTED_PLACEHOLDER_OPTIONS',
-    description: 'Barcha 330 ta Mashq savollarida faqat 1 ta yagona to‘plam javoblari o‘rni almashtirib qo‘llangan. 1 va 6-savollar takrorlangan. To‘liq yangi savollar bilan almashtirish talab etiladi.'
-  },
-  {
-    issue_id: 'ISSUE-DISTRACTORS-01',
+    issue_id: 'CHECK-THRESHOLDS',
     severity: 'P1',
-    entity_type: 'Question (560 savol)',
-    entity_id: 'Bank umumiy',
-    error_code: 'GENERIC_DISTRACTOR_SUFFIX',
-    description: 'Barcha 560 savolda noto‘g‘ri javoblar izohi "Xato talqin: muhim sabab, mezon yoki birlik noto‘g‘ri tanlangan." shabloni bilan tugaydi. Metodik tahrir talab qilinadi.'
+    entity_type: 'Me’yor',
+    entity_id: 'Toifa ballari',
+    error_code: 'MANUAL_CHECK',
+    description: 'Toifalar bo‘yicha chegaraviy ballar va VM 572-son qarori sanasi lex.uz da tekshirilishi kerak. Kursda faqat 86+ maqsadi ishlatilgan.'
   },
   {
-    issue_id: 'ISSUE-ASSET-L4',
-    severity: 'P1',
-    entity_type: 'Asset',
-    entity_id: 'R-03',
-    error_code: 'MALFORMED_CSV_COLUMNS',
-    description: 'Rasmlar_reestri.csv faylida 4-qator qo‘shtirnoqqa olinmaganligi sababli 8 ta ustun hosil bo‘lgan. Stagingda 3 ta dars (M6-D3, M6-D4, M8-D2) to‘liq saqlandi.'
+    issue_id: 'CHECK-ECON-REGIONS',
+    severity: 'P2',
+    entity_type: 'Dars',
+    entity_id: 'M4-D4',
+    error_code: 'MANUAL_CHECK',
+    description: 'Iqtisodiy rayonlar soni va chegaralari amaldagi 8-sinf darsligi bilan solishtirilsin.'
   },
   {
-    issue_id: 'ISSUE-ASSET-R05-MAP',
-    severity: 'P1',
-    entity_type: 'Asset',
-    entity_id: 'R-05 / R-06',
-    error_code: 'MAP_ANTARCTICA_CUTOFF',
-    description: 'Xaritalar 60° janubiy kenglikda kesilgan, Antarktida to‘liq ko‘rinmaydi. Yevropa va Osiyo alohida materik deb berilgan (darsliklarda Yevrosiyo materigi).'
+    issue_id: 'CHECK-OKRUGS',
+    severity: 'P2',
+    entity_type: 'Dars',
+    entity_id: 'M3-D4',
+    error_code: 'MANUAL_CHECK',
+    description: 'Tabiiy geografik okruglar ro‘yxati 7-sinf darsligi bilan solishtirilsin.'
   },
   {
-    issue_id: 'ISSUE-CONTENT-RM-B-05',
-    severity: 'P1',
-    entity_type: 'Question',
-    entity_id: 'RM-B-05',
-    error_code: 'TOPIC_MISMATCH',
-    description: 'Savol Yer harakati mavzusiga bog‘langan, biroq mazmuni yog‘in-tuproq-o‘simlik geografik jarayoniga oid.'
+    issue_id: 'CHECK-RIVERS',
+    severity: 'P2',
+    entity_type: 'Fakt',
+    entity_id: 'M3-D3',
+    error_code: 'MANUAL_CHECK',
+    description: 'Amudaryo va Sirdaryo uzunliklari manbalarda turlicha; savollar farqqa chidamli tuzilgan.'
   },
   {
-    issue_id: 'ISSUE-CONTENT-RM-C-10',
-    severity: 'P1',
-    entity_type: 'Question',
-    entity_id: 'RM-C-10',
-    error_code: 'TOPIC_MISMATCH',
-    description: 'Savol relyef va geologiya mavzusiga bog‘langan, ammo mazmuni okeanografiya (qo‘ltiq, bo‘g‘iz, dengiz) ga oid.'
+    issue_id: 'CHECK-POPULATION',
+    severity: 'P2',
+    entity_type: 'Rasm',
+    entity_id: 'R-12',
+    error_code: 'MANUAL_CHECK',
+    description: 'Aholi qatori Wikipedia jadvali (stat.uz/BMT) orqali olingan; zarur bo‘lsa stat.uz eksporti bilan almashtirilsin.'
   },
   {
-    issue_id: 'ISSUE-CONTENT-RM-B-21',
-    severity: 'P1',
-    entity_type: 'Question',
-    entity_id: 'RM-B-21',
-    error_code: 'TOPIC_MISMATCH',
-    description: 'Savol aholi va migratsiya mavzusiga bog‘langan, ammo xo‘jalik sektorlariga (birlamchi, ikkilamchi, uchlamchi) oid.'
+    issue_id: 'CHECK-BORDERS',
+    severity: 'P2',
+    entity_type: 'Rasm',
+    entity_id: 'R-03 / R-04',
+    error_code: 'MANUAL_CHECK',
+    description: 'Xaritalar Natural Earth asosida, sxematik. Nashrdan oldin rasmiy xarita bilan solishtirish tavsiya etiladi.'
   },
   {
-    issue_id: 'ISSUE-CONTENT-RM-B-35',
-    severity: 'P1',
-    entity_type: 'Question',
-    entity_id: 'RM-B-35',
-    error_code: 'ORDER_AMBIGUITY',
-    description: 'Xaritada masofani hisoblashda masofani o‘lchash va masshtabni aniqlash bosqichlari tartibida noaniqlik mavjud.'
-  },
-  {
-    issue_id: 'ISSUE-CONTENT-RM-C-05',
-    severity: 'P1',
-    entity_type: 'Question',
-    entity_id: 'RM-C-05',
-    error_code: 'ORDER_AMBIGUITY',
-    description: 'Uzunlik bo‘yicha vaqt o‘zgarishi bosqichlari mantiqiy tartibida noaniqlik mavjud.'
-  },
-  {
-    issue_id: 'ISSUE-COGNITIVE-01',
-    severity: 'P1',
-    entity_type: 'Question',
-    entity_id: 'RM-A-04 / RM-B-04 / RM-C-10',
-    error_code: 'COGNITIVE_LABEL_DISPUTE',
-    description: 'Faktik eslashga oid savollar "mulohaza" deb belgilangan. Kognitiv balans qayta tekshirilishi kerak.'
+    issue_id: 'CHECK-MASHQ-CALC',
+    severity: 'P2',
+    entity_type: 'Savol',
+    entity_id: 'Mashq (408)',
+    error_code: 'MANUAL_CHECK',
+    description: 'Mock hisob savollari kod bilan qayta hisoblangan; Mashq hisob savollarini metodist tanlab tekshirsin.'
   }
 ];
 
@@ -199,7 +167,7 @@ export default function GeografiyaAdminTab() {
           }`}
         >
           <ImageIcon className="w-4 h-4" />
-          Xaritalar va rasmlar (6)
+          Xaritalar va rasmlar ({stagingData.assets.length})
         </button>
         <button
           onClick={() => setActiveSubTab('release')}
@@ -218,7 +186,7 @@ export default function GeografiyaAdminTab() {
       {activeSubTab === 'issues' && (
         <div className="space-y-4">
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-xs text-amber-600 dark:text-amber-400">
-            <strong>Eslatma:</strong> Quyidagi 11 ta jiddiy kamchilik to‘liq bartaraf etilmaguncha va metodist tomonidan tasdiqlanmaguncha, kursni o‘quvchilarga ommaviy nashr qilish (publish release) qat’iyan man etiladi.
+            <strong>Holat:</strong> Avvalgi shablon bank (560 savol) to‘liq almashtirildi: 646 ta yangi savol, skript-auditda 0 ta xato (audit.py). Quyida faqat metodist qo‘lda tasdiqlashi kerak bo‘lgan bandlar qoldi (batafsil: kurs/geografiya/07_Hisobot.md).
           </div>
 
           <div className="overflow-x-auto border border-border-card rounded-2xl bg-surface">
@@ -273,10 +241,10 @@ export default function GeografiyaAdminTab() {
                 onChange={(e) => setSelectedPool(e.target.value)}
                 className="bg-surface border border-border-card text-text-primary text-xs rounded-xl px-3 py-2 cursor-pointer"
               >
-                <option value="all">Barcha pullar (560)</option>
+                <option value="all">Barcha pullar ({sanitizedQuestions.length})</option>
                 <option value="Real mock">Real mock (150)</option>
-                <option value="Oddiy mock">Oddiy mock (80)</option>
-                <option value="Mashq">Dars mashqlari (330)</option>
+                <option value="Oddiy mock">Oddiy mock (88)</option>
+                <option value="Mashq">Dars mashqlari (408)</option>
               </select>
 
               <select
@@ -381,13 +349,7 @@ export default function GeografiyaAdminTab() {
 
                 <div className="h-44 rounded-xl overflow-hidden bg-primary-bg border border-border-card/40 flex items-center justify-center relative">
                   <img
-                    src={`/images/geografiya/${
-                      a.asset_id === 'R-01' ? 'R-01_toshkent_klimatogramma.png' :
-                      a.asset_id === 'R-02' ? 'R-02_samarqand_klimatogramma.png' :
-                      a.asset_id === 'R-03' ? 'R-03_harorat_taqqoslash.png' :
-                      a.asset_id === 'R-04' ? 'R-04_azimut_masshtab_sxema.png' :
-                      a.asset_id === 'R-05' ? 'R-05_materiklar_jahon.png' : 'R-06_materiklar_raqamli.png'
-                    }`}
+                    src={`/images/geografiya/${a.file}`}
                     alt={a.alt_text}
                     className="w-full h-full object-contain"
                   />
@@ -415,43 +377,40 @@ export default function GeografiyaAdminTab() {
             </p>
 
             <div className="space-y-2.5">
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-xs">
-                <AlertTriangle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-red-500">Barcha 560 savol metodik tekshiruvdan o‘tmagan</p>
-                  <p className="text-text-secondary text-[11px]">Hozirgi holat: 0/560 Tekshirilgan (Ready). 560 ta savol "Needs correction" holatida.</p>
+                  <p className="font-bold text-emerald-600 dark:text-emerald-400">646 ta savol skript-auditdan o‘tdi (metodist tasdig‘i hali yo‘q)</p>
+                  <p className="text-text-secondary text-[13px]">Real mock A/B/C: 10 bo‘lim kvotasi va 8/35/7 kognitiv balans; takror va o‘xshash savollar yo‘q; har bir xato variantga izoh; to‘g‘ri javob eng uzun variant bo‘lib qolmasligi tekshirildi.</p>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-xs">
-                <AlertTriangle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-red-500">330 ta Mashq savollarida shablon javoblar mavjud</p>
-                  <p className="text-text-secondary text-[11px]">Barcha dars mashqlari bitta javob kombinatsiyasidan iborat bo‘lib, sifatli o‘quv trenajyorini ta’minlamaydi.</p>
+                  <p className="font-bold text-emerald-600 dark:text-emerald-400">Hisob savollari tanlab qayta hisoblandi (to‘liq tekshiruv metodistga qoladi)</p>
+                  <p className="text-text-secondary text-[13px]">Masshtab, azimut, vaqt, Quyosh balandligi, bosim, aholi o‘sishi, klimatogrammalar: namunaviy hisoblar kalitlarga mos chiqdi.</p>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-xs">
-                <AlertTriangle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-red-500">Pullararo klon (RM-A-30 / O-O3-009 / O-O4-008)</p>
-                  <p className="text-text-secondary text-[11px]">Real mock va Oddiy mock bir xil savolga ega, mustaqil baholash buziladi.</p>
+                  <p className="font-bold text-emerald-600 dark:text-emerald-400">15 ta rasm kod bilan yaratildi</p>
+                  <p className="text-text-secondary text-[13px]">Natural Earth (public domain), stat.uz va 1991–2020 iqlim me’yorlari; Antarktida va Yevrosiyo to‘liq ko‘rsatilgan.</p>
                 </div>
               </div>
-
               <div className="flex items-start gap-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs">
                 <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-amber-500">R-05 va R-06 xaritalari Antarktida konturiga ega emas</p>
-                  <p className="text-text-secondary text-[11px]">60° janubiy kenglik chegarasi va Yevrosiyo terminologiyasini muvofiqlashtirish talab qilinadi.</p>
+                  <p className="font-bold text-amber-500">Metodistning qo‘lda tasdig‘i kutilmoqda ({CONTENT_ISSUES.length} band)</p>
+                  <p className="text-text-secondary text-[13px]">«Tekshirish bandlari» bo‘limiga qarang. Server tekshiruvi uchun supabase/migrations/20261206120000_geografiya_question_bank.sql migratsiyasini qo‘llang.</p>
                 </div>
               </div>
             </div>
 
             <div className="pt-4 border-t border-border-card flex items-center justify-between">
               <div>
-                <p className="text-xs font-bold text-text-primary">Nashr qilish holati: BLOKLANGAN</p>
-                <p className="text-[10px] text-text-secondary">Kurs qoralama (draft) holatida xavfsiz saqlanadi.</p>
+                <p className="text-xs font-bold text-text-primary">Nashr qilish holati: METODIST TASDIG‘I KUTILMOQDA</p>
+                <p className="text-xs text-text-secondary">Avtomatik tekshiruvlar o‘tdi; qo‘lda tekshiriladigan bandlar yopilgach nashr qilinadi.</p>
               </div>
 
               <button

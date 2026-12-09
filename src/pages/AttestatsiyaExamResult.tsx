@@ -233,7 +233,7 @@ export default function AttestatsiyaExamResult() {
                     </span>
                   </div>
 
-                  <h4 className="text-text-primary font-medium text-sm sm:text-base leading-relaxed">
+                  <h4 className="text-text-primary font-medium text-sm sm:text-base leading-relaxed whitespace-pre-line">
                     {q.text}
                   </h4>
 
@@ -286,7 +286,7 @@ export default function AttestatsiyaExamResult() {
 
                   {/* Explanation */}
                   {q.explanation && (
-                    <div className="bg-primary-bg p-4 rounded-xl border border-border-card text-xs text-text-secondary leading-relaxed">
+                    <div className="bg-primary-bg p-4 rounded-xl border border-border-card text-xs text-text-secondary leading-relaxed whitespace-pre-line">
                       <span className="font-bold text-text-primary block mb-1">Tushuntirish:</span>
                       {q.explanation}
                     </div>

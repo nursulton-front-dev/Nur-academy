@@ -21,6 +21,7 @@ export interface ExamQuestion {
   text: string;
   options: string[];
   order_index: number;
+  image?: string | null;
 }
 
 export interface ExamAttemptResponse {
@@ -193,8 +194,9 @@ export const attestatsiyaService = {
         subdomain: q.module_id,
         question_type: q.question_type,
         text: q.stem,
-        options: q.options.map((o: any) => `${o.code}) ${o.text}`),
-        order_index: idx + 1
+        options: q.options.map((o: any) => o.text),
+        order_index: idx + 1,
+        image: q.image || null
       }));
     } else {
       const questions = await selectQuestions(examId);

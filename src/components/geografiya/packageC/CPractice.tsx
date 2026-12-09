@@ -13,17 +13,18 @@ import {
   submitPractice,
   writeDraft,
 } from '../../../lib/geografiyaPractice';
-import { CLesson, fetchLatestResults } from '../../../lib/geografiyaPackageC';
+import { CLesson, PracticeSubject, fetchLatestResults, practiceSubjectOf } from '../../../lib/geografiyaPackageC';
 import CReview from './CReview';
 
 type Status = 'loading' | 'intro' | 'answering' | 'submitting' | 'unavailable' | 'error' | 'done';
 
-/** Server-graded practice of one package C lesson; starts behind «Mashqni boshlash». */
-export default function CPractice({ lesson }: { lesson: CLesson }) {
+/** Server-graded practice of one lesson (package C or the main course); starts behind «Mashqni boshlash». */
+export default function CPractice({ lesson: source }: { lesson: CLesson | PracticeSubject }) {
   const { user } = useAuth();
+  const lesson = practiceSubjectOf(source) as PracticeSubject;
   const questions = lesson.questions;
   const LESSON_KEY = lesson.lessonKey;
-  const target = { examIdText: (lesson.practice as { examIdText: string }).examIdText, questionIds: questions.map((q) => q.id) };
+  const target = { examIdText: lesson.examIdText, questionIds: questions.map((q) => q.id) };
   const [draft, setDraft] = useState<PracticeDraft>(() => newDraft());
   const [current, setCurrent] = useState(0);
   const [status, setStatus] = useState<Status>('loading');
@@ -63,7 +64,7 @@ export default function CPractice({ lesson }: { lesson: CLesson }) {
     return () => {
       active = false;
     };
-  }, [user, lesson]);
+  }, [user, source]);
 
   if (!user) {
     return <p className="text-sm text-text-secondary">Mashqni server orqali tekshirish uchun tizimga kiring.</p>;
@@ -188,11 +189,16 @@ export default function CPractice({ lesson }: { lesson: CLesson }) {
           <div className="p-4 rounded-xl bg-primary-bg border border-border-card space-y-2">
             <p className="text-xs font-bold text-text-secondary uppercase">
               Savol {current + 1} · {q.source_id}
-              {q.figure && (
+              {q.figure && !q.image && (
                 <> · <a href={`#${q.figure}`} className="text-accent-blue underline">{q.figure} rasmiga qarang</a></>
               )}
             </p>
-            <p className="text-base text-text-primary leading-relaxed" data-testid="practice-stem">{q.stem}</p>
+            <p className="text-base text-text-primary leading-relaxed whitespace-pre-line" data-testid="practice-stem">{q.stem}</p>
+            {q.image && (
+              <a href={q.image} target="_blank" rel="noopener noreferrer" className="block rounded-xl overflow-hidden bg-white border border-border-card">
+                <img src={q.image} alt="Savolga oid rasm" className="w-full max-h-[420px] object-contain" />
+              </a>
+            )}
           </div>
 
           <div role="radiogroup" aria-label="Javob variantlari" className="space-y-2.5">

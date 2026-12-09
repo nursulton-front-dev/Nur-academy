@@ -4,8 +4,8 @@
  *
  * Implements Phase 2 & 4 specifications:
  * - Module & Lesson access with sanitized Markdown & asset linking
- * - Mashq Exercise Runner (10 questions per lesson, >=70% pass threshold)
- * - Oddiy Mock progressive unlock (M1-M2, M3-M4, M5-M6, M7-M8)
+ * - Mashq Exercise Runner (12 questions per lesson, >=70% pass threshold)
+ * - Oddiy Mock progressive unlock (M1-M2, M3-M4, M5-M6, M7)
  * - Real Mock progression (A -> B -> C, 90 mins, 50 questions, S1-S10 quotas)
  * - Server-grade determinism, zero fictitious predictions, WCAG 2.2 compliant
  */
@@ -13,10 +13,7 @@
 import stagingData from '../data/geografiya/stagingCourseData.json';
 import sanitizedQuestions from '../data/geografiya/sanitizedQuestions.json';
 import { GEOGRAFIYA_COURSE_ID, GEOGRAFIYA_SLUG } from './courses';
-import { CLesson, findCLesson, getCLessons, getCModules, isPackageCEnabled, packageCModuleIds } from './geografiyaPackageC';
-
-/** Practice cannot be checked right now; the caller keeps the answers and offers a retry. */
-export class MashqUnavailableError extends Error {}
+import { CLesson, PracticeSubject, findCLesson, getCLessons, getCModules, isPackageCEnabled, packageCModuleIds } from './geografiyaPackageC';
 
 function toAppLesson(c: CLesson): GeografiyaLesson {
   return {
@@ -71,10 +68,14 @@ export interface GeografiyaQuestion {
   lesson_id: string;
   question_type: string;
   cognitive: string;
+  topic?: string;
   stem: string;
   options: { code: string; text: string }[];
+  image?: string | null;
+  image_id?: string | null;
   quality_status: string;
 }
+
 
 export interface ExerciseResult {
   lessonId: string;
@@ -97,18 +98,9 @@ export interface SectionBreakdown {
   level: 'past' | 'o‘rta' | 'yuqori';
 }
 
-export const GEOGRAFIYA_SECTIONS: Record<number, string> = {
-  1: "Boshlang‘ich kurs va Yer tabiati",
-  2: "Materiklar va okeanlar geografiyasi",
-  3: "O‘rta Osiyo va O‘zbekiston tabiiy geografiyasi",
-  4: "Ijtimoiy-iqtisodiy geografiya asoslari",
-  5: "Jahon iqtisodiyoti va mintaqalari",
-  6: "O‘zbekiston iqtisodiy-ijtimoiy geografiyasi",
-  7: "Aholi va mehnat resurslari",
-  8: "Xaritagrafiya va amaliy hisoblashlar",
-  9: "Geografik tahlil va modellashtirish",
-  10: "Mantiqiy-geografik kompleks vazifalar"
-};
+export const GEOGRAFIYA_SECTIONS: Record<number, string> = Object.fromEntries(
+  Object.entries((stagingData as any).sections as Record<string, { title: string }>).map(([k, v]) => [Number(k), v.title])
+);
 
 const LESSON_PROGRESS_KEY = 'nur_geografiya_completed_lessons';
 const EXERCISE_RESULTS_KEY = 'nur_geografiya_exercise_history';
@@ -184,11 +176,7 @@ export const geografiyaService = {
           assetId: a.asset_id,
           title: a.title,
           altText: a.alt_text,
-          url: `/images/geografiya/${a.asset_id === 'R-01' ? 'R-01_toshkent_klimatogramma.png' :
-                a.asset_id === 'R-02' ? 'R-02_samarqand_klimatogramma.png' :
-                a.asset_id === 'R-03' ? 'R-03_harorat_taqqoslash.png' :
-                a.asset_id === 'R-04' ? 'R-04_azimut_masshtab_sxema.png' :
-                a.asset_id === 'R-05' ? 'R-05_materiklar_jahon.png' : 'R-06_materiklar_raqamli.png'}`,
+          url: `/images/geografiya/${a.file}`,
           licenseStatus: a.license_status
         }));
 
@@ -208,6 +196,18 @@ export const geografiyaService = {
     });
   },
 
+  getAssetById(assetId: string): GeografiyaAsset | null {
+    const a = (stagingData.assets as any[]).find((x) => x.asset_id === assetId);
+    if (!a) return null;
+    return {
+      assetId: a.asset_id,
+      title: a.title,
+      altText: a.alt_text,
+      url: `/images/geografiya/${a.file}`,
+      licenseStatus: a.license_status
+    };
+  },
+
   getLessonById(lessonId: string): GeografiyaLesson | null {
     if (isPackageCEnabled()) {
       const c = findCLesson(lessonId);
@@ -219,9 +219,35 @@ export const geografiyaService = {
   },
 
   getLessonMashqQuestions(lessonId: string): GeografiyaQuestion[] {
-    return (sanitizedQuestions as GeografiyaQuestion[]).filter(
-      (q) => q.pool === 'Mashq' && q.lesson_id === lessonId
-    );
+    return (sanitizedQuestions as GeografiyaQuestion[])
+      .filter((q) => q.pool === 'Mashq' && q.lesson_id === lessonId)
+      .sort((a, b) => a.source_id.localeCompare(b.source_id));
+  },
+
+  /**
+   * Practice of a main-course lesson in the shape the server-graded practice UI expects.
+   * Attempts are stored under exam_id_text 'lesson:<id>' (allowed by migration 20261121180000);
+   * the keys for these question ids live in question_keys, never in the bundle.
+   */
+  getPracticeSubject(lessonId: string): PracticeSubject | null {
+    const questions = this.getLessonMashqQuestions(lessonId);
+    if (questions.length === 0) return null;
+    return {
+      lessonKey: lessonId,
+      examIdText: `lesson:${lessonId}`,
+      legacyExamIds: [],
+      questions: questions.map((q) => ({
+        id: q.id,
+        source_id: q.source_id,
+        version: 1,
+        type: q.question_type,
+        cognitive: q.cognitive,
+        figure: q.image_id ?? null,
+        image: q.image ?? null,
+        stem: q.stem,
+        options: q.options,
+      })),
+    };
   },
 
   getRealMockQuestions(variant: 'A' | 'B' | 'C'): GeografiyaQuestion[] {
@@ -233,30 +259,6 @@ export const geografiyaService = {
   getOddiyMockQuestions(variant: 'O1' | 'O2' | 'O3' | 'O4'): GeografiyaQuestion[] {
     return (sanitizedQuestions as GeografiyaQuestion[]).filter(
       (q) => q.pool === 'Oddiy mock' && q.variant === variant
-    );
-  },
-
-  /**
-   * Evaluates lesson exercise (Mashq) answers.
-   * Threshold is strictly >= 70% (7 out of 10).
-   */
-  async gradeLessonMashq(
-    lessonId: string,
-    answers: Record<string, string>,
-    userId?: string
-  ): Promise<ExerciseResult> {
-    const questions = this.getLessonMashqQuestions(lessonId);
-    if (questions.length === 0) {
-      throw new Error(`Mashq savollari topilmadi: ${lessonId}`);
-    }
-    // Package A practice has no answer keys on the server, and there is no attempt to
-    // grade against. The former local fallback counted any option containing the phrase
-    // 'dalil bilan xulosa chiqarish' as correct; it is removed. Answers stay with the
-    // caller; package C lessons (geografiyaPackageC.ts) are graded by their own keys.
-    void answers;
-    void userId;
-    throw new MashqUnavailableError(
-      'Bu dars mashqlarini tekshirish hozircha mavjud emas: savollarning server kalitlari hali yuklanmagan. Javoblaringiz saqlanib qoladi.'
     );
   },
 
@@ -286,7 +288,7 @@ export const geografiyaService = {
    * O1 -> M1 and M2 completed
    * O2 -> M3 and M4 completed
    * O3 -> M5 and M6 completed
-   * O4 -> M7 and M8 completed
+   * O4 -> M7 completed (M8 — yakuniy takrorlash)
    */
   getOddiyMockStatus(userId?: string) {
     const completed = new Set(this.getCompletedLessons(userId));
@@ -303,7 +305,7 @@ export const geografiyaService = {
         title: "Oddiy mock 1 (M1–M2 bo‘yicha)",
         requiredModules: ["M1", "M2"],
         unlocked: isModuleDone("M1") && isModuleDone("M2"),
-        questionCount: 20,
+        questionCount: 22,
         durationMinutes: 45
       },
       {
@@ -311,23 +313,23 @@ export const geografiyaService = {
         title: "Oddiy mock 2 (M3–M4 bo‘yicha)",
         requiredModules: ["M3", "M4"],
         unlocked: isModuleDone("M3") && isModuleDone("M4"),
-        questionCount: 20,
+        questionCount: 22,
         durationMinutes: 45
       },
       {
         variant: 'O3',
-        title: "Oddiy mock 3 (M5–M6 bo‘yicha)",
+        title: "Oddiy mock 3 (M5–M6: jahon geografiyasi, masalalar, grafiklar)",
         requiredModules: ["M5", "M6"],
         unlocked: isModuleDone("M5") && isModuleDone("M6"),
-        questionCount: 20,
+        questionCount: 22,
         durationMinutes: 45
       },
       {
         variant: 'O4',
-        title: "Oddiy mock 4 (M7–M8 bo‘yicha)",
-        requiredModules: ["M7", "M8"],
-        unlocked: isModuleDone("M7") && isModuleDone("M8"),
-        questionCount: 20,
+        title: "Oddiy mock 4 (M7 — kasb standarti va pedagogik mahorat)",
+        requiredModules: ["M7"],
+        unlocked: isModuleDone("M7"),
+        questionCount: 22,
         durationMinutes: 45
       }
     ];
