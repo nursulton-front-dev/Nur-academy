@@ -55,11 +55,13 @@ export const enrollmentService = {
    * the composite PK + ON CONFLICT DO NOTHING guarantees a single row, and an
    * existing enrollment's tier is preserved (never downgraded).
    */
-  async enroll(userId: string, courseId: string, tier: string = 'free'): Promise<Enrollment | null> {
+  // The tier is set only by the server (default 'free'; Pro via admin_set_subscription_tier).
+  // The parameter is kept for call-site compatibility and ignored.
+  async enroll(userId: string, courseId: string, _tier: string = 'free'): Promise<Enrollment | null> {
     const { data, error } = await supabase
       .from('enrollments')
       .upsert(
-        { user_id: userId, course_id: courseId, tier },
+        { user_id: userId, course_id: courseId },
         { onConflict: 'user_id,course_id', ignoreDuplicates: true }
       )
       .select(COLUMNS)
@@ -73,7 +75,7 @@ export const enrollmentService = {
         const retry = await supabase
           .from('enrollments')
           .upsert(
-            { user_id: userId, course_id: courseId, tier },
+            { user_id: userId, course_id: courseId },
             { onConflict: 'user_id,course_id', ignoreDuplicates: true }
           )
           .select(COLUMNS)

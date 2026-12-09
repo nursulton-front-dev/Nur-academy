@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from './supabase';
-import { ATTESTATSIYA_COURSE_ID, fetchCourseBySlug, type CourseMeta } from './courses';
+import { ATTESTATSIYA_COURSE_ID, fetchCourseBySlug, isCourseOpenable, type CourseMeta } from './courses';
 import { getCompletedLessonIds, syncUserProgress } from './lessonStepsService';
 import { useAuth } from '../contexts/AuthContext';
 import type { Module, Lesson } from '../data/attestatsiyaMocks';
@@ -230,7 +230,9 @@ export function useCourse(slug: string | undefined): UseCourse {
     try {
       const meta = await fetchCourseBySlug(slug);
       if (isStale()) return;
-      if (!meta) {
+      // Signing in is not enough for an unpublished course: only published courses or ones the
+      // server opened for preview (courses.preview_open, local/staging only) are reachable.
+      if (!meta || !isCourseOpenable(meta)) {
         setNotFound(true);
         return;
       }

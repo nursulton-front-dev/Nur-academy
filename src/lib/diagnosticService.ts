@@ -177,6 +177,9 @@ export const diagnosticService = {
       .single();
 
     if (error) {
+      if (error.message.includes('TIER_LIMIT')) {
+        throw new Error('Free tarifda diagnostika 1 marta topshiriladi. Qayta topshirish uchun Pro tarif kerak.');
+      }
       console.error('createAttempt failed:', error.message);
       return null;
     }
