@@ -28,7 +28,9 @@ const DIST = resolve(fileURLToPath(new URL('../dist', import.meta.url)));
 
 // STRICTLY PUBLIC routes only. Private routes (/dashboard, /admin, /kurs/:slug/dars/*,
 // /kurs/:slug/imtihon/*, etc.) must NEVER be prerendered.
-const ROUTES = ['/', '/courses', '/kurs/attestatsiya', '/pricing', '/login', '/signup'];
+// Strict sign-in mode (2026-11-21): every page except the auth screens needs a session, so only
+// those are prerendered; '/' stays the plain SPA shell (index.html is the fallback for all routes).
+const ROUTES = ['/login', '/signup'];
 
 const isProdVercel = process.env.VERCEL_ENV === 'production';
 

@@ -5,6 +5,9 @@ import { useAppUser } from '../../hooks/useAppUser';
 import { useDismissable } from '../../hooks/useDismissable';
 import { authHref, returnPathFor } from '../../lib/authRedirect';
 import { signOutEverywhere } from '../../lib/session';
+import { listUnsentDrafts } from '../../lib/practiceDrafts';
+import { signOutDraftNotes } from '../../lib/exitNotes';
+import ExitConfirmDialog from './ExitConfirmDialog';
 import ThemeToggle from '../ThemeToggle';
 import XpIndicator from '../XpIndicator';
 
@@ -97,8 +100,18 @@ function ProfileMenu({ initials, name, email }: { initials: string; name: string
   const close = useCallback(() => setOpen(false), []);
   useDismissable(open, close, ref, btn);
 
-  const handleSignOut = async () => {
+  // Unsent practice answers are deleted by sign-out: ask first, "Qolish" keeps them.
+  const [draftWarning, setDraftWarning] = useState<string[] | null>(null);
+
+  const handleSignOut = async (confirmed = false) => {
     if (signingOut) return;
+    const drafts = confirmed ? [] : listUnsentDrafts();
+    if (drafts.length > 0) {
+      setOpen(false);
+      setDraftWarning(drafts);
+      return;
+    }
+    setDraftWarning(null);
     setSigningOut(true);
     await signOutEverywhere();
     setOpen(false);
@@ -120,6 +133,17 @@ function ProfileMenu({ initials, name, email }: { initials: string; name: string
       >
         {initials}
       </button>
+      <ExitConfirmDialog
+        open={draftWarning !== null}
+        title="Tizimdan chiqasizmi?"
+        notes={draftWarning ? signOutDraftNotes(draftWarning) : []}
+        onStay={() => setDraftWarning(null)}
+        onDismiss={() => {
+          setDraftWarning(null);
+          btn.current?.focus();
+        }}
+        onLeave={() => handleSignOut(true)}
+      />
       {open && (
         <div role="menu" aria-label="Profil" className="absolute right-0 z-50 mt-2.5 w-64 rounded-2xl border border-border-card bg-surface p-2 shadow-[0_18px_40px_-12px_rgba(21,40,39,0.25)]">
           <div className="border-b border-border-card px-3 pb-3 pt-2">
@@ -141,7 +165,7 @@ function ProfileMenu({ initials, name, email }: { initials: string; name: string
             <button
               role="menuitem"
               type="button"
-              onClick={handleSignOut}
+              onClick={() => handleSignOut()}
               disabled={signingOut}
               className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold text-error-red hover:bg-error-soft disabled:opacity-60"
             >
