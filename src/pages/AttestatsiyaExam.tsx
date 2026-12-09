@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   ChevronLeft,
   ChevronRight,
   Bookmark,
@@ -9,16 +10,20 @@ import {
   LogOut,
   CheckCircle2,
   List,
-  X
+  X,
+  Check
 } from 'lucide-react';
 import { mockExams, completeTestOrExam } from '../data/attestatsiyaMocks';
 import { coursePath, fetchCourseBySlug, CourseMeta, GEOGRAFIYA_SLUG } from '../lib/courses';
-import { attestatsiyaService, ExamQuestion } from '../lib/attestatsiyaService';
+import { ExamLimitError, attestatsiyaService, ExamQuestion } from '../lib/attestatsiyaService';
 import { useAuth } from '../contexts/AuthContext';
 import { xpService } from '../lib/xpService';
 import TestExitGuard from '../components/TestExitGuard';
 import { useFullscreenGuard } from '../hooks/useFullscreenGuard';
 import FullscreenPauseOverlay from '../components/FullscreenPauseOverlay';
+import ExitConfirmDialog from '../components/app/ExitConfirmDialog';
+import { primaryAction, secondaryAction } from '../components/app/actionStyles';
+import { examExitNotes } from '../lib/exitNotes';
 
 /* ───────────────────── Sub-components ───────────────────── */
 
@@ -38,7 +43,7 @@ function CustomExamModal({
   onCancel,
   onConfirm,
   confirmText,
-  confirmBtnStyle = "bg-accent-blue hover:bg-accent-hover",
+  confirmBtnStyle = "bg-accent-blue hover:bg-accent-hover text-white",
   stats
 }: ConfirmModalProps) {
   return (
@@ -59,15 +64,15 @@ function CustomExamModal({
         {stats && (
           <div className="bg-primary-bg p-3.5 rounded-xl border border-border-card grid grid-cols-3 gap-2 text-center">
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Javob berilgan</p>
+              <p className="text-xs font-semibold text-text-secondary">Javob berilgan</p>
               <p className="text-lg font-serif font-extrabold text-success-green">{stats.answered}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Javob berilmagan</p>
+              <p className="text-xs font-semibold text-text-secondary">Javob berilmagan</p>
               <p className="text-lg font-serif font-extrabold text-text-secondary">{stats.unanswered}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Belgilangan</p>
+              <p className="text-xs font-semibold text-text-secondary">Belgilangan</p>
               <p className="text-lg font-serif font-extrabold text-amber-500">{stats.flagged}</p>
             </div>
           </div>
@@ -77,14 +82,14 @@ function CustomExamModal({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 border border-border-card hover:bg-surface-hover text-text-primary py-3 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+            className="flex-1 border border-border-strong hover:bg-surface-hover text-text-primary py-3 rounded-xl text-sm font-bold transition-colors cursor-pointer"
           >
             Bekor qilish
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`flex-1 text-white py-3 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-98 cursor-pointer ${confirmBtnStyle}`}
+            className={`flex-1 py-3 rounded-xl text-sm font-bold shadow-sm transition-all active:scale-98 cursor-pointer ${confirmBtnStyle}`}
           >
             {confirmText}
           </button>
@@ -97,6 +102,8 @@ function CustomExamModal({
 /* ───────────────────── Constants ───────────────────── */
 
 const MINUTES_PER_QUESTION = 1.5; // 15q → ~23 min, 20q → 30 min, 50q → 75 min
+/** Options longer than this use one column so the text never gets cramped. */
+const SHORT_OPTION_MAX = 48;
 
 /* ───────────────────── Main Component ───────────────────── */
 
@@ -117,10 +124,15 @@ export default function AttestatsiyaExam() {
   const [timeLeft, setTimeLeft] = useState(0);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  // "Kurs bosh sahifasiga qaytish" → confirm dialog; `leaving` lifts the navigation guard.
+  const [exitOpen, setExitOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
 
   // 'loading' → questions fetch; 'warning' → pre-exam screen; 'running' → exam; 'finishing' → saving
   const [phase, setPhase] = useState<'loading' | 'warning' | 'running' | 'finishing'>('loading');
   const [finished, setFinished] = useState(false);
+  const [startError, setStartError] = useState<{ limit: boolean; message: string } | null>(null);
 
   useEffect(() => {
     async function loadData() {
@@ -149,7 +161,8 @@ export default function AttestatsiyaExam() {
         setTimeLeft(examMinutes * 60);
         setPhase('warning');
       } catch (err) {
-        console.error("Failed to load exam questions", err);
+        // Limit or server refusal: say so instead of an exam that could never be graded.
+        setStartError({ limit: err instanceof ExamLimitError, message: err instanceof Error ? err.message : 'Imtihonni boshlab bo‘lmadi.' });
         setPhase('warning');
       }
     }
@@ -276,6 +289,7 @@ export default function AttestatsiyaExam() {
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (exitOpen || showSubmitModal || mobileNavOpen) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (e.key === 'ArrowRight') { e.preventDefault(); handleNext(); }
@@ -288,7 +302,21 @@ export default function AttestatsiyaExam() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [handleNext, handlePrev, currentQuestion, attemptId]);
+  }, [handleNext, handlePrev, currentQuestion, attemptId, exitOpen, showSubmitModal, mobileNavOpen]);
+
+  // Closing keeps the same question and answer; leaving abandons the attempt (not graded).
+  const closeExit = () => {
+    setExitOpen(false);
+    backButtonRef.current?.focus({ preventScroll: true });
+  };
+  const leaveExam = () => {
+    setExitOpen(false);
+    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    setLeaving(true);
+  };
+  useEffect(() => {
+    if (leaving) navigate(coursePath(slug));
+  }, [leaving, navigate, slug]);
 
   const isAnswerGiven = (v: number | string | undefined) => v !== undefined && v !== '';
   const answeredCount = questions.reduce((acc, q) => acc + (isAnswerGiven(userAnswers[q.id]) ? 1 : 0), 0);
@@ -298,107 +326,155 @@ export default function AttestatsiyaExam() {
   const examAnsweredPercent = Math.round((answeredCount / (questions.length || 1)) * 100);
   const isFlagged = currentQuestion ? flaggedQuestions.has(currentQuestion.id) : false;
 
-  if (phase === 'loading') {
+  const centered = (children: React.ReactNode) => (
+    <div className="flex min-h-full items-center justify-center bg-surface-hover p-4">{children}</div>
+  );
+
+  if (startError) {
     return (
-      <div className="fixed inset-0 z-[60] bg-primary-bg flex items-center justify-center">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-3 border-accent-blue border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-bold text-sm text-text-secondary">Savollar yuklanmoqda...</p>
+      <div role="alert" className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 space-y-3 text-left" data-testid="exam-start-error">
+        <h1 className="text-xl font-extrabold text-text-primary">{startError.limit ? 'Urinishlar limiti tugadi' : 'Imtihonni boshlab bo‘lmadi'}</h1>
+        <p className="text-sm text-text-secondary">{startError.message}</p>
+        <div className="flex flex-wrap gap-2">
+          {startError.limit && (
+            <Link to={coursePath(slug, 'obuna')} className="rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-cta-ink">Pro tarif haqida</Link>
+          )}
+          <Link to={coursePath(slug, 'imtihon')} className="rounded-xl border border-border-card px-4 py-2.5 text-sm font-bold text-text-primary">Imtihonlar ro‘yxati</Link>
         </div>
       </div>
     );
   }
 
+  if (phase === 'loading') {
+    return centered(
+      <div className="space-y-3 text-center" role="status">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-3 border-accent-blue border-t-transparent" />
+        <p className="text-sm font-bold text-text-secondary">Savollar yuklanmoqda...</p>
+      </div>
+    );
+  }
+
   if (phase === 'finishing') {
-    return (
-      <div className="fixed inset-0 z-[60] bg-primary-bg flex items-center justify-center">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-bold text-sm text-text-secondary">Natijalar saqlanmoqda...</p>
-        </div>
+    return centered(
+      <div className="space-y-3 text-center" role="status">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-3 border-emerald-500 border-t-transparent" />
+        <p className="text-sm font-bold text-text-secondary">Natijalar saqlanmoqda...</p>
       </div>
     );
   }
 
   if (phase === 'warning') {
     const isTopicTest = Boolean(id?.startsWith('t'));
-    const examMinutes = isTopicTest
-      ? Math.ceil(questions.length * MINUTES_PER_QUESTION)
-      : (course?.exam_duration_minutes ?? 120);
+    const examMinutes = timeLeft > 0
+      ? Math.round(timeLeft / 60)
+      : isTopicTest
+        ? Math.ceil(questions.length * MINUTES_PER_QUESTION)
+        : (course?.exam_duration_minutes ?? 120);
 
-    return (
-      <div className="fixed inset-0 z-[60] bg-primary-bg flex items-center justify-center p-4">
-        <div className="bg-surface border border-border-card rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-6 text-left animate-fadeIn">
-          <div className="flex items-center space-x-3.5">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-5 h-5 text-amber-500" />
-            </div>
-            <div>
-              <h2 className="font-serif font-extrabold text-xl text-text-primary">Imtihon boshlashdan oldin</h2>
-              <p className="text-xs text-text-secondary mt-0.5">{exam.title}</p>
-            </div>
+    return centered(
+      <div className="na-sans w-full max-w-lg space-y-6 rounded-2xl border border-border-card bg-surface p-6 text-left shadow-xl sm:p-8">
+        <button
+          type="button"
+          onClick={() => navigate(coursePath(slug))}
+          className="-ml-2 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] font-bold text-link hover:bg-progress-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30"
+        >
+          <ArrowLeft className="h-5 w-5" aria-hidden /> Kurs bosh sahifasiga qaytish
+        </button>
+        <div className="flex items-center gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cta/10">
+            <AlertTriangle className="h-5 w-5 text-warning-amber" aria-hidden />
           </div>
-
-          <ul className="space-y-3 text-sm text-text-secondary">
-            <li className="flex items-start gap-2.5">
-              <Clock className="w-4 h-4 shrink-0 mt-0.5 text-accent-blue" />
-              <span>Imtihon vaqti — <strong className="text-text-primary">{examMinutes} daqiqa</strong> ({questions.length} ta savol)</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
-              <span>Sahifani <strong className="text-text-primary">yopmang</strong> yoki boshqa ilovaga o‘tmang — vaqt to‘xtamaydi</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <LogOut className="w-4 h-4 shrink-0 mt-0.5 text-text-secondary transform rotate-180" />
-              <span>Imtihon qulaylik uchun <strong className="text-text-primary">to‘liq ekran</strong> rejimida o‘tkaziladi</span>
-            </li>
-          </ul>
-
-          {showTimerNotice && (
-            <div className="bg-accent-blue/10 border border-accent-blue/20 rounded-xl p-3 flex items-center justify-between text-xs text-text-primary">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-accent-blue shrink-0" />
-                <span>Imtihon vaqti <strong>{examMinutes} daqiqa</strong> qilib belgilandi</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  localStorage.setItem(TIMER_NOTICE_KEY, 'true');
-                  setShowTimerNotice(false);
-                }}
-                className="text-text-secondary hover:text-text-primary px-1.5 py-0.5 font-bold cursor-pointer"
-                title="Yopish"
-              >
-                ✕
-              </button>
-            </div>
-          )}
-
-          <button
-            onClick={handleStart}
-            className="w-full bg-accent-blue hover:bg-accent-hover text-white py-3.5 rounded-xl text-sm font-bold shadow-sm transition-colors active:scale-98 cursor-pointer"
-          >
-            Imtihonni boshlash
-          </button>
+          <div>
+            <h1 className="text-xl font-extrabold text-text-primary">Imtihon boshlashdan oldin</h1>
+            <p className="mt-0.5 text-sm text-text-secondary">{exam.title}</p>
+          </div>
         </div>
+
+        <ul className="space-y-3 text-sm text-text-secondary">
+          <li className="flex items-start gap-2.5">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent-blue" aria-hidden />
+            <span>Imtihon vaqti — <strong className="text-text-primary">{examMinutes} daqiqa</strong> ({questions.length} ta savol)</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning-amber" aria-hidden />
+            <span>Sahifani <strong className="text-text-primary">yopmang</strong> yoki boshqa ilovaga o‘tmang — vaqt to‘xtamaydi</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <LogOut className="mt-0.5 h-4 w-4 shrink-0 rotate-180 text-text-secondary" aria-hidden />
+            <span>Imtihon qulaylik uchun <strong className="text-text-primary">to‘liq ekran</strong> rejimida o‘tkaziladi</span>
+          </li>
+        </ul>
+
+        {showTimerNotice && (
+          <div className="flex items-center justify-between rounded-xl border border-accent-blue/20 bg-accent-blue/10 p-3 text-xs text-text-primary">
+            <div className="flex items-center gap-2">
+              <Clock className="h-4 w-4 shrink-0 text-accent-blue" aria-hidden />
+              <span>Imtihon vaqti <strong>{examMinutes} daqiqa</strong> qilib belgilandi</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.setItem(TIMER_NOTICE_KEY, 'true');
+                setShowTimerNotice(false);
+              }}
+              className="cursor-pointer px-1.5 py-0.5 font-bold text-text-secondary hover:text-text-primary"
+              aria-label="Eslatmani yopish"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        <button type="button" onClick={handleStart} className={`${primaryAction} w-full py-3.5 text-base`}>
+          Imtihonni boshlash
+        </button>
       </div>
     );
   }
 
   if (!currentQuestion) {
-    return (
-      <div className="fixed inset-0 z-[60] bg-primary-bg flex items-center justify-center">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-3 border-accent-blue border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-bold text-sm text-text-secondary">Savollar yuklanmoqda...</p>
-        </div>
+    return centered(
+      <div className="space-y-3 text-center" role="status">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-3 border-accent-blue border-t-transparent" />
+        <p className="text-sm font-bold text-text-secondary">Savollar yuklanmoqda...</p>
       </div>
     );
   }
 
+  const isLast = currentQuestionIndex === questions.length - 1;
+  const twoColumns = currentQuestion.options.every((o) => o.length <= SHORT_OPTION_MAX);
+  const navGrid = (onPick?: () => void) => (
+    <div className="grid grid-cols-6 gap-2 sm:grid-cols-8 [&>button]:aspect-square">
+      {questions.map((q, idx) => {
+        const isCurrent = currentQuestionIndex === idx;
+        const isAnswered = isAnswerGiven(userAnswers[q.id]);
+        const isFl = flaggedQuestions.has(q.id);
+        let btnStyle = 'bg-surface text-text-secondary border-border-card hover:bg-surface-hover';
+        if (isCurrent) btnStyle = 'bg-accent-blue text-white border-accent-blue font-bold ring-2 ring-accent-blue/30';
+        else if (isFl) btnStyle = 'bg-cta/15 text-text-primary border-cta/50 font-semibold';
+        else if (isAnswered) btnStyle = 'bg-success-green/15 text-success-green border-success-green/30 font-semibold';
+        return (
+          <button
+            key={q.id}
+            type="button"
+            onClick={() => {
+              setCurrentQuestionIndex(idx);
+              onPick?.();
+            }}
+            aria-current={isCurrent ? 'step' : undefined}
+            aria-label={`Savol ${idx + 1}${isAnswered ? ', javob berilgan' : ''}${isFl ? ', belgilangan' : ''}`}
+            className={`flex items-center justify-center rounded-lg border text-xs transition-colors ${btnStyle}`}
+          >
+            {idx + 1}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
-    <div className="fixed inset-0 z-[60] h-[100dvh] w-screen bg-primary-bg overflow-hidden flex flex-col font-sans select-none transition-colors duration-200">
-      <TestExitGuard when={!finished} />
+    <div className="na-sans flex h-full select-none flex-col overflow-hidden bg-surface-hover">
+      <TestExitGuard when={!finished && !leaving} />
 
       {/* Fullscreen pause / auto-finish overlay */}
       {(paused || terminated) && (
@@ -411,384 +487,194 @@ export default function AttestatsiyaExam() {
         />
       )}
 
-      {/* ── TOP HEADER ── */}
-      <header className="h-16 shrink-0 bg-surface border-b border-border-card px-4 sm:px-6 flex justify-between items-center z-10">
-        <button
-          onClick={() => setShowSubmitModal(true)}
-          className="flex items-center space-x-2 bg-primary-bg hover:bg-surface-hover text-text-secondary hover:text-text-primary px-3 sm:px-4 py-2 rounded-xl border border-border-card text-xs font-bold transition-colors cursor-pointer shrink-0"
-        >
-          <LogOut className="w-4 h-4 transform rotate-180" />
-          <span className="hidden sm:inline">Chiqish</span>
-        </button>
-
-        <div className="flex items-center space-x-2 min-w-0">
-          <span className="w-2 h-2 rounded-full bg-accent-blue animate-pulse shrink-0" />
-          <span className="font-serif font-extrabold text-sm text-text-primary truncate">{exam.title}</span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Mobile Question Navigator Button */}
+      {/* ── Test toolbar: back to the course, timer, question navigator, finish ── */}
+      <div className="shrink-0 border-b border-border-card bg-surface">
+        <div className="mx-auto flex w-full max-w-[1680px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:w-[92%] lg:px-0">
           <button
-            onClick={() => setMobileNavOpen(true)}
-            className="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border border-border-card bg-primary-bg text-text-primary text-xs font-bold"
+            ref={backButtonRef}
+            type="button"
+            onClick={() => setExitOpen(true)}
+            aria-haspopup="dialog"
+            className="-ml-2 inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] font-bold text-link hover:bg-progress-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30"
           >
-            <List className="w-4 h-4 text-accent-blue" />
-            <span>{currentQuestionIndex + 1}/{questions.length}</span>
+            <ArrowLeft className="h-5 w-5" aria-hidden /> Kurs bosh sahifasiga qaytish
           </button>
-
-          <button
-            onClick={() => setShowSubmitModal(true)}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 sm:px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition-colors active:scale-98 cursor-pointer shrink-0 flex items-center gap-1.5"
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>Yakunlash</span>
-          </button>
-        </div>
-      </header>
-
-      {/* ── MOBILE STATUS STRIP ── */}
-      <div className="lg:hidden shrink-0 flex items-center justify-between px-4 py-2 bg-surface border-b border-border-card text-xs">
-        <div className="flex items-center gap-3">
-          <span className="font-bold text-success-green">{answeredCount}/{questions.length} javob</span>
-          {flaggedCount > 0 && (
-            <span className="font-bold text-amber-500">{flaggedCount} belgilangan</span>
-          )}
-        </div>
-        <div className={`flex items-center gap-1.5 font-mono font-extrabold text-sm ${isTimeCritical ? 'text-rose-500 animate-pulse' : 'text-text-primary'}`}>
-          <Clock className="w-4 h-4" />
-          {formatTime(timeLeft)}
+          <div className="flex items-center gap-2">
+            <span
+              role="timer"
+              aria-label={`Qolgan vaqt ${formatTime(timeLeft)}`}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-mono text-sm font-extrabold tabular-nums ${
+                isTimeCritical ? 'border-error-red/40 bg-error-soft text-error-red' : 'border-border-card bg-surface text-text-primary'
+              }`}
+            >
+              <Clock className="h-4 w-4" aria-hidden />
+              {formatTime(timeLeft)}
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-haspopup="dialog"
+              aria-label={`Savollar navigatori: ${answeredCount} ta javob, ${questions.length} ta savol`}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border-card bg-surface px-3 py-2 text-sm font-bold text-text-primary hover:bg-surface-hover"
+            >
+              <List className="h-4 w-4 text-accent-blue" aria-hidden />
+              <span className="tabular-nums">{answeredCount}/{questions.length}</span>
+            </button>
+            <button type="button" onClick={() => setShowSubmitModal(true)} className={`${secondaryAction} py-2`}>
+              <CheckCircle2 className="h-4 w-4" aria-hidden /> Yakunlash
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* ── MAIN WORKSPACE ── */}
-      <div className="flex-1 min-h-0 flex gap-4 lg:gap-6 p-4 lg:p-6 overflow-hidden max-w-7xl mx-auto w-full">
-        
-        {/* ── LEFT PANEL: DESKTOP NAVIGATOR & TIMER ── */}
-        <aside className="hidden lg:flex w-[290px] shrink-0 flex-col gap-4 min-h-0">
-          
-          {/* Progress & Time Card */}
-          <div className="bg-surface border border-border-card rounded-2xl p-5 shadow-xs space-y-4">
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Qolgan vaqt</p>
-                <div className={`text-2xl font-serif font-extrabold font-mono mt-0.5 ${isTimeCritical ? 'text-rose-500 animate-pulse' : 'text-text-primary'}`}>
-                  {formatTime(timeLeft)}
-                </div>
-              </div>
-              <div className="text-right">
-                <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">Progress</p>
-                <p className="text-base font-serif font-extrabold text-accent-blue mt-0.5">
-                  {answeredCount} <span className="text-xs font-normal text-text-secondary">/ {questions.length}</span>
-                </p>
+      {/* ── Task block: full width, centred ── */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <section
+          aria-label={exam.title}
+          className="mx-auto my-4 flex w-[calc(100%-2rem)] max-w-[1680px] flex-col rounded-2xl border border-border-card bg-surface px-5 py-6 shadow-[0_1px_2px_rgba(21,40,39,0.04),0_12px_32px_-16px_rgba(6,73,71,0.18)] sm:my-6 sm:w-[calc(100%-3rem)] sm:px-8 sm:py-8 lg:w-[92%] lg:px-10"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border-card pb-4">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-text-secondary">{exam.title}</p>
+              <p className="mt-1 text-base font-bold text-warning-amber">
+                Savol {currentQuestionIndex + 1} / {questions.length}
+              </p>
+              <div className="mt-2 h-1.5 w-40 overflow-hidden rounded-full bg-progress-track sm:w-64" aria-hidden>
+                <div className="h-full rounded-full bg-progress transition-all duration-200" style={{ width: `${examAnsweredPercent}%` }} />
               </div>
             </div>
+            <button
+              type="button"
+              onClick={toggleFlag}
+              aria-pressed={isFlagged}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-bold transition-colors ${
+                isFlagged ? 'border-cta/50 bg-cta/15 text-text-primary' : 'border-border-card bg-surface text-text-secondary hover:bg-surface-hover'
+              }`}
+            >
+              <Bookmark className="h-4 w-4" fill={isFlagged ? 'currentColor' : 'none'} aria-hidden />
+              {isFlagged ? 'Belgilangan' : 'Belgilash'}
+            </button>
+          </div>
 
-            {/* Horizontal progress bar */}
-            <div className="w-full bg-primary-bg h-2 rounded-full overflow-hidden border border-border-card/50">
-              <div
-                className="bg-accent-blue h-full rounded-full transition-all duration-300"
-                style={{ width: `${examAnsweredPercent}%` }}
+          <h2 className="mt-6 text-xl font-extrabold leading-snug text-text-primary sm:text-2xl lg:text-[1.75rem]">
+            {currentQuestion.text}
+          </h2>
+
+          {isInputQuestion ? (
+            <div className="mt-6 max-w-2xl space-y-2">
+              <label htmlFor="exam-input-answer" className="text-sm font-semibold text-text-secondary">
+                Javobingizni kiriting
+              </label>
+              <input
+                id="exam-input-answer"
+                type="text"
+                inputMode="text"
+                autoComplete="off"
+                value={typeof currentAnswer === 'string' ? currentAnswer : ''}
+                onChange={(e) => handleInputAnswer(e.target.value)}
+                placeholder="Javobni shu yerga yozing..."
+                className="w-full rounded-xl border-2 border-border-strong bg-surface px-4 py-3.5 text-base text-text-primary transition-colors focus:border-progress focus:outline-none focus:ring-4 focus:ring-progress/20"
               />
             </div>
-
-            {/* Stats row */}
-            <div className="pt-2 border-t border-border-card grid grid-cols-3 gap-1 text-center text-xs">
-              <div>
-                <p className="text-[10px] font-bold text-text-secondary">Javob</p>
-                <p className="font-serif font-bold text-success-green">{answeredCount}</p>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold text-text-secondary">Belgi</p>
-                <p className="font-serif font-bold text-amber-500">{flaggedCount}</p>
-              </div>
-              <div>
-                <p className="text-[10px] font-bold text-text-secondary">Qolgan</p>
-                <p className="font-serif font-bold text-text-secondary">{remainingCount}</p>
-              </div>
+          ) : (
+            <div className={`mt-6 grid grid-cols-1 gap-3 sm:gap-4 ${twoColumns ? 'md:grid-cols-2' : ''}`}>
+              {currentQuestion.options.map((option, idx) => {
+                const isSelected = selectedOption === idx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => handleSelectOption(idx)}
+                    aria-pressed={isSelected}
+                    data-answer-option
+                    className={`group flex min-h-[64px] w-full items-center gap-4 rounded-2xl border-2 px-5 py-3.5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30 ${
+                      isSelected ? 'border-progress bg-progress-soft' : 'border-border-card bg-surface hover:border-progress/60 hover:bg-progress-soft/40'
+                    }`}
+                  >
+                    <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 bg-surface ${isSelected ? 'border-progress' : 'border-text-muted'}`}>
+                      {isSelected && <span className="h-3 w-3 rounded-full bg-progress" />}
+                    </span>
+                    <span aria-hidden className="w-5 shrink-0 text-lg font-bold text-text-primary">{String.fromCharCode(65 + idx)}</span>
+                    <span aria-hidden className="h-8 w-px shrink-0 bg-border-strong" />
+                    <span className={`min-w-0 flex-1 break-words text-base leading-snug text-text-primary sm:text-[17px] ${isSelected ? 'font-semibold' : 'font-medium'}`}>
+                      <span className="sr-only">{String.fromCharCode(65 + idx)}. </span>
+                      {option}
+                      {isSelected && <span className="sr-only"> (tanlangan)</span>}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          )}
 
-          {/* Question Navigator Grid */}
-          <div className="bg-surface border border-border-card rounded-2xl p-5 shadow-xs flex flex-col flex-1 min-h-0">
-            <div className="flex items-center justify-between mb-3">
-              <h4 className="text-[11px] font-bold text-text-primary uppercase tracking-wider">Savollar navigatori</h4>
-              <span className="text-[10px] text-text-secondary font-mono">{questions.length} ta savol</span>
-            </div>
-
-            <div className="flex-1 overflow-y-auto pr-1">
-              <div className="grid grid-cols-6 gap-1.5 [&>button]:aspect-square">
-                {questions.map((q, idx) => {
-                  const isCurrent = currentQuestionIndex === idx;
-                  const isAnswered = isAnswerGiven(userAnswers[q.id]);
-                  const isFl = flaggedQuestions.has(q.id);
-
-                  let btnStyle = "bg-primary-bg text-text-secondary border-border-card hover:bg-surface-hover";
-                  if (isCurrent) {
-                    btnStyle = "bg-accent-blue text-white border-accent-blue font-bold shadow-sm ring-2 ring-accent-blue/30";
-                  } else if (isFl) {
-                    btnStyle = "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 font-semibold ring-1 ring-amber-500/30";
-                  } else if (isAnswered) {
-                    btnStyle = "bg-success-green/15 text-success-green border-success-green/30 font-semibold";
-                  }
-
-                  return (
-                    <button
-                      key={q.id}
-                      onClick={() => setCurrentQuestionIndex(idx)}
-                      className={`rounded-lg border text-xs transition-colors cursor-pointer flex items-center justify-center ${btnStyle}`}
-                      title={`Savol ${idx + 1}`}
-                    >
-                      {idx + 1}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Legend */}
-            <div className="border-t border-border-card mt-3 pt-3 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[10px] text-text-secondary">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded bg-accent-blue" />
-                <span>Joriy</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded bg-success-green/20 border border-success-green/40" />
-                <span>Javob berilgan</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded bg-amber-500/20 border border-amber-500/40" />
-                <span>Belgilangan</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded bg-primary-bg border border-border-card" />
-                <span>Berilmagan</span>
-              </div>
-            </div>
-          </div>
-
-        </aside>
-
-        {/* ── MAIN EXAM AREA ── */}
-        <main className="flex-1 h-full bg-surface border border-border-card rounded-2xl p-5 sm:p-8 flex flex-col shadow-xs overflow-hidden text-left transition-colors duration-200">
-          
-          <div className="flex-1 min-h-0 overflow-y-auto">
-            <div className="max-w-2xl mx-auto w-full space-y-6">
-              
-              {/* Question header row */}
-              <div className="flex justify-between items-center pb-4 border-b border-border-card">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-accent-blue">
-                    Savol {currentQuestionIndex + 1} / {questions.length}
-                  </span>
-                  <div className="w-40 sm:w-56 bg-primary-bg h-1.5 rounded-full overflow-hidden border border-border-card/40 mt-1.5">
-                    <div
-                      className="bg-accent-blue h-full rounded-full transition-all duration-200"
-                      style={{ width: `${((currentQuestionIndex + 1) / questions.length) * 100}%` }}
-                    />
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={toggleFlag}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-colors border cursor-pointer ${
-                    isFlagged
-                      ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 ring-1 ring-amber-500/30'
-                      : 'bg-primary-bg text-text-secondary border-border-card hover:bg-surface-hover'
-                  }`}
-                >
-                  <Bookmark className="w-4 h-4" fill={isFlagged ? 'currentColor' : 'none'} />
-                  <span>{isFlagged ? 'Belgilangan' : 'Belgilash'}</span>
-                </button>
-              </div>
-
-              {/* Question text */}
-              <h2 className="text-base sm:text-xl font-serif font-extrabold text-text-primary leading-relaxed">
-                {currentQuestion.text}
-              </h2>
-
-              {/* Answers area */}
-              {isInputQuestion ? (
-                <div className="space-y-2 pt-2">
-                  <label className="text-[11px] font-bold text-text-secondary uppercase tracking-widest">
-                    Javobingizni kiriting
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="text"
-                    autoComplete="off"
-                    value={typeof currentAnswer === 'string' ? currentAnswer : ''}
-                    onChange={(e) => handleInputAnswer(e.target.value)}
-                    placeholder="Javobni shu yerga yozing..."
-                    className="w-full px-4 py-3.5 rounded-xl border border-border-card bg-primary-bg text-text-primary text-base focus:outline-none focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/20 transition-colors"
-                  />
-                </div>
-              ) : (
-                <div className="space-y-2.5 pt-2">
-                  {currentQuestion.options.map((option, idx) => {
-                    const isSelected = selectedOption === idx;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => handleSelectOption(idx)}
-                        className={`w-full flex items-center text-left min-h-[50px] px-4 py-3.5 rounded-xl border transition-all duration-150 cursor-pointer group ${
-                          isSelected
-                            ? 'bg-accent-blue/10 border-accent-blue shadow-xs font-semibold'
-                            : 'bg-surface border-border-card hover:bg-surface-hover hover:border-accent-blue/40'
-                        }`}
-                      >
-                        <div
-                          className={`w-6 h-6 rounded-full border flex items-center justify-center mr-3.5 shrink-0 transition-colors ${
-                            isSelected
-                              ? 'border-accent-blue bg-accent-blue text-white'
-                              : 'border-border-card group-hover:border-accent-blue/40 text-text-secondary'
-                          }`}
-                        >
-                          {isSelected ? (
-                            <div className="w-2 h-2 rounded-full bg-white" />
-                          ) : (
-                            <span className="text-[11px] font-bold">{String.fromCharCode(65 + idx)}</span>
-                          )}
-                        </div>
-                        <span className={`text-sm leading-relaxed ${isSelected ? 'text-text-primary' : 'text-text-secondary group-hover:text-text-primary'}`}>
-                          {option}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-            </div>
-          </div>
-
-          {/* ── BOTTOM ACTION BAR (Oldingi, Belgilash, Keyingi, Yakunlash) ── */}
-          <div className="pt-4 border-t border-border-card flex flex-wrap items-center justify-between gap-3 shrink-0">
-            
-            {/* Oldingi Button */}
+          {/* ── Action row: Oldingi | keyboard hints | Keyingi / Yakunlash ── */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border-card pt-5">
             <button
+              type="button"
               onClick={handlePrev}
               disabled={currentQuestionIndex === 0}
-              className="inline-flex items-center gap-1.5 border border-border-card hover:bg-surface-hover text-text-secondary hover:text-text-primary px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className={`${secondaryAction} min-w-[8rem] py-3 text-base disabled:opacity-40`}
             >
-              <ChevronLeft className="w-4 h-4" />
-              <span>Oldingi</span>
+              <ChevronLeft className="h-5 w-5" aria-hidden /> Oldingi
             </button>
-
-            {/* Center: Belgilash & Keyboard Hint */}
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={toggleFlag}
-                className={`sm:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold border ${
-                  isFlagged ? 'bg-amber-500/15 text-amber-600 border-amber-500/40' : 'bg-primary-bg text-text-secondary border-border-card'
-                }`}
-              >
-                <Bookmark className="w-3.5 h-3.5" fill={isFlagged ? 'currentColor' : 'none'} />
-                <span>Belgi</span>
-              </button>
-
-              <div className="hidden md:flex items-center gap-1.5 text-[10px] text-text-secondary">
-                {['A', 'B', 'C', 'D'].map(k => (
-                  <kbd key={k} className="px-1.5 py-0.5 bg-primary-bg border border-border-card rounded text-[9px] font-bold font-mono">
-                    {k}
-                  </kbd>
-                ))}
-                <span>javob</span>
-                <span className="text-border-card mx-1">|</span>
-                <kbd className="px-1.5 py-0.5 bg-primary-bg border border-border-card rounded text-[9px] font-bold font-mono">F</kbd>
-                <span>belgilash</span>
-              </div>
-            </div>
-
-            {/* Right: Keyingi / Yakunlash Buttons */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowSubmitModal(true)}
-                className="hidden sm:inline-flex items-center gap-1.5 border border-border-card hover:bg-surface-hover text-text-secondary hover:text-text-primary px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer"
-              >
-                <span>Yakunlash</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  if (currentQuestionIndex === questions.length - 1) {
-                    setShowSubmitModal(true);
-                  } else {
-                    handleNext();
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 bg-accent-blue hover:bg-accent-hover text-white px-5 sm:px-6 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
-              >
-                <span>{currentQuestionIndex === questions.length - 1 ? "Yakunlash" : "Keyingi"}</span>
-                {currentQuestionIndex < questions.length - 1 && <ChevronRight className="w-4 h-4" />}
-              </button>
-            </div>
-
+            <p className="hidden items-center gap-1.5 text-xs text-text-secondary md:flex">
+              {['A', 'B', 'C', 'D'].map((k) => (
+                <kbd key={k} className="rounded border border-border-card bg-surface-muted px-1.5 py-0.5 font-mono text-[11px] font-bold">{k}</kbd>
+              ))}
+              <span>javob</span>
+              <span aria-hidden className="mx-1">·</span>
+              <kbd className="rounded border border-border-card bg-surface-muted px-1.5 py-0.5 font-mono text-[11px] font-bold">F</kbd>
+              <span>belgilash</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => (isLast ? setShowSubmitModal(true) : handleNext())}
+              className={`${primaryAction} min-w-[10rem] px-7 py-3 text-base`}
+            >
+              {isLast ? 'Yakunlash' : 'Keyingi'}
+              {!isLast && <ChevronRight className="h-5 w-5" aria-hidden />}
+            </button>
           </div>
-
-        </main>
-
+        </section>
       </div>
 
-      {/* ── MOBILE QUESTION NAVIGATOR DRAWER ── */}
+      {/* ── Question navigator (all widths) ── */}
       {mobileNavOpen && (
-        <div className="lg:hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs flex justify-end animate-fadeIn" onClick={() => setMobileNavOpen(false)}>
+        <div className="fixed inset-0 z-[80] flex justify-end bg-slate-950/45" onClick={() => setMobileNavOpen(false)}>
           <div
-            className="w-full max-w-xs bg-surface h-full p-5 shadow-2xl flex flex-col border-l border-border-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="exam-nav-title"
+            className="flex h-full w-full max-w-sm flex-col border-l border-border-card bg-surface p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => { if (e.key === 'Escape') setMobileNavOpen(false); }}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-border-card mb-4">
-              <h3 className="font-serif font-extrabold text-base text-text-primary">Savollar ({questions.length})</h3>
+            <div className="mb-4 flex items-center justify-between border-b border-border-card pb-3">
+              <h3 id="exam-nav-title" className="text-base font-extrabold text-text-primary">Savollar ({questions.length})</h3>
               <button
+                type="button"
+                autoFocus
                 onClick={() => setMobileNavOpen(false)}
-                className="p-1 rounded-lg hover:bg-surface-hover text-text-secondary"
+                className="rounded-lg p-1.5 text-text-secondary hover:bg-surface-hover"
                 aria-label="Yopish"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-
-            <div className="flex-1 overflow-y-auto pr-1">
-              <div className="grid grid-cols-5 gap-2 [&>button]:aspect-square">
-                {questions.map((q, idx) => {
-                  const isCurrent = currentQuestionIndex === idx;
-                  const isAnswered = isAnswerGiven(userAnswers[q.id]);
-                  const isFl = flaggedQuestions.has(q.id);
-
-                  let btnStyle = "bg-primary-bg text-text-secondary border-border-card";
-                  if (isCurrent) {
-                    btnStyle = "bg-accent-blue text-white border-accent-blue font-bold ring-2 ring-accent-blue/30";
-                  } else if (isFl) {
-                    btnStyle = "bg-amber-500/20 text-amber-600 border-amber-500/40 font-semibold";
-                  } else if (isAnswered) {
-                    btnStyle = "bg-success-green/15 text-success-green border-success-green/30 font-semibold";
-                  }
-
-                  return (
-                    <button
-                      key={q.id}
-                      onClick={() => {
-                        setCurrentQuestionIndex(idx);
-                        setMobileNavOpen(false);
-                      }}
-                      className={`rounded-lg border text-xs flex items-center justify-center ${btnStyle}`}
-                    >
-                      {idx + 1}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-border-card">
+            <dl className="mb-4 grid grid-cols-3 gap-2 text-center text-xs">
+              <div className="rounded-xl bg-surface-muted p-2"><dt className="font-bold text-text-secondary">Javob</dt><dd className="text-base font-extrabold text-success-green">{answeredCount}</dd></div>
+              <div className="rounded-xl bg-surface-muted p-2"><dt className="font-bold text-text-secondary">Belgi</dt><dd className="text-base font-extrabold text-text-primary">{flaggedCount}</dd></div>
+              <div className="rounded-xl bg-surface-muted p-2"><dt className="font-bold text-text-secondary">Qolgan</dt><dd className="text-base font-extrabold text-text-primary">{remainingCount}</dd></div>
+            </dl>
+            <div className="flex-1 overflow-y-auto pr-1">{navGrid(() => setMobileNavOpen(false))}</div>
+            <div className="mt-4 border-t border-border-card pt-4">
               <button
+                type="button"
                 onClick={() => {
                   setMobileNavOpen(false);
                   setShowSubmitModal(true);
                 }}
-                className="w-full bg-emerald-600 text-white py-3 rounded-xl text-xs font-bold"
+                className={`${primaryAction} w-full`}
               >
                 Imtihonni yakunlash
               </button>
@@ -803,12 +689,21 @@ export default function AttestatsiyaExam() {
           title="Imtihonni yakunlash"
           description="Barcha javoblaringiz saqlanadi va test natijasi hisoblanadi. Yakunlaysizmi?"
           confirmText="Ha, yakunlash"
-          confirmBtnStyle="bg-emerald-600 hover:bg-emerald-700"
+          confirmBtnStyle="bg-cta hover:bg-cta-hover text-cta-ink"
           onCancel={() => setShowSubmitModal(false)}
           onConfirm={handleFinishExam}
           stats={{ answered: answeredCount, unanswered: remainingCount, flagged: flaggedCount }}
         />
       )}
+
+      <ExitConfirmDialog
+        open={exitOpen}
+        title="Testdan chiqasizmi?"
+        notes={examExitNotes(answeredCount, questions.length)}
+        onStay={closeExit}
+        onDismiss={closeExit}
+        onLeave={leaveExam}
+      />
     </div>
   );
 }

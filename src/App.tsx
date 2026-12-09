@@ -12,11 +12,10 @@ import { AuthProvider } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { trackPageView, trackYmHit } from './lib/analytics';
 import { Layout } from './components/Layout';
-import { ProtectedRoute } from './components/ProtectedRoute';
+import { ProtectedRoute, RootRedirect } from './components/ProtectedRoute';
 import { AdminRoute } from './components/AdminRoute';
 
 // Existing routes
-import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
@@ -78,66 +77,65 @@ function RouteTracker() {
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<RouteTracker />} errorElement={<ErrorBoundary />}>
-      {/* ───────── PUBLIC + focus-mode (public Layout) ───────── */}
+      {/* ───────── Strict sign-in mode ─────────
+          Public: sign-in, sign-up, password recovery/reset (+ the OAuth / e-mail confirmation return,
+          which lands on the protected target and waits in ProtectedRoute until the session is read).
+          Everything else — catalog, pricing, lessons, previews, 404 — needs a session. */}
       <Route element={<Layout />}>
-        <Route path="/" element={<Landing />} />
-        {/* Auth pages: a signed-in user is bounced to the dashboard. */}
+        <Route path="/" element={<RootRedirect />} />
         <Route element={<PublicOnlyRoute />}>
           <Route path="login" element={<Login />} />
           <Route path="signup" element={<Signup />} />
-          <Route path="forgot-password" element={<ForgotPassword />} />
         </Route>
+        {/* Outside PublicOnlyRoute: a recovery session must still be able to request a new link. */}
+        <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
-        {/* Common alias people type/land on → real signup page. */}
         <Route path="register" element={<Navigate to="/signup" replace />} />
-        <Route path="courses" element={<CourseCatalog />} />
-        <Route path="courses/:id" element={<CourseDetails />} />
-        <Route path="feedback" element={<Feedback />} />
-        <Route path="dev-status" element={<DevStatus />} />
-        <Route path="project-status" element={<DevStatus />} />
+      </Route>
 
-        {/* Public subscription page (kept separate from internal /kurs/:slug/obuna) */}
-        <Route path="pricing" element={<Pricing />} />
-
-        {/* Student dashboard: real platform cabinet ("Mening kurslarim") */}
-        <Route path="dashboard" element={<MyLearning />} />
-
-        <Route element={<ProtectedRoute />}>
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route path="courses" element={<CourseCatalog />} />
+          <Route path="courses/:id" element={<CourseDetails />} />
+          <Route path="feedback" element={<Feedback />} />
+          <Route path="dev-status" element={<DevStatus />} />
+          <Route path="project-status" element={<DevStatus />} />
+          <Route path="pricing" element={<Pricing />} />
+          <Route path="dashboard" element={<MyLearning />} />
           <Route path="certificates" element={<Certificates />} />
           <Route path="learn/:lessonId" element={<Lesson />} />
+          {/* Admin-only: non-admin → /dashboard */}
+          <Route element={<AdminRoute />}>
+            <Route path="admin" element={<AdminPanel />} />
+          </Route>
+          {/* Focus-mode onboarding — single-screen, no sidebar */}
+          <Route path="kurs/:slug/onboarding" element={<AttestatsiyaOnboarding />} />
         </Route>
 
-        {/* Admin-only: unauthenticated → /login, non-admin → /dashboard */}
-        <Route element={<AdminRoute />}>
-          <Route path="admin" element={<AdminPanel />} />
+        {/* ───────── INTERNAL APP SHELL (slug-driven sidebar + app topbar) ───────── */}
+        <Route path="kurs/:slug" element={<CourseLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="natija" element={<AttestatsiyaResults />} />
+          <Route path="dars/:id" element={<AttestatsiyaLesson />} />
+          {/* Same header as every internal page; the course layout hides its sidebar for lessons and running tests. */}
+          <Route path="diagnostika" element={<Diagnostic />} />
+          <Route path="imtihon/:id" element={<AttestatsiyaExam />} />
+          <Route path="testlar" element={<AttestatsiyaTests />} />
+          <Route path="konspektlar" element={<Konspektlar />} />
+          <Route path="imtihon" element={<AttestatsiyaMockExams />} />
+          <Route path="imtihon/:id/natija" element={<AttestatsiyaExamResult />} />
+          <Route path="xatolar" element={<ErrorNotebook />} />
+          <Route path="obuna" element={<Pricing />} />
         </Route>
 
-        {/* Focus-mode course screens — single-screen, no sidebar */}
-        <Route path="kurs/:slug/onboarding" element={<AttestatsiyaOnboarding />} />
-        <Route path="kurs/:slug/diagnostika" element={<Diagnostic />} />
-        <Route path="kurs/:slug/imtihon/:id" element={<AttestatsiyaExam />} />
-      </Route>
+        {/* ───────── LEGACY redirects: /attestatsiya/* → /kurs/attestatsiya/* ───────── */}
+        <Route path="attestatsiya" element={<Navigate to="/kurs/attestatsiya" replace />} />
+        <Route path="attestatsiya/*" element={<LegacyAttestatsiyaRedirect />} />
 
-      {/* ───────── INTERNAL APP SHELL (slug-driven sidebar + app topbar) ───────── */}
-      <Route path="kurs/:slug" element={<CourseLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path="natija" element={<AttestatsiyaResults />} />
-        <Route path="dars/:id" element={<AttestatsiyaLesson />} />
-        <Route path="testlar" element={<AttestatsiyaTests />} />
-        <Route path="konspektlar" element={<Konspektlar />} />
-        <Route path="imtihon" element={<AttestatsiyaMockExams />} />
-        <Route path="imtihon/:id/natija" element={<AttestatsiyaExamResult />} />
-        <Route path="xatolar" element={<ErrorNotebook />} />
-        <Route path="obuna" element={<Pricing />} />
-      </Route>
-
-      {/* ───────── LEGACY redirects: /attestatsiya/* → /kurs/attestatsiya/* ───────── */}
-      <Route path="attestatsiya" element={<Navigate to="/kurs/attestatsiya" replace />} />
-      <Route path="attestatsiya/*" element={<LegacyAttestatsiyaRedirect />} />
-
-      {/* ───────── Catch-all → custom 404 (inside public Layout chrome) ───────── */}
-      <Route element={<Layout />}>
-        <Route path="*" element={<NotFound />} />
+        {/* ───────── Catch-all → custom 404 (guests are sent to sign-in first) ───────── */}
+        <Route element={<Layout />}>
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Route>
     </Route>
   )

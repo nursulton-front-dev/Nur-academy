@@ -16,7 +16,10 @@ import { fetchAttestatsiyaCourse } from '../lib/attestatsiyaCourse';
 import { coursePath } from '../lib/courses';
 import { lessonNotesService, LessonNotes, StoredLessonNotes } from '../lib/lessonNotesService';
 import type { Module } from '../data/attestatsiyaMocks';
-import { AppPage, PageHeader, PageContent } from '../components/app/AppPage';
+import { AppPage, ScreenHeader, PageContent } from '../components/app/AppPage';
+import { primaryAction, secondaryAction } from '../components/app/actionStyles';
+import NotesIllustration from '../components/illustrations/NotesIllustration';
+import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
 const FACT_KEYS: Array<keyof LessonNotes> = ['fact_1', 'fact_2', 'fact_3'];
 
@@ -47,6 +50,7 @@ interface ModuleGroup {
 export default function Konspektlar() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const goToLogin = useLoginRedirect();
   const { slug = 'attestatsiya' } = useParams<{ slug: string }>();
 
   const [loading, setLoading] = useState(true);
@@ -135,20 +139,10 @@ export default function Konspektlar() {
   }
 
   return (
-    <AppPage className="text-left font-sans">
-      <PageHeader
+    <AppPage className="na-sans text-left">
+      <ScreenHeader
         title="Mening konspektlarim"
-        description="Darslarda yozgan eng muhim 3 ta faktingiz — imtihon oldidan tez takrorlash uchun bir joyda."
-        action={
-          totalNotes > 0 ? (
-            <span
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20"
-            >
-              <NotebookPen className="w-4 h-4" />
-              {totalNotes} ta konspekt
-            </span>
-          ) : undefined
-        }
+        summary={totalNotes > 0 ? [`${totalNotes} ta konspekt`] : undefined}
       />
 
       <PageContent>
@@ -158,46 +152,40 @@ export default function Konspektlar() {
           </div>
         )}
 
-        {/* Empty state */}
+        {/* Empty state: what a note is, and the one action that creates one. */}
         {!error && totalNotes === 0 && (
-          <div className="rounded-2xl border border-border-card bg-surface p-10 sm:p-14 text-center shadow-xs">
-            <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center bg-amber-500/10 text-amber-600 dark:text-amber-400 mb-4">
-              <NotebookPen className="w-7 h-7" />
-            </div>
-            <h2 className="text-xl sm:text-2xl font-serif font-extrabold text-text-primary">
-              Hali konspekt yoʻq
-            </h2>
-            <p className="mt-2 text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
-              Darslarni oʻrganib, eng muhim 3 ta faktni yozing! Ular shu yerda toʻplanib boradi va
-              imtihon oldidan takrorlashga yordam beradi.
-            </p>
-
-            {!user && (
-              <p className="mt-3 text-xs text-text-secondary inline-flex items-center gap-1.5">
-                <LogIn className="w-3.5 h-3.5" />
-                Konspektlaringizni saqlash uchun tizimga kiring.
+          <section
+            aria-labelledby="notes-empty-title"
+            className="flex max-w-3xl flex-col items-start gap-4 rounded-2xl border border-border-card bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+          >
+            <NotesIllustration className="h-16 w-16 shrink-0 sm:h-28 sm:w-28" />
+            <div className="min-w-0">
+              <h2 id="notes-empty-title" className="text-xl font-extrabold text-text-primary sm:text-2xl">
+                Hali konspekt yoʻq
+              </h2>
+              <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary">
+                Har bir dars oxirida eng muhim uchta fikrni yozib qoldirasiz. Ular shu yerda toʻplanib, imtihon oldidan takrorlashga yordam beradi.
               </p>
-            )}
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                to={coursePath(slug)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-accent-blue hover:bg-accent-hover shadow-sm transition-all active:scale-[0.98]"
-              >
-                <BookOpen className="w-4 h-4" />
-                Darslarga oʻtish
-              </Link>
               {!user && (
-                <button
-                  onClick={() => navigate('/login')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold border border-border-card text-text-primary hover:bg-surface-hover transition-colors"
-                >
-                  <LogIn className="w-4 h-4" />
-                  Kirish
-                </button>
+                <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-text-secondary">
+                  <LogIn className="h-4 w-4" aria-hidden />
+                  Konspektlaringizni saqlash uchun tizimga kiring.
+                </p>
               )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link to={coursePath(slug)} className={`${primaryAction} px-6 py-3 text-base`}>
+                  <BookOpen className="h-4 w-4" aria-hidden />
+                  Darslarga oʻtish
+                </Link>
+                {!user && (
+                  <button type="button" onClick={() => goToLogin()} className={secondaryAction}>
+                    <LogIn className="h-4 w-4" aria-hidden />
+                    Kirish
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
+          </section>
         )}
 
         {/* Grouped notes */}

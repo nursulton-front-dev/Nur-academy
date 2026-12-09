@@ -1,162 +1,180 @@
-import React from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { coursePath } from '../lib/courses';
-import {
-  Lock,
-  Award,
-  PlayCircle,
-  Clock,
-  ListChecks,
-  Unlock,
-  FileCheck2,
-} from 'lucide-react';
-import { mockExams } from '../data/attestatsiyaMocks';
-import { AppPage, PageHeader, PageContent } from '../components/app/AppPage';
-import { MetricCard, StatusBadge } from '../components/app/ui';
+import React, { useRef, useState } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clock, ListChecks, Lock } from 'lucide-react';
+import { coursePath, GEOGRAFIYA_SLUG } from '../lib/courses';
+import { mockExams, type MockExam } from '../data/attestatsiyaMocks';
+import { getTierLimits, UNLIMITED_THRESHOLD } from '../lib/subscription';
+import { AppPage, ScreenHeader } from '../components/app/AppPage';
+import { primaryAction, secondaryAction, textAction } from '../components/app/actionStyles';
 import GeografiyaMockExamsView from '../components/geografiya/GeografiyaMockExamsView';
-import { GEOGRAFIYA_SLUG } from '../lib/courses';
+import { useCourseContext } from '../contexts/CourseContext';
+import { useCompletedExams } from '../hooks/useCompletedExams';
+import { useProStatus } from '../hooks/useProStatus';
 
-const EXAM_DURATION_MIN = 120;
+/** Used only when the course row has no exam_duration_minutes. */
+const FALLBACK_DURATION_MIN = 120;
+const LOCKED_PAGE_SIZE = 5;
 
-// Spread a light difficulty rhythm across the list so the cards read as a real
-// exam ladder rather than identical rows.
-function difficultyFor(index: number): { label: string; variant: 'open' | 'mid' | 'low' } {
-  if (index < 3) return { label: 'Yengil', variant: 'open' };
-  if (index < 7) return { label: 'O‘rtacha', variant: 'mid' };
-  return { label: 'Qiyin', variant: 'low' };
-}
+type Tab = 'available' | 'locked';
 
 export default function AttestatsiyaMockExams() {
-  const navigate = useNavigate();
   const { slug = 'attestatsiya' } = useParams<{ slug: string }>();
+  if (slug === GEOGRAFIYA_SLUG) return <GeografiyaMockExamsView />;
+  return <InformatikaMockExams slug={slug} />;
+}
 
-  if (slug === GEOGRAFIYA_SLUG) {
-    return <GeografiyaMockExamsView />;
-  }
+function InformatikaMockExams({ slug }: { slug: string }) {
+  const navigate = useNavigate();
+  const course = useCourseContext();
+  const completed = useCompletedExams(course?.courseId);
+  const { isPro, loading: tierLoading } = useProStatus();
+  const [tab, setTab] = useState<Tab>('available');
+  const [page, setPage] = useState(0);
+  const tabRefs = { available: useRef<HTMLButtonElement>(null), locked: useRef<HTMLButtonElement>(null) };
 
-  const handleStartExam = (examId: string) => {
-    navigate(coursePath(slug, `imtihon/${examId}`));
+  const available = mockExams.filter((e) => e.status !== 'locked');
+  const locked = mockExams.filter((e) => e.status === 'locked');
+  const duration = course?.examDurationMinutes ?? FALLBACK_DURATION_MIN;
+  const attemptLimit = getTierLimits(isPro ? 'pro' : 'free').mockExamLimit;
+  const attemptsText = attemptLimit >= UNLIMITED_THRESHOLD ? 'cheksiz urinish' : `${attemptLimit} ta urinish`;
+
+  const pageCount = Math.max(1, Math.ceil(locked.length / LOCKED_PAGE_SIZE));
+  const lockedPage = locked.slice(page * LOCKED_PAGE_SIZE, (page + 1) * LOCKED_PAGE_SIZE);
+  const rows = tab === 'available' ? available : lockedPage;
+
+  const select = (next: Tab) => {
+    setTab(next);
+    tabRefs[next].current?.focus();
+  };
+  // Tablist keyboard pattern: arrows / Home / End move between the two tabs.
+  const onTabKey = (e: React.KeyboardEvent) => {
+    if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      select(e.key === 'Home' ? 'available' : e.key === 'End' ? 'locked' : tab === 'available' ? 'locked' : 'available');
+    }
   };
 
-  const available = mockExams.filter((e) => e.status !== 'locked').length;
-  const locked = mockExams.filter((e) => e.status === 'locked').length;
-
   return (
-    <AppPage className="text-left font-sans">
-      <PageHeader
+    <AppPage className="na-sans text-left">
+      <ScreenHeader
         title="Mock imtihonlar"
-        description="Haqiqiy attestatsiya talablariga mos 50 ta savolli sinov imtihonlari. Davomiyligi: 120 daqiqa."
+        summary={[`${available.length} ta variant mavjud`, `${locked.length} ta yopiq`]}
       />
-      <PageContent className="space-y-8">
-        {/* Summary metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <MetricCard icon={<Unlock className="w-5 h-5" />} label="Mavjud imtihonlar" value={`${available} ta`} accent="green" />
-          <MetricCard icon={<Lock className="w-5 h-5" />} label="Yopiq imtihonlar" value={`${locked} ta`} accent="amber" />
-          <MetricCard icon={<Clock className="w-5 h-5" />} label="Davomiyligi" value={`${EXAM_DURATION_MIN} daq`} accent="blue" hint="har bir imtihon" />
-        </div>
 
-        {/* Exam list */}
-        <div className="space-y-3">
-          {mockExams.map((exam, index) => {
-            const isCompleted = exam.status === 'completed';
-            const isLocked = exam.status === 'locked';
-            const diff = difficultyFor(index);
+      {/* Variants available ≠ attempts allowed by the tariff — shown side by side, never merged. */}
+      <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-progress-soft px-4 py-3 text-[15px] text-text-primary">
+        <span>
+          Tarifingiz: <strong>{tierLoading ? '…' : isPro ? 'Pro' : 'Free'}</strong> — {tierLoading ? '…' : attemptsText}.
+        </span>
+        {!tierLoading && !isPro && (
+          <Link to={coursePath(slug, 'obuna')} className={textAction}>
+            Tariflarni solishtirish
+          </Link>
+        )}
+      </p>
 
-            return (
-              <div
-                key={exam.id}
-                className={`relative rounded-2xl border bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 transition-all duration-200 ${
-                  isLocked
-                    ? 'border-border-card'
-                    : 'border-border-card hover:border-accent-blue/50 hover:shadow-xs'
-                }`}
-              >
-                {/* Left accent rail for open exams */}
-                {!isLocked && (
-                  <span className="hidden sm:block absolute left-0 top-5 bottom-5 w-1 rounded-full bg-accent-blue/60" />
-                )}
+      <div role="tablist" aria-label="Mock imtihonlar" className="mb-4 inline-flex rounded-xl border border-border-card bg-surface-muted p-1" onKeyDown={onTabKey}>
+        {(
+          [
+            ['available', 'Mavjud', available.length],
+            ['locked', 'Yopiq', locked.length],
+          ] as const
+        ).map(([key, label, count]) => (
+          <button
+            key={key}
+            ref={tabRefs[key]}
+            type="button"
+            role="tab"
+            id={`mock-tab-${key}`}
+            aria-selected={tab === key}
+            aria-controls="mock-tabpanel"
+            tabIndex={tab === key ? 0 : -1}
+            onClick={() => select(key)}
+            className={`rounded-lg px-4 py-2 text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30 ${
+              tab === key ? 'bg-surface text-text-primary shadow-[0_1px_2px_rgba(21,40,39,0.1)]' : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
+            {label} <span className="tabular-nums">({count})</span>
+          </button>
+        ))}
+      </div>
 
-                {/* Number badge */}
-                <div
-                  className={`w-11 h-11 rounded-2xl shrink-0 flex items-center justify-center font-serif font-extrabold text-base sm:ml-2 ${
-                    isLocked
-                      ? 'bg-surface-muted text-text-secondary'
-                      : 'bg-accent-blue/10 text-accent-blue'
-                  }`}
-                >
-                  {index + 1}
-                </div>
+      <section id="mock-tabpanel" role="tabpanel" aria-labelledby={`mock-tab-${tab}`}>
+        <ul className="space-y-3">
+          {rows.map((exam) => (
+            <ExamRow
+              key={exam.id}
+              exam={exam}
+              duration={duration}
+              done={completed.mockExamIds.includes(exam.id)}
+              onStart={() => navigate(coursePath(slug, `imtihon/${exam.id}`))}
+              onResult={() => navigate(coursePath(slug, `imtihon/${exam.id}/natija`))}
+            />
+          ))}
+        </ul>
 
-                {/* Body */}
-                <div className={`min-w-0 flex-grow ${isLocked ? 'opacity-60' : ''}`}>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-serif font-bold text-sm sm:text-base text-text-primary">
-                      {exam.title}
-                    </h3>
-                    {isCompleted && (
-                      <StatusBadge
-                        variant="completed"
-                        label={`Natija: ${exam.score}%`}
-                        icon={<Award className="w-3 h-3" />}
-                      />
-                    )}
-                  </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-secondary bg-surface-muted px-2 py-1 rounded-lg">
-                      <Clock className="w-3 h-3" /> {EXAM_DURATION_MIN} daqiqa
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-text-secondary bg-surface-muted px-2 py-1 rounded-lg">
-                      <ListChecks className="w-3 h-3" /> {exam.questionsCount} ta savol
-                    </span>
-                    {!isLocked && <StatusBadge variant={diff.variant} label={diff.label} />}
-                  </div>
-                </div>
+        {tab === 'locked' && locked.length > 0 && (
+          <p className="mt-3 text-sm text-text-secondary">Yopiq variantlar oldingi variantlar topshirilgach ochiladi.</p>
+        )}
 
-                {/* Action */}
-                <div className="shrink-0 w-full sm:w-auto">
-                  {isLocked ? (
-                    <button
-                      disabled
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-surface-muted text-text-secondary px-4 py-2.5 rounded-xl text-xs font-bold border border-border-card cursor-not-allowed"
-                    >
-                      <Lock className="w-3.5 h-3.5" />
-                      <span>Yopiq</span>
-                    </button>
-                  ) : isCompleted ? (
-                    <div className="flex gap-2 w-full sm:w-auto">
-                      <button
-                        onClick={() => navigate(coursePath(slug, `imtihon/${exam.id}/natija`))}
-                        className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-surface border border-border-card hover:bg-surface-hover text-text-primary px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors"
-                      >
-                        <FileCheck2 className="w-3.5 h-3.5" />
-                        Natija
-                      </button>
-                      <button
-                        onClick={() => handleStartExam(exam.id)}
-                        className="flex-1 sm:flex-none inline-flex items-center justify-center bg-accent-blue hover:bg-accent-blue/95 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-sm"
-                      >
-                        Qayta topshirish
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      onClick={() => handleStartExam(exam.id)}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-accent-blue hover:bg-accent-blue/95 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-sm shadow-accent-blue/20"
-                    >
-                      <PlayCircle className="w-4 h-4" />
-                      <span>Imtihonni boshlash</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <p className="text-center text-[11px] text-text-secondary">
-          Har bir sinov imtihoni haqiqiy attestatsiya talablariga mos: {EXAM_DURATION_MIN} daqiqa, 50 ta savol.
-        </p>
-      </PageContent>
+        {tab === 'locked' && pageCount > 1 && (
+          <nav aria-label="Yopiq variantlar sahifalari" className="mt-4 flex items-center justify-between gap-3">
+            <button type="button" onClick={() => setPage((p) => p - 1)} disabled={page === 0} className={`${secondaryAction} disabled:opacity-40`}>
+              <ChevronLeft className="h-4 w-4" aria-hidden /> Oldingi
+            </button>
+            <span className="text-sm font-semibold text-text-secondary tabular-nums" aria-live="polite">
+              {page + 1} / {pageCount}-sahifa
+            </span>
+            <button type="button" onClick={() => setPage((p) => p + 1)} disabled={page >= pageCount - 1} className={`${secondaryAction} disabled:opacity-40`}>
+              Keyingi <ChevronRight className="h-4 w-4" aria-hidden />
+            </button>
+          </nav>
+        )}
+      </section>
     </AppPage>
   );
 }
+
+interface ExamRowProps {
+  exam: MockExam;
+  duration: number;
+  done: boolean;
+  onStart: () => void;
+  onResult: () => void;
+}
+
+const ExamRow: React.FC<ExamRowProps> = ({ exam, duration, done, onStart, onResult }) => {
+  const locked = exam.status === 'locked';
+  return (
+    <li className="flex flex-col gap-3 rounded-2xl border border-border-card bg-surface px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4">
+      <div className="min-w-0 flex-1">
+        <h2 className="text-[17px] font-bold leading-snug text-text-primary">{exam.title}</h2>
+        <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-text-secondary">
+          <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden /> {duration} daqiqa</span>
+          <span className="inline-flex items-center gap-1.5"><ListChecks className="h-4 w-4" aria-hidden /> {exam.questionsCount} ta savol</span>
+          {done && (
+            <span className="inline-flex items-center gap-1 font-semibold text-success-green">
+              <CheckCircle2 className="h-4 w-4" aria-hidden /> Topshirilgan
+            </span>
+          )}
+        </p>
+      </div>
+      {locked ? (
+        <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-secondary">
+          <Lock className="h-4 w-4" aria-hidden /> Yopiq
+        </span>
+      ) : (
+        <div className="flex shrink-0 gap-2">
+          {done && (
+            <button type="button" onClick={onResult} className={`${secondaryAction} flex-1 sm:flex-none`}>
+              Natija
+            </button>
+          )}
+          <button type="button" onClick={onStart} aria-label={`${exam.title}: boshlash`} className={`${primaryAction} flex-1 px-5 sm:flex-none`}>
+            Boshlash <ArrowRight className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+      )}
+    </li>
+  );
+};

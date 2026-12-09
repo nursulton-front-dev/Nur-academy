@@ -162,19 +162,15 @@ export default function AdminPanel() {
     setActionUserId(target.id);
     setActionError(null);
 
-    const { error: pErr } = await supabase
-      .from('profiles')
-      .update({ subscription_tier: tier })
-      .eq('id', target.id);
+    // One server call: admin_set_subscription_tier checks is_admin() and updates the profile
+    // and every enrollment badge. Learners have no column privilege on the tier any more.
+    const { error: pErr } = await supabase.rpc('admin_set_subscription_tier', { p_user: target.id, p_tier: tier });
 
     if (pErr) {
       setActionError(`Pro o'zgartirishda xato: ${pErr.message}`);
       setActionUserId(null);
       return;
     }
-
-    // Sync every enrollment the user has (badge consistency). Non-fatal.
-    await supabase.from('enrollments').update({ tier }).eq('user_id', target.id);
 
     setUsers(prev => prev.map(u => u.id === target.id ? { ...u, subscription_tier: tier } : u));
     setActionUserId(null);

@@ -23,13 +23,25 @@ export interface CourseMeta {
   price: number;
   is_published: boolean;
   exam_duration_minutes?: number | null;
+  /** Server flag for local/staging preview of an unpublished course (migration 20261121190000). */
+  preview_open?: boolean;
+}
+
+/** May a learner open this course? Published, or opened for preview by the server. */
+export function isCourseOpenable(meta: Pick<CourseMeta, 'is_published' | 'preview_open'>): boolean {
+  return meta.is_published || meta.preview_open === true;
 }
 
 const BASE_COLUMNS = 'id, slug, title, description, cover_url, price, is_published';
 const COURSE_COLUMNS = 'id, slug, title, description, cover_url, price, is_published, exam_duration_minutes';
+const SLUG_COLUMNS = `${COURSE_COLUMNS}, preview_open`;
 
-/** Lists every published course, ordered for the catalog by order_index. */
-export async function fetchPublishedCourses(): Promise<CourseMeta[]> {
+/**
+ * Lists every published course, ordered for the catalog by order_index.
+ * By default a failure returns [] (landing page); pass throwOnError where an
+ * empty list would be misleading (catalog).
+ */
+export async function fetchPublishedCourses(options: { throwOnError?: boolean } = {}): Promise<CourseMeta[]> {
   const { data, error } = await supabase
     .from('courses')
     .select(COURSE_COLUMNS)
@@ -45,6 +57,7 @@ export async function fetchPublishedCourses(): Promise<CourseMeta[]> {
       if (!fallback.error) return (fallback.data as CourseMeta[]) ?? [];
     }
     console.error('fetchPublishedCourses failed:', error.message);
+    if (options.throwOnError) throw new Error(error.message);
     return [];
   }
   return (data as CourseMeta[]) ?? [];
@@ -52,24 +65,16 @@ export async function fetchPublishedCourses(): Promise<CourseMeta[]> {
 
 /** Looks up a course by its URL slug. Returns null if not found or on error. */
 export async function fetchCourseBySlug(slug: string): Promise<CourseMeta | null> {
-  const { data, error } = await supabase
-    .from('courses')
-    .select(COURSE_COLUMNS)
-    .eq('slug', slug)
-    .maybeSingle();
-  if (error) {
-    if (error.message?.includes('exam_duration_minutes')) {
-      const fallback = await supabase
-        .from('courses')
-        .select(BASE_COLUMNS)
-        .eq('slug', slug)
-        .maybeSingle();
-      if (!fallback.error) return (fallback.data as CourseMeta) ?? null;
+  // Older schemas lack preview_open / exam_duration_minutes: retry with fewer columns (42703).
+  for (const columns of [SLUG_COLUMNS, COURSE_COLUMNS, BASE_COLUMNS]) {
+    const { data, error } = await supabase.from('courses').select(columns).eq('slug', slug).maybeSingle();
+    if (!error) return (data as unknown as CourseMeta) ?? null;
+    if (error.code !== '42703' && !/column .* does not exist/i.test(error.message ?? '')) {
+      console.error('fetchCourseBySlug failed:', error.message);
+      return null;
     }
-    console.error('fetchCourseBySlug failed:', error.message);
-    return null;
   }
-  return (data as CourseMeta) ?? null;
+  return null;
 }
 
 /**

@@ -6,7 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { geografiyaService, GEOGRAFIYA_SECTIONS } from '../src/lib/geografiyaService.ts';
+import { geografiyaService, GEOGRAFIYA_SECTIONS, MashqUnavailableError } from '../src/lib/geografiyaService.ts';
 import { personalizationService, LEGAL_DISCLAIMER } from '../src/lib/personalizationService.ts';
 import { handleCheckAnswer } from '../supabase/functions/check-answer/index.ts';
 import { handleExplainMistake, FALLBACK_EXPLANATIONS } from '../supabase/functions/explain-mistake/index.ts';
@@ -104,36 +104,26 @@ for (const q of sanitizedQuestions) {
 }
 assert(!keyLeakFound, 'Zero answer keys or correctness flags present in client questions bundle');
 
-// ── 5. MASHQ EXERCISE EVALUATION & 70% THRESHOLD ──
-console.log('\n--- 5. Exercise Runner & 70% Mastery Threshold ---');
-// Test 6/10 fails (<70%)
-const mock6Answers = {};
+// ── 5. MASHQ: NO GRADING WITHOUT A SERVER KEY ──
+// The former local fallback counted any option containing 'dalil bilan xulosa chiqarish'
+// as correct. It is removed: package A practice has no server keys, so grading must
+// refuse (answers kept by the caller) instead of inventing a score.
+console.log('\n--- 5. Mashq grading refuses without server keys ---');
 const m1d1Qs = geografiyaService.getLessonMashqQuestions('M1-D1');
-m1d1Qs.forEach((q, idx) => {
-  // First 6 choose correct option ('dalil bilan xulosa chiqarish')
-  // Remaining 4 choose incorrect
-  const correctOpt = q.options.find(o => o.text.includes('dalil bilan xulosa chiqarish'));
-  const wrongOpt = q.options.find(o => !o.text.includes('dalil bilan xulosa chiqarish'));
-  mock6Answers[q.id] = (idx < 6 ? correctOpt?.code : wrongOpt?.code) || 'A';
+const phraseAnswers = {};
+m1d1Qs.forEach((q) => {
+  const phraseOpt = q.options.find(o => o.text.includes('dalil bilan xulosa chiqarish'));
+  phraseAnswers[q.id] = phraseOpt?.code || 'A';
 });
-
-const res6 = await geografiyaService.gradeLessonMashq('M1-D1', mock6Answers);
-assert(res6.percentage === 60, `6/10 yields 60%`);
-assert(res6.passed === false, `6/10 fails 70% threshold (passed = false)`);
-assert(res6.repeatRequired === true, `6/10 flags repeatRequired = true`);
-
-// Test 7/10 passes (>=70%)
-const mock7Answers = {};
-m1d1Qs.forEach((q, idx) => {
-  const correctOpt = q.options.find(o => o.text.includes('dalil bilan xulosa chiqarish'));
-  const wrongOpt = q.options.find(o => !o.text.includes('dalil bilan xulosa chiqarish'));
-  mock7Answers[q.id] = (idx < 7 ? correctOpt?.code : wrongOpt?.code) || 'A';
-});
-
-const res7 = await geografiyaService.gradeLessonMashq('M1-D1', mock7Answers);
-assert(res7.percentage === 70, `7/10 yields 70%`);
-assert(res7.passed === true, `7/10 meets 70% threshold (passed = true)`);
-assert(res7.repeatRequired === false, `7/10 repeatRequired = false`);
+let refused = null;
+try {
+  await geografiyaService.gradeLessonMashq('M1-D1', phraseAnswers);
+} catch (err) {
+  refused = err;
+}
+assert(refused instanceof MashqUnavailableError, 'Choosing the template phrase is not graded as correct; grading reports unavailable');
+const serviceSource = fs.readFileSync(path.resolve(process.cwd(), 'src/lib/geografiyaService.ts'), 'utf8');
+assert(!/\.includes\('dalil bilan xulosa chiqarish'\)/.test(serviceSource), 'No phrase-based correctness check remains in geografiyaService');
 
 // ── 6. ODDIY MOCK UNLOCK RULES ──
 console.log('\n--- 6. Oddiy Mock Module Pair Gating ---');

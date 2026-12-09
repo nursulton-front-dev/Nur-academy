@@ -1,0 +1,2600 @@
+{
+ "package": {
+  "name": "geografiya-kurs-full-draft-2026-11-18.zip",
+  "sha256": "9fa6f2659b37bc72b19c63d2bb6e27b6f42f761e2aa44ccbfa3b390c0b7796f2"
+ },
+ "modules": [
+  {
+   "id": "M1",
+   "title": "Boshlang‘ich kurs va geografik qobiq",
+   "note": "Mualliflik o‘quv matni. Nashr oldidan geografiya o‘qituvchisining mazmuniy ko‘rigi kerak. Mashqlar alohida bankda; quyidagi matnlardagi vaziyatlar real kuzatuv statistikasi emas."
+  },
+  {
+   "id": "M2",
+   "title": "Materiklar va okeanlar",
+   "note": "Mualliflik o‘quv matnlari. Sonli vaziyatlar, alohida manba ko‘rsatilmagan bo‘lsa, hisoblash uchun tuzilgan shartli misollardir. Nashr oldidan fan o‘qituvchisi tekshiradi."
+  },
+  {
+   "id": "M3",
+   "title": "O‘rta Osiyo va O‘zbekiston tabiati",
+   "note": "Tayanch: G‘ulomov va boshqalar, 7-sinf Geografiya, 2017, §14–22, §28–31 va O‘zbekiston tabiiy geografik okruglari boblari. Rasmiy nusxa: https://old.eduportal.uz/Umumiyfiles/darsliklar/7/geografiya_7_uzb.pdf . Mualliflik matnlari; shartli hisoblar rasmiy statistika emas."
+  },
+  {
+   "id": "M4",
+   "title": "O‘zbekistonning iqtisodiy va ijtimoiy geografiyasi",
+   "note": "Tayanch: P. Musayev, J. Musayev, 8-sinf Geografiya, 2019, aholi, sanoat, transport va iqtisodiy rayonlar boblari. Rasmiy nusxa: https://old.eduportal.uz/Umumiyfiles/darsliklar/8/ijtimoiy_iqtisodiy_geografiya_8_uzb.pdf . Eski statistik reytinglar hozirgi deb olinmagan. Ma’muriy tarkib: https://advice.adliya.uz/oz/document/1812 . Barcha belgilangan hisob misollari shartli."
+  },
+  {
+   "id": "M5",
+   "title": "Jahon xo‘jaligi va amaliy geografiya",
+   "note": "Tayanch: Qayumov va boshqalar, 9-sinf, 2019, §1–14 va mamlakatlar boblari, https://api.ziyonet.uz/uploads/books/10000122/luZeXvWUdg1AyH0.pdf ; Sharipov va boshqalar, 10-sinf, 2017, geografik baholash va monitoring boblari, https://old.eduportal.uz/Umumiyfiles/darsliklar/10/geografiya_10_uzb.pdf . Mualliflik matnlari; eski reytinglar yangisi sifatida ishlatilmagan."
+  },
+  {
+   "id": "M6",
+   "title": "Masalalar va grafik materiallar",
+   "note": "Tayanch: 5-sinf Geografiya, 2020; 7-sinf, 2017, masshtab va vaqt boblari; 10-sinf Amaliy geografiya, 2017. Rasmiy nusxalar `Manbalar`da. Formuladagi soddalashtirishlar savol sharti bilan beriladi. Iqlim va relyef rasmlari manbalari Rasmlar/Reestr.md da."
+  },
+  {
+   "id": "M7",
+   "title": "Kasb standarti va pedagogik mahorat",
+   "note": "Mualliflik amaliy matnlari. Huquqiy tayanch: «Pedagogning maqomi to‘g‘risida», O‘RQ-901, 7–8-moddalar, https://lex.uz/docs/-6786401 . Mazmun yo‘nalishlari: vazirlikning kasb standarti bo‘yicha ochiq tavsiyasi, https://uzedu.uz/uploads/downloads/2jhKG0EnKxN9pdj39WoV4HlMJaH-easP.pdf (qidiruvda matni tasdiqlandi, server yuklashida PDF o‘rniga HTML qaytdi). Pedagogik vaziyatlar muallifniki. Tavsiya qilingan barcha kitoblarni to‘liq o‘qish va standartning asl nusxasi bilan bandma-band tekshiruv yakunlanmagan."
+  },
+  {
+   "id": "M8",
+   "title": "Takrorlash va yakuniy tayyorgarlik",
+   "note": "Bu modul yangi mavzuni almashtirmaydi; oldingi darslar va mustaqil savollarda ko‘nikmalarni birlashtiradi. Misollar muallifniki, ko‘rsatilgan natijalar shartli. Ball va tayyorlik mezonlari Kurs_mantigi.md da berilgan ichki qoidalardir."
+  }
+ ],
+ "lessons": [
+  {
+   "lessonKey": "C-M1-D1",
+   "sourceId": "M1-D1",
+   "aliases": [],
+   "moduleId": "M1",
+   "moduleTitle": "Boshlang‘ich kurs va geografik qobiq",
+   "title": "Geografik savol va dalil",
+   "objective": "Kuzatish, taqqoslash va sabab haqidagi xulosani farqlash",
+   "specLine": "Spetsifikatsiya: S1, 1-jadval 1.1. Vaqt: 20 daqiqa. Rasm: talab qilinmaydi.",
+   "specPoint": "S1, 1-jadval 1.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Geografiya joy nomlarini eslab qolish bilan tugamaydi. U «Nima qayerda joylashgan?», «Nega aynan shu yerda?» va «Bu o‘zgarish boshqa joyga qanday ta’sir qiladi?» degan savollarni o‘rganadi. **Tabiiy geografiya** tabiat qismlari va jarayonlarini, **ijtimoiy-iqtisodiy geografiya** esa aholi hamda xo‘jalikning hududiy tashkil topishini o‘rganadi. Ko‘p muammolarda ikkalasi birga kerak bo‘ladi. Masalan, O‘zbekistonda yangi bog‘ uchun joy tanlashda suv va tuproq bilan birga yo‘l, mehnat hamda bozorga masofa ham hisobga olinadi."
+    },
+    {
+     "type": "md",
+     "markdown": "Avval **kuzatish** bilan **izoh**ni ajrating. «Soyali maydonda harorat pastroq chiqdi» — o‘lchash natijasi bo‘lishi mumkin. «Harorat faqat daraxt tufayli past» esa sabab haqidagi xulosa. Ikkinchi fikrni tekshirish uchun vaqt, asbob, shamol va yer yuzasi kabi sharoitlarni ham solishtirish kerak. Bitta farqni ko‘rib, uning sababini darhol aniqladik deb bo‘lmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Taqqoslash** adolatli bo‘lishi uchun mezon bir xil bo‘lsin. Ikki shaharning aholisini taqqoslayotganda bir xil yil va bir xil hududiy chegaradan foydalaning. Shahar markazi bilan butun aglomeratsiya bir birlik emas. Dunyo mamlakatlarini solishtirganda ham umumiy son bilan aholi jon boshiga ko‘rsatkich boshqa savollarga javob berishini unutmang."
+    },
+    {
+     "type": "md",
+     "markdown": "Geografik bilim kuzatish, sayohat tavsifi, xarita tuzish va o‘lchash orqali rivojlangan; bugun sun’iy yo‘ldosh tasvirlari ham ishlatiladi. Eratosfen qadimgi davrda Yer o‘lchamini hisoblashga uringan; Ptolemey xaritalar va geografik koordinatalar haqidagi bilimlarni tizimlashtirgan. Al-Xorazmiyning «Surat ul-Arz» asari geografik ma’lumotlar bilan bog‘liq. Abu Rayhon Beruniy globus yaratgan va Yer haqidagi bilimlarga hissa qo‘shgan. Mahmud Koshg‘ariyning «Devonu lug‘otit turk» asarida joy nomlari hamda xarita uchraydi. Ularni eslashda faqat ismni emas, ish turini bog‘lang: o‘lchash, xarita, geografik tavsif. Qadimgi xarita o‘z davri bilimini ko‘rsatadi; uni zamonaviy koordinata aniqligi bilan tenglashtirmang. Yangi vosita eski manbani avtomatik ravishda keraksiz qilmaydi. Eski xarita hududning avvalgi holatini ko‘rsatishi mumkin, hozirgi yo‘lni tanlash uchun esa yangilangan ma’lumot kerak. Manba vazifaga mos bo‘lishi lozim."
+    },
+    {
+     "type": "md",
+     "markdown": "Amaliy tartib shunday: savolni aniqlang, mos ma’lumot yig‘ing, uni bir xil mezonda solishtiring, keyin xulosa chiqaring. Masalan, maktab hovlisining qaysi qismi tushda issiqroq ekanini bilmoqchisiz. Bir joyni ertalab, boshqasini tushda o‘lchasangiz, joy bilan vaqt ta’siri aralashadi. Bir xil vaqtda, bir xil usulda bir necha kun o‘lchash asosliroq taqqoslash beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "Natijani yozishda uning chegarasini ham ayting: «Shu kunlar va o‘lchangan nuqtalarda farq kuzatildi». Bu butun viloyat uchun hukm emas. Dalil yetmasa, «hozircha sababni ajratib bo‘lmaydi» deyish to‘g‘ri javob bo‘lishi mumkin. Tushunarli xulosa uzun gapdan emas, savolga mos dalildan boshlanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Savol ma’lumot tanlashni belgilaydi.\n- Kuzatilgan bog‘lanish sababni o‘zi isbotlamaydi.\n- Yil, birlik va hudud chegarasi mos bo‘lsin.\n- Xulosa dalil qamrovidan keng bo‘lmasin."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nSizdan tadqiqot uchun mos usulni tanlash yoki berilgan ma’lumotdan qaysi xulosa kelib chiqishini aniqlash so‘ralishi mumkin. Javobda aytilmagan sabab yoki ko‘rsatkichni o‘zingiz qo‘shmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "source",
+     "title": "M1 mazmun chegarasi: kuzgi spetsifikatsiya, 1-jadval 1.1–1.2; u ilmiy faktlar uchun darslik o‘rnini bosmaydi.",
+     "href": null
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya tarixi: 5-sinf Geografiya, 2020, §2, 7–10-betlar: https://old.eduportal.uz/Umumiyfiles/darsliklar/5/geografiya_5_uzb.pdf . Asosiy tarixiy misollar qo‘shildi; butun mavzuning qamrovi va terminlar bo‘yicha o‘qituvchi ko‘rigi hali kerak.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/5/geografiya_5_uzb.pdf"
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S1, 1-jadval 1.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 469,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M1-D2",
+   "sourceId": "M1-D2",
+   "aliases": [],
+   "moduleId": "M1",
+   "moduleTitle": "Boshlang‘ich kurs va geografik qobiq",
+   "title": "Yer harakati va fasllar",
+   "objective": "Aylanish va orbital harakat oqibatlarini farqlash",
+   "specLine": "Spetsifikatsiya: S1, 1-jadval 1.2. Vaqt: 25 daqiqa. Rasm: alohida astronomik chizma berilmagan; bu darsdagi savollar matn orqali bajariladi.",
+   "specPoint": "S1, 1-jadval 1.2",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Yerning **o‘z o‘qi atrofida aylanishi** bilan **Quyosh atrofida aylanishi** ikki xil harakat. Birinchisi kun va tun almashinuvi bilan, ikkinchisi yil davomida Yerning orbitadagi holati bilan bog‘liq. Masalada qaysi harakat so‘ralayotganini aniqlamasdan javob tanlash ko‘p xatoga olib keladi. «Bir sutkada» va «bir yil davomida» degan iboralar muhim ishora beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "Fasllarni tushuntirishda **Yer o‘qining qiyaligi** asosiy omil. O‘q orbita tekisligiga tik yo‘nalishdan taxminan 23,4 daraja og‘gan. Yer Quyosh atrofida harakatlanganda shimoliy va janubiy yarimsharlar yilning turli davrlarida turlicha yoritiladi. Shimoliy yarimsharda yoz bo‘lgan davrda janubiy yarimsharda qish bo‘ladi. O‘zbekistondagi yoz bilan Avstraliyadagi yozni bir oyga joylashtirish shuning uchun noto‘g‘ri."
+    },
+    {
+     "type": "md",
+     "markdown": "«Yozda Yer Quyoshga yaqinroq bo‘ladi, shuning uchun issiq» degan izoh fasllarning asosiy sababini bermaydi. U bir paytda ikki yarimsharda qarama-qarshi fasl bo‘lishini tushuntira olmaydi. Javobni tekshirishning yaxshi usuli — izoh faqat bitta joyga emas, boshqa yarimsharga ham mos keladimi, deb so‘rash."
+    },
+    {
+     "type": "md",
+     "markdown": "Vaqt masalalarida o‘rtacha quyosh sutkasini 24 soat deb olamiz. Yerning yulduzlarga nisbatan to‘liq aylanish davri bundan biroz qisqa; bu ikki hisobni aralashtirmang. Oddiy maktab masalasida 360° ni 24 soatga bo‘lsak, **15° = 1 soat**, demak **1° = 4 daqiqa** chiqadi. Bu mahalliy quyosh vaqti uchun hisoblash nisbatidir, davlat belgilagan soat mintaqasining xaritasi emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Misol: B nuqta A dan 18° sharqda. Mahalliy quyosh vaqti farqi 18 × 4 = 72 daqiqa. A da soat 10:00 bo‘lsa, B da 11:12 bo‘ladi. Sharqdagi nuqtada quyosh vaqti oldinda; g‘arbdagi nuqtada orqada. Agar masalada rasmiy soat vaqti so‘ralsa, faqat uzunlikning o‘zi yetmaydi: tegishli vaqt mintaqasi ham kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zingizni tekshiring: javobdagi daqiqa 60 dan oshsa, uni soatga aylantirdingizmi? Yo‘nalishni tekshirdingizmi? Masala mahalliy quyosh vaqti haqidami? Hisobdan oldin shu uch savolni berish formulani yodlashdan ko‘ra ko‘proq yordam beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Sutkalik va yillik harakatni ajrating.\n- Fasllar izohida o‘q qiyaligini tekshiring.\n- Ikki yarimshardagi fasllar qarama-qarshi.\n- Uzunlik bo‘yicha hisob rasmiy vaqtni har doim bermaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nHarakat oqibati, yarimsharlar taqqoslanishi yoki berilgan modeldagi vaqt farqi so‘ralishi mumkin. Batafsil vaqt hisoblari M6-D1 da davom etadi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "source",
+     "title": "M1-D2 astronomik tayanch: US Naval Observatory, https://aa.usno.navy.mil/faq/seasons_orbit ; NASA, https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/ . Hisoblash misoli muallifniki.",
+     "href": "https://aa.usno.navy.mil/faq/seasons_orbit"
+    },
+    {
+     "kind": "source",
+     "title": "M1 mazmun chegarasi: kuzgi spetsifikatsiya, 1-jadval 1.1–1.2; u ilmiy faktlar uchun darslik o‘rnini bosmaydi.",
+     "href": null
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya tarixi: 5-sinf Geografiya, 2020, §2, 7–10-betlar: https://old.eduportal.uz/Umumiyfiles/darsliklar/5/geografiya_5_uzb.pdf . Asosiy tarixiy misollar qo‘shildi; butun mavzuning qamrovi va terminlar bo‘yicha o‘qituvchi ko‘rigi hali kerak.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/5/geografiya_5_uzb.pdf"
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S1, 1-jadval 1.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 348,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M1-D3",
+   "sourceId": "M1-D3",
+   "aliases": [],
+   "moduleId": "M1",
+   "moduleTitle": "Boshlang‘ich kurs va geografik qobiq",
+   "title": "Geografik qobiq: qismlar qanday bog‘langan?",
+   "objective": "Suv, havo, tuproq va tirik organizmlar bog‘liqligini tushuntirish",
+   "specLine": "Spetsifikatsiya: S1, 1-jadval 1.2. Vaqt: 20 daqiqa. Rasm: bu dars uchun talab qilinmaydi.",
+   "specPoint": "S1, 1-jadval 1.2",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Geografik qobiq**ni alohida ro‘yxat sifatida emas, o‘zaro ta’sir qiladigan tizim sifatida o‘rganing. Havo, suv, tog‘ jinslari, tuproq va tirik organizmlar bir-biriga ta’sir qiladi. Masalan, yomg‘ir yer yuzasiga tushadi, suvning bir qismi tuproqqa singadi, bir qismi yuzadan oqadi. O‘simlik qoplami, nishablik va yer yuzasining holati bu jarayonning qanday kechishiga ta’sir etadi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Modda aylanishi**da bir xil modda turli joy va holatlardan o‘tadi. Suv bug‘lanishi mumkin, atmosferada kondensatsiyalanadi, yog‘in sifatida qaytadi. Barcha suv bir xil yo‘ldan yoki bir xil tezlikda o‘tmaydi. Ayrim suv yer ostida saqlanadi, ayrim qismi daryo orqali harakatlanadi. Shuning uchun suv aylanishini bitta o‘zgarmas navbat deb tasavvur qilish noto‘g‘ri. Topshiriqda aniq yo‘l berilgan bo‘lsa, faqat shu yo‘lning ketma-ketligini tuzing."
+    },
+    {
+     "type": "md",
+     "markdown": "**Yaxlitlik** bir tarkibiy qismdagi o‘zgarish boshqalariga ham ta’sir qilishi mumkinligini anglatadi. O‘zbekistondagi sug‘oriladigan maydon misolida suvdan foydalanish, tuproq holati va o‘simlik ehtiyoji birga ko‘riladi. Biroq har bir maydonda aynan bir xil natija bo‘ladi, deb ayta olmaymiz. Tuproq, drenaj va sug‘orish sharoiti haqida ma’lumot kerak. Umumiy qonuniyatni aniq joyning tekshirilmagan tavsifi bilan aralashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Ritmiklik** — jarayonlarning ma’lum vaqt oralig‘ida takrorlanishi. Kun va tun sutkalik ritmga misol. Mavsumiy o‘zgarishlar yillik ritmga kiradi. Bitta kuchli yomg‘ir hodisasi esa o‘z-o‘zidan yillik ritm borligini isbotlamaydi. Takrorlanishni ko‘rsatadigan vaqt qatori kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "Dunyo bo‘yicha issiqlik va namlik sharoiti bir xil emas. Hududlarni solishtirganda kenglik, balandlik, relyef va okean ta’siri kabi omillar birga baholanadi. «Bir kenglikda ekan, tabiat ham aynan bir xil» degan xulosa ortiqcha soddalashtirishdir. Bir xil omil bo‘lsa ham, qolgan sharoitlar farq qilishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "Amaliy vaziyatni ko‘raylik: bir xil miqdordagi suv ikki yuzaga tushirildi. Biri suv o‘tkazadigan tuproq, ikkinchisi suv o‘tkazmaydigan qoplama. Boshqa sharoitlar teng deb berilsa, qoplamada singish kamayishi va yuzaki oqim ko‘payishi kutiladi. Ammo haqiqiy hovlida nishablik va suv yig‘iladigan joylar ham tekshiriladi. Model sodda bog‘lanishni ko‘rsatadi; kuzatuv esa real holatni aniqlaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Tabiat qismlarini o‘zaro bog‘lab tushuntiring.\n- Suv aylanishining bir nechta yo‘li bor.\n- Ritm uchun takrorlanish dalili kerak.\n- Umumiy qonuniyat aniq joyni tekshirish o‘rnini bosmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBir o‘zgarishdan keyingi ehtimoliy oqibat yoki dalildan kelib chiqadigan xulosa so‘raladi. «Har doim», «faqat» va «hamma joyda» kabi cheklovsiz so‘zlarni shart bilan solishtiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "source",
+     "title": "M1-D3 suv aylanishi tayanchi: USGS, https://www.usgs.gov/special-topics/water-science-school/water-cycle ; singish: https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle . Mahalliy vaziyatlar shartli o‘quv misollari.",
+     "href": "https://www.usgs.gov/special-topics/water-science-school/water-cycle"
+    },
+    {
+     "kind": "source",
+     "title": "M1 mazmun chegarasi: kuzgi spetsifikatsiya, 1-jadval 1.1–1.2; u ilmiy faktlar uchun darslik o‘rnini bosmaydi.",
+     "href": null
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya tarixi: 5-sinf Geografiya, 2020, §2, 7–10-betlar: https://old.eduportal.uz/Umumiyfiles/darsliklar/5/geografiya_5_uzb.pdf . Asosiy tarixiy misollar qo‘shildi; butun mavzuning qamrovi va terminlar bo‘yicha o‘qituvchi ko‘rigi hali kerak.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/5/geografiya_5_uzb.pdf"
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S1, 1-jadval 1.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 395,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M2-D1",
+   "sourceId": "M2-D1",
+   "aliases": [],
+   "moduleId": "M2",
+   "moduleTitle": "Materiklar va okeanlar",
+   "title": "Dunyo okeani va suv xususiyatlari",
+   "objective": "Harorat va sho‘rlik omillarini taqqoslash",
+   "specLine": "Spetsifikatsiya: S2, 1-jadval 2.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S2, 1-jadval 2.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Dunyo okeani** — o‘zaro tutashgan okean suvlarining yaxlit tizimi. Xarita uni nomlangan qismlarga ajratadi, lekin suv harakati bu chegaralarda to‘xtab qolmaydi. **Dengiz** okeanning quruqlik, orollar yoki suvosti relyefi bilan ma’lum darajada ajralgan qismi. **Qo‘ltiq** suvning quruqlik ichkarisiga kirib borgan qismi, **bo‘g‘iz** esa ikki suv havzasini tutashtiradigan nisbatan tor suv yo‘lidir. Nomdan ko‘ra xaritadagi vazifa va shaklga qarang: tor yo‘l ikki havzani tutashtiryaptimi yoki suv quruqlik ichiga kiryaptimi?"
+    },
+    {
+     "type": "figure",
+     "id": "R-M2-01"
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekiston okean sohilida joylashmagan. Shunga qaramay, dengiz transporti, namlik aylanishi va iqlim aloqalarini tushunishda okean haqidagi bilim kerak bo‘ladi. Masalan, yuk yo‘lini o‘rganishda portlar orasidagi masofa bilan birga bo‘g‘izlardan o‘tish imkoniyati ham ahamiyatli. Bu tabiiy geografiya bilan xo‘jalik aloqasi bir vaziyatda uchrashishini ko‘rsatadi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Sho‘rlik** suvdagi erigan tuzlar miqdorini ifodalaydi. Ushbu darsning sodda hisoblarida uni bir kilogramm eritmadagi tuz massasi sifatida olamiz: 35 g/kg — bir kilogramm sho‘r suv tarkibida 35 gramm tuz bor degani. Bu «bir litr suv» bilan aynan bir xil ta’rif emas. Masalada massa berilgan bo‘lsa, hajmga o‘zboshimchalik bilan almashtirmang. Okeandagi amaliy o‘lchash usullari murakkabroq, biz esa sharti aniq bo‘lgan massa modelidan foydalanamiz."
+    },
+    {
+     "type": "md",
+     "markdown": "Formula: **tuz massasi = eritma massasi × sho‘rlik / 1000**. Eritma kilogrammda, sho‘rlik g/kg da olinsa, natija kilogramm tuz bo‘ladi. Masalan, 4 kg eritmaning sho‘rligi 30 g/kg: 4 × 30 / 1000 = 0,12 kg, ya’ni 120 g tuz. Tekshiruv uchun 1 kg da 30 g bo‘lsa, 4 kg da to‘rt baravar ko‘p bo‘lishini eslang."
+    },
+    {
+     "type": "md",
+     "markdown": "Bug‘lanishda, oddiy modelda, suv kamayadi, tuz esa idishda qoladi; shu sababli sho‘rlik ortadi. Daryo suvi yoki yog‘in qo‘shilsa, boshqa sharoitlar o‘zgarmaganda sho‘rlik pasayadi. Biroq ochiq dengiz idish emas: oqimlar, aralashish va suv almashinuvi ham bor. Faqat issiq ekaniga qarab dengizning aniq sho‘rligini topib bo‘lmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Suvning **zichligi** ham harorat va sho‘rlikka bog‘liq. Boshqa sharoitlar teng bo‘lsa, sho‘rligi yuqori dengiz suvi zichroq bo‘ladi. Harorat o‘zgarishi ham ta’sir etgani uchun turli haroratdagi ikki namunani faqat tuz miqdori asosida tartiblash har doim to‘g‘ri emas. Savolda nima o‘zgargani va nima teng saqlanganini alohida belgilang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Bo‘g‘iz tutashtiradi, qo‘ltiq quruqlik ichiga kiradi.\n- Sho‘rlik hisobida massa va hajmni ajrating.\n- Bug‘lanish bilan chuchuk suv qo‘shilishining ta’siri qarama-qarshi.\n- Tabiiy havzada bir nechta omil birgalikda ishlaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nSuv havzasi shaklini tavsifdan aniqlash, sho‘rlikni hisoblash yoki o‘zgarish sababini tanlash so‘ralishi mumkin. Sonli javobdan oldin birliklarni tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M2-01",
+     "title": "Dunyo materiklari",
+     "href": "asset:R-M2-01"
+    },
+    {
+     "kind": "figure",
+     "id": "R-M2-02",
+     "title": "Raqamli mashq xaritasi (1–6)",
+     "href": "asset:R-M2-02"
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya, 6-sinf, Soatov va boshqalar, 2017; rasmiy elektron nusxa: https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf . «Tabiat komplekslari, ularning almashinishi va zonalligi», «Dunyo okeani», materiklarning iqlimi va tabiat zonalari boblari. Bu qo‘shimcha manba; spetsifikatsiyadagi 7-sinf 2022 nashri bilan tekshirish hali tugallanmagan.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf"
+    },
+    {
+     "kind": "source",
+     "title": "Suv xususiyatlari: https://www.noaa.gov/jetstream/ocean/sea-water . Tuz massasi hisoblari shartli mualliflik misollari.",
+     "href": "https://www.noaa.gov/jetstream/ocean/sea-water"
+    },
+    {
+     "kind": "source",
+     "title": "Yog‘in soyasi: https://forecast.weather.gov/glossary.php?word=rain+shadow . Yonbag‘irlar haqidagi vaziyatlar shartli.",
+     "href": "https://forecast.weather.gov/glossary.php?word=rain+shadow"
+    },
+    {
+     "kind": "source",
+     "title": "Oqimlar va iqlim: darslikning okeanlar va tegishli materiklar boblari. Statistik reyting va o‘lchanmagan mahalliy raqamlar keltirilmagan.",
+     "href": null
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S2, 1-jadval 2.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 425,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M2-D2",
+   "sourceId": "M2-D2",
+   "aliases": [],
+   "moduleId": "M2",
+   "moduleTitle": "Materiklar va okeanlar",
+   "title": "Oqimlar va qirg‘oq iqlimi",
+   "objective": "Oqim va shamol ta’sirini ajratish",
+   "specLine": "Spetsifikatsiya: S2, 1-jadval 2.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S2, 1-jadval 2.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Okean oqimi** — suvning muayyan yo‘nalishdagi ko‘chishi. Uni oddiy shamol to‘lqini bilan aralashtirmang: to‘lqin o‘tishi va suv massasining uzoq masofaga ko‘chishi bir hodisa emas. Yuza oqimlariga doimiy shamollar, Yer aylanishi va qirg‘oq shakli ta’sir qiladi. Chuqur suvlar harakatida zichlik farqlari ham muhim. «Barcha oqimlarning sababi bitta» degan izoh shu farqlarni yo‘qotadi."
+    },
+    {
+     "type": "figure",
+     "id": "R-M2-01"
+    },
+    {
+     "type": "md",
+     "markdown": "**Iliq oqim** atrofidagi suvlarga nisbatan iliqroq, **sovuq oqim** esa sovuqroq suv olib keladi. Nom mutlaq haroratga qarab qo‘yilmaydi. Tasavvur qiling, bir hududning odatiy suvi 8 °C, oqim suvi 13 °C; boshqa hududda odatiy suv 25 °C, oqim suvi 19 °C. Birinchisi iliq, ikkinchisi sovuq oqimdir. 19 soni 13 dan katta bo‘lsa ham, har birini o‘z atrofi bilan solishtirish kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "Oqimlar issiqlikni qayta taqsimlaydi. Masalan, Shimoliy Atlantikadagi iliq suvlar G‘arbiy Yevropaning dengiz ta’siridagi iqlimini tushuntirishda muhim. Lekin qirg‘oqdagi haroratni faqat oqim belgilamaydi: shamol qayerdan esayotgani, kenglik, relyef va fasl ham hisobga olinadi. O‘zbekistonda qirg‘oq oqimining bevosita ta’sirini kutish noto‘g‘ri; mamlakatning okeanlardan uzoqligi va atmosfera orqali keladigan ta’sirlarni ajratish kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "Sovuq suv ustida havo sovishi va quyi qatlamning barqarorligi ayrim g‘arbiy qirg‘oqlarda kam yog‘inli sharoit bilan bog‘liq. Peru va Bengela oqimlari shunday hududlarni o‘rganishda uchraydi. Ammo «sovuq oqim bor joyda hech qachon yog‘in bo‘lmaydi» deb bo‘lmaydi. Tuman bilan yomg‘ir ham bir xil hodisa emas: tuman bo‘lishi hududda kuchli yomg‘ir ko‘p degani emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Qirg‘oqni tahlil qilishda uch savol yordam beradi. Oqim atrofdagi suvga nisbatan qanday? Shamol dengizdan quruqlikkami yoki aksinchami? Yo‘lda tog‘ to‘sig‘i bormi? Masalan, nam havo dengizdan esib, tog‘ yonbag‘rida ko‘tarilsa, sovish va kondensatsiya yog‘inga sharoit yaratadi. Tog‘ning narigi tomonida havo pastga tushib isishi mumkin. Bir oqim nomini bilish bu ikki yonbag‘irning sharoitini teng deb olishga asos bermaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Taqqoslash uchun ko‘p yillik kuzatuv kerak. Bir kunlik harorat iqlim xulosasi uchun yetarli emas. Ikki qirg‘oq haqidagi jadvalda davr, balandlik, birlik va kuzatuv usuli mosligini tekshiring. Ma’lumot yetmasa, «oqim asosiy sabab ekanini ajratish uchun qo‘shimcha kuzatuv kerak» degan xulosa ham ilmiy jihatdan asosli bo‘lishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Oqim va to‘lqin boshqa-boshqa hodisalar.\n- Iliq yoki sovuq atrofdagi suvga nisbatan aniqlanadi.\n- Oqim, shamol va relyef ta’sirini birga ko‘ring.\n- Bir kunlik ob-havodan iqlim haqida hukm chiqarmang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBerilgan haroratlar asosida oqim turini aniqlash yoki qirg‘oq iqlimi uchun mos izohni tanlash talab qilinadi. Bitta omildan barcha natijalarni chiqaradigan javobni tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M2-01",
+     "title": "Dunyo materiklari",
+     "href": "asset:R-M2-01"
+    },
+    {
+     "kind": "figure",
+     "id": "R-M2-02",
+     "title": "Raqamli mashq xaritasi (1–6)",
+     "href": "asset:R-M2-02"
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya, 6-sinf, Soatov va boshqalar, 2017; rasmiy elektron nusxa: https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf . «Tabiat komplekslari, ularning almashinishi va zonalligi», «Dunyo okeani», materiklarning iqlimi va tabiat zonalari boblari. Bu qo‘shimcha manba; spetsifikatsiyadagi 7-sinf 2022 nashri bilan tekshirish hali tugallanmagan.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf"
+    },
+    {
+     "kind": "source",
+     "title": "Suv xususiyatlari: https://www.noaa.gov/jetstream/ocean/sea-water . Tuz massasi hisoblari shartli mualliflik misollari.",
+     "href": "https://www.noaa.gov/jetstream/ocean/sea-water"
+    },
+    {
+     "kind": "source",
+     "title": "Yog‘in soyasi: https://forecast.weather.gov/glossary.php?word=rain+shadow . Yonbag‘irlar haqidagi vaziyatlar shartli.",
+     "href": "https://forecast.weather.gov/glossary.php?word=rain+shadow"
+    },
+    {
+     "kind": "source",
+     "title": "Oqimlar va iqlim: darslikning okeanlar va tegishli materiklar boblari. Statistik reyting va o‘lchanmagan mahalliy raqamlar keltirilmagan.",
+     "href": null
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S2, 1-jadval 2.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 418,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M2-D3",
+   "sourceId": "M2-D3",
+   "aliases": [],
+   "moduleId": "M2",
+   "moduleTitle": "Materiklar va okeanlar",
+   "title": "Materiklar relyefi va iqlimi",
+   "objective": "Kenglik, balandlik va okeandan uzoqlikni birga qo‘llash",
+   "specLine": "Spetsifikatsiya: S2, 1-jadval 2.2. Vaqt: 25 daqiqa. Rasm: [R-M2-01 — dunyo materiklari](../Rasmlar/R-M2-01.png).",
+   "specPoint": "S2, 1-jadval 2.2",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Kontur xaritada oltita materikni toping: Yevrosiyo, Afrika, Shimoliy Amerika, Janubiy Amerika, Avstraliya va Antarktida. Yevropa va Osiyo bu tasnifda bitta Yevrosiyo materigiga kiradi. Ekvator Afrika va Janubiy Amerikani kesib o‘tadi; Avstraliya undan janubda. Xaritadagi kenglik chiziqlari joylashuvni taqqoslashga yordam beradi. Bu proyeksiyada maydon va masofani bevosita solishtirish mumkin emas."
+    },
+    {
+     "type": "figure",
+     "id": "R-M2-01"
+    },
+    {
+     "type": "md",
+     "markdown": "**Materik relyefi** uning tekisliklari, qirlari, yassi tog‘liklari va tog‘ tizimlarini birgalikda o‘rganishni anglatadi. Xarita faqat nomlarni topish uchun emas: tog‘ qaysi yo‘nalishda cho‘zilgani, okeanga qanchalik yaqinligi va havo yo‘liga qanday ta’sir qilishini ham ko‘rsatadi. Janubiy Amerikaning g‘arbidagi And tog‘lari bilan Avstraliyaning sharqidagi Katta Suvayirg‘ich tizmasini bir qirg‘oqda joylashtirish ularning geografik o‘rnini chalkashtiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Geografik kenglik** Quyosh nuri tushish sharoitiga ta’sir qiladi. Lekin bir kenglikdagi barcha nuqtalarda iqlim bir xil emas. Mutlaq balandlik, okeanga masofa, oqimlar, shamollar va tog‘ to‘siqlari ham farq qiladi. Masalan, ekvatorga yaqin baland tog‘dagi sharoit pasttekislikdagi nam o‘rmondan ancha boshqacha bo‘lishi mumkin. Kenglikni bilish tahlilning boshlanishi, yakuni emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Okean ta’siri kuchli va undan uzoq hududlarni taqqoslashda **yillik harorat amplitudasi** yordam beradi: eng iliq oy o‘rtacha haroratidan eng sovuq oy o‘rtacha haroratini ayiramiz. Shartli A joyda bu qiymatlar +22 va +6 °C: 22 − 6 = 16 °C. B joyda +27 va −5 °C: 27 − (−5) = 32 °C. B da mavsumiy farq kattaroq. Bu hisob sutkalik amplituda emas va u o‘z-o‘zidan qaysi mamlakat ekanini aniqlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Shamolga ro‘para yonbag‘ir** bo‘ylab nam havo ko‘tarilganda soviydi. Kondensatsiyaga sharoit yetganda bulut va yog‘in hosil bo‘lishi mumkin. Narigi yonbag‘irda pastlayotgan havo isib, nisbiy namligi kamayadi. Shu holat **yog‘in soyasi**ni tushuntiradi. Faqat «g‘arbiy yonbag‘ir» deb javob berish yetarli emas: shamol sharqdan essa, ro‘para tomon ham o‘zgaradi."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekiston tog‘larida ham yonbag‘ir yo‘nalishi, balandlik va nam havo kelish yo‘li muhim. Biroq dunyodagi bir tog‘ uchun berilgan yog‘in miqdorini mahalliy tog‘ga ko‘chirib bo‘lmaydi. Har bir joyning o‘lchovi o‘z manbasiga ega bo‘lishi kerak. O‘quv masalasidagi shartli yog‘in soni rasmiy kuzatuv o‘rnini bosmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Materiklarni taqqoslash tartibi: avval kenglik va yarimsharni, keyin asosiy relyefni, so‘ng okean va havo oqimi bilan aloqani aniqlang. Janubiy yarimsharda yanvar yoz fasliga to‘g‘ri kelishini eslang. Toshkent va Avstraliyadagi nuqtaning yanvar haroratini solishtirishda faqat «bir oy» ekaniga tayanish mavsumiy farqni yashiradi. Har bir xulosani xarita yoki berilgan jadvaldagi aniq belgi bilan bog‘lang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Relyef joylashuvi havo harakatiga ta’sir etadi.\n- Amplituda: eng katta oylik qiymat minus eng kichigi.\n- Manfiy haroratni ayirishda ishorani saqlang.\n- Ro‘para yonbag‘ir shamol yo‘nalishiga bog‘liq."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nIkki nuqtaning iqlim farqini izohlash, amplitudani hisoblash yoki shamol yo‘nalishiga qarab yog‘inli yonbag‘irni tanlash so‘raladi. Savolda yo‘q kuzatuvlarni javobga qo‘shmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M2-01",
+     "title": "Dunyo materiklari",
+     "href": "asset:R-M2-01"
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya, 6-sinf, Soatov va boshqalar, 2017; rasmiy elektron nusxa: https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf . «Tabiat komplekslari, ularning almashinishi va zonalligi», «Dunyo okeani», materiklarning iqlimi va tabiat zonalari boblari. Bu qo‘shimcha manba; spetsifikatsiyadagi 7-sinf 2022 nashri bilan tekshirish hali tugallanmagan.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf"
+    },
+    {
+     "kind": "source",
+     "title": "Suv xususiyatlari: https://www.noaa.gov/jetstream/ocean/sea-water . Tuz massasi hisoblari shartli mualliflik misollari.",
+     "href": "https://www.noaa.gov/jetstream/ocean/sea-water"
+    },
+    {
+     "kind": "source",
+     "title": "Yog‘in soyasi: https://forecast.weather.gov/glossary.php?word=rain+shadow . Yonbag‘irlar haqidagi vaziyatlar shartli.",
+     "href": "https://forecast.weather.gov/glossary.php?word=rain+shadow"
+    },
+    {
+     "kind": "source",
+     "title": "Oqimlar va iqlim: darslikning okeanlar va tegishli materiklar boblari. Statistik reyting va o‘lchanmagan mahalliy raqamlar keltirilmagan.",
+     "href": null
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S2, 1-jadval 2.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 469,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M2-D4",
+   "sourceId": "M2-D4",
+   "aliases": [],
+   "moduleId": "M2",
+   "moduleTitle": "Materiklar va okeanlar",
+   "title": "Tabiat zonalari va materiklarni taqqoslash",
+   "objective": "Belgilar orqali hududga asosli tavsif berish",
+   "specLine": "Spetsifikatsiya: S2, 1-jadval 2.2. Vaqt: 20 daqiqa.",
+   "specPoint": "S2, 1-jadval 2.2",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Tabiat zonasi** issiqlik va namlik sharoiti, tuproq, o‘simlik hamda hayvonotning o‘zaro bog‘langan xususiyatlari bilan ajraladi. Uni faqat bitta daraxt yoki bitta hayvon orqali aniqlash xavfli. Inson ekkan o‘simlik tabiiy zona belgisi bo‘la olmaydi. Shahar bog‘idagi palma shu shahar ekvatorial o‘rmon zonasida degani emas; avval tabiiy sharoit va uzoq muddatli iqlimni tekshirish kerak."
+    },
+    {
+     "type": "figure",
+     "id": "R-M2-01"
+    },
+    {
+     "type": "md",
+     "markdown": "**Iqlim mintaqasi** bilan tabiat zonasi bir xil tushuncha emas. Bir mintaqaning nam va quruq qismlarida turli zonalar uchrashi mumkin. Cho‘llar ham faqat issiq tropiklarda bo‘lmaydi. O‘zbekistonning cho‘l hududlarini o‘rganishda qishning sovuq kelishi «bu yer cho‘l emas» degan xulosaga olib kelmasligi kerak. Namlik tanqisligi va o‘simlik qoplami kabi boshqa belgilar ham hisobga olinadi."
+    },
+    {
+     "type": "md",
+     "markdown": "Nam ekvatorial o‘rmonlarda yil bo‘yi issiq va nam sharoit muhim; savannalarda esa yog‘inli va quruq davrlarning almashinuvi o‘simlik hayotiga ta’sir qiladi. Mo‘tadil mintaqadagi dashtlarda o‘tlar ustunligi namlik sharoiti bilan bog‘liq. Bu tavsiflar boshlang‘ich yo‘l ko‘rsatadi, lekin xaritadagi chegaralar har joyda tekis chiziq emas. Relyef, tuproq va inson faoliyati mahalliy ko‘rinishni o‘zgartiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Kenglik zonalligi**ni **balandlik mintaqalanishi**dan ajrating. Birinchisida keng tekisliklarda shimoldan janubga qarab tabiat o‘zgarishini, ikkinchisida tog‘ etagidan yuqoriga ko‘tarilgandagi farqlarni o‘rganamiz. Balandlik mintaqalari barcha tog‘larda bir xil ketma-ketlikda va bir xil balandlikda boshlanmaydi. Tog‘ning kengligi, balandligi, yonbag‘ir yo‘nalishi va namlik sharoiti hisobga olinadi. O‘zbekiston tog‘lari bilan nam ekvatorial tog‘ni faqat metrlar soni orqali tenglashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "Taqqoslashda avval mezonlarni belgilang: yil davomidagi issiqlik, yog‘inning mavsumiyligi, tabiiy o‘simlik, relyef. Shartli X hududda har oy issiq va yog‘in bor; Y hududda issiq yil davom etadi, lekin uzoq quruq mavsum kuzatiladi. Faqat haroratga qarasak, o‘xshashlikni ko‘ramiz. Namlikning taqsimlanishini qo‘shsak, farqni izohlash uchun muhim dalil paydo bo‘ladi. Yillik yog‘in yig‘indisi teng bo‘lsa ham, uning oylarga taqsimoti turlicha bo‘lishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "Materik bo‘yicha xulosa chiqarishda hudud qamroviga e’tibor bering. «Afrikaning bir qismi cho‘l» to‘g‘ri bo‘lishi butun materikni cho‘l deb tasvirlashga asos bermaydi. Xuddi shunday, Janubiy Amerikada nam o‘rmon borligi uning barcha hududlari doim nam ekanini anglatmaydi. Xarita, jadval va matndagi dalillarni birlashtiring; ulardan bittasiga zid javobni tanlamang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Zona bir nechta tabiiy belgi orqali aniqlanadi.\n- Iqlim mintaqasi va tabiat zonasi teng emas.\n- Kenglik zonalligi va balandlik mintaqalanishini ajrating.\n- Bir hudud belgisini butun materikka yoymang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBerilgan iqlim va o‘simlik tavsiflarini moslashtirish yoki zonalar farqining asosli izohini tanlash talab qilinadi. Ekilgan o‘simlik bilan tabiiy qoplamani aralashtirmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M2-01",
+     "title": "Dunyo materiklari",
+     "href": "asset:R-M2-01"
+    },
+    {
+     "kind": "figure",
+     "id": "R-M2-02",
+     "title": "Raqamli mashq xaritasi (1–6)",
+     "href": "asset:R-M2-02"
+    },
+    {
+     "kind": "source",
+     "title": "Geografiya, 6-sinf, Soatov va boshqalar, 2017; rasmiy elektron nusxa: https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf . «Tabiat komplekslari, ularning almashinishi va zonalligi», «Dunyo okeani», materiklarning iqlimi va tabiat zonalari boblari. Bu qo‘shimcha manba; spetsifikatsiyadagi 7-sinf 2022 nashri bilan tekshirish hali tugallanmagan.",
+     "href": "https://old.eduportal.uz/Umumiyfiles/darsliklar/6/geografiya_6_uzb.pdf"
+    },
+    {
+     "kind": "source",
+     "title": "Suv xususiyatlari: https://www.noaa.gov/jetstream/ocean/sea-water . Tuz massasi hisoblari shartli mualliflik misollari.",
+     "href": "https://www.noaa.gov/jetstream/ocean/sea-water"
+    },
+    {
+     "kind": "source",
+     "title": "Yog‘in soyasi: https://forecast.weather.gov/glossary.php?word=rain+shadow . Yonbag‘irlar haqidagi vaziyatlar shartli.",
+     "href": "https://forecast.weather.gov/glossary.php?word=rain+shadow"
+    },
+    {
+     "kind": "source",
+     "title": "Oqimlar va iqlim: darslikning okeanlar va tegishli materiklar boblari. Statistik reyting va o‘lchanmagan mahalliy raqamlar keltirilmagan.",
+     "href": null
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S2, 1-jadval 2.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 426,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M3-D1",
+   "sourceId": "M3-D1",
+   "aliases": [],
+   "moduleId": "M3",
+   "moduleTitle": "O‘rta Osiyo va O‘zbekiston tabiati",
+   "title": "O‘rta Osiyo: o‘rin va relyef",
+   "objective": "Hudud o‘rni va tabiiy sharoitni bog‘lash",
+   "specLine": "Spetsifikatsiya: S3, 1-jadval 3.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S3, 1-jadval 3.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**O‘rta Osiyo**ni tabiiy geografik o‘lka sifatida o‘rganish bilan davlatlar ro‘yxatini sanash bir xil ish emas. Tabiiy hudud chegarasi relyef, iqlim va suv tizimlariga bog‘liq; siyosiy chegara esa davlat hududini belgilaydi. Savol qaysi tasnifdan foydalanayotganini avval aniqlang. Darslikdagi tabiiy o‘lka chegarasini boshqa tashkilot ishlatadigan «Markaziy Osiyo» atamasi bilan tekshiruvsiz almashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘lkaning g‘arbiy va markaziy qismlarida tekisliklar, sharq va janub tomonlarida yirik tog‘lar muhim o‘rin tutadi. **Turon tekisligi** bilan **Tyanshan** yoki **Pomir**ni bir xil relyef shakli deb bo‘lmaydi. Tekislik ham mutlaqo tekis stol emas: unda botiq, qir, plato va qoldiq tog‘lar bor. Qizilqum ichida past tog‘larning uchrashi hududning keng cho‘l tekisligi ekaniga zid emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Ustyurt platosi** Orol va Kaspiy oralig‘ida joylashgan. Uning chekkalaridagi tik yonbag‘irlar **chink** deb ataladi. Ustyurtni qum barxani deb tasavvur qilish plato bilan shamol hosil qilgan qum shaklini aralashtirishdir. **Qizilqum** va **Qoraqum** esa Turon tekisligidagi yirik cho‘l hududlaridir. Qumli yuzada shamol, tog‘ etagida esa oqar suv olib kelgan yotqiziqlar boshqa-boshqa shakllarni hosil qiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekistonda tekisliklar bilan tog‘oldi va tog‘ hududlari yonma-yon joylashadi. Farg‘ona vodiysi tog‘lar orasidagi hududdir; uning tekis qismini atrof tog‘lardan ajratib ko‘ring. Chirchiq–Ohangaron, Zarafshon, Qashqadaryo va Surxondaryo vodiylarining o‘rni suv yo‘llari va aholi yashash sharoitini tushunishga yordam beradi. Vodiy nomi ma’muriy viloyat chegarasi bilan har doim aynan ustma-ust tushmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Xaritani o‘qish tartibi: shimolni toping, ranglar shkalasini tekshiring, asosiy tekislik va tog‘larni ajrating, keyin ularning o‘zaro o‘rnini ayting. «Sharqda balandroq hududlar ko‘p» degan umumiy fikr har bir sharqiy nuqta har bir g‘arbiy nuqtadan baland degani emas. Aniq nuqtalarni solishtirish uchun xaritadagi balandlik qiymatlari kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "Relyef amaliy qarorga ham ta’sir qiladi. Yo‘l qurishda to‘g‘ri chiziqdagi masofa eng qisqa bo‘lsa-da, tik yonbag‘ir, dovon va surilma xavfi yo‘lni murakkablashtirishi mumkin. Joy tanlashda masofa bilan birga nishablik va geologik sharoitni tekshirish kerak. Faqat «tog‘» yoki «tekislik» degan nom xavfsizlik haqida yakuniy hukm bermaydi; mahalliy kuzatuv va mutaxassis bahosi zarur."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Tabiiy o‘lka va davlat chegarasini ajrating.\n- Plato, qum tepa va tog‘ bir xil shakl emas.\n- Tekislik ichida ham relyef farqlari bo‘ladi.\n- Xulosa xaritadagi aniq belgi bilan asoslanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nRelyef tavsifini hudud bilan moslashtirish yoki joylashuvning amaliy oqibatini tanlash so‘raladi. Qizilqum, Ustyurt, Tyanshan va vodiylarni xaritada farqlang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S3, 1-jadval 3.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 397,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M3-D2",
+   "sourceId": "M3-D2",
+   "aliases": [],
+   "moduleId": "M3",
+   "moduleTitle": "O‘rta Osiyo va O‘zbekiston tabiati",
+   "title": "O‘zbekiston iqlimi va ichki suvlari",
+   "objective": "Oqim, mavsum va iqlimni tahlil qilish",
+   "specLine": "Spetsifikatsiya: S3, 1-jadval 3.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S3, 1-jadval 3.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "O‘zbekistonning okeanlardan uzoqligi, kengligi va relyefi uning **kontinental iqlimi**ni tushuntirishda muhim. Yoz va qish o‘rtasidagi harorat farqi sezilarli bo‘lishi mumkin; lekin butun mamlakat uchun bitta harorat yoki yog‘in sonini ishlatmang. Tekislik, tog‘oldi va baland tog‘ sharoiti farq qiladi. Janubdagi tekislik bilan shimoldagi plato yoki tog‘ yonbag‘rini bir xil tavsiflash yetarli emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Ichki berk havza** suvning Dunyo okeaniga tabiiy daryo yo‘li bilan chiqmasligini bildiradi. Bu «hududda daryo yo‘q» degani emas. O‘rta Osiyoda tog‘lar ko‘plab daryolar uchun suv yig‘iladigan hudud, quruq tekisliklar esa suv sarfi va bug‘lanish kuchli bo‘ladigan hududlardir. Sug‘orish va suv omborlari daryoning kuzatiladigan rejimini ham o‘zgartiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Amudaryo** Panj va Vaxsh qo‘shilishidan hosil bo‘ladi. **Sirdaryo** Norin va Qoradaryo qo‘shilgach shu nomni oladi. Bu ikki juftlikni almashtirmang. Daryoning bosh irmog‘i bilan shu nomdagi asosiy o‘zan uzunligi turlicha hisoblanishi mumkin; shu sabab uzunlik raqamini manbasiz yodlash o‘rniga hisobning boshlanish nuqtasini tekshiring. Zarafshon ham tog‘lardan suv oladigan muhim daryodir."
+    },
+    {
+     "type": "md",
+     "markdown": "**To‘yinish manbai** daryoga suv qayerdan kelishini, **rejim** esa suv miqdori yil davomida qanday o‘zgarishini bildiradi. Qor va muzlik erishi muhim bo‘lgan yuqori tog‘ havzalarida yozgi suv ko‘payishi kuzatilishi mumkin. Pastroq tog‘dagi qor-yomg‘ir bilan oziqlanuvchi soyda bahorgi ko‘payish kuchliroq bo‘lishi mumkin. «Issiq kun — hamma daryoda suv kam» degan fikr qor va muzlik erishini hisobga olmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Shartli o‘lchovda yuqori nuqtadan bir sekundda 80 m³ suv o‘tdi, undan keyin 15 m³/sek sug‘orishga olindi, shu oraliqda 5 m³/sek irmoq qo‘shildi. Boshqa almashinuvlar yo‘q deb olsak, pastdagi sarf 80 − 15 + 5 = 70 m³/sek. Bu oddiy balans haqiqiy daryoning to‘liq modeli emas: bug‘lanish, sizish, vaqt kechikishi va suv ombori ishlashi ham tekshiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "Suvni muhofaza qilish faqat kranni yopish bilan tugamaydi. Havza bo‘yicha hisob, kanallardagi yo‘qotish, ekinning suv talabi va suv sifati birga ko‘riladi. Orol muammosini ham faqat bir qurg‘oqchil yilga bog‘lash mumkin emas: uzoq davrdagi daryo oqimi va suvdan foydalanish tarixi zarur. Hozirgi ko‘l maydoni yoki suv hajmini eski darslikdagi son bilan bermang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Berk havza — okeanga chiqish yo‘li yo‘qligi.\n- Panj + Vaxsh — Amudaryo; Norin + Qoradaryo — Sirdaryo.\n- To‘yinish va rejim boshqa tushunchalar.\n- Suv balansi kirim, chiqim va zaxira o‘zgarishiga tayanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nDaryo juftliklari, mavsumiy oqim yoki suv olishning pastki oqimga ta’siri tekshiriladi. Model shartini haqiqiy kuzatuv bilan aralashtirmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S3, 1-jadval 3.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 405,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M3-D3",
+   "sourceId": "M3-D3",
+   "aliases": [],
+   "moduleId": "M3",
+   "moduleTitle": "O‘rta Osiyo va O‘zbekiston tabiati",
+   "title": "Tuproq, o‘simlik va balandlik mintaqalari",
+   "objective": "Mintaqalanish sababini izohlash",
+   "specLine": "Spetsifikatsiya: S3, 1-jadval 3.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S3, 1-jadval 3.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Tuproq** faqat maydalangan tog‘ jinsi emas. Uning hosil bo‘lishida ona jins, iqlim, tirik organizmlar, relyef va vaqt o‘zaro ta’sir qiladi. Sug‘orish, haydash va boshqa inson faoliyati ham tuproq holatini o‘zgartiradi. Shu sabab bir xil rangdagi ikki tuproqning unumdorligi aynan bir xil bo‘ladi deb bo‘lmaydi. Tarkib, tuz miqdori, namlik va foydalanish sharoiti kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekiston tekisliklarining qurg‘oqchil hududlarida cho‘lga mos tuproq va o‘simliklar, tog‘oldida **bo‘z tuproqlar**, balandroqda boshqa tuproq-o‘simlik majmualari uchraydi. Darsliklar umumiy ketma-ketlikni ko‘rsatadi. Biroq har bir yonbag‘irda mintaqa aynan bir metrda boshlanmaydi. Yonbag‘irning Quyoshga qaragan tomoni, nam havo yo‘li va mahalliy relyef farq qiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Cho‘l–adir–tog‘–yaylov** ketma-ketligi O‘zbekiston tabiatini o‘rganishda qulay tayanch. Bu to‘rt so‘z barcha tog‘ uchun o‘zgarmas sxema emas. Qor va muz bilan qoplangan yuqori qismlar ham alohida sharoitga ega. Balandlik oshganda harorat odatda pasayadi, ammo yog‘in va o‘simlik miqdori cheksiz ortavermaydi. Eng yuqori sovuq hududlarda o‘sish davri qisqaradi."
+    },
+    {
+     "type": "md",
+     "markdown": "Saksovul, shuvoq va yantoq qurg‘oqchil sharoit bilan bog‘liq misollardir. Moslashuvni tushuntirishda «barcha cho‘l o‘simligining ildizi bir xil uzun» demang: turlar turlicha. Barg yuzasi, ildiz tizimi va qisqa nam davrdan foydalanish kabi belgilar turga qarab baholanadi. Bahorda tez rivojlanadigan efemerlarni yil bo‘yi bir xil yashil turadigan o‘simlik bilan chalkashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**To‘qay** daryo vodiysidagi namlikka bog‘liq o‘simlik majmuasidir. Uning cho‘l hududi ichida uchrashi namlik manbai mahalliy sharoitni o‘zgartirishini ko‘rsatadi. Sug‘oriladigan voha ham atrof cho‘ldan farq qiladi, lekin voha inson faoliyati bilan kuchli o‘zgargan bo‘lishi mumkin. Tabiiy to‘qay, ekilgan bog‘ va yaylovni bir xil dalil sifatida ishlatmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Sho‘rlanish**ni o‘rganishda suv va tuzning kelishi hamda chiqishini kuzatamiz. Yerosti suvi yuzaga yaqinlashib, bug‘lanish kuchli bo‘lsa, tuzlarning yuqorida to‘planishiga sharoit yaralishi mumkin. Lekin har qanday sug‘orish albatta bir xil sho‘rlanishga olib keladi deyish noto‘g‘ri. Drenaj, suv sifati, tuproq xususiyati va boshqaruv muhim. Holatni baholash uchun namuna olish va mos tahlil kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Tuproq bir nechta omil ta’sirida hosil bo‘ladi.\n- Mintaqalar chegarasi joy sharoitiga bog‘liq.\n- To‘qay uchun daryo bilan bog‘liq namlik muhim.\n- Sug‘orish oqibatini shartlar bilan birga baholang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nO‘simlik va namlik manbaini moslashtirish, balandlik bo‘yicha almashuvni tushuntirish yoki sho‘rlanish xavfiga mos dalilni tanlash so‘ralishi mumkin."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S3, 1-jadval 3.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 402,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M3-D4",
+   "sourceId": "M3-D4",
+   "aliases": [],
+   "moduleId": "M3",
+   "moduleTitle": "O‘rta Osiyo va O‘zbekiston tabiati",
+   "title": "Tabiiy geografik rayonlar",
+   "objective": "Rayonlarni atlas asosida taqqoslash",
+   "specLine": "Spetsifikatsiya: S3, 1-jadval 3.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S3, 1-jadval 3.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Tabiiy geografik rayonlashtirish** o‘xshash tabiiy belgilar va o‘zaro aloqalar asosida hududlarni ajratishdir. Rayon davlat yoki viloyat chegarasining boshqa nomi emas. Daryoning yuqori va quyi havzasi turli ma’muriy hududlarga kirishi mumkin, lekin ular suv oqimi orqali bog‘langan. Tabiiy tavsif bilan boshqaruv hududini alohida yozish xatoni kamaytiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "Darslikdagi **tabiiy geografik okrug** atamasini ishlatayotganda aynan shu tasnif mezonlariga tayanganingizni ko‘rsating. Ustyurt platosi, Quyi Amudaryo, Qizilqum, Farg‘ona, Chirchiq–Ohangaron, Zarafshon, Qashqadaryo va Surxondaryo hududlari bir xil tabiiy ko‘rinishga ega emas. Ularni faqat «issiq va quruq» degan ikki so‘z bilan ajratib bo‘lmaydi: relyef, suv manbai va mavsumiy sharoit ham kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "**Ustyurt** uchun plato va chinklar muhim belgi. **Quyi Amudaryo** uchun daryoning quyi oqimi, delta va suv bilan bog‘liq jarayonlar muhim. **Qizilqum**da cho‘l tekisliklari bilan birga qoldiq past tog‘lar ham bor. Bu uch hududni farqlashda «g‘arbda» degan umumiy joylashuvdan ko‘ra relyef va suv tizimi ko‘proq yordam beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Farg‘ona vodiysi** tog‘lar bilan o‘ralgan botiq hudud va uning atrofidagi tabiiy aloqalar orqali o‘rganiladi. Chirchiq–Ohangaron hududida vodiylar bilan tog‘lar orasidagi farqni, Surxondaryoda esa janubiy joylashuv va tog‘ bilan tekislik aloqasini tekshiring. Har bir rayon ichida ham balandlik va xo‘jalik ta’siri bo‘yicha farqlar bor. Bitta shahar o‘lchovi butun rayonning iqlim ko‘rsatkichi emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Taqqoslash jadvali uchun besh ustun yetarli: geografik o‘rin, asosiy relyef, suv, iqlim xususiyati, tabiatdan foydalanishdagi masala. Masalan, plato bilan daryo deltasi solishtirilganda suv manbai va cho‘kindi to‘planishi farqlanadi. Biroq «delta bo‘lsa doim suv yetarli» deb bo‘lmaydi: yuqoridagi suv olish va mavsum ham muhim. Geografik nom tayyor xulosa o‘rnini bosmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Amaliy topshiriqda maktab sayohati uchun joy tanlansa, tabiiy rayon haqida umumiy bilim faqat boshlang‘ich yordam beradi. Yo‘lning holati, ob-havo ogohlantirishi, suv toshqini yoki surilma xavfi va guruh imkoniyatlari mahalliy ma’lumot bilan tekshiriladi. Rayonning o‘quv tavsifi xavfsizlik kafolati emas. Xaritadagi ma’lumotning yili va masshtabini yozib borish ham qarorni tushuntirishga yordam beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Tabiiy va ma’muriy chegaralar turli mezonga tayanadi.\n- Ustyurt — plato; Quyi Amudaryo — quyi oqim va delta bilan bog‘liq.\n- Rayon ichidagi farqlarni yo‘qotmang.\n- Taqqoslashda bir xil mezonlardan foydalaning."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBelgilar majmuasidan rayonni aniqlash, ikki rayonni taqqoslash yoki berilgan xaritadan asosli xulosa chiqarish talab qilinadi. Nomning o‘zi barcha tabiiy xususiyatlarni bermaydi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S3, 1-jadval 3.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 387,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M4-D1",
+   "sourceId": "M4-D1",
+   "aliases": [],
+   "moduleId": "M4",
+   "moduleTitle": "O‘zbekistonning iqtisodiy va ijtimoiy geografiyasi",
+   "title": "O‘zbekiston: hududiy tuzilish va aholi",
+   "objective": "Ma’muriy birlik, joylashuv va aholi ko‘rsatkichlarini farqlash",
+   "specLine": "Spetsifikatsiya: S4, 1-jadval 4.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S4, 1-jadval 4.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "O‘zbekistonning yuqori darajadagi ma’muriy tarkibi **Qoraqalpog‘iston Respublikasi**, **12 viloyat** va **Toshkent shahri**dan iborat. Toshkent shahri bilan Toshkent viloyati alohida birliklar; ularning aholisini bir xil hudud deb hisoblamang. Qoraqalpog‘istonni «o‘n uchinchi viloyat» deb atash ham maqomlarni chalkashtiradi. Ma’muriy birliklar boshqaruv uchun, tabiiy va iqtisodiy rayonlar esa boshqa mezonlar bo‘yicha ajratiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "Viloyatlar: Andijon, Buxoro, Jizzax, Qashqadaryo, Navoiy, Namangan, Samarqand, Surxondaryo, Sirdaryo, Toshkent, Farg‘ona va Xorazm. Ularni yozuvsiz xaritada topishda faqat nom yodlash yetmaydi. Qo‘shni birliklar, vodiylar va asosiy yo‘llar bilan bog‘lang. Masalan, Farg‘ona vodiysidagi Andijon, Namangan va Farg‘ona viloyatlarini bir viloyat deb birlashtirmang."
+    },
+    {
+     "type": "figure",
+     "id": "R-M4-01"
+    },
+    {
+     "type": "md",
+     "markdown": "**Aholi soni** bilan **aholi zichligi** ikki savolga javob beradi. Son qancha odam yashashini, zichlik esa birlik maydonga qancha kishi to‘g‘ri kelishini ko‘rsatadi. Formula: **zichlik = aholi soni / maydon**. Shartli A hududda 600 ming kishi va 3 ming km² bo‘lsa, 600 000 / 3000 = 200 kishi/km². B hududda aholi ko‘proq bo‘lsa ham, maydoni ancha katta bo‘lsa zichligi past chiqishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Tabiiy ko‘payish** tug‘ilganlar bilan vafot etganlar farqi. **Migratsiya saldosi** ko‘chib kelganlar minus ko‘chib ketganlar. Aholining umumiy o‘zgarishida ikkalasi ham qatnashadi. Shartli tumanda tabiiy ko‘payish 2400, migratsiya saldosi −700 bo‘lsa, boshqa hisob tuzatishlarisiz umumiy o‘sish 1700 kishidir. Manfiy saldo borligi aholi albatta kamaydi degani emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Urbanizatsiya ulushi**ni hisoblashda shahar aholisini jami aholiga bo‘lib, yuzga ko‘paytiramiz. Biroq shahar maqomi yoki hudud chegarasi o‘zgarsa, ulush aholining haqiqiy ko‘chishisiz ham o‘zgarishi mumkin. Ikki yilni taqqoslashda tasnif bir xilmi, tekshiring. Ulush ortgani barcha qishloq joylari bo‘shab qoldi degani emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Aholi joylashuvi suv, yer, ish o‘rinlari, transport va tarixiy o‘zlashtirish bilan bog‘liq. «Faqat unumdor tuproq» yoki «faqat ish haqi» degan yagona izoh yetarli bo‘lmasligi mumkin. Jadvalda yil, hudud ta’rifi va birlikni birga yozing. Bugungi aholi soni talab qilinsa, 2019 darslikdagi ko‘rsatkichni yangi ma’lumot o‘rniga qo‘ymang; statistika organining sana ko‘rsatilgan ma’lumotini tekshiring."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Toshkent shahri va viloyati alohida.\n- Son va zichlikni ajrating.\n- Umumiy o‘sish tabiiy va migratsion qismlardan tuziladi.\n- Foizlar bir xil hudud va tasnifda taqqoslanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nAholi jadvalidan zichlik, ko‘payish yoki ulushni hisoblash va natijaning chegarasini tushuntirish so‘raladi. Katta sonni avtomatik katta zichlik deb olmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M4-01",
+     "title": "O‘zbekiston: 14 ma’muriy birlik",
+     "href": "asset:R-M4-01"
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S4, 1-jadval 4.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 382,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M4-D2",
+   "sourceId": "M4-D2",
+   "aliases": [],
+   "moduleId": "M4",
+   "moduleTitle": "O‘zbekistonning iqtisodiy va ijtimoiy geografiyasi",
+   "title": "Sanoat va resurslar",
+   "objective": "Joylashuv omillari va ixtisoslashuvni aniqlash",
+   "specLine": "Spetsifikatsiya: S4, 1-jadval 4.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S4, 1-jadval 4.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Sanoatning joylashuvi** xomashyo, energiya, suv, mehnat, bozor, transport va ekologik talablar bilan bog‘liq. Bir korxona uchun xomashyo yaqinligi muhim bo‘lsa, boshqasida iste’molchi yoki malakali mutaxassisga yaqinlik ustun bo‘lishi mumkin. «Barcha zavod kon yonida quriladi» degan qoida ishlab chiqarish zanjirining farqlarini yashiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Qazib olish** va **qayta ishlash**ni ajrating. Kon joyi tabiiy zaxira bilan cheklangan; keyingi ishlov esa boshqa hududda tashkil qilinishi mumkin. Muruntov oltin koni bilan Olmaliqdagi rangli metallurgiya markazini bir xil xomashyo misoli deb bo‘lmaydi. Angren ko‘mir sanoati bilan bog‘liq muhim hududdir. Bu misollar hozirgi ishlab chiqarish reytingini emas, geografik ixtisoslashuvni o‘rganishga xizmat qiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Yoqilg‘i-energetika majmuasi** yoqilg‘i olish, qayta ishlash va energiya yetkazish aloqalarini qamraydi. Elektr stansiyasi quvvati bilan ishlab chiqargan energiyasi teng tushuncha emas. Quvvat MW da, ma’lum davrdagi energiya MWh da ifodalanishi mumkin. Shartli 10 MW uskuna 3 soat to‘liq quvvatda ishlasa, 30 MWh energiya beradi; real ishda foydalanish va to‘xtashlar hisobga olinadi."
+    },
+    {
+     "type": "md",
+     "markdown": "Korxonalar orasidagi **ishlab chiqarish aloqasi**ni mahsulot oqimi orqali ko‘ring. Xom paxta, tola, ip-kalava va tayyor mato zanjirning turli bosqichlari. Tayyor mahsulot hajmini xomashyo massasi bilan bevosita tenglashtirib bo‘lmaydi: chiqindi, namlik va boshqa sarflar bor. «Qo‘shilgan qiymat» mahsulotning narxi yoki bosqichi bilan bog‘liq iqtisodiy tushuncha; uni faqat massa oshishi deb talqin qilmang."
+    },
+    {
+     "type": "md",
+     "markdown": "Joy tanlash vaziyatida A maydon xomashyoga yaqin, lekin suv cheklangan; B bozorga yaqin va infratuzilmasi tayyor. Qaysi biri yaxshi ekanini aytish uchun ishlab chiqarishning suv talabi, tashish xarajati va ekologik cheklovi kerak. Jadvaldagi eng qisqa masofani tanlashning o‘zi qarorni asoslamaydi. Har bir mezonning ishlab chiqarish uchun ahamiyatini tushuntiring."
+    },
+    {
+     "type": "md",
+     "markdown": "**Resurs mavjudligi** uning darhol va cheksiz ishlatilishini anglatmaydi. Zaxira sifati, qazib olish xarajati, texnologiya va tabiatga ta’sir baholanadi. Darslikdagi kon nomini yangi qazib olish hajmi deb yozmang. O‘zgaruvchi ko‘rsatkich uchun yil va birlamchi manba zarur. Sanoat xaritasidan nuqta topish bilan shu nuqtaning bugungi barcha iqtisodiy natijalarini bilish bir xil emas."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Kon va qayta ishlash markazini farqlang.\n- Bir tarmoqda bir nechta joylashuv omili ishlaydi.\n- Quvvat va energiyaning birliklari boshqa.\n- Resurs — imkoniyat; foydalanish uchun sharoit ham kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nKorxona uchun mos joylashuv omili, ishlab chiqarish zanjiri yoki quvvat–energiya farqi tekshirilishi mumkin. Variantni berilgan talablar bilan solishtiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S4, 1-jadval 4.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 369,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M4-D3",
+   "sourceId": "M4-D3",
+   "aliases": [],
+   "moduleId": "M4",
+   "moduleTitle": "O‘zbekistonning iqtisodiy va ijtimoiy geografiyasi",
+   "title": "Qishloq xo‘jaligi, transport va xizmatlar",
+   "objective": "Tarmoqlar o‘rtasidagi aloqani tushuntirish",
+   "specLine": "Spetsifikatsiya: S4, 1-jadval 4.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S4, 1-jadval 4.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Agrosanoat aloqalari** daladagi mahsulot yetishtirishdan boshlab saqlash, qayta ishlash va xaridorga yetkazishgacha davom etadi. Hosil ko‘p bo‘lishi butun tizim samarali degani emas. Sovitish yoki transport kechiksa, tez buziladigan mahsulotning bir qismi yo‘qotilishi mumkin. Shu sabab bog‘dorchilik hududini tahlil qilishda suv va tuproq bilan birga ombor hamda bozor yo‘lini ko‘ring."
+    },
+    {
+     "type": "md",
+     "markdown": "**Sug‘orma dehqonchilik** suv yetkazishga, **lalmi dehqonchilik** esa asosan yog‘in hisobiga namlanishga tayanadi. Ekin tanlashda issiqlik, namlik, tuproq, suv sifati va bozor talabi birga ishlaydi. O‘zbekistonning barcha maydonida bir ekin teng darajada qulay bo‘lmaydi. Cho‘l yaylovidagi chorvachilik bilan sug‘oriladigan vodiydagi sabzavotchilik turli resurs sharoitiga ega."
+    },
+    {
+     "type": "md",
+     "markdown": "**Hosildorlik** — maydon birligidan olingan mahsulot; **yalpi hosil** esa jami mahsulotdir. Formula: yalpi hosil = maydon × hosildorlik. Shartli 40 gektar maydondan 25 sentner/gektar olinsa, 1000 sentner, ya’ni 100 tonna mahsulot olinadi. Hosil ko‘paygani maydon kengayishidanmi yoki hosildorlik ortishidanmi, alohida tekshiring."
+    },
+    {
+     "type": "md",
+     "markdown": "Transportda **yuk hajmi** tonnada, **yuk aylanmasi** esa tonna-kilometrda ifodalanadi. 20 tonna yuk 150 km tashilsa, 3000 tonna-km bo‘ladi. Bir xil tonna yuk uzoqroqqa olib borilsa, aylanma kattaroq. Ammo katta aylanma har doim past xarajat yoki yaxshi xizmat degani emas; narx, vaqt, yo‘qotish va yo‘l sifati ham muhim."
+    },
+    {
+     "type": "md",
+     "markdown": "Temiryo‘l, avtomobil, havo va quvur transporti turli vazifalarga mos. Ko‘p hajmli yuk, tez buziladigan mahsulot va quvur bilan uzatiladigan gaz uchun bir xil yechim tanlanmaydi. Geografik o‘rin bilan birga mahsulot xususiyatini belgilang. O‘zbekistonning dengizga bevosita chiqishi yo‘qligi tashqi savdoda qo‘shni hududlar va transport yo‘laklari bilan kelishilgan aloqalar ahamiyatini oshiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Xizmatlar** ta’lim, sog‘liqni saqlash, savdo, aloqa va boshqa faoliyatni qamraydi. Ularni «moddiy mahsulot yo‘q, demak iqtisodiy foyda yo‘q» deb baholash noto‘g‘ri. Sifatli aloqa yoki ta’lim ishlab chiqarish samaradorligiga ham ta’sir qiladi. Xizmatga yetib borish masofasi, narxi va mavjudligi aholining turli guruhlari uchun farq qilishi mumkin. Bitta yirik markaz borligi barcha qishloq aholisi teng xizmat olishini isbotlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Maydon, hosildorlik va yalpi hosilni ajrating.\n- 1 tonna = 10 sentner.\n- Yuk hajmi va yuk aylanmasi boshqa ko‘rsatkichlar.\n- Xizmatning mavjudligi uning hammaga qulayligini kafolatlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nAgrosanoat zanjiri, ekin uchun sharoit, hosil yoki yuk aylanmasi bo‘yicha vaziyatlar beriladi. Natijani birlik va amaliy ma’nosi bilan tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S4, 1-jadval 4.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 369,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M4-D4",
+   "sourceId": "M4-D4",
+   "aliases": [],
+   "moduleId": "M4",
+   "moduleTitle": "O‘zbekistonning iqtisodiy va ijtimoiy geografiyasi",
+   "title": "Iqtisodiy rayonlar va tashqi aloqalar",
+   "objective": "Yili ko‘rsatilgan manbalardan hududiy farqlarni tahlil qilish",
+   "specLine": "Spetsifikatsiya: S4, 1-jadval 4.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S4, 1-jadval 4.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Iqtisodiy rayon** xo‘jalik ixtisoslashuvi, ichki aloqalar va hududiy mehnat taqsimoti orqali o‘rganiladi. U har doim bitta viloyat emas. 2019 darslikda Toshkent, Mirzacho‘l, Farg‘ona, Zarafshon, Janubiy va Quyi Amudaryo iqtisodiy rayonlari berilgan. Bu darsda shu o‘quv tasnifi ishlatiladi; boshqa manbaning rayonlashtirishi uchrasa, mezon va yilini tekshiring."
+    },
+    {
+     "type": "md",
+     "markdown": "Toshkent iqtisodiy rayonini Toshkent shahri va viloyati aloqalari orqali, Farg‘ona rayonini Andijon, Namangan va Farg‘ona viloyatlari aloqalari orqali ko‘ring. Zarafshon rayonida Samarqand, Buxoro va Navoiy; Janubiy rayonda Qashqadaryo va Surxondaryo birga o‘rganiladi. Mirzacho‘l Jizzax va Sirdaryo bilan, Quyi Amudaryo Xorazm va Qoraqalpog‘iston bilan bog‘liq. Bu guruhlash ma’muriy birliklar o‘z maqomini yo‘qotdi degani emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Ixtisoslashuv** hududning ayrim faoliyatlarda ajralib turishini bildiradi. Hududda boshqa tarmoq bo‘lmaydi degani emas. Masalan, metallurgiya bilan ajralgan rayonda qishloq xo‘jaligi yoki xizmatlar ham mavjud bo‘lishi mumkin. Mehnat taqsimoti hududlar o‘rtasidagi mahsulot, energiya va xizmat almashinuvini kuchaytiradi; shuning uchun bir rayonni qolganlardan uzib tahlil qilmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Eksport** tashqi xaridorga sotish, **import** tashqaridan sotib olishdir. Savdo balansi = eksport − import. Shartli bir davrda eksport 80, import 95 million birlik bo‘lsa, saldo −15 million. Bu natija boshqa moliyaviy oqimlar, qarz yoki aholi farovonligini o‘zi to‘liq tavsiflamaydi. Savdo aylanmasi esa yig‘indi: 175 million. Farq bilan yig‘indini almashtirish tez-tez uchraydigan xato."
+    },
+    {
+     "type": "md",
+     "markdown": "Hudud ulushini baholashda surat va maxrajni aniq yozing. Respublika eksportining 10 foizi bir hududdan chiqsa, bu hudud ishlab chiqargan barcha mahsulotning 10 foizi eksport bo‘ldi degani emas. Ikki ulushning maxraji boshqa. Xuddi shunday, bir mamlakatga savdo ulushi katta bo‘lishi mahsulot turi yoki narxlar o‘zgarmasligini bildirmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Xarita bilan jadvalni birlashtiring: transport yo‘li, bozor masofasi, mahsulot tarkibi va yilni tekshiring. Faqat qo‘shni bo‘lgani uchun eng katta savdo hamkori deb aytmang. Qo‘shnichilik imkoniyat yaratadi, haqiqiy hajm esa manbada ko‘rsatiladi. Eski darslikdan olingan tarmoq tavsifi bilan hozirgi savdo reytingi alohida dalil talab qiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Rayon va viloyat aynan bir tushuncha emas.\n- Ixtisoslashuv boshqa tarmoqlarni inkor qilmaydi.\n- Saldo — farq, aylanma — yig‘indi.\n- Har foizning maxrajini aniqlang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nRayon tarkibini moslashtirish, savdo balansini hisoblash yoki ulushdan kelib chiqmaydigan xulosani topish so‘raladi. Tasnif va statistik davrni tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S4, 1-jadval 4.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 360,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M5-D1",
+   "sourceId": "M5-D1",
+   "aliases": [],
+   "moduleId": "M5",
+   "moduleTitle": "Jahon xo‘jaligi va amaliy geografiya",
+   "title": "Siyosiy xarita va mamlakatlar",
+   "objective": "Davlat tuzilishi bilan xo‘jalik ko‘rsatkichini chalkashtirmaslik",
+   "specLine": "Spetsifikatsiya: S5, 1-jadval 5.1 va 5.3 mamlakatlar-aholi. Vaqt: 20 daqiqa.",
+   "specPoint": "S5, 1-jadval 5.1 va 5.3 aholi",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Siyosiy xarita** davlatlar, ularning hududi va chegaralarini ko‘rsatadi. **Tabiiy xarita** esa relyef va boshqa tabiat belgilariga urg‘u beradi. Bir daryo ikki davlatdan oqib o‘tishi mumkin; bir davlat hududida bir nechta tabiiy zona bo‘ladi. Shuning uchun siyosiy chegara bilan tabiiy majmua chegarasi har doim teng emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Boshqaruv shakli** bilan **davlatning hududiy tuzilishi**ni ajrating. Respublika yoki monarxiya boshqaruv bilan, federativ yoki unitar tuzilish esa vakolatlarning hududiy tashkil etilishi bilan bog‘liq. Ikkala tasnif turli savolga javob beradi. «Federatsiya bo‘lsa albatta monarxiya» kabi avtomatik bog‘lanishdan foydalanmang. Hozirgi maqom so‘ralganda rasmiy davlat manbasi va sanani tekshiring."
+    },
+    {
+     "type": "md",
+     "markdown": "Mamlakatlarni tabiiy sharoit, aholi, xo‘jalik va aloqalar bo‘yicha bir xil mezonda taqqoslang. Masalan, Yaponiya orollar mamlakati sifatida dengiz transporti va portlar bilan bog‘liq aloqalarga ega; Germaniya Markaziy Yevropadagi quruqlik yo‘llari bilan ham bog‘langan. Biroq orol bo‘lish barcha mahsulot faqat kemada tashiladi degani emas. Iqlim, infratuzilma va texnologiya ham iqtisodiy faoliyatni farqlaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Aholi soni**, **zichligi**, **tabiiy ko‘payishi** va **urbanizatsiya ulushi** alohida ko‘rsatkichlardir. Katta mamlakat aholisi ko‘p, lekin zichligi kichikroq mamlakatdan past bo‘lishi mumkin. Katta shaharlar mavjudligi ham butun mamlakat aholisining ko‘pchiligi shaharda degan xulosaga o‘zi yetmaydi. Shahar aholisi uchun ishlatilgan milliy ta’riflar farq qilishi mumkin; xalqaro taqqoslashda bu cheklov ko‘rsatiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "Aholi tarkibini yosh guruhlari orqali o‘rganish maktab, ish o‘rni va parvarish xizmatlariga ehtiyojni tushuntirishga yordam beradi. Ammo yoshlar ulushi katta bo‘lsa, barcha yoshdagi aholi bir xil ehtiyojga ega deb bo‘lmaydi. **Demografik ko‘rsatkich** imkoniyat va talab haqida dalil beradi, iqtisodiy natijani oldindan kafolatlamaydi. Ta’lim va mehnat bozori sharoiti ham zarur."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekiston bilan boshqa mamlakatni solishtirishda bir yil, bir xil birlik va bir xil indikatorni oling. Dollar hisobidagi qiymat bilan mahalliy puldagi qiymatni ayirboshlash va narx ta’rifisiz qo‘shmang. «Aholi jon boshiga» ko‘rsatkich jami qiymatning aholiga nisbatidir; u har bir odam aynan shu daromadni oladi degani emas. O‘rtacha miqdor hudud va guruhlar orasidagi farqni yashirishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Siyosiy, tabiiy va iqtisodiy xarita vazifalari farqli.\n- Boshqaruv shakli hududiy tuzilish bilan teng emas.\n- Xalqaro taqqoslashda indikator ta’rifini tekshiring.\n- O‘rtacha ko‘rsatkich har bir shaxs holati emas."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nMamlakat tavsiflarini moslashtirish, davlat tuzilishiga oid tushunchalarni ajratish yoki aholi jadvalidan asosli xulosa chiqarish talab qilinadi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S5, 1-jadval 5.1 va 5.3 aholi",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 378,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M5-D2",
+   "sourceId": "M5-D2",
+   "aliases": [],
+   "moduleId": "M5",
+   "moduleTitle": "Jahon xo‘jaligi va amaliy geografiya",
+   "title": "Jahon resurslari va ekologik muammolar",
+   "objective": "Resurs turi va foydalanish shartini aniqlash",
+   "specLine": "Spetsifikatsiya: S5, 1-jadval 5.2. Vaqt: 20 daqiqa.",
+   "specPoint": "S5, 1-jadval 5.2",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Tabiiy resurs** inson ehtiyoji uchun foydalanilishi mumkin bo‘lgan tabiat boyligidir. Tabiiy sharoit esa faoliyatga ta’sir qiladi, lekin har doim bevosita xomashyo sifatida olinmaydi. Iqlim qishloq xo‘jaligi sharoiti bo‘lishi bilan birga Quyosh energiyasi uchun resurs imkoniyatini ham beradi. Tasnif savol maqsadiga qarab tushuntiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Tiklanadigan** resurs qayta hosil bo‘lish imkoniga ega, ammo bu tezlik iste’moldan sekin bo‘lsa resurs kamayadi. O‘rmon kesilishi uning qayta o‘sishidan ko‘p bo‘lsa, «tiklanadi» degan nom zaxirani saqlab qolmaydi. **Tiklanmaydigan** mineral yoqilg‘ilar inson hayoti va xo‘jalik rejalari vaqtida qayta hosil bo‘lib ulgurmaydi. Quyosh energiyasi bilan tabiiy gazni bir xil tugallanish shartida baholamang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Zaxira** bilan **yillik qazib olish**ni farqlang. Shartli kon zaxirasi 240 million tonna, yiliga 12 million tonna olinsa, o‘zgarmas sur’at modelida 20 yil chiqadi. Formula: zaxira / yillik qazib olish. Bu aniq tugash sanasi emas: yangi qidiruv, narx, texnologiya va iste’mol o‘zgarishi mumkin. Model nimani o‘zgarmas deb olganini natija bilan birga yozing."
+    },
+    {
+     "type": "md",
+     "markdown": "Resurslarning hududiy notekisligi xalqaro savdo va qayta ishlash aloqalarini shakllantiradi. Ko‘p mineral zaxira borligi avtomatik yuqori farovonlik degani emas. Qazib olish xarajati, infratuzilma, boshqaruv, qayta ishlash va ekologik cheklovlar natijaga ta’sir qiladi. Zaxira reytingi bilan eksport reytingi ham boshqa-boshqa ko‘rsatkichlar."
+    },
+    {
+     "type": "md",
+     "markdown": "**Ekologik muammo**ni tahlil qilishda manba, tarqalish yo‘li va ta’sirni ajrating. Korxona chiqindisi suvga tushsa, uning oqim bo‘ylab tarqalishi daryo rejimi va moddaning xususiyatiga bog‘liq. Faqat chiqindi massasini bilish zarar darajasini to‘liq bermaydi; tarkib, konsentratsiya va ta’sir davomiyligi kerak. Oldin-keyin o‘lchovi boshqa sabablarni ajratmasa, o‘zgarishning hammasini bir omilga yozmang."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekistonda suv va yer resurslaridan foydalanishni dunyo tajribasi bilan qiyoslash mumkin, lekin yechimni aynan ko‘chirib bo‘lmaydi. Nam hududdagi ekin yoki suv ombori rejasi qurg‘oqchil havzada boshqa natija berishi mumkin. **Tejamkorlik**ni faqat bir qurilma samaradorligi bilan emas, tizimdagi jami sarf bilan tekshiring. Bir gektarga suv kamayib, maydon ancha kengaysa, umumiy suv olish ortishi ham mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Tiklanish imkoniyati cheksiz foydalanish degani emas.\n- Zaxira va qazib olish oqimi boshqa ko‘rsatkichlar.\n- Resursga boylik natijani o‘zi kafolatlamaydi.\n- Birlik sarf va jami sarfni ajrating."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nResurslarni tasniflash, ta’minlanganlik muddatini shartli hisoblash yoki tabiatdan foydalanish qarorining dalillarini baholash so‘raladi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S5, 1-jadval 5.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 371,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M5-D3",
+   "sourceId": "M5-D3",
+   "aliases": [],
+   "moduleId": "M5",
+   "moduleTitle": "Jahon xo‘jaligi va amaliy geografiya",
+   "title": "Jahon xo‘jaligi va xalqaro aloqalar",
+   "objective": "Ishlab chiqarish, transport va aholi bog‘liqligini tahlil qilish",
+   "specLine": "Spetsifikatsiya: S5, 1-jadval 5.3 xo‘jalik-aholi. Vaqt: 20 daqiqa.",
+   "specPoint": "S5, 1-jadval 5.3 xo‘jalik",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Jahon xo‘jaligi** mamlakatlarning ishlab chiqarish, savdo, mehnat, kapital va xizmat aloqalari orqali bog‘langan tizimidir. Har bir mamlakat hamma mahsulotni bir xil sharoitda ishlab chiqarmaydi. **Xalqaro mehnat taqsimoti** hududlarning ayrim mahsulot yoki xizmatlarda ixtisoslashuvi va almashuvini tushuntiradi. Bu boshqa mamlakatlarga barcha faoliyatni topshirish degani emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Mahsulotning **qiymat zanjiri** turli mamlakatlarda bajariladigan bosqichlardan tuzilishi mumkin: loyiha, xomashyo, qismlar, yig‘ish, tashish va sotish. Qadoqdagi yakuniy ishlab chiqaruvchi nomi barcha xomashyo o‘sha hududdan olinganini isbotlamaydi. Xarita va jadvaldan mahsulot oqimini kuzatib, qaysi bosqich qayerda ekanini belgilang."
+    },
+    {
+     "type": "md",
+     "markdown": "Sanoat joylashuvida resurs va energiya bilan birga malaka, ilmiy tadqiqot, bozor hamda transport ishlaydi. Germaniyadagi mashinasozlikni faqat bitta kon bilan, Yaponiyadagi sanoatni esa faqat orol o‘rni bilan tushuntirish yetarli emas. Braziliya singari katta mamlakatning turli qismlari ham aholi, resurs va xo‘jalik bo‘yicha bir xil emas. Eski darslikdagi «birinchi» yoki «ikkinchi» o‘rinni yilsiz qaytarmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Iqtisodiy integratsiya** mamlakatlar o‘rtasida savdo va boshqa iqtisodiy aloqalarni muvofiqlashtirishning turli shakllarini qamraydi. Bunday hamkorlik siyosiy davlat chegaralari darhol yo‘qolishini anglatmaydi. Tashkilot a’zoligi o‘zgarishi mumkin; joriy a’zolar ro‘yxati rasmiy manbada sanasi bilan tekshiriladi. Tashkilot nomini uning barcha a’zolari bir xil rivojlangan degan xulosaga aylantirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "Transport yo‘llari xaritasida qisqa masofa bilan eng maqbul yo‘lni farqlang. Port imkoniyati, chegara rasmiylashtiruvi, xavf, vaqt va mahsulot saqlanishi xarajatga ta’sir qiladi. O‘zbekiston tashqi aloqalarida quruqlik transport yo‘laklari muhim; lekin xaritada yo‘l borligi istalgan vaqtda bir xil narx va hajmda yuk o‘tishini bildirmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Mamlakatlarni baholashda jami ishlab chiqarish bilan aholi jon boshiga ko‘rsatkichni aralashtirmang. Shartli A da 100 milliard qiymat va 20 million aholi bo‘lsa, bir kishiga 5000 birlik; B da 60 milliard va 6 million bo‘lsa, 10000 birlik chiqadi. A ning jami ko‘rsatkichi katta, B ning o‘rtachasi yuqori. Bu har bir fuqaro daromadi yoki taqsimot tengligini o‘zi ko‘rsatmaydi. Yil va narx hisobini moslashtirish taqqoslashning ajralmas qismidir."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Zanjirning turli bosqichlari turli joylarda bo‘lishi mumkin.\n- Ixtisoslashuv almashuv bilan bog‘liq.\n- Jami va jon boshiga qiymat boshqa savollarga javob beradi.\n- Hamkorlikning amaliy shartlarini tekshiring."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nMahsulot zanjiri, transport tanlovi, mamlakatlar jadvali va xalqaro aloqalardan xulosa chiqarish talab qilinadi. Eng katta jami sonni barcha mezonda yetakchilik deb olmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S5, 1-jadval 5.3 xo‘jalik",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 369,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M5-D4",
+   "sourceId": "M5-D4",
+   "aliases": [],
+   "moduleId": "M5",
+   "moduleTitle": "Jahon xo‘jaligi va amaliy geografiya",
+   "title": "Amaliy geografik qarorlar",
+   "objective": "Hududni baholash, xavf va global muammoni dalil bilan tahlil qilish",
+   "specLine": "Spetsifikatsiya: S6, 1-jadval 6.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S6, 1-jadval 6.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Amaliy geografiya** hudud haqidagi bilimni aniq qaror uchun ishlatadi. «Bu joy qanday?» savoliga «Bu joyda qaysi faoliyat qanday shartlarda ma’qul?» savoli qo‘shiladi. Maktab maydoni, yo‘l, ekin yoki dam olish hududini tanlashda bir xil baholash mezoni ishlatilmaydi. Qaror maqsadi ma’lumot tanlashni belgilaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Geografik baholash**da hudud xususiyati faoliyat talabiga solishtiriladi. Tekislik qurilish uchun qulay bo‘lishi mumkin, ammo suv toshqini yoki yerosti suvi xavfi ham tekshiriladi. Tog‘ yonbag‘rining ko‘rinishi chiroyli bo‘lsa ham, surilma va yo‘l sharoiti muhim. Yagona afzallik barcha cheklovlarni bekor qilmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Monitoring** — holatni izchil kuzatish, o‘zgarishni aniqlash va baholashga xizmat qiladigan tizim. Bir martalik surat butun monitoring emas. Kuzatuv nuqtasi, usuli, davri va birliklari mos bo‘lishi kerak. Masalan, suv sifatini taqqoslashda namuna olish joyi va vaqti turlicha bo‘lsa, farqning sababi modda ko‘payishimi yoki o‘lchash sharoitimi, ajratish qiyinlashadi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Geografik-ekologik ekspertiza** loyihaning hudud va atrof-muhit bilan aloqasini oldindan baholashga qaratiladi. Uni qurilgandan keyingi bir marta tekshirish bilan cheklamang. Muqobil variantlar, ta’sir doirasi, xavfni kamaytirish va keyingi kuzatuv masalalari birga ko‘riladi. Ushbu dars yuridik ekspertiza tartibi o‘rnini bosmaydi; amaldagi ruxsatlar alohida tekshiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "Shartli misol: A maydon arzon va markazga yaqin, lekin suv toshqini xavfi yuqori; B qimmatroq, yo‘l uzoqroq, xavfi pastroq. Ballarni qo‘shib tanlashdan avval majburiy cheklovni tekshiring. Xavfsizlik talabi bajarilmaydigan variantning arzonligi uni avtomatik maqbul qilmaydi. Mezon vaznlari qarorning maqsadiga bog‘liq, muallif xohishiga ko‘ra yashirin almashtirilmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Xavf** haqida «hech qachon bo‘lmaydi» yoki «albatta sodir bo‘ladi» degan mutlaq gaplarni ehtiyotkor ishlating. Ehtimol, ta’sir kuchi, odam va obyektlarning ta’sirga ochiqligi birga baholanadi. O‘zbekistonda sel, surilma, qurg‘oqchilik yoki issiq bilan bog‘liq vaziyatlarda mahalliy mutaxassis va rasmiy ogohlantirish zarur. O‘quv xaritasi aniq uy yoki yo‘lning xavfsizligini tasdiqlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Qaror yakunida tanlov, asos, cheklov va kuzatuv rejasini yozing. Yangi ma’lumot chiqsa qarorni qayta ko‘rish tabiiy. Birinchi xulosani himoya qilish uchun noqulay dalillarni olib tashlash o‘rniga, ular natijani qanday o‘zgartirishini ko‘rsating. Dalil yetishmasa qo‘shimcha o‘lchash vazifasini aniq belgilang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Avval maqsad va majburiy cheklovlar.\n- Monitoring takroriy va taqqoslanadigan kuzatuvdir.\n- Ekspertiza muqobillar va oqibatlarni ko‘radi.\n- Qaror yangi dalil bilan yangilanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nHudud tanlash, kuzatuv rejasini baholash yoki loyihaning muhim cheklovini aniqlash so‘raladi. Eng arzon variantni shartsiz eng yaxshi deb olmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S6, 1-jadval 6.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 385,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M6-D1",
+   "sourceId": "M6-D1",
+   "aliases": [],
+   "moduleId": "M6",
+   "moduleTitle": "Masalalar va grafik materiallar",
+   "title": "Masshtab, yo‘nalish va vaqt",
+   "objective": "Birliklarni aylantirish, azimut va mahalliy quyosh vaqtini hisoblash",
+   "specLine": "Spetsifikatsiya: S7, 1-jadval 7.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S7, 1-jadval 7.1; S8, 8.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Sonli masshtab** xaritadagi uzunlik bilan joydagi uzunlikning bir xil birlikdagi nisbatidir. 1:200 000 bo‘lsa, xaritadagi 1 sm joyda 200 000 sm, ya’ni 2 km ga teng. Formulaga sonlarni qo‘yishdan oldin sm, m va km ni moslashtiring. Xaritadagi 3,5 sm masofa shu masshtabda 7 km bo‘ladi. Bu xarita tekisligidagi o‘lchov; tog‘ yo‘lining haqiqiy uzunligi va qiyaligini avtomatik bermaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Yirik masshtab** maxraji kichikroq bo‘lgan nisbatdir. 1:25 000 xarita 1:250 000 ga qaraganda bir xil qog‘oz maydonida kichikroq hududni batafsilroq ko‘rsatadi. Maxraj katta ekan, tasvir ham yirik deb o‘ylamang. Bir xil obyektning xaritadagi uzunligini taqqoslash bu xatoni tekshirishga yordam beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Azimut** shimol yo‘nalishidan soat mili bo‘yicha o‘lchanadi: sharq 90°, janub 180°, g‘arb 270°. Maktabning tekislik modelida teskari azimut uchun 180° qo‘shing yoki ayiring va natijani 0–360° oralig‘iga keltiring. 65° yo‘nalishning teskarisi 245°. Bu soddalashtirilgan hisobda bir xil shimol turi va mahalliy tekislik qabul qilinadi; uzoq geodezik yo‘llarda qo‘shimcha shartlar kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "**Mahalliy quyosh vaqti** uzunlikka bog‘liq: 15° farq 1 soat, 1° farq 4 daqiqa. Sharqdagi nuqta oldinda, g‘arbdagisi orqada. A dan 27° sharqdagi B uchun farq 108 daqiqa. A da 22:40 bo‘lsa, B da keyingi kun 00:28 bo‘ladi. Sutka va sanani ham tekshiring; faqat soat raqamini yozish yetmasligi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Rasmiy vaqt** davlat belgilagan soat mintaqasiga bog‘liq. Uni uzunlikdan hisoblangan quyosh vaqti bilan almashtirmang. Ikki shahar bir rasmiy mintaqada bo‘lsa, ularning soati bir xil yurishi mumkin, garchi Quyosh eng yuqori holatga turli vaqtda kelsa ham. Savolda «mahalliy quyosh» yoki «rasmiy» deb yozilganiga qarang."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekistondagi ikki nuqtani yo‘nalish bo‘yicha taqqoslashda ham shu qoidalar ishlaydi. Lekin haqiqiy sayohat uchun yangilangan yo‘l xaritasi va joydagi sharoit kerak. O‘quv xaritasidagi to‘g‘ri chiziqning qisqaligi eng tez yo‘l ekanini isbotlamaydi. Javobdan oldin to‘rt narsani tekshiring: nima topildi, qaysi birlikda, qaysi yo‘nalishda va qaysi sana uchun."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Masshtab nisbatida birliklar teng bo‘lsin.\n- Kichik maxraj — yirik masshtab.\n- Azimut shimoldan soat mili bo‘yicha.\n- Quyosh vaqti bilan rasmiy vaqtni ajrating."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nMasofa, teskari yo‘nalish yoki uzunlikdan vaqt farqi so‘raladi. Natijani taxminiy kattalik va sana bilan tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S7, 1-jadval 7.1; S8, 8.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "server",
+    "examIdText": "lesson:C:M6-D1",
+    "legacyExamIds": [],
+    "questionCount": 15
+   },
+   "words": 371,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M6-D2",
+   "sourceId": "M6-D2",
+   "aliases": [],
+   "moduleId": "M6",
+   "moduleTitle": "Masalalar va grafik materiallar",
+   "title": "Atmosfera va Quyoshga oid hisoblar",
+   "objective": "Berilgan model chegarasida harorat, bosim, namlik va burchakni hisoblash",
+   "specLine": "Spetsifikatsiya: S7, 1-jadval 7.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S7, 1-jadval 7.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Atmosfera hisobida **model sharti** asosiy o‘rinda. Harorat balandlik bo‘yicha bir xil tezlikda o‘zgarmaydi: namlik, havo qatlamlari va inversiya ta’sir etadi. Agar masalada har 100 metrda 0,6 °C kamayadi deb berilsa, aynan shu nisbatni ishlating. Bu har bir tog‘dagi har kuni amal qiladigan o‘lchov emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Shartli misol: etakda 500 m balandlikda +24 °C, cho‘qqi 2000 m. Farq 1500 m. Kamayish 1500/100 × 0,6 = 9 °C; cho‘qqida model bo‘yicha +15 °C. Dengiz sathidan 2000 m ni to‘liq ayirish xato: harorat boshlang‘ich 500 m nuqtada berilgan. **Balandlik farqi** bilan **mutlaq balandlik**ni ajrating."
+    },
+    {
+     "type": "md",
+     "markdown": "**Atmosfera bosimi** ham balandlik bilan o‘zgaradi, lekin uning haqiqiy bog‘lanishi to‘liq chiziqli emas. Maktab masalasida «har 10 m da 1 mm simob ustuni kamayadi» kabi yaqinlashtirish berilsa, faqat shu oraliq va shart uchun hisoblang. Masalan, 300 m ko‘tarilishda model bo‘yicha 30 mm kamayadi. mm simob ustuni bilan hPa ni koeffitsiyentsiz almashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Nisbiy namlik** mavjud suv bug‘i miqdorining ayni haroratdagi to‘yinish miqdoriga nisbatidir. Sodda model: mavjud bug‘ 8 g/m³, to‘yinish 16 g/m³ bo‘lsa, 8/16 × 100 = 50%. Harorat o‘zgarsa, to‘yinish miqdori ham o‘zgaradi. Shu sabab bir xil mutlaq namlik turli haroratda bir xil nisbiy namlik degani emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Quyoshning tushdagi balandligi** ideal geometrik hisobda h = 90° − |φ − δ|. Bu yerda φ — geografik kenglik, δ — Quyosh og‘ishi; shimol musbat, janub manfiy olinadi. Tengkunlikda δ = 0°. 41° shimoliy kenglikda geometrik balandlik 49°. Quyosh og‘ishi 23,5° shimol deb berilsa, 90 − |41−23,5| = 72,5°. Bu sonlar ufq tekis va refraksiya hisobga olinmagan modelga tegishli."
+    },
+    {
+     "type": "md",
+     "markdown": "Janubiy kenglikda ishorani unutish katta xato beradi. Masalan, φ = −20°, δ = +10° bo‘lsa, farq 30°, balandlik 60°. Avval belgilarni yozing, keyin modul ichidagi ayirmani hisoblang. Chiqadigan burchakning fizik ma’nosini ham tekshiring. O‘zbekistondagi real kuzatuvda sana, vaqt, joy balandligi va ufq to‘sig‘i qo‘shimcha ahamiyatga ega."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Berilgan gradient universal qoida emas.\n- Boshlang‘ich va yakuniy balandlik farqini oling.\n- Namlikda maxraj ayni haroratga tegishli.\n- Kenglik va Quyosh og‘ishi ishorali kattaliklar."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBalandlik, harorat, bosim yoki Quyosh burchagi hisoblanadi. Savolda berilmagan fizik koeffitsiyentni o‘zingizcha kiritmang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S7, 1-jadval 7.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "server",
+    "examIdText": "lesson:C:M6-D2",
+    "legacyExamIds": [],
+    "questionCount": 15
+   },
+   "words": 364,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M6-D3",
+   "sourceId": "M6-D3",
+   "aliases": [],
+   "moduleId": "M6",
+   "moduleTitle": "Masalalar va grafik materiallar",
+   "title": "Suv, aholi va xo‘jalik hisoblari",
+   "objective": "Suv sarfi, nishablik, sho‘rlik, zichlik va ulushni hisoblash",
+   "specLine": "Spetsifikatsiya: S7, 1-jadval 7.1 va 7.2. Vaqt: 25 daqiqa.",
+   "specPoint": "S7, 1-jadval 7.1 va 7.2",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Daryo nishabligi** balandlik pasayishining o‘zan uzunligiga nisbatidir. Boshlanish 900 m, yakun 300 m, oraliq 200 km bo‘lsa, pasayish 600 m, nishablik 3 m/km. Pasayish bilan nishablik boshqa natijalar: birinchisi metr, ikkinchisi metr/kilometr. Daryo bo‘ylab yo‘l uzunligi kerak; ikki nuqta orasidagi to‘g‘ri chiziq har doim uning o‘rnini bosmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Suv sarfi** vaqt birligida o‘tadigan hajm. O‘zgarmas sarf modelida hajm = sarf × vaqt. 2 m³/sek oqim 15 daqiqada 2 × 900 = 1800 m³ beradi. Daqiqani sekundga aylantirmaslik natijani 60 marta kamaytiradi. Sarf o‘zgaruvchan bo‘lsa, vaqt oralig‘idagi o‘zgarishni hisobga olish kerak; bitta oniy o‘lchov butun kun uchun yetarli emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Sho‘rlik**ning massa modelini eslang: tuz grammda, eritma kilogrammda bo‘lsa, nisbat g/kg da chiqadi. Aralashmada avval har bir qismdagi tuz massasini toping, keyin umumiy tuzni umumiy eritma massasiga bo‘ling. 1 kg, 10 g/kg bilan 3 kg, 30 g/kg aralashsa, tuz 10+90=100 g, massa 4 kg, natija 25 g/kg. Oddiy 20 o‘rtacha turli massalarni hisobga olmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Aholi zichligi** uchun aholini maydonga bo‘lamiz. **Tabiiy ko‘payish koeffitsiyenti** promilleda berilsa, tug‘ilish koeffitsiyentidan o‘lim koeffitsiyenti ayiriladi. Promille ming kishiga, foiz yuzga tegishli. 12‰ — 1,2%; uni 12% deb olish o‘n baravar xato. Mutlaq o‘sishda esa boshlang‘ich aholi va davr kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "**Urbanizatsiya** hisobida shahar/jami × 100 ishlatiladi. Ulush 40% dan 46% ga oshsa, farq 6 foiz punkt; nisbiy o‘sish esa 6/40×100=15%. Ikkala javob turli savolga mos. Savolda «necha foiz punkt» va «necha foizga» iboralarini ajrating."
+    },
+    {
+     "type": "md",
+     "markdown": "Xo‘jalik masalasida mahsulot massasi, narx va qiymatni alohida yozing. O‘zbekiston hududi haqidagi topshiriqda shartli sonlar bilan hisoblash mumkin, ammo ularni haqiqiy ishlab chiqarish statistikasi deb ko‘rsatish mumkin emas. Har yechimning oxirida birlikni, ishorani va umumiy mantiqni tekshiring: aralashma sho‘rligi boshlang‘ich ikki qiymat oralig‘idami, aholi ulushi 0–100% ichidami, sarf uchun vaqt mosmi?"
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Nishablik — pasayish/uzunlik.\n- Hajm hisobida vaqt birliklari mos bo‘lsin.\n- Turli massali aralashmada vaznli nisbat kerak.\n- Foiz, promille va foiz punktni farqlang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nIkki bosqichli suv yoki aholi hisobi, birlikni almashtirish va noto‘g‘ri yechim sababini aniqlash so‘raladi. Yakuniy sonning ma’nosini ham yozing."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S7, 1-jadval 7.1 va 7.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "server",
+    "examIdText": "lesson:C:M6-D3",
+    "legacyExamIds": [],
+    "questionCount": 15
+   },
+   "words": 369,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M6-D4",
+   "sourceId": "M6-D4",
+   "aliases": [],
+   "moduleId": "M6",
+   "moduleTitle": "Masalalar va grafik materiallar",
+   "title": "Xarita, topografiya va relyef profili",
+   "objective": "Shartli belgi, gorizontal va profilni o‘qish",
+   "specLine": "Spetsifikatsiya: S8, 1-jadval 8.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S8, 1-jadval 8.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Gorizontallar** bir xil mutlaq balandlikdagi nuqtalarni tutashtiradi. Ular orasidagi **kesim balandligi** xarita izohida beriladi. Ketma-ket chiziqlar 800, 850, 900 m bo‘lsa, kesim 50 m. Bitta chiziqdagi turli nuqtalar balandligi teng deb olinadi, lekin ularning orasidagi haqiqiy yer yuzasi tekis degani emas. Xarita relyefni belgilangan aniqlikda umumlashtiradi."
+    },
+    {
+     "type": "figure",
+     "id": "R-M6-04"
+    },
+    {
+     "type": "md",
+     "markdown": "Bir xil masshtab va kesimdagi xaritada gorizontallar yaqinlashsa yonbag‘ir tikroq, uzoqlashsa yotiqroq bo‘ladi. Turli masshtabdagi ikki xaritani faqat chiziqlar zichligi bilan solishtirmang. Xaritadagi 1 sm joyda qancha masofa va chiziqlar orasida qancha metr balandlik borligini tekshiring. Ikki shart mos bo‘lmasa, ko‘rinish noto‘g‘ri taassurot berishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Relyef profili** tanlangan A–B yo‘li bo‘yicha balandlikning masofaga qarab o‘zgarishidir. Gorizontal o‘q masofani, vertikal o‘q balandlikni ko‘rsatadi. Profil tuzish uchun chiziqning gorizontallar bilan kesishgan joylarini ketma-ket yozing yoki haqiqiy raqamli balandlik modelidan namuna oling. Yo‘l buralib borsa, bo‘ylama masofani saqlang; koordinata darajasini to‘g‘ridan-to‘g‘ri kilometr deb olmang."
+    },
+    {
+     "type": "figure",
+     "id": "R-M6-03"
+    },
+    {
+     "type": "md",
+     "markdown": "**Vertikal bo‘rttirish** balandlik va masofa masshtablari farqidan keladi. Profil ekranda juda tik ko‘rinsa, tog‘ning haqiqiy nishabi ham shuncha degani emas. O‘qlar nisbatini tekshiring. Shartli misolda 200 m ko‘tarilish 2 km masofada bo‘lsa, o‘rtacha nishab 200/2000=0,1, ya’ni 10%. Bu burchakning 10 daraja ekanini bildirmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Raqamli modelda katak o‘lchami va o‘lchash davri muhim. 90 m atrofidagi model kichik devor, tor ariq yoki yangi yo‘lni aniq ko‘rsatishga mo‘ljallanmagan. Interpolyatsiya kataklar orasidagi qiymatni baholaydi; u har nuqtada yangi yer o‘lchovi olingan degani emas. Nuqtaning balandligi noma’lum bo‘lsa, bo‘sh qiymatni nol deb almashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekiston tog‘laridan olingan profil o‘quv tahliliga xizmat qiladi. Qurilish yoki xavfsiz marshrut uchun topografik o‘lchash va mutaxassis tekshiruvi kerak. Xarita manbasi, proyeksiya, koordinata tizimi va kesim balandligini rasm ostida yozing. Testda nomlar o‘rniga raqamlar berilishi mumkin; raqamlarni asosiy o‘q va belgilar bilan bog‘lang. Javobni rasmning chiroyliligiga emas, o‘lchovlariga tayang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Gorizontal — teng balandlik chizig‘i.\n- Zichlikni masshtab va kesim bilan birga o‘qing.\n- Profil o‘qlarining birliklarini tekshiring.\n- Modelning aniqlik chegarasini saqlang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nTik yonbag‘ir, balandlik farqi, profil shakli yoki xaritaga mos xulosa aniqlanadi. Tasvirning ko‘rinishini uning o‘lchovidan ajrating."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M6-04",
+     "title": "Balandlik gorizontallari fragmenti",
+     "href": "asset:R-M6-04"
+    },
+    {
+     "kind": "figure",
+     "id": "R-M6-03",
+     "title": "Chimyon atrofi — g‘arbdan sharqqa relyef profili",
+     "href": "asset:R-M6-03"
+    },
+    {
+     "kind": "data",
+     "title": "Chimyon profili: 41 nuqta, masofa va balandlik (CSV)",
+     "href": "asset:Chimyon_profil_jadvali",
+     "filename": "Chimyon_profil_jadvali.csv"
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S8, 1-jadval 8.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "server",
+    "examIdText": "lesson:C:M6-D4",
+    "legacyExamIds": [],
+    "questionCount": 15
+   },
+   "words": 372,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M6-D5",
+   "sourceId": "M6-D5",
+   "aliases": [
+    "M6-D5"
+   ],
+   "moduleId": "M6",
+   "moduleTitle": "Masalalar va grafik materiallar",
+   "title": "Klimatogramma, jadval va diagramma",
+   "objective": "O‘q, birlik, davr va manbani tekshirib xulosa chiqarish",
+   "specLine": "Spetsifikatsiya: S8, 1-jadval 8.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S8, 1-jadval 8.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Klimatogramma** odatda oylik harorat va yog‘inni bir rasmda ko‘rsatadi. Harorat chiziq, yog‘in ustun bo‘lishi mumkin, lekin har doim izohni o‘qing. Harorat °C, yog‘in mm da berilsa, ikki vertikal o‘q turli ma’noga ega. Chiziqning balandligini yog‘in o‘qidan o‘qish sonni noto‘g‘ri beradi. Rangning o‘zi birlikni aniqlamaydi."
+    },
+    {
+     "type": "figure",
+     "id": "R-M6-01"
+    },
+    {
+     "type": "table",
+     "id": "climate"
+    },
+    {
+     "type": "example",
+     "id": "M6-D5-namuna",
+     "markdown": "#### Namuna: aprel oyini grafikdan o‘qish\n1. **Joy va davr.** Sarlavha: Toshkent yaqinidagi katak, 1991–2020, NASA POWER (MERRA-2). Bu ko‘p yillik o‘rtacha va stansiya o‘lchovi emas.\n2. **Ustun — chap o‘q, mm.** Aprel ustuni 50 va 60 chiziqlari orasida, 50 ga yaqin. Jadvalda: **53,40 mm**.\n3. **Chiziq — o‘ng o‘q, °C.** Aprel nuqtasi o‘ng o‘qda 10 va 15 orasida. Jadvalda: **13,91 °C**. Shu nuqtani chap o‘qdan o‘qisangiz, taxminan 38 chiqadi — bu 38 mm yog‘in emas, o‘qlar almashgan bo‘ladi.\n4. **Hisob.** Manbada aprel yog‘ini 1,78 mm/kun, aprel 30 kun: 1,78 × 30 = **53,40 mm**. Natija ustun balandligiga mos keladi.\n5. **Xulosa.** Aprel iliq (≈14 °C) va nisbatan sernam oy; yozga borib yog‘in keskin kamayadi (iyul: 4,65 mm).",
+     "authored": true
+    },
+    {
+     "type": "task",
+     "id": "M6-D5-mustaqil",
+     "markdown": "#### Mustaqil topshiriq: oktabr\nManbada oktabr uchun: o‘rtacha harorat 13,66 °C, yog‘in 0,73 mm/kun; oktabr 31 kun.\n1. Oktyabrning oylik yog‘ini necha mm?\n2. Grafikda oktabr ustuni chap o‘qning qaysi oralig‘ida bo‘lishi kerak?\n3. Oktyabr harorati qaysi o‘qdan o‘qiladi va u aprel haroratidan qancha farq qiladi? Yog‘in bo‘yicha-chi?",
+     "answer": "1. 0,73 × 31 = **22,63 mm** (jadval bilan solishtiring).\n2. 20 va 30 mm chiziqlari orasida.\n3. O‘ng o‘qdan: 13,66 °C; aprel bilan farq 13,91 − 13,66 = 0,25 °C. Harorat deyarli bir xil, lekin aprelda yog‘in 2,4 baravar ko‘p (53,40 : 22,63).",
+     "authored": true
+    },
+    {
+     "type": "md",
+     "markdown": "Avval joy, davr va ma’lumot turini toping. Stansiya kuzatuvi bilan katta katakdagi model yoki qayta tahlil qiymati aynan bir manba emas. Toshkent koordinatasiga olingan katak ma’lumoti shaharning har bir ko‘chasini aniq tasvirlaydi deb bo‘lmaydi. Ko‘p yillik o‘rtacha ham alohida yildagi ob-havoning bashorati emas. Manba yozuvi rasmning bir qismi bo‘lishi kerak."
+    },
+    {
+     "type": "md",
+     "markdown": "**Yillik yog‘in yig‘indisi** oylik jami qiymatlarning yig‘indisidir. Biroq manba mm/kun ko‘rsatsa, uni oylik mm bilan aralashtirmang. Kunlik o‘rtacha tezlikni oy kunlariga ko‘paytirish kerak. Ko‘p yillik fevral uchun kabisa kunlari ham hisob usulida ko‘rsatiladi. Yil bo‘yi o‘rtacha sutkalik qiymatni 12 oyga qo‘shish yog‘in yig‘indisini bermaydi."
+    },
+    {
+     "type": "figure",
+     "id": "R-M6-02"
+    },
+    {
+     "type": "md",
+     "markdown": "Haroratning yillik amplitudasi eng iliq va eng sovuq oy o‘rtacha haroratlari farqidir. Yarimsharni taxmin qilishda eng iliq oylar yordam berishi mumkin, lekin past amplitudali ekvatorial hududda bitta oyga tayanmang. Yog‘in mavsumiyligi va geografik o‘rin bilan birga tekshiring. Oylik qiymatlarni yillik rekord maksimum bilan almashtirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Diagramma o‘qi** qayerdan boshlanishiga qarang. Nolga yaqin boshlanmagan ustunlar kichik farqni ko‘zga juda katta ko‘rsatishi mumkin. Bu sonlar albatta noto‘g‘ri degani emas; tasvirning taassurotini o‘lchov bilan tekshirish kerak. Ulush diagrammasida toifalar bir-birini takrorlamasligi, bir butunni qamrasa yig‘indi 100% bo‘lishi lozim."
+    },
+    {
+     "type": "md",
+     "markdown": "Jadval va grafikni birga o‘qish odatini qiling. Avval savolni aniqlang, keyin mos ustun yoki qatorni tanlang, hisobni bajaring va xulosani tekshiring. O‘zbekistonga doir statistikada yilni yashirmang. Bir ko‘rsatkich oshsa, boshqa hodisa ham ayni davrda oshgani uning yagona sababi bo‘lganini isbotlamaydi. Ma’lumot cheklovi bo‘lsa, xulosada yozing. O‘quvchi rasmni qayta chiza oladigan darajada manba va boshlang‘ich jadval saqlanishi tekshiruvni osonlashtiradi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Har bir o‘qning birlik va shkalasi bor.\n- Oylik jami va kunlik o‘rtacha boshqa qiymatlar.\n- Katak ma’lumoti stansiya o‘lchovi emas.\n- Birga o‘zgarish sababni yolg‘iz isbotlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nOylik qiymat, amplituda, yig‘indi, ulush yoki noto‘g‘ri grafik talqini so‘raladi. Sonlarni rasm bilan birga berilgan jadvaldan ham tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "figure",
+     "id": "R-M6-01",
+     "title": "Toshkent yaqinidagi katak: iqlim, 1991–2020",
+     "href": "asset:R-M6-01"
+    },
+    {
+     "kind": "figure",
+     "id": "R-M6-02",
+     "title": "Mavsumiy yog‘in — Toshkent yaqinidagi katak, 1991–2020",
+     "href": "asset:R-M6-02"
+    },
+    {
+     "kind": "data",
+     "title": "Toshkent yaqinidagi katak: oylik harorat va yog‘in (CSV)",
+     "href": "asset:Toshkent_iqlim_jadvali",
+     "filename": "Toshkent_iqlim_jadvali.csv"
+    },
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S8, 1-jadval 8.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "server",
+    "examIdText": "lesson:C:M6-D5",
+    "legacyExamIds": [
+     "lesson:M6-D5"
+    ],
+    "questionCount": 15
+   },
+   "words": 394,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M7-D1",
+   "sourceId": "M7-D1",
+   "aliases": [],
+   "moduleId": "M7",
+   "moduleTitle": "Kasb standarti va pedagogik mahorat",
+   "title": "Kasb standarti amaliy vaziyatlarda",
+   "objective": "Rejalash, xavfsiz muhit, hamkorlik va kasbiy o‘sishni qo‘llash",
+   "specLine": "Spetsifikatsiya: S9, 2-jadval 1.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S9, 2-jadval 1.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Kasb standarti** o‘qituvchining ishini faqat mavzu tushuntirish bilan cheklamaydi. Rejalash, ta’limni amalga oshirish, baholash, tarbiya, xavfsiz muhit, kasbiy rivojlanish va hamkorlik bir-biriga bog‘langan vazifalardir. Ularni alohida atamalar sifatida yodlashdan ko‘ra, darsdagi vaziyat bilan bog‘lash foydaliroq. Har bir qarorda «maqsad nima, kimga ta’sir qiladi, natija qanday tekshiriladi?» deb so‘rang."
+    },
+    {
+     "type": "md",
+     "markdown": "Masalan, geografiya o‘qituvchisi xarita bilan ishlashda ko‘pchilik masshtab birliklarini almashtirayotganini ko‘rdi. Faqat rejalashtirilgan mavzuni tez tugatish yetarli emas. Qisqa tekshiruv bilan xato bosqichi aniqlanadi, mos yordam beriladi va yangi vaziyatda qayta tekshiriladi. Bu rejalash, ta’lim samaradorligi va qayta aloqaning birgalikda ishlashidir."
+    },
+    {
+     "type": "md",
+     "markdown": "**Xavfsiz rivojlantiruvchi muhit** jismoniy sharoit bilan birga hurmatli muloqotni ham qamraydi. O‘quvchini xatosi uchun omma oldida masxara qilish fikrlash yo‘lini ochmaydi. O‘qituvchi xatoni muhokama qiladi, shaxsga baho bermaydi. Dala mashg‘ulotida esa yo‘l, ob-havo, kuzatuv nuqtasi va guruh ehtiyojlari oldindan tekshiriladi. Qiziqarli tajriba xavfsizlik talablarini chetlab o‘tishga asos emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Teng imkoniyat** barcha o‘quvchiga aynan bir xil tashqi shaklni majburlash emas. Xarita yozuvi kichik bo‘lsa, yirikroq nusxa yoki mos tavsif berish kerak bo‘lishi mumkin. Maqsad xarita dalilidan xulosa chiqarish bo‘lsa, yordam shu ko‘nikmani saqlashi lozim. Test kalitini ochib berish esa yordam bilan baholanayotgan vazifani almashtirib yuboradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Kasbiy rivojlanish** qatnashgan tadbirlar ro‘yxati bilan tugamaydi. Avval amaliy muammoni aniqlang, kerakli bilimni o‘rganing, sinab ko‘ring va natijani tekshiring. Masalan, o‘quvchilar iqlim grafiklarini noto‘g‘ri o‘qisa, o‘qituvchi o‘qlarni o‘qitish usulini o‘zgartirib, keyingi topshiriq natijasini solishtiradi. Bitta yaxshi natija barcha sharoitda usul ishlashini isbotlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Ota-ona va hamkasb bilan hamkorlikda o‘quvchining ehtiyoji, dalil va kelishilgan keyingi qadam muhim. Boshqa bolalarning shaxsiy natijalarini oshkor qilish muammoni hal qilish usuli emas. O‘zbekiston qonunidagi hurmat, sifatli mashg‘ulot, ehtiyojni hisobga olish va hamkorlik majburiyatlari shu qarorlarning huquqiy tayanchidir. Aniq nizoli holatda amaldagi qoida va tashkilot tartibi tekshiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Reja, amalga oshirish va baholash bir zanjir.\n- Xatoni muhokama qiling, shaxsni kamsitmang.\n- Yordam o‘quv maqsadini saqlasin.\n- Kasbiy o‘sish amaliy dalil bilan tekshiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nQisqa kasbiy vaziyatda maqsadga, xavfsizlikka va o‘quvchi ehtiyojiga mos harakat tanlanadi. Tez yoki qattiq chora har doim samarali chora emas."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S9, 2-jadval 1.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 363,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M7-D2",
+   "sourceId": "M7-D2",
+   "aliases": [],
+   "moduleId": "M7",
+   "moduleTitle": "Kasb standarti va pedagogik mahorat",
+   "title": "Darsni rejalash va ta’lim yondashuvlari",
+   "objective": "Maqsadga mos usul, dars turi va differensial yordam tanlash",
+   "specLine": "Spetsifikatsiya: S10, 2-jadval 2.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S10, 2-jadval 2.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Dars rejasini faoliyatlar ro‘yxatidan emas, **o‘quv natijasi**dan boshlang. «Xaritani ko‘rsatish» o‘qituvchi qiladigan ish; «o‘quvchi xaritadagi ikki dalil orqali rayonni taqqoslaydi» esa kuzatiladigan natija. Natija aniq bo‘lsa, unga mos mashq va tekshiruvni tanlash osonlashadi. Bir darsga juda ko‘p keng maqsad qo‘yish tekshirishni yuzaki qilishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Maqsad–faoliyat–baholash mosligi**ni tekshiring. Maqsad izohlash bo‘lsa, faqat nomlarni belgilash testi izohlashni to‘liq baholamaydi. Maqsad masshtab hisoblash bo‘lsa, faqat xaritani bo‘yash yetarli mashq emas. O‘quvchi kerakli fikrlash amalini mashg‘ulotda bajarishi va tekshiruvda ko‘rsatishi lozim."
+    },
+    {
+     "type": "md",
+     "markdown": "Yangi mavzuda oldingi bilimni qisqa aniqlang. Ikki o‘quvchi bir xil noto‘g‘ri javobni turli sabab bilan tanlashi mumkin: biri birlikni bilmaydi, boshqasi amal ishorasini adashtiradi. **Diagnostik tekshiruv** yordamni moslashtirishga xizmat qiladi. U o‘quvchini qat’iy «kuchli» yoki «zaif» deb nomlash uchun ishlatilmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Differensial yordam** maqsadni tushirib yuborish emas. Bir o‘quvchiga birliklar jadvali, boshqasiga faqat eslatma, tayyorrog‘iga qo‘shimcha shartli vaziyat berilishi mumkin. Yordam zaruratga qarab kamaytiriladi. Doim tayyor yechim berish mustaqil qo‘llashni o‘rgatmaydi; yordamni birdan olib tashlash ham o‘quvchini keraksiz to‘siqda qoldirishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "Guruh ishi tanlanganda har bir ishtirokchi nima qilishi va nimani o‘rganishi aniq bo‘lsin. Bitta o‘quvchi hisoblab, qolganlar ko‘chirsa, guruh mahsuloti barcha a’zoning ko‘nikmasini ko‘rsatmaydi. Rollarni taqsimlash, izoh almashish va yakunda qisqa individual topshiriq guruh jarayonini tekshirishga yordam beradi. Usul nomi o‘zi samaradorlik kafolati emas."
+    },
+    {
+     "type": "md",
+     "markdown": "Geografiyada muammoli vaziyat uchun mahalliy misol qulay: maktab atrofidagi soyali maydonni tanlash yoki suv yo‘lini tahlil qilish. Ammo vazifa o‘quvchining tajribasini kamsitmasligi va manbasiz fakt talab qilmasligi kerak. O‘zbekiston misolini dunyo misoli bilan bir mezonda bog‘lash bilimni yangi holatga ko‘chirishga xizmat qiladi. Vaqt oxirida faqat «tushundingizmi?» deb so‘rash o‘rniga, maqsadga mos kichik dalil oling va keyingi darsni shu natijaga qarab belgilang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Natija o‘quvchi bajaradigan amal bilan yoziladi.\n- Mashq va baholash maqsadga mos bo‘lsin.\n- Bir xil xato turli sababdan chiqishi mumkin.\n- Guruh natijasi individual o‘zlashtirishni yolg‘iz ko‘rsatmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nMaqsadga mos usul, diagnostika yoki yordam shakli tanlanadi. Metodning mashhurligidan ko‘ra vazifa va natijaga mosligini tekshiring."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S10, 2-jadval 2.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 361,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M7-D3",
+   "sourceId": "M7-D3",
+   "aliases": [],
+   "moduleId": "M7",
+   "moduleTitle": "Kasb standarti va pedagogik mahorat",
+   "title": "Baholash, teskari aloqa va muloqot",
+   "objective": "Diagnostik, formativ va summativ baholashni vaziyatda ajratish",
+   "specLine": "Spetsifikatsiya: S10, 2-jadval 2.1. Vaqt: 25 daqiqa.",
+   "specPoint": "S10, 2-jadval 2.1",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Baholash** faqat ball qo‘yish emas; u o‘quvchi nima bilishi va keyin qanday ishlashini aniqlashga yordam beradi. Dars boshidagi tekshiruv tayanch bilimni ko‘rsatadi. Jarayon ichidagi dalil o‘qitishni o‘zgartirishga ishlatilsa **formativ**, bosqich yakunidagi natijani qayd etsa **summativ** maqsadga xizmat qiladi. Bir xil qisqa test vazifasiga qarab turli rol o‘ynashi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "Geografiya darsida o‘quvchi 1:100 000 masshtabni noto‘g‘ri aylantirdi. O‘qituvchi avval «1 sm joyda necha sm bo‘ladi, keyin qanday birlikka o‘tdingiz?» deb so‘raydi. Shunda xato ko‘paytirishdami yoki santimetrni kilometrga o‘tkazishdami, ko‘rinadi. Faqat to‘g‘ri javobni aytish fikrlashdagi shu farqni ochmasligi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Aniq qayta aloqa** ishdagi dalilni, tuzatiladigan qadamni va keyingi vazifani bog‘laydi. «Yomon ishladingiz» shaxsga umumiy baho beradi. «Masofa formulasi to‘g‘ri, lekin sm ni km ga o‘tkazishda 100 000 ga bo‘lish kerak; endi boshqa masshtabda sinab ko‘ring» esa bajariladigan yo‘lni ko‘rsatadi. Qisqa va tushunarli izoh uzun tanbehdan ko‘proq amaliy yo‘l beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Mezon**ni oldindan tushuntiring. Xarita tahlilida baho ikki dalil topish, ularni to‘g‘ri bog‘lash va xulosani cheklashga qo‘yilishi mumkin. Chiroyli rang uchun katta ball berish, agar maqsad geografik izoh bo‘lsa, o‘lchanayotgan ko‘nikmani almashtiradi. O‘quvchi nima uchun shu ball olganini ishdagi belgilar orqali ko‘ra olsin."
+    },
+    {
+     "type": "md",
+     "markdown": "Natijani talqin qilishda savollar sifati ham tekshiriladi. Bir savolda ikkita asosli javob bo‘lsa, xatoni faqat o‘quvchiga yuklamang. Kalit, shart va manbani qayta ko‘ring. Bitta savol bo‘yicha keng mavzuni «bilmaydi» deb xulosa qilish ham yetarli emas. Turli topshiriq va vaqt oralig‘idagi dalillar ishonchliroq tasavvur beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "Muloqotda xato qilish imkonini saqlang. Javob bermagan o‘quvchiga darhol befarqlik yorlig‘ini qo‘ymang: savolni tushunish, vaqt yoki kirish imkoniyati muammosi bo‘lishi mumkin. Qayta aloqa olgandan keyin uni qo‘llash uchun imkon bering. O‘zbekistondagi yoki dunyodagi xaritani o‘qish misolida yangi vaziyat berib, o‘quvchi aynan tuzatilgan qadamni mustaqil bajarganini tekshiring. Baholash keyingi o‘qishga ta’sir qilganda uning amaliy vazifasi ko‘rinadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Baholash maqsadini aniqlang.\n- Xato bosqichini dalil bilan toping.\n- Izoh aniq keyingi amalni ko‘rsatsin.\n- Noaniq savolni o‘quvchi aybiga aylantirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBaholash vazifasi, mezon, dalilga mos qayta aloqa yoki hurmatli muloqot varianti tanlanadi. Asos: O‘RQ-901; qo‘shimcha metodik manba — OECD, «Using formative assessment and feedback», 2025, https://www.oecd.org/en/publications/2025/04/unlocking-high-quality-teaching_808bd876/full-report/using-formative-assessment-and-feedback_189fb6dc.html ."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S10, 2-jadval 2.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 406,
+   "titleMismatch": [
+    "Sarlavha o‘quv rejada boshqacha: «Baholash, teskari aloqa va pedagogik muloqot»"
+   ]
+  },
+  {
+   "lessonKey": "C-M7-D4",
+   "sourceId": "M7-D4",
+   "aliases": [],
+   "moduleId": "M7",
+   "moduleTitle": "Kasb standarti va pedagogik mahorat",
+   "title": "Raqamli savodxonlik va AI",
+   "objective": "Axborotni tekshirish, maxfiylik va raqamli vosita tanlovini asoslash",
+   "specLine": "Spetsifikatsiya: S10, 2-jadval 2.1. Vaqt: 20 daqiqa.",
+   "specPoint": "S10, 2-jadval 2.1",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "**Raqamli savodxonlik** qurilmani yoqish bilan cheklanmaydi. Ma’lumot manbai, mazmuni, sanasi va foydalanish huquqini tekshirish ham kerak. Qidiruvda birinchi chiqqan sahifa eng ishonchli bo‘lishi shart emas. Geografiya uchun davlat statistikasi, rasmiy darslik, ilmiy kuzatuv yoki geoma’lumotning qanday olinganini bilish ayniqsa muhim."
+    },
+    {
+     "type": "md",
+     "markdown": "Ikki xarita bir joyni boshqacha ko‘rsatsa, ulardan chiroylisini tanlamang. Davri, masshtabi, proyeksiyasi, obyekt ta’rifi va manbasini solishtiring. Eskirgan ko‘l sohili bilan yangi sun’iy yo‘ldosh tasviri farq qilishi tabiiy; ammo noto‘g‘ri chegarani «dizayn» deb oqlab bo‘lmaydi. Siyosiy va ma’muriy xaritalar nashridan oldin vakolatli manbaga solishtiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "**AI yordamchisi** matn loyihasi, izoh variantlari yoki mashq g‘oyasi uchun ishlatilishi mumkin. Lekin ravon yozilgan javob tekshirilgan javob degani emas. Ayniqsa sana, statistik son, qonun yoki xarita chegarasi uchun birlamchi manbani oching. AI ko‘rsatgan havola haqiqatan shu da’voni tasdiqlaydimi, tekshiring. Modelga o‘zi yasagan faktni yana tasdiqlatish mustaqil tekshiruv emas."
+    },
+    {
+     "type": "md",
+     "markdown": "**Shaxsiy ma’lumot** bilan ishlashda vazifa uchun zarur bo‘lmagan ism, telefon yoki individual natijalarni tashqi vositaga yubormang. Misollarni shaxssizlantirish mumkin, lekin kontekstdan bola tanilib qolmasligini ham tekshiring. Maxfiylik sozlamasi va tashkilot ruxsatini o‘qituvchi bilishi kerak. «Ta’lim uchun» degan maqsad barcha ma’lumotdan cheklovsiz foydalanishni anglatmaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Vosita tanlashda **o‘quv maqsadi** va kirish imkoniyati asosiy. Interneti sust sinf uchun katta animatsiya o‘rniga yuklab olinadigan sodda xarita qulayroq bo‘lishi mumkin. Rangni ajrata olmaydigan o‘quvchi uchun faqat rangga tayanmagan belgi va matn kerak. Xaritani tasvirlab berish foydali, ammo testdagi javobni alt-matnga yozib qo‘yish baholashni buzadi."
+    },
+    {
+     "type": "md",
+     "markdown": "AI bilan tuzilgan savolni nashr etishdan oldin shartning aniqligi, yagona kalit, barcha variantlar izohi va manba tekshiriladi. O‘zbek lotin yozuvidagi o‘, g‘ va tutuq belgilari bir xil yozilsin. Inson tekshiruvchisi mazmun uchun javobgarlikni vositaga topshirmaydi. Xato topilsa savol IDsi bilan qayd etilib, tuzatish tarixida saqlanadi; o‘quvchining avvalgi natijasiga ta’siri ham ko‘rib chiqiladi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Ravon matn ishonchli dalil o‘rnini bosmaydi.\n- Manba da’voni aynan tasdiqlasin.\n- Zarur bo‘lmagan shaxsiy ma’lumot yuborilmaydi.\n- Vosita maqsad va kirish imkoniyatiga mos tanlanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nAI javobini tekshirish, manba tanlash, maxfiylik yoki mos raqamli vosita bo‘yicha vaziyatlar beriladi. Qo‘shimcha manba: UNESCO, 2023, https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research ."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S10, 2-jadval 2.1",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 368,
+   "titleMismatch": [
+    "Sarlavha o‘quv rejada boshqacha: «Raqamli savodxonlik va AI bilan ishlash»"
+   ]
+  },
+  {
+   "lessonKey": "C-M7-D5",
+   "sourceId": "M7-D5",
+   "aliases": [],
+   "moduleId": "M7",
+   "moduleTitle": "Kasb standarti va pedagogik mahorat",
+   "title": "Geografiya darsining metodikasi",
+   "objective": "Xarita, tajriba va dala kuzatuvi uchun usul tanlash",
+   "specLine": "Spetsifikatsiya: S10, 2-jadval 2.2. Vaqt: 25 daqiqa.",
+   "specPoint": "S10, 2-jadval 2.2",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Geografiya darsida **xarita bilan ishlash** obyekt nomini topishdan boshlanishi mumkin, lekin shu yerda tugamasligi kerak. O‘quvchi xaritadagi belgini o‘qiydi, joylashuvni taqqoslaydi, sababni izohlaydi va dalilga mos xulosa chiqaradi. Maqsad qaysi bosqichga tegishli ekanini belgilang. Faqat o‘qituvchi xaritani ko‘rsatishi o‘quvchi mustaqil xarita o‘qiganini isbotlamaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Kuzatuv** rejasida savol, nuqta, vaqt, asbob va qayd usuli aniq bo‘lsin. Maktab hovlisida soya ta’sirini tekshirishda ikki joy bir xil vaqtda bir xil usulda o‘lchanadi. Birini ertalab, boshqasini tushda o‘lchash joy bilan vaqt ta’sirini aralashtiradi. O‘zbekiston mahalliy misoli orqali o‘rgangan bu usul dunyoning boshqa joyidagi ma’lumotni ham tanqidiy o‘qishga yordam beradi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Tajriba modeli** haqiqiy tabiatning barcha qismini takrorlamaydi. Ikki idishda suvning bug‘lanishini o‘rganish ochiq dengizdagi barcha oqim va almashinuvni bermaydi. Tajriba qaysi bog‘lanishni ajratayotganini va qaysi shartlarni soddalashtirganini o‘quvchi ayta olsin. Model natijasini cheklovsiz umumlashtirish o‘rniga, uni haqiqiy kuzatuv bilan taqqoslang."
+    },
+    {
+     "type": "md",
+     "markdown": "Dala mashg‘ulotida xavfsizlik va o‘quv vazifasi birga rejalashtiriladi. Daryo qirg‘og‘idagi tik joyga chiqmasdan ham oldindan tanlangan xavfsiz nuqtadan kuzatish yoki ishonchli ma’lumot bilan sinfda ishlash mumkin. Muqobil topshiriq ayni ko‘nikmani tekshirishi lozim. Sog‘liq yoki kirish ehtiyoji sabab bora olmagan o‘quvchini o‘quv natijasidan mahrum qilmang."
+    },
+    {
+     "type": "md",
+     "markdown": "**Xarita–matn–jadval** aloqasini mashq qiling. Masalan, o‘quvchi yog‘in jadvalidan mavsumni aniqlaydi, xaritadan joyni topadi va relyef ta’sirini matn bilan izohlaydi. Har bir manba xulosaga qanday dalil qo‘shayotganini so‘rang. O‘qituvchi aytgan jumlani takrorlash bilan yangi ma’lumotdan mustaqil xulosa chiqarish boshqa ko‘nikmalardir."
+    },
+    {
+     "type": "md",
+     "markdown": "Yakuniy tekshiruvda o‘quvchiga oldingi misolning aynan nusxasini emas, shu qoida ishlaydigan yangi vaziyatni bering. Xato qolsa, faqat ko‘proq yodlashni tavsiya qilishdan oldin xarita belgisi, birlik, sabab yoki matnni tushunish bosqichini ajrating. Bir marta to‘g‘ri javob berish barqaror ko‘nikma degani emas. Keyinroq boshqa vaziyatda qayta tekshirish bilimni yangi sharoitga ko‘chirishni ko‘rsatadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Xarita ko‘rsatish va xarita o‘qish boshqa faoliyatlar.\n- Kuzatuvda sharoitlar taqqoslanadigan bo‘lsin.\n- Model chegaralari ochiq aytiladi.\n- Yangi vaziyatda mustaqil qo‘llash tekshiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nXarita mashqi, dala kuzatuvi yoki tajriba uchun maqsadga mos metodik qaror tanlanadi. Bu mualliflik metodik izoh; Vaxobov va boshqalar 2021 nashri bilan to‘liq tahririy solishtirish hali talab etiladi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S10, 2-jadval 2.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 372,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M8-D1",
+   "sourceId": "M8-D1",
+   "aliases": [],
+   "moduleId": "M8",
+   "moduleTitle": "Takrorlash va yakuniy tayyorgarlik",
+   "title": "Xatolarni mavzu bo‘yicha qayta ishlash",
+   "objective": "Xato sababini ajratib bilimni yangi vaziyatga ko‘chirish",
+   "specLine": "Spetsifikatsiya: S1–S5, oldingi bandlar. Vaqt: 20 daqiqa.",
+   "specPoint": "S1–S5, oldingi bandlar",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Takrorlashni barcha matnni boshidan o‘qishdan boshlash shart emas. Avval xatolarni **mavzu**, **amal** va **sabab** bo‘yicha ajrating. «Okean savoli xato» juda keng yozuv. «Iliq oqimni atrof suv o‘rniga nol daraja bilan solishtirdim» esa qayta ishlash uchun aniq yo‘l beradi. Xato daftarida savol IDsi, o‘z tanlovingiz va tuzatiladigan qadam saqlansin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Kalitni eslab qolish** bilan **qoidani tushunish**ni farqlang. Oldingi savolda B to‘g‘ri edi deb yodlash yangi variantga yordam bermaydi. O‘zingizga javobning mazmunini variant harfisiz tushuntiring. Masalan, «sharqdagi mahalliy quyosh vaqti oldinda» qoidasini boshqa uzunliklar bilan qo‘llang. To‘g‘ri javob sababini ayta olmasangiz, hali tasodif yoki eslab qolish ta’siri bo‘lishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "M1 dagi sabab va dalil, M2 dagi omillar, M3 dagi tabiiy aloqalar, M4–M5 dagi nisbatlar bir-birini to‘ldiradi. Bir xil kenglikda ikki joyning iqlimi farqli bo‘lishi ham, aholisi ko‘p hududning zichligi past chiqishi ham bitta omil yetarli emasligini ko‘rsatadi. Lekin shu umumiy fikrni hamma savolga tayyor javob qilib olmang: har vaziyatda aniq dalilni ko‘rsating."
+    },
+    {
+     "type": "md",
+     "markdown": "**Qisqa qayta eslash**da matnni yopib, uchta asosiy qoida va bitta misol yozing. Keyin dars bilan solishtirib, tushib qolgan joyni tuzating. O‘qigan gapni aynan takrorlashdan ko‘ra, o‘z so‘zingiz bilan izohlash qaysi bog‘lanish tushunilmaganini ko‘rsatishi mumkin. Noto‘g‘ri izohni takrorlab mustahkamlamaslik uchun tekshiruv bosqichi muhim."
+    },
+    {
+     "type": "md",
+     "markdown": "**Oraliqli takrorlash**ni jadvalga qo‘ying: xato ustida ishlagach, keyinroq shu ko‘nikmani boshqa savolda tekshiring. Mazkur kursda mashq to‘plamlari buning uchun ishlatiladi; yopiq Real mock savollarini yodlash mashqiga aylantirmang. Bitta tanish topshiriqdagi yuqori natija mustaqil yangi testga teng dalil emas."
+    },
+    {
+     "type": "md",
+     "markdown": "O‘zbekiston tabiiy hududi yoki dunyo mamlakati haqida xato bo‘lsa, nom, joylashuv va tushunchani alohida tekshiring. Xarita xatosi bilan hisob xatosiga bir xil yordam berilmaydi. Darsni qayta o‘qib bo‘lgach, yangi javobda aynan qaysi xato yo‘qolganini qayd eting. Shunda takrorlash vaqti faqat sarflangan daqiqa emas, kuzatilgan o‘zgarish bilan baholanadi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Xato yozuvi aniq qadamni ko‘rsatsin.\n- Harfni emas, qoida va dalilni eslang.\n- Matnni yopib izohlashdan keyin tekshiring.\n- Tanish savol natijasini yangi variantga tenglamang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nYangi kontekstda avvalgi qoida qo‘llanadi yoki noto‘g‘ri xulosaning sababi aniqlanadi. Bu dars umumlashtiradi; har savolga bitta asosiy spetsifikatsiya bo‘limi beriladi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S1–S5, oldingi bandlar",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 369,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M8-D2",
+   "sourceId": "M8-D2",
+   "aliases": [],
+   "moduleId": "M8",
+   "moduleTitle": "Takrorlash va yakuniy tayyorgarlik",
+   "title": "Masala va grafiklarni tekshirish",
+   "objective": "Birlik, shart va dalilni tekshirish",
+   "specLine": "Spetsifikatsiya: S6–S8, oldingi bandlar. Vaqt: 25 daqiqa.",
+   "specPoint": "S6–S8, oldingi bandlar",
+   "duration": "25",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Hisobni tekshirishning birinchi bosqichi **savol nima so‘raganini** qayta aytishdir. Masofa, vaqt farqi, aholi ulushi yoki daryo nishabligi boshqa-boshqa natijalar. O‘quvchi to‘g‘ri amal bilan boshqa ko‘rsatkichni topsa ham savolga javob bermagan bo‘ladi. Kerakli natija nomi va birligini yechim boshiga yozing."
+    },
+    {
+     "type": "md",
+     "markdown": "**Birlik tekshiruvi** ko‘p xatoni oldindan topadi. Kilometrni metrga, daqiqani sekundga, sentnerni tonnaga almashtirishni alohida qatorga chiqaring. 3 m³/sek ni 10 daqiqaga ko‘paytirishda 600 sekund olinadi. 30 degan javob hajm bo‘lib ko‘rinsa ham, vaqt birligi mos kelmagan. Tuzatilgan natija 1800 m³ bo‘ladi."
+    },
+    {
+     "type": "md",
+     "markdown": "**Chegara tekshiruvi** sonning ma’nosini baholaydi. Ikki eritma yo‘qotishsiz aralashsa, sho‘rlik boshlang‘ich ikki qiymat oralig‘ida bo‘lishi kerak. Shahar aholisining jami aholidagi ulushi 100% dan katta chiqsa, nisbat yoki qamrovda xato bor. Ammo bu tekshiruv har formulani almashtirmaydi: oralig‘iga tushgan noto‘g‘ri javob ham bo‘lishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "Grafikda avval o‘qlar, birliklar va davrni yozib oling. Toshkent yaqinidagi ko‘p yillik iqlim katagi bilan bitta stansiyaning bir kunlik kuzatuvini bir xil qatorga qo‘shmang. Profil balandligi metrda, masofa kilometrda bo‘lsa, nishab foizini hisoblashdan oldin birliklar tenglashtiriladi. Rasmdagi tik ko‘rinish vertikal bo‘rttirish natijasi bo‘lishi mumkin."
+    },
+    {
+     "type": "md",
+     "markdown": "**Qayta hisoblash** bir xil xatoni takrorlash emas. Birinchi yechim formulaga tayansa, tekshiruvni nisbat, birlik yoki teskari amal bilan bajaring. 1:50 000 masshtabda 2 km masofa 4 sm chiqsa, 4 sm × 50 000 = 200 000 sm = 2 km deb qaytaring. Formula va natija o‘zaro mosligi ko‘rinadi."
+    },
+    {
+     "type": "md",
+     "markdown": "Murakkab vaziyatda shartda yo‘q sonni kiritmang. Bosim uchun soddalashtirilgan gradient berilmasa, bitta maktab koeffitsiyentini barcha balandlikka universal qoida deb qo‘llamang. Ma’lumot yetmasligi aniqlansa, aynan qaysi qiymat kerakligini ayting. O‘zbekiston yoki boshqa real joy nomi borligi barcha zarur ma’lumot avtomatik ma’lum degani emas. Javob oxirida usul, natija va model cheklovini qisqa yozing."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Savolning ko‘rsatkichi va birligi birinchi yoziladi.\n- Birliklarni alohida almashtiring.\n- Natijani chegaralar va teskari amal bilan tekshiring.\n- Yetishmagan ma’lumotni uydirmang."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nBir necha qadamli hisob, grafikning noto‘g‘ri talqini yoki noto‘g‘ri yechimni tuzatish so‘raladi. Javob variantini ko‘rishdan oldin taxminiy kattalikni baholang."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S6–S8, oldingi bandlar",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 354,
+   "titleMismatch": []
+  },
+  {
+   "lessonKey": "C-M8-D3",
+   "sourceId": "M8-D3",
+   "aliases": [],
+   "moduleId": "M8",
+   "moduleTitle": "Takrorlash va yakuniy tayyorgarlik",
+   "title": "Pedagogik qaror va yakuniy tayyorgarlik",
+   "objective": "Muqobil qarorlarni mezon bilan solishtirish",
+   "specLine": "Spetsifikatsiya: S9–S10, 2-jadval 1.1, 2.1, 2.2. Vaqt: 20 daqiqa.",
+   "specPoint": "S9–S10, 2-jadval 1.1, 2.1, 2.2",
+   "duration": "20",
+   "blocks": [
+    {
+     "type": "md",
+     "markdown": "Yakuniy bosqichda maqsad faqat ko‘proq test yechish emas, **mustaqil va izchil qaror**ni tekshirishdir. Pedagogik vaziyatda o‘quv maqsadi, mavjud dalil, o‘quvchi ehtiyoji va xavfsizlikni aniqlang. Eng uzun yoki muloyim yozilgan variant doim to‘g‘ri emas. Har bir javobni vaziyatning aynan qaysi talabini bajarishi bilan asoslang."
+    },
+    {
+     "type": "md",
+     "markdown": "Masalan, o‘quvchi xaritani o‘qishda qiynaldi. Agar maqsad xato bosqichini topish bo‘lsa, uning fikrlash yo‘lini so‘rash kerak. Agar xavfli dala joyi haqida gap ketsa, avval xavfsiz muqobil tashkil qilinadi. Birinchi vaziyatdagi savol berish usulini ikkinchisida xavfni davom ettirish bahonasiga aylantirmang. Qaror vazifa va ustuvor shartlarga bog‘liq."
+    },
+    {
+     "type": "md",
+     "markdown": "**Real mock** 50 savol va 90 daqiqalik ichki sinovdir. Har to‘g‘ri javob 2 ball, maksimum 100. Yakunda o‘nta bo‘lim bo‘yicha to‘g‘ri/jami, foiz va daraja ko‘rsatiladi. Kichik bo‘limda bitta xato foizni keskin o‘zgartiradi; uni yolg‘iz barqaror bilim bahosi deb olmang. Xato soni, savol mavzusi va mashq natijalari birga ko‘riladi."
+    },
+    {
+     "type": "md",
+     "markdown": "**86 ball** uchun 43 ta to‘g‘ri javob kerak. 78 balldan maqsadgacha 8 ball, ya’ni to‘rtta qo‘shimcha to‘g‘ri javob yetishmaydi. Bu keyingi safar aynan to‘rt savol avtomatik to‘g‘ri bo‘ladi degani emas. AI yordamchi joriy xatolardagi yo‘qotilgan ballni ko‘rsatadi va darslarni tavsiya qiladi; kafolatli natija yoki asoslanmagan aniq prognoz bermaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "Kursdagi **Tayyor** belgisi ikki ketma-ket yangi yakuniy Real mockda kamida 86 ball olishga bog‘langan. Diagnostikadan keyin o‘sha variantni yodlab qayta yechish yangi mustaqil natija hisoblanmaydi. Bu belgi Nur Academy ichki mezoni; rasmiy attestatsiya natijasini va ustama shartlarini almashtirmaydi. Rasmiy huquqiy shartlar alohida tekshiriladi."
+    },
+    {
+     "type": "md",
+     "markdown": "Oxirgi kunlar rejasida ko‘p yangi mavzuni bir zumda tugatishni va’da qilmang. Ustuvor xatolarni tanlang, darsni qayta o‘qing, qo‘shimcha mashq qiling va dam olish vaqtini saqlang. Natija past chiqsa shaxsga baho bermang: qaysi bo‘lim va qadam ustida ishlash kerakligini yozing. O‘zbekiston o‘qituvchisining kasbiy tayyorgarligi bitta sinovdan kengroq; bu kurs sinov formatida bilimni tekshirishga yordam beradigan vositadir."
+    },
+    {
+     "type": "md",
+     "markdown": "### Esda tuting\n- Qaror maqsad, dalil va xavfsizlikka mos bo‘lsin.\n- 43 to‘g‘ri javob — 86 ball.\n- Tanish variant yangi mustaqil dalil emas.\n- Tayyorlik belgisi natija kafolati bermaydi."
+    },
+    {
+     "type": "md",
+     "markdown": "### Imtihonda qanday so‘raladi\nKasbiy vaziyat, baholash yoki metodik qaror tanlanadi. Kursdagi ball tahlili mashqlari trening vazifasi; rasmiy test mazmuni sifatida kvotaga kiritilmaydi."
+    }
+   ],
+   "materials": [
+    {
+     "kind": "spec",
+     "title": "Rasmiy spetsifikatsiya (2026, avgust): S9–S10, 2-jadval 1.1, 2.1, 2.2",
+     "href": "https://api-portal.gov.uz/uploads/9/2026/08/24/59b441e2-c7e7-7a10-3c8d-ede25f8c0c9c_media_.pdf"
+    }
+   ],
+   "practice": {
+    "status": "review",
+    "draftCount": 15
+   },
+   "words": 381,
+   "titleMismatch": []
+  }
+ ],
+ "figures": {
+  "R-M2-01": {
+   "id": "R-M2-01",
+   "src": "asset:R-M2-01",
+   "kind": "map",
+   "title": "Dunyo materiklari",
+   "alt": "Oltita materik o‘zbekcha nomlangan dunyo xaritasi; ekvator va kengliklar berilgan.",
+   "note": "Natural Earth 1:110m, public domain. Siyosiy chegaralar yo‘q; maydon va masofani o‘lchash uchun emas.",
+   "w": 1800,
+   "h": 1080
+  },
+  "R-M2-02": {
+   "id": "R-M2-02",
+   "src": "asset:R-M2-02",
+   "kind": "map",
+   "title": "Raqamli mashq xaritasi (1–6)",
+   "alt": "Materiklar nom o‘rniga 1–6 raqamlari bilan ko‘rsatilgan dunyo konturi.",
+   "note": "Natural Earth 1:110m, public domain. Nomlarni o‘zingiz aniqlang; kalit bu sahifada berilmaydi.",
+   "w": 1800,
+   "h": 1080
+  },
+  "R-M4-01": {
+   "id": "R-M4-01",
+   "src": "asset:R-M4-01",
+   "kind": "map",
+   "title": "O‘zbekiston: 14 ma’muriy birlik",
+   "alt": "Qoraqalpog‘iston Respublikasi, 12 viloyat va Toshkent shahri raqamlar va ro‘yxat bilan.",
+   "note": "OCHA COD-AB (CC BY-IGO). O‘quv sxemasi: 2026 rasmiy chegara tasdig‘i o‘rnini bosmaydi.",
+   "w": 2340,
+   "h": 1440
+  },
+  "R-M6-01": {
+   "id": "R-M6-01",
+   "src": "asset:R-M6-01",
+   "kind": "climograph",
+   "title": "Toshkent yaqinidagi katak: iqlim, 1991–2020",
+   "alt": "Klimatogramma: ustunlar — oylik yog‘in, mm (chap o‘q); chiziq — oylik o‘rtacha harorat, °C (o‘ng o‘q); gorizontal o‘q — oylar 1–12.",
+   "note": "NASA POWER, MERRA-2 katagi — stansiya o‘lchovi emas. Yog‘in: mm/kun × o‘rtacha oy kunlari.",
+   "w": 1980,
+   "h": 1080
+  },
+  "R-M6-02": {
+   "id": "R-M6-02",
+   "src": "asset:R-M6-02",
+   "kind": "seasonal",
+   "title": "Mavsumiy yog‘in — Toshkent yaqinidagi katak, 1991–2020",
+   "alt": "Ustunli diagramma: qish, bahor, yoz va kuz yog‘ini, mm.",
+   "note": "Qish: XII–II. Oylik hosila qiymatlar yig‘indisi; stansiya emas.",
+   "w": 1600,
+   "h": 900
+  },
+  "R-M6-03": {
+   "id": "R-M6-03",
+   "src": "asset:R-M6-03",
+   "kind": "profile",
+   "title": "Chimyon atrofi — g‘arbdan sharqqa relyef profili",
+   "alt": "Relyef profili: gorizontal o‘q — A dan masofa, km; vertikal o‘q — balandlik, m; vertikal shkala bo‘rttirilgan.",
+   "note": "SRTM90m v3 (USGS), Open Topo Data. Muhandislik yoki xavfsizlik tasdig‘i emas.",
+   "w": 1600,
+   "h": 900
+  },
+  "R-M6-04": {
+   "id": "R-M6-04",
+   "src": "asset:R-M6-04",
+   "kind": "contour",
+   "title": "Balandlik gorizontallari fragmenti",
+   "alt": "Koordinatali relyef fragmenti; qo‘shni gorizontallar orasidagi kesim 100 m.",
+   "note": "SRTM90m v3, 11×11 namunadan interpolyatsiya. Dala o‘lchovi emas.",
+   "w": 1600,
+   "h": 1600
+  }
+ },
+ "data": {
+  "climate": [
+   {
+    "month": 1,
+    "temperature_c": 0.27,
+    "precip_mm_per_day": 1.48,
+    "days": 31.0,
+    "precip_mm": 45.88
+   },
+   {
+    "month": 2,
+    "temperature_c": 2.03,
+    "precip_mm_per_day": 2.08,
+    "days": 28.2667,
+    "precip_mm": 58.79
+   },
+   {
+    "month": 3,
+    "temperature_c": 7.62,
+    "precip_mm_per_day": 1.82,
+    "days": 31.0,
+    "precip_mm": 56.42
+   },
+   {
+    "month": 4,
+    "temperature_c": 13.91,
+    "precip_mm_per_day": 1.78,
+    "days": 30.0,
+    "precip_mm": 53.4
+   },
+   {
+    "month": 5,
+    "temperature_c": 19.92,
+    "precip_mm_per_day": 1.15,
+    "days": 31.0,
+    "precip_mm": 35.65
+   },
+   {
+    "month": 6,
+    "temperature_c": 26.08,
+    "precip_mm_per_day": 0.48,
+    "days": 30.0,
+    "precip_mm": 14.4
+   },
+   {
+    "month": 7,
+    "temperature_c": 28.88,
+    "precip_mm_per_day": 0.15,
+    "days": 31.0,
+    "precip_mm": 4.65
+   },
+   {
+    "month": 8,
+    "temperature_c": 27.34,
+    "precip_mm_per_day": 0.09,
+    "days": 31.0,
+    "precip_mm": 2.79
+   },
+   {
+    "month": 9,
+    "temperature_c": 21.22,
+    "precip_mm_per_day": 0.18,
+    "days": 30.0,
+    "precip_mm": 5.4
+   },
+   {
+    "month": 10,
+    "temperature_c": 13.66,
+    "precip_mm_per_day": 0.73,
+    "days": 31.0,
+    "precip_mm": 22.63
+   },
+   {
+    "month": 11,
+    "temperature_c": 6.67,
+    "precip_mm_per_day": 1.6,
+    "days": 30.0,
+    "precip_mm": 48.0
+   },
+   {
+    "month": 12,
+    "temperature_c": 1.68,
+    "precip_mm_per_day": 1.73,
+    "days": 31.0,
+    "precip_mm": 53.63
+   }
+  ],
+  "seasonal": [
+   {
+    "season": "Qish",
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "precip_mm": 158.3
+   },
+   {
+    "season": "Bahor",
+    "months": [
+     3,
+     4,
+     5
+    ],
+    "precip_mm": 145.47
+   },
+   {
+    "season": "Yoz",
+    "months": [
+     6,
+     7,
+     8
+    ],
+    "precip_mm": 21.84
+   },
+   {
+    "season": "Kuz",
+    "months": [
+     9,
+     10,
+     11
+    ],
+    "precip_mm": 76.03
+   }
+  ],
+  "profile": [
+   {
+    "km": 0.0,
+    "m": 1480.0
+   },
+   {
+    "km": 0.208,
+    "m": 1537.0
+   },
+   {
+    "km": 0.416,
+    "m": 1474.0
+   },
+   {
+    "km": 0.624,
+    "m": 1494.0
+   },
+   {
+    "km": 0.832,
+    "m": 1452.0
+   },
+   {
+    "km": 1.04,
+    "m": 1372.0
+   },
+   {
+    "km": 1.248,
+    "m": 1350.0
+   },
+   {
+    "km": 1.4561,
+    "m": 1379.0
+   },
+   {
+    "km": 1.6641,
+    "m": 1409.0
+   },
+   {
+    "km": 1.8721,
+    "m": 1448.0
+   },
+   {
+    "km": 2.0801,
+    "m": 1531.0
+   },
+   {
+    "km": 2.2881,
+    "m": 1599.0
+   },
+   {
+    "km": 2.4961,
+    "m": 1670.0
+   },
+   {
+    "km": 2.7041,
+    "m": 1755.0
+   },
+   {
+    "km": 2.9121,
+    "m": 1850.0
+   },
+   {
+    "km": 3.1201,
+    "m": 1773.0
+   },
+   {
+    "km": 3.3281,
+    "m": 1687.0
+   },
+   {
+    "km": 3.5361,
+    "m": 1625.0
+   },
+   {
+    "km": 3.7441,
+    "m": 1596.0
+   },
+   {
+    "km": 3.9521,
+    "m": 1535.0
+   },
+   {
+    "km": 4.1601,
+    "m": 1481.0
+   },
+   {
+    "km": 4.3682,
+    "m": 1441.0
+   },
+   {
+    "km": 4.5762,
+    "m": 1437.0
+   },
+   {
+    "km": 4.7842,
+    "m": 1397.0
+   },
+   {
+    "km": 4.9922,
+    "m": 1335.0
+   },
+   {
+    "km": 5.2002,
+    "m": 1336.0
+   },
+   {
+    "km": 5.4082,
+    "m": 1320.0
+   },
+   {
+    "km": 5.6162,
+    "m": 1281.0
+   },
+   {
+    "km": 5.8242,
+    "m": 1173.0
+   },
+   {
+    "km": 6.0322,
+    "m": 1135.0
+   },
+   {
+    "km": 6.2402,
+    "m": 1207.0
+   },
+   {
+    "km": 6.4482,
+    "m": 1276.0
+   },
+   {
+    "km": 6.6562,
+    "m": 1343.0
+   },
+   {
+    "km": 6.8642,
+    "m": 1389.0
+   },
+   {
+    "km": 7.0722,
+    "m": 1452.0
+   },
+   {
+    "km": 7.2803,
+    "m": 1467.0
+   },
+   {
+    "km": 7.4883,
+    "m": 1405.0
+   },
+   {
+    "km": 7.6963,
+    "m": 1380.0
+   },
+   {
+    "km": 7.9043,
+    "m": 1317.0
+   },
+   {
+    "km": 8.1123,
+    "m": 1256.0
+   },
+   {
+    "km": 8.3203,
+    "m": 1173.0
+   }
+  ],
+  "sources": {
+   "climate": {
+    "name": "NASA POWER Climatology API v2.10.1, MERRA-2, 1991–2020",
+    "point": {
+     "lat": 41.3,
+     "lon": 69.24
+    },
+    "url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+    "annual_mean_temperature_c": 14.17
+   },
+   "relief": {
+    "name": "SRTM90m v3 (USGS), Open Topo Data API",
+    "url": "https://www.opentopodata.org/datasets/srtm/"
+   }
+  }
+ }
+}

@@ -20,6 +20,7 @@ import { lessonStepsService, LessonStep } from '../lib/lessonStepsService';
 import StepLesson from '../components/lessonsteps/StepLesson';
 import { AIMentorBlock } from '../components/AIMentorBlock';
 import GeografiyaLessonView from '../components/geografiya/GeografiyaLessonView';
+import PackageCGate from '../components/geografiya/packageC/PackageCGate';
 import { GEOGRAFIYA_SLUG } from '../lib/courses';
 
 interface DbLessonMeta {
@@ -28,22 +29,64 @@ interface DbLessonMeta {
   moduleTitle?: string;
 }
 
-// Entry point: prefers the step-based (Stepik) model when the DB has steps for
-// this lesson; otherwise falls back to the legacy single-page mock lesson.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+type Access = 'checking' | 'ok' | 'locked_tier' | 'not_found' | 'error';
+
+// Entry point: Geografiya has its own lesson view; every other course uses the step model.
 export default function AttestatsiyaLesson() {
+  const { id, slug = ATTESTATSIYA_SLUG } = useParams<{ id: string; slug: string }>();
+  if (slug === GEOGRAFIYA_SLUG) {
+    return (
+      <PackageCGate>
+        <GeografiyaLessonView lessonId={id || ''} />
+      </PackageCGate>
+    );
+  }
+  return (
+    <div key={id}>
+      <StepModelLesson />
+    </div>
+  );
+}
+
+/** Locked by tier: the server returned no steps on purpose (lesson_access = 'locked_tier'). */
+function LockedLesson({ slug }: { slug: string }) {
+  return (
+    <div className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 space-y-3 text-left" data-testid="lesson-locked">
+      <div className="flex items-center gap-2 text-text-primary">
+        <Lock className="w-5 h-5 text-cta" aria-hidden />
+        <h1 className="text-xl font-extrabold">Bu dars Pro tarifda ochiladi</h1>
+      </div>
+      <p className="text-sm text-text-secondary">Free tarifda dastlabki 2 ta modul darslari ochiq. Qolgan modullar Pro tarifda.</p>
+      <Link to={coursePath(slug, 'obuna')} className="inline-flex rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-cta-ink">Pro tarif haqida</Link>
+    </div>
+  );
+}
+
+// Prefers the step-based (Stepik) model when the DB has steps for this lesson; legacy demo ids
+// (not UUIDs) keep the single-page mock lesson. The server decides access first.
+function StepModelLesson() {
   const { id, slug = ATTESTATSIYA_SLUG } = useParams<{ id: string; slug: string }>();
   const [steps, setSteps] = useState<LessonStep[] | null>(null); // null = loading
   const [meta, setMeta] = useState<DbLessonMeta | null>(null);
-
-  // If Geografiya course, render dedicated GeografiyaLessonView
-  if (slug === GEOGRAFIYA_SLUG) {
-    return <GeografiyaLessonView lessonId={id || ''} />;
-  }
+  const [access, setAccess] = useState<Access>('checking');
 
   useEffect(() => {
     let active = true;
     async function load() {
       if (!id) return;
+      if (UUID_RE.test(id)) {
+        const { data, error } = await supabase.rpc('lesson_access', { p_lesson: id });
+        if (!active) return;
+        const verdict = error ? 'error' : ((data as Access) ?? 'error');
+        setAccess(verdict);
+        if (verdict !== 'ok') {
+          setSteps([]);
+          return;
+        }
+      } else {
+        setAccess('ok');
+      }
       const loaded = await lessonStepsService.getLessonSteps(id);
       if (!active) return;
       if (loaded.length > 0) {
@@ -64,6 +107,16 @@ export default function AttestatsiyaLesson() {
       active = false;
     };
   }, [id]);
+
+  if (access === 'locked_tier') return <LockedLesson slug={slug} />;
+  if (access === 'not_found' || access === 'error') {
+    return (
+      <div role="alert" className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 text-left space-y-2">
+        <h1 className="text-xl font-extrabold text-text-primary">{access === 'error' ? 'Darsni yuklab bo‘lmadi' : 'Dars topilmadi'}</h1>
+        <Link to={coursePath(slug)} className="text-sm font-bold text-accent-blue underline">Kurs bosh sahifasiga qaytish</Link>
+      </div>
+    );
+  }
 
   if (steps === null) {
     return (
@@ -282,7 +335,7 @@ function LegacyLesson() {
       </div>
 
       {/* Video Block */}
-      <div className="aspect-video bg-[#020617] rounded-xl overflow-hidden relative group border border-border-card shadow-inner">
+      <div className="aspect-video bg-primary-bg rounded-xl overflow-hidden relative group border border-border-card shadow-inner">
         {lesson.videoUrl && isPlaying ? (
           <video 
             src={lesson.videoUrl} 
@@ -298,7 +351,7 @@ function LegacyLesson() {
             {/* Play Button */}
             <button 
               onClick={() => setIsPlaying(true)}
-              className="z-10 w-16 h-16 sm:w-20 sm:h-20 bg-[#3B7DD8] hover:bg-opacity-95 text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform duration-200"
+              className="z-10 w-16 h-16 sm:w-20 sm:h-20 bg-accent-blue hover:bg-opacity-95 text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform duration-200"
             >
               <Play className="w-8 h-8 sm:w-10 sm:h-10 fill-white translate-x-0.5" />
             </button>
@@ -315,7 +368,7 @@ function LegacyLesson() {
       {/* Text Synopsis (Markdown renderer simulator) */}
       <div className="bg-surface rounded-xl border border-border-card p-6 space-y-4">
         <div className="flex items-center space-x-2 pb-3 border-b border-border-card/50 mb-4">
-          <FileText className="w-5 h-5 text-[#3B7DD8]" />
+          <FileText className="w-5 h-5 text-accent-blue" />
           <h2 className="font-serif font-bold text-lg text-text-primary">Dars konspekti</h2>
         </div>
 
@@ -328,7 +381,7 @@ function LegacyLesson() {
       <div className="bg-surface rounded-xl border border-border-card p-6 shadow-sm space-y-6">
         <div className="flex items-center justify-between pb-3 border-b border-border-card/50">
           <div className="flex items-center space-x-2.5">
-            <div className="p-2 bg-[#eff6ff] dark:bg-[#1e293b] rounded-xl text-[#3B7DD8]">
+            <div className="p-2 bg-progress-soft dark:bg-border-card rounded-xl text-accent-blue">
               <HelpCircle className="w-5 h-5" />
             </div>
             <div className="text-left">
@@ -336,7 +389,7 @@ function LegacyLesson() {
               <p className="text-xs text-text-secondary">Ushbu dars bo'yicha kichik savol-javob</p>
             </div>
           </div>
-          <div className="bg-[#eff6ff] text-[#3B7DD8] dark:bg-[#1e293b] text-xs font-bold px-3 py-1.5 rounded-full flex items-center space-x-1">
+          <div className="bg-progress-soft text-accent-blue dark:bg-border-card text-xs font-bold px-3 py-1.5 rounded-full flex items-center space-x-1">
             <span>Ball:</span>
             <span className="font-mono text-xs font-extrabold">+10 ball / savol</span>
           </div>
@@ -362,7 +415,7 @@ function LegacyLesson() {
               </div>
               <div className="h-2 bg-primary-bg rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-[#3B7DD8] transition-all duration-300"
+                  className="h-full bg-accent-blue transition-all duration-300"
                   style={{ width: `${((currentQuizIndex) / quizQuestions.length) * 100}%` }}
                 />
               </div>
@@ -393,7 +446,7 @@ function LegacyLesson() {
                 } else if (locked) {
                   optionStyle = "border-border-card opacity-50 text-text-secondary bg-surface";
                 } else if (isSelected) {
-                  optionStyle = "border-[#3B7DD8] bg-[#eff6ff] dark:bg-[#1e293b] text-[#3B7DD8] font-semibold";
+                  optionStyle = "border-accent-blue bg-progress-soft dark:bg-border-card text-accent-blue font-semibold";
                 }
 
                 const disabled = locked || isWrongPick;
@@ -440,7 +493,7 @@ function LegacyLesson() {
                 <div className="flex justify-end">
                   <button
                     onClick={handleNextQuiz}
-                    className="inline-flex items-center space-x-2 bg-[#3B7DD8] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all cursor-pointer"
+                    className="inline-flex items-center space-x-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all cursor-pointer"
                   >
                     <span>Tushundim, davom etish</span>
                     <ArrowRight className="w-4 h-4" />
@@ -464,7 +517,7 @@ function LegacyLesson() {
         {prevLesson ? (
           <Link
             to={coursePath(slug, `dars/${prevLesson.id}`)}
-            className="inline-flex items-center space-x-2 text-sm font-semibold text-[#3B7DD8] hover:underline"
+            className="inline-flex items-center space-x-2 text-sm font-semibold text-accent-blue hover:underline"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Orqaga</span>
@@ -477,7 +530,7 @@ function LegacyLesson() {
           isQuizPassed ? (
             <Link
               to={coursePath(slug, `dars/${nextLesson.id}`)}
-              className="inline-flex items-center space-x-2 bg-[#3B7DD8] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all"
+              className="inline-flex items-center space-x-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all"
             >
               <span>Keyingi dars</span>
               <ArrowRight className="w-4 h-4" />
@@ -495,7 +548,7 @@ function LegacyLesson() {
           isQuizPassed ? (
             <Link
               to={coursePath(slug, 'testlar')}
-              className="inline-flex items-center space-x-2 bg-[#4CAF82] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all"
+              className="inline-flex items-center space-x-2 bg-success-green text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Testlarni boshlash</span>

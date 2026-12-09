@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from './supabase';
-import { ATTESTATSIYA_COURSE_ID, fetchCourseBySlug, type CourseMeta } from './courses';
+import { ATTESTATSIYA_COURSE_ID, fetchCourseBySlug, isCourseOpenable, type CourseMeta } from './courses';
 import { getCompletedLessonIds, syncUserProgress } from './lessonStepsService';
 import { useAuth } from '../contexts/AuthContext';
 import type { Module, Lesson } from '../data/attestatsiyaMocks';
+import { summarizeModules, type CourseSummary } from './courseSummary';
 
 /**
  * Reads the Attestatsiya course structure (modules + lessons + uz titles) from
@@ -148,28 +149,14 @@ export async function fetchAttestatsiyaCourse(userId?: string): Promise<Module[]
   return fetchCourseStructure(ATTESTATSIYA_COURSE_ID, userId);
 }
 
-export interface CourseProgress {
-  completed: number;
-  total: number;
-  percent: number;
-}
-
 /**
- * Computes lesson completion for a course from the same source the sidebar uses
- * (lesson completion set). Returns 0/0/0 when the course has no lessons.
+ * Course summary (lesson counts, percent, next lesson) for a user, computed
+ * from the same DB structure + completion set the course sidebar uses.
+ * Pass the userId — without it only the guest completion set is read.
  */
-export async function fetchCourseProgress(courseId: string, userId?: string): Promise<CourseProgress> {
+export async function fetchCourseSummary(courseId: string, userId?: string): Promise<CourseSummary> {
   const modules = await fetchCourseStructure(courseId, userId);
-  let total = 0;
-  let completed = 0;
-  for (const mod of modules) {
-    for (const lesson of mod.lessons) {
-      total += 1;
-      if (lesson.status === 'completed') completed += 1;
-    }
-  }
-  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
-  return { completed, total, percent };
+  return summarizeModules(modules);
 }
 
 interface UseAttestatsiyaCourse {
@@ -225,8 +212,11 @@ export function useCourse(slug: string | undefined): UseCourse {
   const [modules, setModules] = useState<Module[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const requestId = useRef(0);
 
   const load = useCallback(async () => {
+    const id = ++requestId.current;
+    const isStale = () => id !== requestId.current;
     setError(null);
     setNotFound(false);
     setCourse(null);
@@ -239,14 +229,19 @@ export function useCourse(slug: string | undefined): UseCourse {
 
     try {
       const meta = await fetchCourseBySlug(slug);
-      if (!meta) {
+      if (isStale()) return;
+      // Signing in is not enough for an unpublished course: only published courses or ones the
+      // server opened for preview (courses.preview_open, local/staging only) are reachable.
+      if (!meta || !isCourseOpenable(meta)) {
         setNotFound(true);
         return;
       }
       setCourse(meta);
       const data = await fetchCourseStructure(meta.id, user?.id);
+      if (isStale()) return;
       setModules(data);
     } catch (err) {
+      if (isStale()) return;
       console.error('[course] load failed:', err);
       setError('Kurs maʼlumotlarini yuklab boʻlmadi');
     }

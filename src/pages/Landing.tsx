@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { fetchPublishedCourses, type CourseMeta } from '../lib/courses';
+import { fetchPublishedCourses, type CourseMeta, ATTESTATSIYA_COURSE_ID } from '../lib/courses';
+import { useCourseVolumes, volumePhrase } from '../hooks/useCourseVolume';
 import { Seo } from '../components/Seo';
 import {
   PlatformShowcase,
@@ -32,6 +33,8 @@ import {
 } from 'lucide-react';
 
 export default function Landing() {
+  // Pro plan describes the informatika course: counts come from the same source as the cabinet.
+  const informatikaVolume = useCourseVolumes([ATTESTATSIYA_COURSE_ID])[ATTESTATSIYA_COURSE_ID];
   const { user, loading: authLoading } = useAuth();
   const [courses, setCourses] = useState<CourseMeta[]>([]);
   const [, setCoursesLoading] = useState(true);
@@ -96,7 +99,7 @@ export default function Landing() {
               <div className="flex flex-col sm:flex-row gap-3.5 mb-10">
                 <Link
                   to="/signup"
-                  className="inline-flex items-center justify-center gap-2 bg-accent-blue text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-accent-hover transition-colors shadow-sm active:scale-98 focus-visible:outline-2 focus-visible:outline-accent-blue"
+                  className="inline-flex items-center justify-center gap-2 bg-cta text-cta-ink px-8 py-4 rounded-xl font-bold text-base hover:bg-cta-hover transition-colors shadow-sm active:scale-98"
                 >
                   <span>Bepul boshlash</span>
                   <ArrowRight className="w-5 h-5" />
@@ -367,7 +370,7 @@ export default function Landing() {
                 <ul className="space-y-3.5 text-sm text-text-primary">
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>Barcha 8 ta modul va 50+ video/matn darslar</span>
+                    <span>Kursdagi barcha {volumePhrase(informatikaVolume, 'modul va darslar')}</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -410,7 +413,7 @@ export default function Landing() {
       {/* ─────────────────────────────────────────────────────────────────────────
           9. FINAL CALL TO ACTION (TYPOGRAPHIC & CLEAN COMPOSITION)
       ───────────────────────────────────────────────────────────────────────── */}
-      <section className="py-20 sm:py-24 bg-[#1262F5] text-white relative overflow-hidden transition-colors duration-200">
+      <section className="py-20 sm:py-24 bg-accent-blue text-white relative overflow-hidden transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="max-w-3xl mx-auto space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-semibold uppercase tracking-wider">
@@ -429,7 +432,7 @@ export default function Landing() {
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center pt-2">
               <Link
                 to="/signup"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-[#1262F5] px-9 py-4 rounded-xl font-bold text-base hover:bg-slate-100 transition-colors shadow-lg active:scale-98"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-accent-blue px-9 py-4 rounded-xl font-bold text-base hover:bg-slate-100 transition-colors shadow-lg active:scale-98"
               >
                 <span>Bepul boshlash</span>
                 <ArrowRight className="w-5 h-5" />

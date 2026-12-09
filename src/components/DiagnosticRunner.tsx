@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Bookmark, Clock, AlertTriangle, List, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Bookmark, Clock, AlertTriangle, List, X, Check } from 'lucide-react';
 import { DiagnosticQuestion, DiagnosticAnswer } from '../lib/diagnosticService';
 import { domainLabel } from '../lib/domains';
 import TestExitGuard from './TestExitGuard';
@@ -48,15 +48,15 @@ function ConfirmModal({
         {stats && (
           <div className="bg-primary-bg p-3.5 rounded-xl border border-border-card grid grid-cols-3 gap-2 text-center">
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Javob berilgan</p>
+              <p className="text-xs font-semibold text-text-secondary">Javob berilgan</p>
               <p className="text-lg font-serif font-extrabold text-success-green">{stats.answered}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Javob berilmagan</p>
+              <p className="text-xs font-semibold text-text-secondary">Javob berilmagan</p>
               <p className="text-lg font-serif font-extrabold text-text-secondary">{stats.unanswered}</p>
             </div>
             <div>
-              <p className="text-[10px] uppercase font-bold text-text-secondary">Belgilangan</p>
+              <p className="text-xs font-semibold text-text-secondary">Belgilangan</p>
               <p className="text-lg font-serif font-extrabold text-amber-500">{stats.flagged}</p>
             </div>
           </div>
@@ -72,7 +72,7 @@ function ConfirmModal({
           <button
             type="button"
             onClick={onConfirm}
-            className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-98 cursor-pointer"
+            className="flex-1 bg-cta hover:bg-cta-hover text-cta-ink py-3 rounded-xl text-sm font-bold shadow-sm transition-all active:scale-98 cursor-pointer"
           >
             {confirmText}
           </button>
@@ -82,9 +82,12 @@ function ConfirmModal({
   );
 }
 
+/** Diagnostic time limit — the intro screen shows this same value. */
+export const DIAGNOSTIC_DURATION_MIN = 120;
+
 export default function DiagnosticRunner({
   questions,
-  durationSeconds = 120 * 60,
+  durationSeconds = DIAGNOSTIC_DURATION_MIN * 60,
   onFinish
 }: DiagnosticRunnerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -256,7 +259,7 @@ export default function DiagnosticRunner({
           </button>
           <button
             onClick={() => setShowSubmit(true)}
-            className="bg-accent-blue hover:bg-accent-hover text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-98 cursor-pointer shrink-0"
+            className="border-2 border-accent-blue text-accent-blue hover:bg-progress-soft px-4 sm:px-5 py-2 rounded-xl text-sm font-bold transition-colors active:scale-98 cursor-pointer shrink-0"
           >
             Yakunlash
           </button>
@@ -388,15 +391,16 @@ export default function DiagnosticRunner({
           {/* Scrollable question area (only this scrolls, if long) — centered, max 720px */}
           <div className="flex-1 min-h-0 overflow-y-auto py-4">
             <div className="max-w-[720px] mx-auto w-full space-y-5">
-            <h2 className="text-lg sm:text-xl font-serif font-extrabold text-text-primary leading-relaxed">
+            <h2 className="text-lg sm:text-[22px] font-bold text-text-primary leading-snug">
               {current.text}
             </h2>
             {current.questionType === 'input' ? (
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-text-secondary uppercase tracking-widest">
+                <label htmlFor="diag-input-answer" className="text-sm font-semibold text-text-secondary">
                   Javobingizni kiriting
                 </label>
                 <input
+                  id="diag-input-answer"
                   type="text"
                   inputMode="text"
                   autoComplete="off"
@@ -414,18 +418,17 @@ export default function DiagnosticRunner({
                   <button
                     key={idx}
                     onClick={() => selectOption(idx)}
-                    className={`w-full flex items-center text-left min-h-[54px] px-4 sm:px-5 py-3.5 rounded-xl border transition-all duration-150 cursor-pointer group ${isSelected ? 'bg-accent-blue/10 border-accent-blue font-semibold' : 'bg-surface border-border-card hover:bg-surface-hover hover:border-accent-blue/45'}`}
+                    aria-pressed={isSelected}
+                    data-answer-option
+                    className={`w-full flex items-center text-left min-h-[54px] px-4 sm:px-5 py-3.5 rounded-xl border-2 transition-colors duration-150 cursor-pointer ${isSelected ? 'bg-progress-soft border-accent-blue' : 'bg-surface border-border-card hover:border-border-strong hover:bg-surface-hover'}`}
                   >
-                    <div className={`w-5.5 h-5.5 rounded-full border flex items-center justify-center mr-4 shrink-0 transition-colors ${isSelected ? 'border-accent-blue bg-accent-blue' : 'border-border-card group-hover:border-accent-blue/40'}`}>
-                      {isSelected ? (
-                        <div className="w-2 h-2 rounded-full bg-white" />
-                      ) : (
-                        <span className="text-[10px] font-bold text-text-secondary group-hover:text-text-primary">{String.fromCharCode(65 + idx)}</span>
-                      )}
-                    </div>
-                    <span className={`text-sm leading-relaxed ${isSelected ? 'text-text-primary' : 'text-text-secondary group-hover:text-text-primary'}`}>
+                    <span className={`w-7 h-7 rounded-full border-2 flex items-center justify-center mr-4 shrink-0 text-xs font-bold transition-colors ${isSelected ? 'border-accent-blue bg-accent-blue text-white' : 'border-border-strong text-text-secondary'}`} aria-hidden>
+                      {isSelected ? <Check className="w-4 h-4" strokeWidth={3} /> : String.fromCharCode(65 + idx)}
+                    </span>
+                    <span className={`text-[15px] leading-relaxed text-text-primary ${isSelected ? 'font-semibold' : ''}`}>
                       {option}
                     </span>
+                    {isSelected && <span className="sr-only">(tanlangan)</span>}
                   </button>
                 );
               })}
@@ -439,7 +442,7 @@ export default function DiagnosticRunner({
             <button
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="inline-flex items-center gap-2 border border-border-card hover:bg-surface-hover text-text-secondary hover:text-text-primary px-4 sm:px-6 py-3 rounded-xl text-xs font-bold disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 border border-border-strong hover:bg-surface-hover text-text-primary px-4 sm:px-6 py-3 rounded-xl text-sm font-bold disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Oldingi</span>
@@ -454,7 +457,7 @@ export default function DiagnosticRunner({
               </button>
               <button
                 onClick={() => (currentIndex === questions.length - 1 ? setShowSubmit(true) : handleNext())}
-                className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-hover text-white px-5 sm:px-7 py-3 rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer"
+                className={`inline-flex items-center gap-2 px-5 sm:px-7 py-3 rounded-xl text-sm font-bold shadow-sm transition-colors cursor-pointer ${currentIndex === questions.length - 1 ? 'bg-cta hover:bg-cta-hover text-cta-ink' : 'bg-accent-blue hover:bg-accent-hover text-white'}`}
               >
                 <span>{currentIndex === questions.length - 1 ? 'Yakunlash' : 'Keyingi'}</span>
                 {currentIndex < questions.length - 1 && <ChevronRight className="w-4 h-4" />}

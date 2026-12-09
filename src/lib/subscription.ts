@@ -32,6 +32,17 @@ const TIER_LIMITS: Record<SubscriptionTier, SubscriptionLimits> = {
   },
 };
 
+/** Limits of a tier (for comparison tables), independent of the current user's tier. */
+export function getTierLimits(tier: SubscriptionTier): SubscriptionLimits {
+  return TIER_LIMITS[tier];
+}
+
+/** Pro price in so'm per month — the single source for the pricing screen. */
+export const PRO_PRICE_UZS = 99000;
+export const PRO_BILLING_PERIOD = 'oy';
+/** Limits at or above this are presented as "cheksiz". */
+export const UNLIMITED_THRESHOLD = 999;
+
 const TIER_KEY = 'nur_academy_subscription_tier';
 const MOCK_COUNT_KEY = 'nur_academy_mock_exam_count';
 const DIAGNOSTIC_COUNT_KEY = 'nur_academy_diagnostic_count';

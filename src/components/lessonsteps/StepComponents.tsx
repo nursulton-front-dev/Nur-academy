@@ -3,6 +3,7 @@ import { ArrowRight, AlertTriangle, BookOpen, PlayCircle, Target, Sparkles, type
 import { LessonStep } from '../../lib/lessonStepsService';
 import { renderMarkdown } from '../../lib/markdown';
 import { LessonIntroIllustration } from './LessonIntroIllustration';
+import { primaryAction } from '../app/actionStyles';
 
 interface StepProps {
   step: LessonStep;
@@ -10,6 +11,8 @@ interface StepProps {
   isLastLesson?: boolean;
   videoUrl?: string | null;
   isFirstStep?: boolean;
+  /** "Oldingi" control rendered at the start of the step footer. */
+  back?: React.ReactNode;
 }
 
 // Small colored eyebrow that makes each step type recognizable at a glance.
@@ -29,25 +32,26 @@ function StepEyebrow({ icon: Icon, label, color }: { icon: LucideIcon; label: st
   );
 }
 
-function ContinueButton({ label, onClick, tone = 'blue' }: { label: string; onClick: () => void; tone?: 'blue' | 'green' | 'red' }) {
-  const cls =
-    tone === 'green'
-      ? 'bg-[#4CAF82] hover:bg-[#429a72] shadow-[#4CAF82]/15'
-      : tone === 'red'
-      ? 'bg-[#E0735C] hover:bg-[#cf6450] shadow-[#E0735C]/15'
-      : 'bg-[#3B7DD8] hover:bg-[#3570c4] shadow-[#3B7DD8]/15';
+function ContinueButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button
-      onClick={onClick}
-      className={`inline-flex w-full sm:w-auto items-center justify-center gap-2 ${cls} text-white px-7 py-4 rounded-xl text-sm font-bold shadow-md transition-all active:scale-[0.98] cursor-pointer`}
-    >
-      {label} <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+    <button type="button" onClick={onClick} className={`${primaryAction} w-full px-7 py-3.5 sm:w-auto`}>
+      {label} <ArrowRight className="h-4 w-4 stroke-[2.5]" aria-hidden />
     </button>
   );
 }
 
+/** Bottom row of every step: back on the left, the step's single forward action on the right. */
+export function StepFooter({ back, children }: { back?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <div className="mt-10 flex flex-col-reverse gap-3 border-t border-border-card pt-6 sm:flex-row sm:items-center sm:justify-between">
+      {back ?? <span aria-hidden />}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">{children}</div>
+    </div>
+  );
+}
+
 // Plain reading step — the markdown renderer carries the premium styling.
-export function TextStep({ step, onComplete, isFirstStep }: StepProps) {
+export function TextStep({ step, onComplete, isFirstStep, back }: StepProps) {
   if (isFirstStep) {
     return (
       <div className="w-full">
@@ -62,28 +66,28 @@ export function TextStep({ step, onComplete, isFirstStep }: StepProps) {
               </h1>
             )}
             
-            <div className="text-text-secondary text-base sm:text-lg leading-relaxed">
+            <div className="max-w-[70ch] text-text-secondary text-base sm:text-lg leading-relaxed">
               {renderMarkdown(step.content || '')}
             </div>
 
             {/* Goals / Motivational block */}
-            <div className="bg-gradient-to-br from-[#3B7DD8]/[0.04] to-[#3B7DD8]/[0.01] dark:from-[#3B7DD8]/[0.08] dark:to-transparent border border-[#3B7DD8]/20 rounded-3xl p-6 sm:p-8 shadow-sm flex gap-4 items-start mt-8">
-              <div className="p-3 bg-[#3B7DD8] text-white rounded-2xl shrink-0 shadow-md shadow-[#3B7DD8]/20">
+            <div className="bg-gradient-to-br from-accent-blue/[0.04] to-accent-blue/[0.01] dark:from-accent-blue/[0.08] dark:to-transparent border border-accent-blue/20 rounded-3xl p-6 sm:p-8 shadow-sm flex gap-4 items-start mt-8">
+              <div className="p-3 bg-accent-blue text-white rounded-2xl shrink-0 shadow-md shadow-accent-blue/20">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-base sm:text-lg font-bold text-text-primary mb-3">Bu darsda oʻrganasiz</h3>
-                <div className="flex flex-wrap gap-2 text-[13px] font-semibold text-[#3B7DD8]">
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#3B7DD8]/10 dark:bg-[#3B7DD8]/15 border border-[#3B7DD8]/10">✓ Nazariy tushunchalar</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#3B7DD8]/10 dark:bg-[#3B7DD8]/15 border border-[#3B7DD8]/10">✓ Kiber-kviz orqali bilimni tekshirish</span>
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#3B7DD8]/10 dark:bg-[#3B7DD8]/15 border border-[#3B7DD8]/10">✓ AI Mentor tahlili</span>
+                <div className="flex flex-wrap gap-2 text-[13px] font-semibold text-accent-blue">
+                  <span className="px-3.5 py-1.5 rounded-full bg-accent-blue/10 dark:bg-accent-blue/15 border border-accent-blue/10">✓ Nazariy tushunchalar</span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-accent-blue/10 dark:bg-accent-blue/15 border border-accent-blue/10">✓ Kiber-kviz orqali bilimni tekshirish</span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-accent-blue/10 dark:bg-accent-blue/15 border border-accent-blue/10">✓ AI Mentor tahlili</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-6">
+            <StepFooter back={back}>
               <ContinueButton label="Darsni boshlash" onClick={() => onComplete(true)} />
-            </div>
+            </StepFooter>
           </div>
 
           {/* Right Column: Illustration */}
@@ -102,30 +106,30 @@ export function TextStep({ step, onComplete, isFirstStep }: StepProps) {
     <div className="w-full space-y-8">
       <StepEyebrow icon={BookOpen} label="Nazariya" color="#3B7DD8" />
       {step.title && (
-        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary mb-6 leading-tight border-l-4 border-[#3B7DD8] pl-5">
+        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary mb-6 leading-tight border-l-4 border-accent-blue pl-5">
           {step.title}
         </h2>
       )}
-      <div className="text-text-primary leading-relaxed text-base sm:text-lg max-w-none prose prose-blue dark:prose-invert">
+      <div className="text-text-primary leading-relaxed text-base sm:text-lg max-w-[70ch] prose prose-blue dark:prose-invert">
         {renderMarkdown(step.content || '')}
       </div>
-      <div className="pt-6">
+      <StepFooter back={back}>
         <ContinueButton label="Tushundim, keyingi qadam" onClick={() => onComplete(true)} />
-      </div>
+      </StepFooter>
     </div>
   );
 }
 
-export function CommonMistakesStep({ step, onComplete }: StepProps) {
+export function CommonMistakesStep({ step, onComplete, back }: StepProps) {
   return (
     <div className="w-full space-y-8">
       <StepEyebrow icon={AlertTriangle} label="Xatolar tahlili" color="#E0735C" />
-      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-[#E0735C]/[0.03] dark:bg-[#E0735C]/[0.08] border-[#E0735C]/20 shadow-sm relative overflow-hidden">
+      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-error-red/[0.03] dark:bg-error-red/[0.08] border-error-red/20 shadow-sm relative overflow-hidden">
         {/* Subtle background light */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#E0735C]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-error-red/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-8 relative z-10">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#E0735C] text-white shadow-md shadow-[#E0735C]/20">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-error-red text-white shadow-md shadow-error-red/20">
             <AlertTriangle className="w-6 h-6" />
           </div>
           <div>
@@ -135,27 +139,27 @@ export function CommonMistakesStep({ step, onComplete }: StepProps) {
             <p className="text-sm text-text-secondary mt-1">Ushbu mavzuda eng ko'p yo'l qo'yiladigan xatolar va ularni to'g'rilash usullari</p>
           </div>
         </div>
-        <div className="text-text-primary leading-relaxed text-base sm:text-lg relative z-10 max-w-none prose prose-red dark:prose-invert">
+        <div className="text-text-primary leading-relaxed text-base sm:text-lg relative z-10 max-w-[70ch] prose prose-red dark:prose-invert">
           {renderMarkdown(step.content || '')}
         </div>
       </div>
-      <div className="pt-4">
-        <ContinueButton label="Eslab qoldim, keyingi qadam" onClick={() => onComplete(true)} tone="red" />
-      </div>
+      <StepFooter back={back}>
+        <ContinueButton label="Eslab qoldim, keyingi qadam" onClick={() => onComplete(true)} />
+      </StepFooter>
     </div>
   );
 }
 
-export function SummaryStep({ step, onComplete, isLastLesson }: StepProps) {
+export function SummaryStep({ step, onComplete, isLastLesson, back }: StepProps) {
   return (
     <div className="w-full space-y-8">
       <StepEyebrow icon={Target} label="Dars yakuni" color="#4CAF82" />
-      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-[#4CAF82]/[0.03] dark:bg-[#4CAF82]/[0.08] border-[#4CAF82]/20 shadow-sm relative overflow-hidden">
+      <div className="w-full rounded-3xl border-2 p-8 sm:p-10 bg-success-green/[0.03] dark:bg-success-green/[0.08] border-success-green/20 shadow-sm relative overflow-hidden">
         {/* Subtle background light */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#4CAF82]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-success-green/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-8 relative z-10">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#4CAF82] text-white shadow-md shadow-[#4CAF82]/20">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-success-green text-white shadow-md shadow-success-green/20">
             <Target className="w-6 h-6" />
           </div>
           <div>
@@ -165,17 +169,13 @@ export function SummaryStep({ step, onComplete, isLastLesson }: StepProps) {
             <p className="text-sm text-text-secondary mt-1">Darsning qisqacha mazmuni va asosiy xulosalari</p>
           </div>
         </div>
-        <div className="text-text-primary leading-relaxed text-base sm:text-lg relative z-10 max-w-none prose prose-green dark:prose-invert">
+        <div className="text-text-primary leading-relaxed text-base sm:text-lg relative z-10 max-w-[70ch] prose prose-green dark:prose-invert">
           {renderMarkdown(step.content || '')}
         </div>
       </div>
-      <div className="pt-4 flex flex-col sm:flex-row sm:justify-end">
-        <ContinueButton
-          label={isLastLesson ? 'Modulni yakunlash' : 'Keyingi darsga oʻtish'}
-          onClick={() => onComplete(true)}
-          tone="green"
-        />
-      </div>
+      <StepFooter back={back}>
+        <ContinueButton label={isLastLesson ? 'Modulni yakunlash' : 'Keyingi darsga oʻtish'} onClick={() => onComplete(true)} />
+      </StepFooter>
     </div>
   );
 }
@@ -186,14 +186,14 @@ function youtubeEmbed(url: string): string | null {
   return m ? `https://www.youtube.com/embed/${m[1]}` : null;
 }
 
-export function VideoStep({ step, onComplete, videoUrl }: StepProps) {
+export function VideoStep({ step, onComplete, videoUrl, back }: StepProps) {
   const url = videoUrl || '';
   const embed = url ? youtubeEmbed(url) : null;
   return (
     <div className="w-full space-y-8">
       <StepEyebrow icon={PlayCircle} label="Videodars" color="#3B7DD8" />
       {step.title && (
-        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary border-l-4 border-[#3B7DD8] pl-5 mb-6">
+        <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-text-primary border-l-4 border-accent-blue pl-5 mb-6">
           {step.title}
         </h2>
       )}
@@ -208,19 +208,19 @@ export function VideoStep({ step, onComplete, videoUrl }: StepProps) {
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center text-text-secondary gap-3 bg-surface-muted/30">
-            <PlayCircle className="w-12 h-12 text-[#3B7DD8] animate-pulse" />
+            <PlayCircle className="w-12 h-12 text-accent-blue animate-pulse" />
             <span className="text-sm font-semibold">Video havola yuklanmoqda yoki mavjud emas</span>
           </div>
         )}
       </div>
       {step.content && (
-        <div className="text-text-primary text-base sm:text-lg leading-relaxed bg-surface/50 border border-border-card/60 p-6 sm:p-8 rounded-3xl mt-6 max-w-none prose prose-blue dark:prose-invert">
+        <div className="text-text-primary text-base sm:text-lg leading-relaxed bg-surface/50 border border-border-card/60 p-6 sm:p-8 rounded-3xl mt-6 max-w-[70ch] prose prose-blue dark:prose-invert">
           {renderMarkdown(step.content)}
         </div>
       )}
-      <div className="pt-6">
+      <StepFooter back={back}>
         <ContinueButton label="Koʻrdim, keyingi qadam" onClick={() => onComplete(true)} />
-      </div>
+      </StepFooter>
     </div>
   );
 }

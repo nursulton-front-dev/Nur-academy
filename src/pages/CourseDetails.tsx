@@ -4,12 +4,15 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import { PlayCircle, CheckCircle, Circle, Lock } from 'lucide-react';
 import { Seo } from '../components/Seo';
+import SubjectCover from '../components/subject/SubjectCover';
+import { resolveSubject } from '../lib/subjects';
+import { useLoginRedirect } from '../hooks/useLoginRedirect';
 
 interface CourseData {
   id: string;
+  slug: string;
   title: string;
   description: string;
-  cover_url: string;
 }
 
 interface Lesson {
@@ -29,6 +32,7 @@ interface Module {
 export default function CourseDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const goToLogin = useLoginRedirect();
   const { user } = useAuth();
   
   const [course, setCourse] = useState<CourseData | null>(null);
@@ -59,9 +63,9 @@ export default function CourseDetails() {
 
         setCourse({
           id: courseData.id,
+          slug: courseData.slug || '',
           title: courseTrans?.title || courseData.title,
-          description: courseTrans?.description || courseData.description || '',
-          cover_url: courseData.cover_url || ''
+          description: courseTrans?.description || courseData.description || ''
         });
 
         // Fetch modules and lessons
@@ -142,7 +146,7 @@ export default function CourseDetails() {
 
   const handleEnroll = async () => {
     if (!user) {
-      navigate('/login');
+      goToLogin();
       return;
     }
     if (!id || isEnrolled) return;
@@ -202,7 +206,6 @@ export default function CourseDetails() {
         description={course?.description
           ? `${course.description.slice(0, 140)}…`
           : 'Nur Academy kursida attestatsiyaga tayyorlaning: darslar, testlar va mock imtihonlar.'}
-        image={course?.cover_url || undefined}
         type="article"
       />
       {/* Course Header */}
@@ -210,9 +213,7 @@ export default function CourseDetails() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <div className="w-full md:w-1/3 aspect-video rounded-xl overflow-hidden bg-surface-muted border border-border-card shrink-0">
-              {course.cover_url && (
-                <img src={course.cover_url} alt={course.title} className="w-full h-full object-cover" />
-              )}
+              <SubjectCover subject={resolveSubject({ slug: course.slug, title: course.title })} layout="tile" className="h-full w-full" />
             </div>
             <div className="flex-1">
               <h1 className="text-3xl md:text-4xl font-serif font-bold text-text-primary mb-4">{course.title}</h1>
@@ -280,7 +281,7 @@ export default function CourseDetails() {
                         {isModuleCompleted ? <CheckCircle className="w-6 h-6 text-white" /> : String(mIndex + 1).padStart(2, '0')}
                       </div>
                       
-                      <div className="absolute -bottom-10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-text-primary text-white text-xs py-1 px-3 rounded shadow-lg">
+                      <div className="absolute -bottom-10 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity bg-surface text-white text-xs py-1 px-3 rounded shadow-lg">
                         {module.title}
                       </div>
                       

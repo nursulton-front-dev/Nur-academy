@@ -1,14 +1,23 @@
 import React, { createContext, useContext } from 'react';
+import type { Module } from '../data/attestatsiyaMocks';
+import type { CourseSummary } from '../lib/courseSummary';
 
 /**
- * Identity of the course currently being viewed under /kurs/:slug.
- * Provided by CourseLayout; consumed by course pages so they can build
- * slug-aware links and (later) drop the hardcoded course_id.
+ * The course currently viewed under /kurs/:slug, provided by CourseLayout.
+ * Pages read modules and the lesson summary from here instead of fetching
+ * again, so the sidebar, course home and Natija va tahlil share one source.
  */
 export interface CourseContextValue {
   slug: string;
   courseId: string;
   title: string;
+  /** courses.exam_duration_minutes; null until loaded or when the column is missing. */
+  examDurationMinutes: number | null;
+  modules: Module[] | null;
+  summary: CourseSummary | null;
+  loading: boolean;
+  error: string | null;
+  reload: () => void;
 }
 
 const CourseContext = createContext<CourseContextValue | null>(null);

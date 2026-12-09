@@ -57,3 +57,32 @@ export function PageHeader({ title, description, action, breadcrumbs }: PageHead
 export function PageContent({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return <div className={`space-y-6 ${className}`}>{children}</div>;
 }
+
+interface ScreenHeaderProps {
+  title: string;
+  /** One-line summary; each item is shown once, joined with " · ". */
+  summary?: string[];
+  action?: React.ReactNode;
+}
+
+/** Course-screen header: large title and a single summary line instead of stat cards. */
+export function ScreenHeader({ title, summary, action }: ScreenHeaderProps) {
+  return (
+    <header className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-[2.5rem]">{title}</h1>
+        {summary && summary.length > 0 && (
+          <ul className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-base text-text-secondary sm:text-lg">
+            {summary.map((item, i) => (
+              <li key={item} className="flex items-center gap-2">
+                {i > 0 && <span aria-hidden>·</span>}
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {action && <div className="shrink-0">{action}</div>}
+    </header>
+  );
+}
