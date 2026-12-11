@@ -1,6 +1,5 @@
 /* One interface family for the whole platform. Onest covers Uzbek Latin
    including oʻ/gʻ written with U+02BB, U+2018 and U+02BC (Manrope does not). */
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 /* Drive Tailwind's `dark:` variant from the `.dark` class toggled by

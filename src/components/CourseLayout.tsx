@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Outlet, useLocation, useMatch, useParams, Navigate } from 'react-router-dom';
+import RouteFallback from './RouteFallback';
 import { X } from 'lucide-react';
 import { learningEngineService } from '../lib/learningEngine';
 import { useCourse } from '../lib/attestatsiyaCourse';
@@ -156,7 +157,9 @@ export default function CourseLayout() {
           )}
 
           <main id="main-content" className={`flex-1 min-w-0 overflow-y-auto ${isLesson ? 'bg-surface-hover' : 'bg-surface'}`}>
-            <Outlet />
+            <Suspense fallback={<RouteFallback />}>
+              <Outlet />
+            </Suspense>
           </main>
         </div>
       </div>
