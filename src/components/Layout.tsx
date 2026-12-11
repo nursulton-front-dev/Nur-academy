@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import RouteFallback from './RouteFallback';
 import { Menu, X } from 'lucide-react';
 import { useAppUser } from '../hooks/useAppUser';
 import { useDismissable } from '../hooks/useDismissable';
@@ -137,7 +138,9 @@ export function Layout() {
       </header>
 
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       {!isLanding && <SiteFooter />}

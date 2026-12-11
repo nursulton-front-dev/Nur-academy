@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -18,31 +18,31 @@ import { AdminRoute } from './components/AdminRoute';
 // Existing routes
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
-import Dashboard from './pages/Dashboard';
-import CourseCatalog from './pages/CourseCatalog';
-import CourseDetails from './pages/CourseDetails';
-import MyLearning from './pages/MyLearning';
-import Lesson from './pages/Lesson';
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('./pages/ResetPassword'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const CourseCatalog = lazy(() => import('./pages/CourseCatalog'));
+const CourseDetails = lazy(() => import('./pages/CourseDetails'));
+const MyLearning = lazy(() => import('./pages/MyLearning'));
+const Lesson = lazy(() => import('./pages/Lesson'));
 
 // Course section components
 import CourseLayout from './components/CourseLayout';
-import AttestatsiyaLesson from './pages/AttestatsiyaLesson';
-import AttestatsiyaTests from './pages/AttestatsiyaTests';
-import AttestatsiyaMockExams from './pages/AttestatsiyaMockExams';
-import AttestatsiyaExam from './pages/AttestatsiyaExam';
-import AttestatsiyaExamResult from './pages/AttestatsiyaExamResult';
-import DevStatus from './pages/DevStatus';
-import Diagnostic from './pages/Diagnostic';
-import AttestatsiyaOnboarding from './pages/AttestatsiyaOnboarding';
-import Certificates from './pages/Certificates';
-import ErrorNotebook from './pages/ErrorNotebook';
-import Konspektlar from './pages/Konspektlar';
-import Pricing from './pages/Pricing';
-import AdminPanel from './pages/AdminPanel';
-import AttestatsiyaResults from './pages/AttestatsiyaResults';
-import Feedback from './pages/Feedback';
+const AttestatsiyaLesson = lazy(() => import('./pages/AttestatsiyaLesson'));
+const AttestatsiyaTests = lazy(() => import('./pages/AttestatsiyaTests'));
+const AttestatsiyaMockExams = lazy(() => import('./pages/AttestatsiyaMockExams'));
+const AttestatsiyaExam = lazy(() => import('./pages/AttestatsiyaExam'));
+const AttestatsiyaExamResult = lazy(() => import('./pages/AttestatsiyaExamResult'));
+const DevStatus = lazy(() => import('./pages/DevStatus'));
+const Diagnostic = lazy(() => import('./pages/Diagnostic'));
+const AttestatsiyaOnboarding = lazy(() => import('./pages/AttestatsiyaOnboarding'));
+const Certificates = lazy(() => import('./pages/Certificates'));
+const ErrorNotebook = lazy(() => import('./pages/ErrorNotebook'));
+const Konspektlar = lazy(() => import('./pages/Konspektlar'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const AdminPanel = lazy(() => import('./pages/AdminPanel'));
+const AttestatsiyaResults = lazy(() => import('./pages/AttestatsiyaResults'));
+const Feedback = lazy(() => import('./pages/Feedback'));
 import NotFound from './pages/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
 import { PublicOnlyRoute } from './components/PublicOnlyRoute';
