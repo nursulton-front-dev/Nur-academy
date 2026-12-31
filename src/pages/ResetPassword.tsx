@@ -95,7 +95,7 @@ export default function ResetPassword() {
     }
   };
 
-  const seo = <Seo title="Yangi parol | Nur Academy" description="Nur Academy hisobingiz uchun yangi parol." noindex />;
+  const seo = <Seo title="Yangi parol | Sultan’s Academy" description="Sultan’s Academy hisobingiz uchun yangi parol." noindex />;
 
   if (stage === 'checking') {
     return (

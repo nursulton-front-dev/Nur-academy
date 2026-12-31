@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clock, ListChecks, Lock } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Clock, ListChecks, Lock } from 'lucide-react';
 import { coursePath, GEOGRAFIYA_SLUG } from '../lib/courses';
 import { mockExams, type MockExam } from '../data/attestatsiyaMocks';
 import { getTierLimits, UNLIMITED_THRESHOLD } from '../lib/subscription';
@@ -62,7 +62,7 @@ function InformatikaMockExams({ slug }: { slug: string }) {
       />
 
       {/* Variants available ≠ attempts allowed by the tariff — shown side by side, never merged. */}
-      <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-progress-soft px-4 py-3 text-[15px] text-text-primary">
+      <p className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md bg-progress-soft px-4 py-3 text-[15px] text-text-primary">
         <span>
           Tarifingiz: <strong>{tierLoading ? '…' : isPro ? 'Pro' : 'Free'}</strong> — {tierLoading ? '…' : attemptsText}.
         </span>
@@ -73,7 +73,7 @@ function InformatikaMockExams({ slug }: { slug: string }) {
         )}
       </p>
 
-      <div role="tablist" aria-label="Mock imtihonlar" className="mb-4 inline-flex rounded-xl border border-border-card bg-surface-muted p-1" onKeyDown={onTabKey}>
+      <div role="tablist" aria-label="Mock imtihonlar" className="mb-4 inline-flex rounded-md border border-border-card bg-surface-muted p-1" onKeyDown={onTabKey}>
         {(
           [
             ['available', 'Mavjud', available.length],
@@ -91,7 +91,7 @@ function InformatikaMockExams({ slug }: { slug: string }) {
             tabIndex={tab === key ? 0 : -1}
             onClick={() => select(key)}
             className={`rounded-lg px-4 py-2 text-[15px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30 ${
-              tab === key ? 'bg-surface text-text-primary shadow-[0_1px_2px_rgba(21,40,39,0.1)]' : 'text-text-secondary hover:text-text-primary'
+              tab === key ? 'bg-surface text-text-primary shadow-[0_1px_2px_rgba(43,6,20,0.1)]' : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             {label} <span className="tabular-nums">({count})</span>
@@ -146,7 +146,7 @@ interface ExamRowProps {
 const ExamRow: React.FC<ExamRowProps> = ({ exam, duration, done, onStart, onResult }) => {
   const locked = exam.status === 'locked';
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-border-card bg-surface px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4">
+    <li className="flex flex-col gap-3 rounded-lg border border-border-card bg-surface px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4">
       <div className="min-w-0 flex-1">
         <h2 className="text-[17px] font-bold leading-snug text-text-primary">{exam.title}</h2>
         <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-text-secondary">
@@ -160,7 +160,7 @@ const ExamRow: React.FC<ExamRowProps> = ({ exam, duration, done, onStart, onResu
         </p>
       </div>
       {locked ? (
-        <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-secondary">
+        <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-secondary">
           <Lock className="h-4 w-4" aria-hidden /> Yopiq
         </span>
       ) : (
@@ -171,7 +171,7 @@ const ExamRow: React.FC<ExamRowProps> = ({ exam, duration, done, onStart, onResu
             </button>
           )}
           <button type="button" onClick={onStart} aria-label={`${exam.title}: boshlash`} className={`${primaryAction} flex-1 px-5 sm:flex-none`}>
-            Boshlash <ArrowRight className="h-4 w-4" aria-hidden />
+            Boshlash
           </button>
         </div>
       )}

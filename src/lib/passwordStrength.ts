@@ -1,5 +1,5 @@
 /**
- * Nur Academy - Client-Side Password Strength Estimator
+ * Sultan’s Academy - Client-Side Password Strength Estimator
  *
  * Evaluates password entropy, length, predictability, repetitions,
  * and character variety to provide 4-tier visual feedback in Uzbek Latin.
@@ -34,6 +34,8 @@ const COMMON_PREDICTABLE_PATTERNS = [
   'qwerty',
   'asdfgh',
   'nuracademy',
+  'sultanacademy',
+  'sultansacademy',
   'attestatsiya',
   'o‘qituvchi',
   'oqituvchi',

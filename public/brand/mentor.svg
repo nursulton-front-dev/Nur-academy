@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Doʻppi: black skullcap with the four white qalampir (pepper) motifs; the ustoz's hat. -->
+  <path d="M0 0h48v48H0z" fill="#4b0d23"/>
+  <path d="M8 31C8 17 14 9 24 7c10 2 16 10 16 24-9 4.500-23 4.500-32 0Z" fill="#1d1326" stroke="#e9c173" stroke-width="1.600" stroke-linejoin="round"/>
+  <path d="M24 7v26" stroke="#e9c173" stroke-width="1.200"/>
+  <path d="M19 27c-5 .5-7.500-3-6-6.500 1.400-3.200 5-3 5.500-.4.3 1.600-1.200 2.500-2.300 1.900 0 2.400 1 4 2.800 5ZM29 27c5 .5 7.500-3 6-6.500-1.400-3.200-5-3-5.500-.4-.3 1.600 1.200 2.500 2.300 1.900 0 2.400-1 4-2.800 5Z" fill="#fff6e3"/>
+  <path d="M7 31c9.500 4.500 24.500 4.500 34 0v6c-9.500 4.500-24.500 4.500-34 0Z" fill="#b51e3a" stroke="#e9c173" stroke-width="1.600" stroke-linejoin="round"/>
+  <path d="m13 35.200 1.800 1.800 1.800-1.800-1.800-1.800ZM22.200 36.500l1.800 1.800 1.800-1.800-1.800-1.800ZM31.400 35.200l1.800 1.800 1.800-1.800-1.800-1.800Z" fill="#fff6e3"/>
+</svg>

@@ -293,7 +293,7 @@ export default function Diagnostic() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
         {/* Left: what the test is, its parameters, the timer warning right before the start button. */}
         <section aria-labelledby="diag-title" className="flex flex-col">
-          <h1 id="diag-title" className="text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-[2.5rem]">
+          <h1 id="diag-title" className="text-3xl font-display font-bold leading-tight text-text-primary sm:text-[2.5rem]">
             Diagnostika testi
           </h1>
           <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-text-secondary sm:text-lg">
@@ -302,16 +302,16 @@ export default function Diagnostic() {
 
           <dl className="mt-5 grid grid-cols-3 gap-3">
             {params.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="rounded-2xl border border-border-card bg-surface px-4 py-3">
+              <div key={label} className="rounded-lg border border-border-card bg-surface px-4 py-3">
                 <dt className="flex items-center gap-1.5 text-sm font-semibold text-text-secondary">
                   <Icon className="h-4 w-4 text-progress" aria-hidden /> {label}
                 </dt>
-                <dd className="mt-1 text-xl font-extrabold text-text-primary tabular-nums">{value}</dd>
+                <dd className="mt-1 text-xl font-display font-bold text-text-primary tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-5 rounded-2xl border border-cta/35 bg-cta/[0.08] p-4" role="note">
+          <div className="mt-5 rounded-lg border border-cta/35 tint-cta p-4" role="note">
             <p className="flex items-center gap-2 text-sm font-bold text-text-primary">
               <AlertTriangle className="h-5 w-5 shrink-0 text-warning-amber" aria-hidden /> Boshlashdan oldin
             </p>
@@ -339,7 +339,7 @@ export default function Diagnostic() {
         </section>
 
         {/* Right: composition, one row per topic with its own question count. */}
-        <section aria-labelledby="diag-composition" className="rounded-2xl border border-border-card bg-surface p-4 sm:p-5">
+        <section aria-labelledby="diag-composition" className="rounded-lg border border-border-card bg-surface p-4 sm:p-5">
           <h2 id="diag-composition" className="text-lg font-extrabold text-text-primary">Test tarkibi</h2>
           <ol className="mt-3 divide-y divide-border-card">
             {domainCounts.map((domain, idx) => (

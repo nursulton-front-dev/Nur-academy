@@ -2,14 +2,14 @@ import React from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
-/** Segmented light/dark switch, as in the auth and catalog mockups. */
+/** Segmented light/dark switch. */
 export default function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme();
   const seg =
-    'flex h-7 w-8 items-center justify-center rounded-full transition-colors duration-150';
+    'flex h-7 w-8 items-center justify-center rounded-sm transition-colors duration-150';
 
   return (
-    <div role="group" aria-label="Mavzu" className="flex shrink-0 items-center gap-0.5 rounded-full border border-border-card bg-surface p-0.5">
+    <div role="group" aria-label="Mavzu" className="flex shrink-0 items-center gap-0.5 rounded-md border border-border-card bg-surface p-0.5">
       <button
         type="button"
         aria-pressed={!isDark}

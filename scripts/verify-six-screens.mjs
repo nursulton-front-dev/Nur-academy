@@ -196,7 +196,7 @@ const measure = (page, s) =>
     await page.waitForFunction(() => document.body.textContent.includes('Imtihonni boshlash'), { timeout: 30000 });
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Imtihonni boshlash').click());
     await page.waitForSelector('[data-answer-option]', { timeout: 20000 });
-    const shell = await page.evaluate(() => ({ aside: !!document.querySelector('aside'), header: !!document.querySelector('header a[aria-label*="Nur Academy"]') }));
+    const shell = await page.evaluate(() => ({ aside: !!document.querySelector('aside'), header: !!document.querySelector('header a[aria-label*="Sultan’s Academy"]') }));
     check('test: shared header, no left panel', !shell.aside && shell.header, JSON.stringify(shell));
     await page.evaluate(() => document.querySelectorAll('[data-answer-option]')[1].click());
     await page.evaluate(() => [...document.querySelectorAll('main button')].find((b) => b.textContent.includes('Kurs bosh sahifasiga qaytish')).click());

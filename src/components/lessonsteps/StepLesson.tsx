@@ -184,7 +184,7 @@ export default function StepLesson({
       </button>
 
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h1 className="min-w-0 text-2xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-3xl">{lessonTitle}</h1>
+        <h1 className="min-w-0 text-2xl font-display font-bold leading-tight text-text-primary sm:text-3xl">{lessonTitle}</h1>
         <p className="shrink-0 text-base text-text-primary sm:text-lg">
           <span className="font-extrabold text-progress-strong tabular-nums">
             {currentIndex + 1} / {steps.length}
@@ -202,7 +202,7 @@ export default function StepLesson({
           const isCurrent = idx === currentIndex;
           const locked = !isUnlocked(idx);
           const state = isCurrent ? 'joriy' : isDone ? 'bajarilgan' : locked ? 'yopiq' : 'ochiq';
-          const bar = isCurrent ? 'bg-progress/35' : isDone ? 'bg-progress' : 'bg-progress-track';
+          const bar = isCurrent ? 'stitch bg-zar' : isDone ? 'stitch bg-progress' : 'bg-progress-track';
           return (
             <li key={s.id} className="min-w-0 flex-1">
               <button
@@ -211,12 +211,12 @@ export default function StepLesson({
                 disabled={locked}
                 aria-current={isCurrent ? 'step' : undefined}
                 aria-label={`${idx + 1}-qadam, ${TYPE_LABEL[s.step_type]}: ${state}`}
-                className="group block w-full rounded-full py-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30 disabled:cursor-not-allowed"
+                className="group block w-full rounded-sm py-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-progress/30 disabled:cursor-not-allowed"
               >
                 <span
-                  className={`block h-2 rounded-full transition-[background-color,transform] duration-200 ${bar} ${
+                  className={`block h-2.5 transition-[background-color,transform] duration-200 ${bar} ${
                     locked ? '' : 'group-hover:scale-y-150'
-                  } ${isCurrent ? 'ring-1 ring-progress/40' : ''}`}
+                  }`}
                 />
               </button>
             </li>
@@ -226,7 +226,7 @@ export default function StepLesson({
 
       <section
         aria-label={current ? `${currentIndex + 1}-qadam: ${TYPE_LABEL[current.step_type]}` : undefined}
-        className="mt-5 rounded-2xl border border-border-card bg-surface px-5 py-7 shadow-[0_1px_2px_rgba(21,40,39,0.04),0_12px_32px_-16px_rgba(6,73,71,0.18)] sm:mt-7 sm:px-8 sm:py-9 lg:px-10"
+        className="mt-5 rounded-lg border border-border-card bg-surface px-5 py-7 shadow-[0_1px_2px_rgba(43,6,20,0.04),0_12px_32px_-16px_rgba(43,6,20,0.18)] sm:mt-7 sm:px-8 sm:py-9 lg:px-10"
       >
         {renderStep()}
         {/* End-of-lesson konspekt — appears on the final step regardless of its type. */}

@@ -9,7 +9,6 @@ import {
   DollarSign, 
   Lock, 
   ArrowLeft,
-  ArrowRight,
   TrendingUp,
   Activity,
   Check
@@ -33,7 +32,7 @@ export default function DevStatus() {
               <span>Darslik sahifasiga qaytish</span>
             </Link>
           </div>
-          <h1 className="text-3xl font-serif font-extrabold text-text-primary">
+          <h1 className="text-3xl font-display font-bold text-text-primary">
             Developer Status Dashboard
           </h1>
           <p className="text-text-secondary text-sm">
@@ -41,10 +40,10 @@ export default function DevStatus() {
           </p>
         </div>
         
-        <div className="bg-[#eff6ff] dark:bg-[#1e293b] border border-border-card text-accent-blue px-4.5 py-2 rounded-2xl flex items-center space-x-2.5">
+        <div className="bg-[#eff6ff] dark:bg-[#1e293b] border border-border-card text-accent-blue px-4.5 py-2 rounded-lg flex items-center space-x-2.5">
           <Activity className="w-5 h-5 text-accent-blue animate-pulse" />
           <div>
-            <p className="text-[9px] uppercase font-bold text-text-secondary tracking-wider">MVP Readiness</p>
+            <p className="text-xs font-bold text-text-secondary ">MVP Readiness</p>
             <p className="text-sm font-extrabold text-text-primary">{mvpPercent}% Tayyor</p>
           </div>
         </div>
@@ -52,35 +51,35 @@ export default function DevStatus() {
 
       {/* 1. GENERAL PROGRESS CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-surface border border-border-card rounded-[24px] p-6 shadow-sm flex items-start space-x-4">
-          <div className="p-3 bg-emerald-500/10 text-emerald-600 rounded-xl">
+        <div className="bg-surface border border-border-card rounded-lg p-6 flex items-start space-x-4">
+          <div className="p-3 tint-emerald-500 text-success-green rounded-md">
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <p className="text-xs font-bold text-text-secondary uppercase tracking-wider">Tayyor (Implemented)</p>
-            <p className="text-3xl font-serif font-extrabold text-text-primary">10 ta</p>
+            <p className="text-xs font-bold text-text-secondary ">Tayyor (Implemented)</p>
+            <p className="text-3xl font-display font-bold text-text-primary">10 ta</p>
             <p className="text-xs text-text-secondary">To'liq ishlaydigan funksiyalar</p>
           </div>
         </div>
 
-        <div className="bg-surface border border-border-card rounded-[24px] p-6 shadow-sm flex items-start space-x-4">
-          <div className="p-3 bg-orange-500/10 text-orange-600 rounded-xl">
+        <div className="bg-surface border border-border-card rounded-lg p-6 flex items-start space-x-4">
+          <div className="p-3 tint-orange-500 text-warning-amber rounded-md">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <p className="text-xs font-bold text-text-secondary uppercase tracking-wider">Chala (Partial)</p>
-            <p className="text-3xl font-serif font-extrabold text-text-primary">3 ta</p>
+            <p className="text-xs font-bold text-text-secondary ">Chala (Partial)</p>
+            <p className="text-3xl font-display font-bold text-text-primary">3 ta</p>
             <p className="text-xs text-text-secondary">Ulanish va tahrir talab etiladi</p>
           </div>
         </div>
 
-        <div className="bg-surface border border-border-card rounded-[24px] p-6 shadow-sm flex items-start space-x-4">
-          <div className="p-3 bg-rose-500/10 text-rose-600 rounded-xl">
+        <div className="bg-surface border border-border-card rounded-lg p-6 flex items-start space-x-4">
+          <div className="p-3 tint-rose-500 text-error-red rounded-md">
             <XCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <p className="text-xs font-bold text-text-secondary uppercase tracking-wider">Hali yo'q (Missing)</p>
-            <p className="text-3xl font-serif font-extrabold text-text-primary">5 ta</p>
+            <p className="text-xs font-bold text-text-secondary ">Hali yo'q (Missing)</p>
+            <p className="text-3xl font-display font-bold text-text-primary">5 ta</p>
             <p className="text-xs text-text-secondary">MVP uchun zaruriy modullar</p>
           </div>
         </div>
@@ -90,10 +89,10 @@ export default function DevStatus() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Left Column: MVP Checklist */}
-        <div className="bg-surface border border-border-card rounded-[28px] p-6.5 shadow-sm space-y-6">
+        <div className="bg-surface border border-border-card rounded-lg p-6.5 space-y-6">
           <div className="flex items-center space-x-2 pb-3 border-b border-border-card/50">
             <Award className="w-5 h-5 text-accent-blue" />
-            <h2 className="font-serif font-bold text-lg text-text-primary">MVP Checklist</h2>
+            <h2 className="font-display font-bold text-lg text-text-primary">MVP Checklist</h2>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -113,14 +112,14 @@ export default function DevStatus() {
             ].map((item, idx) => (
               <div 
                 key={idx} 
-                className={`flex items-center space-x-3 p-3.5 rounded-xl border transition-all ${
+                className={`flex items-center space-x-3 p-3.5 rounded-md border transition-all ${
                   item.checked 
-                    ? 'bg-emerald-500/5 border-emerald-500/20 text-text-primary' 
+                    ? 'tint-emerald-500 border-emerald-500/20 text-text-primary' 
                     : 'bg-primary-bg/40 border-border-card/30 text-text-secondary'
                 }`}
               >
                 {item.checked ? (
-                  <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0" />
+                  <CheckCircle2 className="w-4.5 h-4.5 text-success-green shrink-0" />
                 ) : (
                   <CircleIcon className="w-4.5 h-4.5 text-text-secondary shrink-0 opacity-40" />
                 )}
@@ -134,13 +133,13 @@ export default function DevStatus() {
         <div className="space-y-6">
           
           {/* Monetization Readiness Card */}
-          <div className="bg-surface border border-border-card rounded-[28px] p-6.5 shadow-sm space-y-5">
+          <div className="bg-surface border border-border-card rounded-lg p-6.5 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-border-card/50">
               <div className="flex items-center space-x-2">
                 <DollarSign className="w-5 h-5 text-accent-blue" />
-                <h2 className="font-serif font-bold text-lg text-text-primary">Monetization Readiness</h2>
+                <h2 className="font-display font-bold text-lg text-text-primary">Monetization Readiness</h2>
               </div>
-              <span className="text-[10px] bg-rose-500/10 text-rose-600 px-2.5 py-1 rounded-full font-bold">0% Tayyor</span>
+              <span className="text-xs tint-rose-500 text-error-red px-2.5 py-1 rounded-sm font-bold">0% Tayyor</span>
             </div>
             
             <p className="text-xs text-text-secondary leading-relaxed">
@@ -149,46 +148,46 @@ export default function DevStatus() {
 
             <div className="space-y-3 pt-1">
               <div className="flex items-start space-x-2 text-xs">
-                <span className="text-rose-500 font-bold shrink-0">✕</span>
+                <span className="text-error-red font-bold shrink-0">✕</span>
                 <span className="text-text-secondary">Tarif rejalari (Free, Start, Pro, VIP) yo'q.</span>
               </div>
               <div className="flex items-start space-x-2 text-xs">
-                <span className="text-rose-500 font-bold shrink-0">✕</span>
+                <span className="text-error-red font-bold shrink-0">✕</span>
                 <span className="text-text-secondary">Payme / Click / Stripe integratsiyasi mavjud emas.</span>
               </div>
               <div className="flex items-start space-x-2 text-xs">
-                <span className="text-rose-500 font-bold shrink-0">✕</span>
+                <span className="text-error-red font-bold shrink-0">✕</span>
                 <span className="text-text-secondary">Premium qulflar (Paywall locks) modullarda o'rnatilmagan.</span>
               </div>
             </div>
           </div>
 
           {/* Learning System Readiness Card */}
-          <div className="bg-surface border border-border-card rounded-[28px] p-6.5 shadow-sm space-y-5">
+          <div className="bg-surface border border-border-card rounded-lg p-6.5 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-border-card/50">
               <div className="flex items-center space-x-2">
                 <TrendingUp className="w-5 h-5 text-accent-blue" />
-                <h2 className="font-serif font-bold text-lg text-text-primary">Learning System Audit</h2>
+                <h2 className="font-display font-bold text-lg text-text-primary">Learning System Audit</h2>
               </div>
-              <span className="text-[10px] bg-accent-blue/10 text-accent-blue px-2.5 py-1 rounded-full font-bold">75% Moslik</span>
+              <span className="text-xs tint-accent-blue text-accent-blue px-2.5 py-1 rounded-sm font-bold">75% Moslik</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3 bg-primary-bg rounded-xl space-y-1">
+              <div className="p-3 bg-primary-bg rounded-md space-y-1">
                 <p className="font-bold text-text-primary">Yo'nalish (Roadmap)</p>
-                <p className="text-[10px] text-text-secondary">Mavjud (Horizontal mini-cards)</p>
+                <p className="text-xs text-text-secondary">Mavjud (Horizontal mini-cards)</p>
               </div>
-              <div className="p-3 bg-primary-bg rounded-xl space-y-1">
+              <div className="p-3 bg-primary-bg rounded-md space-y-1">
                 <p className="font-bold text-text-primary">Dars oqimi (Flow)</p>
-                <p className="text-[10px] text-text-secondary">Ulanish mukammal (Video + Konspekt + Kviz)</p>
+                <p className="text-xs text-text-secondary">Ulanish mukammal (Video + Konspekt + Kviz)</p>
               </div>
-              <div className="p-3 bg-primary-bg rounded-xl space-y-1">
+              <div className="p-3 bg-primary-bg rounded-md space-y-1">
                 <p className="font-bold text-text-primary">Xatolar Daftari</p>
-                <p className="text-[10px] text-rose-500 font-semibold">Mutlaqo yo'q</p>
+                <p className="text-xs text-error-red font-semibold">Mutlaqo yo'q</p>
               </div>
-              <div className="p-3 bg-primary-bg rounded-xl space-y-1">
+              <div className="p-3 bg-primary-bg rounded-md space-y-1">
                 <p className="font-bold text-text-primary">Takrorlash (Spaced)</p>
-                <p className="text-[10px] text-rose-500 font-semibold">Hali rejalashtirilmagan</p>
+                <p className="text-xs text-error-red font-semibold">Hali rejalashtirilmagan</p>
               </div>
             </div>
           </div>
@@ -197,19 +196,19 @@ export default function DevStatus() {
       </div>
 
       {/* 3. NEXT DEV TASKS */}
-      <div className="bg-surface border border-border-card rounded-[28px] p-6.5 shadow-sm space-y-6">
+      <div className="bg-surface border border-border-card rounded-lg p-6.5 space-y-6">
         <div className="flex items-center space-x-2 pb-3 border-b border-border-card/50">
           <BookOpen className="w-5 h-5 text-accent-blue" />
-          <h2 className="font-serif font-bold text-lg text-text-primary">Prioritetli Vazifalar (Top 10 Tasks)</h2>
+          <h2 className="font-display font-bold text-lg text-text-primary">Prioritetli Vazifalar (Top 10 Tasks)</h2>
         </div>
 
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-border-card text-xs sm:text-sm text-left">
             <thead className="bg-primary-bg/50">
               <tr>
-                <th className="px-4 py-3 font-serif font-bold text-text-primary uppercase tracking-wider">Priority</th>
-                <th className="px-4 py-3 font-serif font-bold text-text-primary uppercase tracking-wider">Vazifa nomi</th>
-                <th className="px-4 py-3 font-serif font-bold text-text-primary uppercase tracking-wider">Auditor izohi</th>
+                <th className="px-4 py-3 font-display font-bold text-text-primary ">Priority</th>
+                <th className="px-4 py-3 font-display font-bold text-text-primary ">Vazifa nomi</th>
+                <th className="px-4 py-3 font-display font-bold text-text-primary ">Auditor izohi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border-card bg-surface font-medium">
@@ -225,9 +224,9 @@ export default function DevStatus() {
                 { priority: "P2", task: "Kengaytirilgan kviz turlari", desc: "Matching (moslashtirish) va dars ichida kod yozish interaktivligini qo'shish." },
                 { priority: "P2", task: "Real study activity tracker", desc: "Foydalanuvchi faolligiga qarab dars o'tash vaqtini hisoblovchi timer." }
               ].map((item, idx) => {
-                let badgeStyle = "bg-rose-500/10 text-rose-600";
-                if (item.priority === "P1") badgeStyle = "bg-orange-500/10 text-orange-600";
-                if (item.priority === "P2") badgeStyle = "bg-blue-500/10 text-blue-600";
+                let badgeStyle = "tint-rose-500 text-error-red";
+                if (item.priority === "P1") badgeStyle = "tint-orange-500 text-warning-amber";
+                if (item.priority === "P2") badgeStyle = "tint-blue-500 text-blue-600";
 
                 return (
                   <tr key={idx} className="hover:bg-primary-bg/25 transition-colors">

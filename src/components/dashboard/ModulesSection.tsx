@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Lock, ArrowRight, Layers } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import type { Module } from '../../data/attestatsiyaMocks';
 import { mockTopicTests } from '../../data/attestatsiyaMocks';
 import { coursePath } from '../../lib/courses';
+import Meter from '../app/Meter';
+import { textAction } from '../app/actionStyles';
 import { moduleDisplayTitle } from '../../lib/courseSummary';
 
 interface ModulesSectionProps {
@@ -14,19 +16,17 @@ interface ModulesSectionProps {
 /** Course modules with their real access state (completed / current / locked). */
 export default function ModulesSection({ slug, modules }: ModulesSectionProps) {
   return (
-    <section aria-labelledby="modules-heading" className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="modules-heading" className="flex items-center gap-2 text-base font-extrabold text-text-primary">
-          <Layers className="w-4 h-4 text-progress" aria-hidden />
+    <section aria-labelledby="modules-heading" className="space-y-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="modules-heading" className="font-display text-2xl font-bold text-text-primary">
           Oʻquv modullari
-          <span className="text-sm font-semibold text-text-secondary tabular-nums">({modules.length})</span>
         </h2>
-        <Link to={coursePath(slug, 'testlar')} className="text-sm font-bold text-progress hover:text-progress-strong hover:underline underline-offset-4">
+        <Link to={coursePath(slug, 'testlar')} className={textAction}>
           Mavzu testlari
         </Link>
       </div>
 
-      <ol className="space-y-2">
+      <ol className="divide-y divide-border-card overflow-hidden rounded-lg border border-border-card bg-surface">
         {modules.map((mod, index) => (
           <React.Fragment key={mod.id}>
             <ModuleRow slug={slug} module={mod} number={index + 1} />
@@ -50,53 +50,38 @@ function ModuleRow({ slug, module, number }: { slug: string; module: Module; num
   const href = target ? coursePath(slug, `dars/${target.id}`) : coursePath(slug);
 
   return (
-    <li
-      className={`flex items-center gap-3 sm:gap-4 rounded-xl border p-3.5 sm:p-4 ${
-        isCurrent ? 'border-progress/50 bg-progress-soft/60' : 'border-border-card bg-surface'
-      }`}
-    >
+    <li className={`flex items-center gap-4 p-4 sm:gap-5 sm:px-5 ${isCurrent ? 'bg-progress-soft' : ''}`}>
       <span
-        className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold ${
+        className={`mehrob flex h-12 w-10 shrink-0 items-center justify-center pt-1.5 font-display text-lg font-bold ${
           isCurrent
-            ? 'bg-progress text-white dark:text-slate-950'
+            ? 'bg-baxmal text-zar'
             : isCompleted
-              ? 'bg-progress-soft text-progress-strong'
-              : 'bg-primary-bg text-text-secondary border border-border-card'
+              ? 'bg-zar text-baxmal-deep'
+              : 'bg-surface-muted text-text-secondary'
         }`}
         aria-hidden
       >
-        {isCompleted ? <CheckCircle2 className="w-5 h-5" /> : isLocked ? <Lock className="w-4 h-4" /> : number}
+        {isCompleted ? <Check className="h-5 w-5" strokeWidth={3} /> : number}
       </span>
 
-      <div className="flex-1 min-w-0 space-y-1.5">
-        <h3 className={`text-sm font-bold leading-snug na-wrap ${isLocked ? 'text-text-secondary' : 'text-text-primary'}`}>
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <h3 className={`na-wrap text-base font-bold leading-snug ${isLocked ? 'text-text-secondary' : 'text-text-primary'}`}>
           <span className="sr-only">{number}-modul: </span>
           {moduleDisplayTitle(module.title)}
         </h3>
-        <p className="text-xs text-text-secondary">
+        <p className="text-sm text-text-secondary">
           {isLocked
-            ? 'Yopiq — oldingi modul darslari yakunlangach ochiladi'
-            : `${done}/${total} dars yakunlandi${test ? ` · mavzu testi: ${test.questionsCount} savol` : ''}`}
+            ? 'Oldingi modul darslari yakunlangach ochiladi'
+            : `${done}/${total} dars yakunlandi${test ? `, mavzu testi: ${test.questionsCount} savol` : ''}`}
         </p>
-        {!isLocked && (
-          <div className="h-1.5 w-full rounded-full bg-progress-track overflow-hidden" aria-hidden>
-            <div className="h-full rounded-full bg-progress" style={{ width: `${pct}%` }} />
-          </div>
-        )}
+        {isCurrent && <Meter value={pct} className="h-2" />}
       </div>
 
-      {!isLocked && (
-        <Link
-          to={href}
-          className={`shrink-0 inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-            isCurrent
-              ? 'bg-surface text-progress-strong border border-progress/40 hover:bg-progress-soft'
-              : 'text-progress hover:bg-progress-soft'
-          }`}
-          aria-label={`${moduleDisplayTitle(module.title)}: ${isCompleted ? 'takrorlash' : 'ochish'}`}
-        >
+      {isLocked ? (
+        <Lock className="h-4 w-4 shrink-0 text-text-muted" aria-hidden />
+      ) : (
+        <Link to={href} className={textAction} aria-label={`${moduleDisplayTitle(module.title)}: ${isCompleted ? 'takrorlash' : 'ochish'}`}>
           {isCompleted ? 'Takrorlash' : 'Ochish'}
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden />
         </Link>
       )}
     </li>

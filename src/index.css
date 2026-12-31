@@ -1,153 +1,125 @@
-/* One interface family for the whole platform. Onest covers Uzbek Latin
-   including oʻ/gʻ written with U+02BB, U+2018 and U+02BC (Manrope does not). */
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 /* Drive Tailwind's `dark:` variant from the `.dark` class toggled by
    ThemeContext, instead of the default prefers-color-scheme media query. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Self-hosted, subset to Latin + Cyrillic. Sultan Display is El Messiri with the
+   Uzbek letters oʻ / gʻ (U+02BB) and tutuq belgisi (U+02BC) added; Sultan Text is
+   Commissioner. Both OFL, see public/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Sultan Display';
+  src: url('/fonts/sultan-display.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sultan Text';
+  src: url('/fonts/sultan-text.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    /* Brand palette — deep teal platform, orange for the single main action. */
-    --nur-ink: #152827;
-    --nur-teal: #064947;
-    --nur-mint: #E3F2EF;
-    --nur-orange: #FF820E;
-
-    /* Legacy aliases kept so older classes resolve into the new palette. */
-    --nur-navy: var(--nur-ink);
-    --nur-brand: var(--nur-teal);
-    --nur-royal: var(--nur-teal);
-    --nur-blue: var(--nur-teal);
-    --nur-gold: #F2B544;
-    --nur-bg: #FFFFFF;
-    --nur-surface: #FFFFFF;
-    --nur-border: #DCE6E4;
+    /* Pigments — sampled from Bukhara work: velvet and gold thread of a court
+       robe, madder and indigo of a suzani, lapis of the tilework. */
+    --baxmal: #4b0d23;
+    --baxmal-deep: #360818;
+    --baxmal-lift: #6a1733;
+    --zar: #e9c173;
+    --anor: #b51e3a;
+    --lojuvard: #1d3f94;
 
     /* Semantic tokens — light */
-    --theme-primary-bg: #FFFFFF;
-    --theme-surface: #FFFFFF;
-    --theme-surface-hover: #F2F7F6;
-    --theme-surface-muted: #EEF5F3;
-    --theme-surface-elevated: #FFFFFF;
-    --theme-text-primary: #152827;
-    --theme-text-secondary: #4F6664;
-    --theme-text-muted: #5E7572;
-    --theme-border-card: #DCE6E4;
-    --theme-border-strong: #7F9895;
-    /* "accent-blue" is the historical name of the platform accent: deep teal. */
-    --theme-accent-blue: #064947;
-    --theme-accent-hover: #0A5A55;
-    --theme-accent-bright: #0E7068;
-    --theme-accent-ink: #FFFFFF;
-    --theme-link: #064947;
-    --theme-gold-accent: #F2B544;
-    --theme-success-green: #0F8A5F;
-    --theme-warning-amber: #B45309;
-    --theme-error-red: #C62828;
-    --theme-error-soft: #FDECEC;
-    --theme-blue-glow: rgba(6, 73, 71, 0.12);
-    --theme-gold-glow: rgba(242, 181, 68, 0.18);
+    --theme-primary-bg: #f5f5fa;
+    --theme-panel: #ffffff;
+    --theme-surface: #ffffff;
+    --theme-surface-hover: #eef0f8;
+    --theme-surface-muted: #e8ebf5;
+    --theme-surface-elevated: #ffffff;
+    --theme-text-primary: #1d1326;
+    --theme-text-secondary: #554b62;
+    --theme-text-muted: #6a6077;
+    --theme-border-card: #d9dae8;
+    --theme-border-strong: #8a8499;
+    /* "accent-blue" is the interactive colour: lapis. */
+    --theme-accent-blue: #1d3f94;
+    --theme-accent-hover: #15307a;
+    --theme-accent-bright: #2f5bc4;
+    --theme-accent-ink: #ffffff;
+    --theme-link: #1d3f94;
+    --theme-gold-accent: #d99a2b;
+    --theme-success-green: #1a7548;
+    --theme-warning-amber: #96560a;
+    --theme-error-red: #c22f16;
+    --theme-error-soft: #fdece6;
+    --theme-cta: #1d3f94;
+    --theme-cta-hover: #15307a;
+    --theme-cta-ink: #ffffff;
+    --theme-progress: #1d3f94;
+    --theme-progress-strong: #15307a;
+    --theme-progress-soft: #e4eaf9;
+    --theme-progress-track: #dcdfec;
+    --theme-focus: #2f5bc4;
 
-    --theme-cta: #FF820E;
-    --theme-cta-hover: #F07300;
-    --theme-cta-ink: #152827;
-    --theme-progress: #0B6E69;
-    --theme-progress-strong: #064947;
-    --theme-progress-soft: #E3F2EF;
-    --theme-progress-track: #E3EBEA;
-    --theme-panel: #FFFFFF;
-    --theme-focus: #064947;
-
-    /* Brand mark: deep teal book on light, orange star. */
-    --brand-book: #064947;
-    --brand-book-2: #0E7068;
-    --brand-star: #FF820E;
+    --naqsh-image: url('/brand/suzani.webp');
+    --naqsh-strength: 0.2;
   }
 
   .dark {
-    /* Night mode (2026-11-21): graphite base, mint for active/focus, orange for the main action.
-       Measured on solid colours: text/card 13.43:1, secondary/card 8.17:1, ink/orange 8.32:1,
-       focus ring/card 8.70:1, field border/card 4.33:1, error/card 6.65:1. Dividers (#394346)
-       are decorative only — interactive fields use --theme-border-strong. */
-    --nur-bg: #131719;
-    --nur-surface: #202729;
-    --nur-border: #394346;
+    --baxmal: #3a0a1b;
+    --baxmal-deep: #270612;
+    --baxmal-lift: #5a142c;
 
-    --theme-primary-bg: #131719;
-    --theme-panel: #191E20;
-    --theme-surface: #202729;
-    --theme-surface-hover: #283134;
-    --theme-surface-muted: #1C2224;
-    --theme-surface-elevated: #263033;
-    --theme-text-primary: #EEF2EF;
-    --theme-text-secondary: #B5C1BB;
-    --theme-text-muted: #A3B0AA;
-    --theme-border-card: #394346;
-    --theme-border-strong: #7E8C87;
-    --theme-accent-blue: #65D7C1;
-    --theme-accent-hover: #84E0CE;
-    --theme-accent-bright: #9BE7D8;
-    --theme-accent-ink: #131719;
-    --theme-link: #65D7C1;
-    --theme-focus: #65D7C1;
-    --theme-gold-accent: #F2B544;
-    --theme-success-green: #4ADE9B;
-    --theme-warning-amber: #FBBF24;
-    --theme-error-red: #FF8A80;
-    --theme-error-soft: rgba(255, 138, 128, 0.12);
-    --theme-blue-glow: rgba(101, 215, 193, 0.18);
-    --theme-gold-glow: rgba(242, 181, 68, 0.22);
+    --theme-primary-bg: #150d1b;
+    --theme-panel: #1b1222;
+    --theme-surface: #21172a;
+    --theme-surface-hover: #2d2138;
+    --theme-surface-muted: #1b1222;
+    --theme-surface-elevated: #291d33;
+    --theme-text-primary: #f5eff4;
+    --theme-text-secondary: #c8bccd;
+    --theme-text-muted: #b0a3b7;
+    --theme-border-card: #3f314b;
+    --theme-border-strong: #8d7f97;
+    --theme-accent-blue: #a4b9ff;
+    --theme-accent-hover: #bccbff;
+    --theme-accent-bright: #ced9ff;
+    --theme-accent-ink: #150d1b;
+    --theme-link: #a4b9ff;
+    --theme-gold-accent: #e9c173;
+    --theme-success-green: #63d49c;
+    --theme-warning-amber: #f2be55;
+    --theme-error-red: #ff9a83;
+    --theme-error-soft: rgba(255, 154, 131, 0.13);
+    --theme-cta: #a4b9ff;
+    --theme-cta-hover: #bccbff;
+    --theme-cta-ink: #150d1b;
+    --theme-progress: #a4b9ff;
+    --theme-progress-strong: #c4d2ff;
+    --theme-progress-soft: #352f4a;
+    --theme-progress-track: #3f314b;
+    --theme-focus: #a4b9ff;
 
-    --theme-cta: #FF963F;
-    --theme-cta-hover: #FFA95F;
-    --theme-cta-ink: #131719;
-    --theme-progress: #65D7C1;
-    --theme-progress-strong: #8BE3D6;
-    --theme-progress-soft: rgba(101, 215, 193, 0.14);
-    --theme-progress-track: #394346;
-
-    /* Brand mark: mint book on dark, orange star. */
-    --brand-book: #65D7C1;
-    --brand-book-2: #9BE7D8;
-    --brand-star: #FF963F;
+    --naqsh-image: url('/brand/zar.webp');
+    --naqsh-strength: 0.13;
   }
 
   body {
     background-color: var(--theme-primary-bg);
     color: var(--theme-text-primary);
     font-family: var(--font-sans);
-    transition: background-color 200ms ease, color 200ms ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans);
-    letter-spacing: -0.015em;
-  }
-
-  /* The accent fills light up in dark mode, so text on them flips to dark ink. */
-  .dark .bg-accent-blue,
-  .dark .bg-accent-hover {
-    color: var(--theme-accent-ink);
+  h1 {
+    font-family: var(--font-display);
   }
 }
 
 @theme {
-  --color-nur-navy: var(--nur-navy);
-  --color-nur-brand: var(--nur-brand);
-  --color-nur-royal: var(--nur-royal);
-  --color-nur-blue: var(--nur-blue);
-  --color-nur-gold: var(--nur-gold);
-  --color-nur-bg: var(--nur-bg);
-  --color-nur-surface: var(--nur-surface);
-  --color-nur-border: var(--nur-border);
-  --color-nur-ink: var(--nur-ink);
-  --color-nur-teal: var(--nur-teal);
-  --color-nur-mint: var(--nur-mint);
-
   --color-primary-bg: var(--theme-primary-bg);
   --color-text-primary: var(--theme-text-primary);
   --color-text-secondary: var(--theme-text-secondary);
@@ -177,150 +149,373 @@
   --color-progress-strong: var(--theme-progress-strong);
   --color-progress-soft: var(--theme-progress-soft);
   --color-progress-track: var(--theme-progress-track);
+  --color-baxmal: var(--baxmal);
+  --color-baxmal-deep: var(--baxmal-deep);
+  --color-baxmal-lift: var(--baxmal-lift);
+  --color-zar: var(--zar);
+  --color-anor: var(--anor);
 
-  /* Legacy blue/indigo/sky/violet/purple utilities across older screens are
-     folded into one deep-teal ramp so every page reads as the same platform. */
-  --color-blue-50: #EEF7F5;
-  --color-blue-100: #DDEFEB;
-  --color-blue-200: #B9DFD8;
-  --color-blue-300: #8CC9BF;
-  --color-blue-400: #56ABA0;
-  --color-blue-500: #1A7F76;
-  --color-blue-600: #0E7068;
-  --color-blue-700: #0A5A55;
-  --color-blue-800: #064947;
-  --color-blue-900: #053B39;
-  --color-blue-950: #032625;
-  --color-indigo-50: #EEF7F5;
-  --color-indigo-100: #DDEFEB;
-  --color-indigo-200: #B9DFD8;
-  --color-indigo-300: #8CC9BF;
-  --color-indigo-400: #56ABA0;
-  --color-indigo-500: #1A7F76;
-  --color-indigo-600: #0E7068;
-  --color-indigo-700: #0A5A55;
-  --color-indigo-800: #064947;
-  --color-indigo-900: #053B39;
-  --color-indigo-950: #032625;
-  --color-sky-50: #EEF7F5;
-  --color-sky-100: #DDEFEB;
-  --color-sky-200: #B9DFD8;
-  --color-sky-300: #8CC9BF;
-  --color-sky-400: #56ABA0;
-  --color-sky-500: #1A7F76;
-  --color-sky-600: #0E7068;
-  --color-sky-700: #0A5A55;
-  --color-sky-800: #064947;
-  --color-sky-900: #053B39;
-  --color-violet-50: #EEF7F5;
-  --color-violet-100: #DDEFEB;
-  --color-violet-200: #B9DFD8;
-  --color-violet-300: #8CC9BF;
-  --color-violet-400: #56ABA0;
-  --color-violet-500: #1A7F76;
-  --color-violet-600: #0E7068;
-  --color-violet-700: #0A5A55;
-  --color-violet-800: #064947;
-  --color-violet-900: #053B39;
-  --color-purple-50: #EEF7F5;
-  --color-purple-100: #DDEFEB;
-  --color-purple-200: #B9DFD8;
-  --color-purple-300: #8CC9BF;
-  --color-purple-400: #56ABA0;
-  --color-purple-500: #1A7F76;
-  --color-purple-600: #0E7068;
-  --color-purple-700: #0A5A55;
-  --color-purple-800: #064947;
-  --color-purple-900: #053B39;
+  /* Older screens use stock Tailwind hues. They are folded into the brand's own
+     ramps: every blue/violet is lapis, orange/amber is saffron, rose/red is
+     madder leaning to vermilion, slate is aubergine-grey. */
+  --color-blue-50: #eff3fc;
+  --color-blue-100: #dde5f8;
+  --color-blue-200: #bccbf0;
+  --color-blue-300: #93abe4;
+  --color-blue-400: #6385d4;
+  --color-blue-500: #3b62c0;
+  --color-blue-600: #274dac;
+  --color-blue-700: #1d3f94;
+  --color-blue-800: #17327a;
+  --color-blue-900: #122560;
+  --color-blue-950: #0b173f;
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
+  --color-sky-50: var(--color-blue-50);
+  --color-sky-100: var(--color-blue-100);
+  --color-sky-200: var(--color-blue-200);
+  --color-sky-300: var(--color-blue-300);
+  --color-sky-400: var(--color-blue-400);
+  --color-sky-500: var(--color-blue-500);
+  --color-sky-600: var(--color-blue-600);
+  --color-sky-700: var(--color-blue-700);
+  --color-sky-800: var(--color-blue-800);
+  --color-sky-900: var(--color-blue-900);
+  --color-cyan-50: var(--color-blue-50);
+  --color-cyan-400: var(--color-blue-400);
+  --color-cyan-500: var(--color-blue-500);
+  --color-cyan-600: var(--color-blue-600);
+  --color-cyan-900: var(--color-blue-900);
+  --color-violet-50: #fbeef2;
+  --color-violet-100: #f5dae2;
+  --color-violet-200: #e9b3c2;
+  --color-violet-300: #d98299;
+  --color-violet-400: #c4506f;
+  --color-violet-500: #a92d50;
+  --color-violet-600: #8c1d3e;
+  --color-violet-700: #6a1733;
+  --color-violet-800: #4b0d23;
+  --color-violet-900: #360818;
+  --color-purple-50: var(--color-violet-50);
+  --color-purple-100: var(--color-violet-100);
+  --color-purple-200: var(--color-violet-200);
+  --color-purple-300: var(--color-violet-300);
+  --color-purple-400: var(--color-violet-400);
+  --color-purple-500: var(--color-violet-500);
+  --color-purple-600: var(--color-violet-600);
+  --color-purple-700: var(--color-violet-700);
+  --color-purple-800: var(--color-violet-800);
+  --color-purple-900: var(--color-violet-900);
+  --color-fuchsia-400: var(--color-violet-400);
+  --color-fuchsia-500: var(--color-violet-500);
+  --color-orange-50: #fdf6e6;
+  --color-orange-100: #faeac6;
+  --color-orange-200: #f3d694;
+  --color-orange-300: #edc26a;
+  --color-orange-400: #e2ac42;
+  --color-orange-500: #cf9126;
+  --color-orange-600: #a96f14;
+  --color-orange-700: #84540f;
+  --color-orange-800: #67410f;
+  --color-orange-900: #4a2f0c;
+  --color-orange-950: #2c1b06;
+  --color-amber-50: var(--color-orange-50);
+  --color-amber-100: var(--color-orange-100);
+  --color-amber-200: var(--color-orange-200);
+  --color-amber-300: var(--color-orange-300);
+  --color-amber-400: var(--color-orange-400);
+  --color-amber-500: var(--color-orange-500);
+  --color-amber-600: var(--color-orange-600);
+  --color-amber-700: var(--color-orange-700);
+  --color-amber-800: var(--color-orange-800);
+  --color-amber-900: var(--color-orange-900);
+  --color-amber-950: var(--color-orange-950);
+  --color-emerald-50: #edf8f1;
+  --color-emerald-100: #d3eedd;
+  --color-emerald-200: #a7dcbc;
+  --color-emerald-300: #73c596;
+  --color-emerald-400: #4fb47c;
+  --color-emerald-500: #268a58;
+  --color-emerald-600: #1a7548;
+  --color-emerald-700: #155e3a;
+  --color-emerald-800: #114a2f;
+  --color-emerald-900: #0d3824;
+  --color-emerald-950: #072216;
+  --color-teal-400: var(--color-emerald-400);
+  --color-teal-500: var(--color-emerald-500);
+  --color-teal-600: var(--color-emerald-600);
+  --color-green-400: var(--color-emerald-400);
+  --color-green-500: var(--color-emerald-500);
+  --color-green-600: var(--color-emerald-600);
+  --color-rose-50: #fdece6;
+  --color-rose-100: #fbd7cb;
+  --color-rose-200: #f5b19d;
+  --color-rose-300: #f08c70;
+  --color-rose-400: #e8694a;
+  --color-rose-500: #d1401f;
+  --color-rose-600: #c22f16;
+  --color-rose-700: #9b2511;
+  --color-rose-800: #7b1f10;
+  --color-rose-900: #5b180d;
+  --color-rose-950: #360d07;
+  --color-red-50: var(--color-rose-50);
+  --color-red-100: var(--color-rose-100);
+  --color-red-200: var(--color-rose-200);
+  --color-red-300: var(--color-rose-300);
+  --color-red-400: var(--color-rose-400);
+  --color-red-500: var(--color-rose-500);
+  --color-red-600: var(--color-rose-600);
+  --color-red-700: var(--color-rose-700);
+  --color-red-800: var(--color-rose-800);
+  --color-red-900: var(--color-rose-900);
+  --color-red-950: var(--color-rose-950);
+  --color-slate-50: #f6f5fa;
+  --color-slate-100: #edebf3;
+  --color-slate-200: #dad7e4;
+  --color-slate-300: #bfbacd;
+  --color-slate-400: #958ea6;
+  --color-slate-500: #6f6781;
+  --color-slate-600: #554b62;
+  --color-slate-700: #3f364b;
+  --color-slate-800: #2a2134;
+  --color-slate-900: #1d1326;
+  --color-slate-950: #150d1b;
 
-  --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* Serif is retired: any remaining font-serif renders in the interface family. */
-  --font-serif: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Tiles and cut cloth have near-square corners. */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+
+  --font-sans: 'Sultan Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sultan Display', 'Sultan Text', Georgia, serif;
+  --font-serif: var(--font-display);
 }
 
-/* Subtle Uzbek Geometric Motif Accent (Clean & Vector) */
-.bg-uzbek-ornament {
-  background-image: url('/assets/brand/patterns/ornament_pattern.svg');
-  background-repeat: repeat;
-  background-size: 96px 96px;
+@layer components {
+  /* ── Baxmal: velvet with gold thread. Everything inside re-reads the tokens, so
+     buttons, menus and progress bars turn gold-on-velvet without extra classes. */
+  .baxmal {
+    --color-primary-bg: var(--baxmal-deep);
+    --color-surface: var(--baxmal);
+    --color-surface-hover: rgb(233 193 115 / 0.14);
+    --color-surface-muted: rgb(233 193 115 / 0.1);
+    --color-surface-elevated: var(--baxmal-lift);
+    --color-text-primary: #fff8ea;
+    --color-text-secondary: #eacfc0;
+    --color-text-muted: #dcbdb0;
+    --color-border-card: rgb(233 193 115 / 0.34);
+    --color-border-strong: rgb(233 193 115 / 0.7);
+    --color-accent-blue: var(--zar);
+    --color-accent-hover: #f5d592;
+    --color-accent-ink: var(--baxmal-deep);
+    --color-link: var(--zar);
+    --color-focus: #ffe6b0;
+    --color-cta: var(--zar);
+    --color-cta-hover: #f5d592;
+    --color-cta-ink: var(--baxmal-deep);
+    --color-progress: var(--zar);
+    --color-progress-strong: #f5d592;
+    --color-progress-soft: rgb(233 193 115 / 0.18);
+    --color-progress-track: rgb(255 255 255 / 0.2);
+    --color-error-red: #ffb3a0;
+    --color-error-soft: rgb(255 179 160 / 0.16);
+    --color-success-green: #9fe3bd;
+    --color-orange-700: var(--zar);
+    --color-orange-400: var(--zar);
+    background-color: var(--baxmal);
+    color: var(--color-text-primary);
+  }
+
+  /* Paper laid on velvet: hands the page's own tokens back (sign-in form, dialogs). */
+  .paper {
+    --color-primary-bg: var(--theme-primary-bg);
+    --color-text-primary: var(--theme-text-primary);
+    --color-text-secondary: var(--theme-text-secondary);
+    --color-text-muted: var(--theme-text-muted);
+    --color-accent-blue: var(--theme-accent-blue);
+    --color-accent-hover: var(--theme-accent-hover);
+    --color-accent-bright: var(--theme-accent-bright);
+    --color-accent-ink: var(--theme-accent-ink);
+    --color-link: var(--theme-link);
+    --color-gold-accent: var(--theme-gold-accent);
+    --color-success-green: var(--theme-success-green);
+    --color-warning-amber: var(--theme-warning-amber);
+    --color-error-red: var(--theme-error-red);
+    --color-error-soft: var(--theme-error-soft);
+    --color-border-card: var(--theme-border-card);
+    --color-border-strong: var(--theme-border-strong);
+    --color-surface: var(--theme-surface);
+    --color-surface-hover: var(--theme-surface-hover);
+    --color-surface-muted: var(--theme-surface-muted);
+    --color-surface-elevated: var(--theme-surface-elevated);
+    --color-panel: var(--theme-panel);
+    --color-focus: var(--theme-focus);
+    --color-cta: var(--theme-cta);
+    --color-cta-hover: var(--theme-cta-hover);
+    --color-cta-ink: var(--theme-cta-ink);
+    --color-progress: var(--theme-progress);
+    --color-progress-strong: var(--theme-progress-strong);
+    --color-progress-soft: var(--theme-progress-soft);
+    --color-progress-track: var(--theme-progress-track);
+    --color-orange-700: #84540f;
+    --color-orange-400: #e2ac42;
+    background-color: var(--theme-surface);
+    color: var(--theme-text-primary);
+  }
+
+  /* Gold embroidery laid over velvet; the element must be positioned. */
+  .zardozi::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url('/brand/zar.webp') center / 420px;
+    opacity: var(--zardozi-strength, 0.3);
+  }
+  .zardozi > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Naqsh: the cut-out suzani behind page content. Strong in the margins,
+     nearly gone under the reading column. */
+  /* No stacking context here: dialogs and drawers inside must be able to cover the header. */
+  .naqsh {
+    position: relative;
+    background-color: var(--color-primary-bg);
+  }
+  .naqsh::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--naqsh-image) center top / 380px;
+    opacity: var(--naqsh-strength);
+    -webkit-mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / 0.3) 24%, rgb(0 0 0 / 0.3) 76%, #000);
+    mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / 0.3) 24%, rgb(0 0 0 / 0.3) 76%, #000);
+  }
+  .naqsh > * {
+    position: relative;
+  }
+
+  /* ── Jiyak: woven trim, as sewn along the hem of a robe or a doppi. */
+  .jiyak {
+    height: 14px;
+    background: url('/brand/jiyak.svg') center / auto 14px repeat-x;
+  }
+  .jiyak-thin {
+    height: 9px;
+    background: url('/brand/jiyak.svg') center / auto 9px repeat-x;
+  }
+
+  /* ── Mehrob: the pointed-arch opening. */
+  .mehrob {
+    -webkit-mask: url('/brand/mehrob.svg') center / 100% 100% no-repeat;
+    mask: url('/brand/mehrob.svg') center / 100% 100% no-repeat;
+  }
+
+  /* ── Sharafa: a row of small arches closing a velvet band. */
+  .sharafa {
+    position: absolute !important;
+    inset: auto 0 -1px;
+    height: 16px;
+    background: var(--theme-primary-bg);
+    -webkit-mask: url('/brand/sharafa.svg') center bottom / 36px 16px repeat-x;
+    mask: url('/brand/sharafa.svg') center bottom / 36px 16px repeat-x;
+  }
+
+  /* ── Stitch: progress is sewn, one stitch at a time. */
+  .stitch {
+    -webkit-mask: repeating-linear-gradient(105deg, #000 0 7px, transparent 7px 9px);
+    mask: repeating-linear-gradient(105deg, #000 0 7px, transparent 7px 9px);
+  }
 }
 
-/* Crisp Clean Surfaces & Shadows */
-.premium-shadow {
-  box-shadow: 0 4px 20px -2px rgba(21, 40, 39, 0.05), 0 2px 6px -1px rgba(21, 40, 39, 0.03);
+/* Filled accents flip their ink with the theme (light fills in dark mode, gold
+   on velvet). Unlayered so it wins over the text-white utility beside it. */
+.dark .bg-accent-blue,
+.dark .bg-accent-hover,
+.dark .bg-progress,
+.baxmal .bg-accent-blue,
+.baxmal .bg-progress {
+  color: var(--color-accent-ink);
 }
 
-.dark .premium-shadow {
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(95, 208, 192, 0.15);
+/* tint-<colour>: opaque wash of a colour over the surface, so notices stay readable on the pattern. */
+@utility tint-* {
+  background-color: color-mix(in oklab, --value(--color-*) 11%, var(--color-surface));
 }
 
-.premium-card {
-  background-color: var(--theme-surface);
-  border: 1px solid var(--theme-border-card);
-  border-radius: 20px;
-  box-shadow: 0 2px 10px -1px rgba(21, 40, 39, 0.03);
-  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+/* Suzani frame around the sign-in portal. */
+.suzani-frame {
+  border-style: solid;
+  border-width: 0;
+  border-color: transparent;
+}
+@media (min-width: 640px) {
+  .suzani-frame {
+    border-width: 74px 74px 74px;
+    border-image: url('/brand/suzani-frame.webp') 150 / 74px stretch;
+  }
 }
 
-.premium-card:hover {
-  box-shadow: 0 10px 25px -4px rgba(21, 40, 39, 0.08);
-  border-color: rgba(6, 73, 71, 0.35);
-  transform: translateY(-1px);
+/* Sign-in only: the embroidery grows outward from the portal, once. */
+@keyframes naqsh-grow {
+  from {
+    clip-path: circle(0 at 50% 40%);
+  }
+  to {
+    clip-path: circle(120% at 50% 40%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .naqsh-grow::before {
+    animation: naqsh-grow 1.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
 }
 
-.dark .premium-card:hover {
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(95, 208, 192, 0.18);
-  border-color: rgba(95, 208, 192, 0.4);
-}
-
-/* Custom Scrollbar for App Shell & Sidebar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--theme-border-card);
-  border-radius: 9999px;
+  background: var(--theme-border-strong);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--theme-text-secondary);
-}
-
-/* Universal accessible focus outline */
 :focus-visible {
-  outline: 2px solid var(--theme-accent-blue);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-/* ── Learning surfaces: one sans family (Inter covers Uzbek Latin oʻ/gʻ,
-   incl. U+02BB and U+2018). Scoped so the public landing keeps its serif. ── */
-.na-sans,
-.na-sans :where(h1, h2, h3, h4, h5, h6, .font-serif) {
+/* Learning surfaces: titles in the display face, everything else in the text face. */
+.na-sans {
   font-family: var(--font-sans);
-  letter-spacing: -0.01em;
 }
-
-/* The existing wordmark stays exactly as the brand defines it. */
-.na-sans .brand-wordmark {
-  font-family: var(--font-sans);
+.brand-wordmark {
+  font-family: var(--font-display);
 }
 
 /* Long Uzbek titles wrap instead of being cut off. */
 .na-wrap {
   overflow-wrap: anywhere;
   hyphens: auto;
-}
-
-/* Focus ring for the orange primary action — teal ring reads on orange and white. */
-.na-sans :where(a, button, input, [tabindex]):focus-visible {
-  outline: 2px solid var(--theme-progress);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

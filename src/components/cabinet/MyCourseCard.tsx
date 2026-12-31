@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Stethoscope, BarChart3 } from 'lucide-react';
 import type { MyCourse } from '../../lib/enrollmentService';
 import type { CourseSummary } from '../../lib/courseSummary';
 import { coursePath } from '../../lib/courses';
 import { resolveSubject, subjectMeta } from '../../lib/subjects';
+import Meter from '../app/Meter';
 import SubjectCover from '../subject/SubjectCover';
-import { primaryAction, secondaryAction } from '../app/actionStyles';
+import { primaryAction, textAction } from '../app/actionStyles';
 
 interface MyCourseCardProps {
   my: MyCourse;
@@ -37,72 +37,43 @@ export default function MyCourseCard({ my, summary }: MyCourseCardProps) {
   const titleId = `my-course-${my.course.id}`;
 
   return (
-    <article
-      aria-labelledby={titleId}
-      className="group rounded-2xl border border-border-card bg-surface overflow-hidden flex flex-col sm:flex-row transition-shadow hover:shadow-[0_14px_34px_-20px_rgba(21,40,39,0.35)]"
-    >
-      <SubjectCover subject={subject} layout="tile" className="h-28 sm:h-auto sm:w-48 lg:w-56 shrink-0" />
+    <article aria-labelledby={titleId} className="flex flex-col overflow-hidden rounded-lg border border-border-card bg-surface sm:flex-row">
+      <SubjectCover subject={subject} layout="arch" className="h-44 shrink-0 sm:h-auto sm:w-52 lg:w-60" />
 
-      <div className="flex-1 min-w-0 p-5 sm:p-6 flex flex-col gap-4">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-            <span className="text-progress-strong">{meta.label}</span>
-            <span
-              className={`rounded-md px-2 py-0.5 ${
-                my.tier === 'pro' ? 'bg-cta/15 text-[#B45309] dark:text-cta' : 'bg-surface-hover text-text-secondary'
-              }`}
-            >
-              {my.tier === 'pro' ? 'Pro' : 'Bepul'}
-            </span>
-          </div>
-          <h3 id={titleId} className="text-lg sm:text-xl font-extrabold text-text-primary leading-snug na-wrap">
-            <Link to={courseHref} className="hover:text-progress-strong transition-colors">
+      <div className="flex min-w-0 flex-1 flex-col gap-5 p-5 sm:p-7">
+        <div className="space-y-2">
+          <h3 id={titleId} className="na-wrap font-display text-2xl font-bold leading-tight text-text-primary sm:text-[28px]">
+            <Link to={courseHref} className="hover:text-accent-blue">
               {my.course.title}
             </Link>
           </h3>
-          <p className="text-sm text-text-secondary">
-            Oʻqituvchilar: <span className="font-semibold text-text-primary">{meta.teachers}</span>
+          <p className="text-sm leading-relaxed text-text-secondary">
+            {my.tier === 'pro' ? 'Pro tarif' : 'Bepul tarif'}. Oʻqituvchilar: {meta.teachers}
           </p>
         </div>
 
         {summary ? (
-          <div className="space-y-1.5">
-            <div className="flex items-baseline justify-between gap-3 text-xs font-semibold">
-              <span className="text-text-secondary tabular-nums">
+          <div className="space-y-2">
+            <div className="flex items-baseline justify-between gap-3 text-sm font-semibold tabular-nums">
+              <span className="text-text-secondary">
                 {summary.completedLessons} / {summary.totalLessons} dars yakunlandi
               </span>
-              <span className="text-progress tabular-nums">{summary.percent}%</span>
+              <span className="text-text-primary">{summary.percent}%</span>
             </div>
-            <div
-              className="h-2 rounded-full bg-progress-track overflow-hidden"
-              role="progressbar"
-              aria-label={`${my.course.title}: kurs progressi`}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={summary.percent}
-            >
-              <div className="h-full rounded-full bg-progress transition-[width] duration-700" style={{ width: `${summary.percent}%` }} />
-            </div>
+            <Meter value={summary.percent} label={`${my.course.title}: kurs progressi`} />
           </div>
         ) : (
-          <p className="text-xs text-text-secondary">Progressni yuklab boʻlmadi — kursni ochib koʻring.</p>
+          <p className="text-sm text-text-secondary">Progressni yuklab boʻlmadi — kursni ochib koʻring.</p>
         )}
 
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4">
           <Link to={primary.href} className={`${primaryAction} w-full sm:w-auto`}>
             {primary.label}
-            <ArrowRight className="w-4 h-4" aria-hidden />
           </Link>
           {slug && (
             <>
-              <Link to={coursePath(slug, 'diagnostika')} className={`${secondaryAction} flex-1 sm:flex-none`}>
-                <Stethoscope className="w-4 h-4 text-progress" aria-hidden />
-                Diagnostika
-              </Link>
-              <Link to={coursePath(slug, 'natija')} className={`${secondaryAction} flex-1 sm:flex-none`}>
-                <BarChart3 className="w-4 h-4 text-progress" aria-hidden />
-                Natijalar
-              </Link>
+              <Link to={coursePath(slug, 'diagnostika')} className={textAction}>Diagnostika</Link>
+              <Link to={coursePath(slug, 'natija')} className={textAction}>Natijalar</Link>
             </>
           )}
         </div>

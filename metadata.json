@@ -1,5 +1,5 @@
 {
-  "name": "Nur Academy",
+  "name": "Sultan’s Academy",
   "description": "O‘qituvchilarni kasbiy attestatsiyaga tayyorlash platformasi. Amaliy testlar, qadam-baqadam darslar va tahlillar.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

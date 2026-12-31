@@ -14,7 +14,7 @@ type State = 'loading' | 'pro' | 'locked' | 'error';
 
 function MentorShell({ badge, children }: { badge: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border-card dark:border-white/5 p-6 bg-progress-soft dark:bg-gradient-to-br dark:from-surface-muted dark:via-surface-muted dark:to-surface-muted shadow-sm dark:shadow-none min-h-[220px] h-full flex flex-col">
+    <div className="rounded-lg border border-border-card dark:border-white/5 p-6 bg-progress-soft dark:bg-gradient-to-br dark:from-surface-muted dark:via-surface-muted dark:to-surface-muted dark:shadow-none min-h-[220px] h-full flex flex-col">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
           <div
@@ -37,7 +37,7 @@ function MentorShell({ badge, children }: { badge: React.ReactNode; children: Re
 function Badge({ label }: { label: string }) {
   return (
     <span
-      className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-500 dark:bg-purple-500/20 text-white dark:text-purple-300 shadow-sm"
+      className="text-xs font-bold px-3 py-1 rounded-sm bg-purple-500 text-white dark:text-purple-300 "
     >
       {label}
     </span>
@@ -101,7 +101,7 @@ export function AIMentorRecommendation({ currentLesson }: { currentLesson?: stri
   if (state === 'locked') {
     return (
       <MentorShell badge={<Badge label="PRO" />}>
-        <div className="relative rounded-xl overflow-hidden mt-auto mb-auto h-[96px]">
+        <div className="relative rounded-md overflow-hidden mt-auto mb-auto h-[96px]">
           <p
             aria-hidden
             className="text-sm leading-relaxed text-indigo-900/50 dark:text-indigo-200/50 select-none blur-[4px] pointer-events-none px-1"
@@ -120,7 +120,7 @@ export function AIMentorRecommendation({ currentLesson }: { currentLesson?: stri
         </div>
         <Link
           to="/attestatsiya/obuna"
-          className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-xl text-sm font-bold transition-colors shadow-md shadow-indigo-500/20"
+          className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-md text-sm font-bold transition-colors shadow-indigo-500/20"
         >
           Pro tarifga oʻtish
           <ArrowRight className="w-4 h-4" />
@@ -133,7 +133,7 @@ export function AIMentorRecommendation({ currentLesson }: { currentLesson?: stri
     return (
       <MentorShell badge={<Badge label="BUGUN" />}>
         <div className="flex items-start gap-3 mt-auto mb-auto">
-          <AlertCircle className="w-5 h-5 text-amber-500 mt-0.5 shrink-0" />
+          <AlertCircle className="w-5 h-5 text-warning-amber mt-0.5 shrink-0" />
           <div className="space-y-2">
             <p className="text-sm text-indigo-900 dark:text-indigo-100">
               AI Mentor hozir tavsiya bera olmayapti. Keyinroq qayta urinib koʻring.
@@ -174,9 +174,9 @@ export function AIMentorRecommendation({ currentLesson }: { currentLesson?: stri
             <Link
               key={i}
               to={link.href}
-              className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all w-full sm:w-auto ${
+              className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md text-sm font-bold transition-all w-full sm:w-auto ${
                 i === 0
-                  ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-md shadow-purple-500/20'
+                  ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-purple-500/20'
                   : 'bg-white border border-purple-200 hover:bg-purple-50 text-purple-700 dark:bg-transparent dark:border-purple-500/30 dark:hover:bg-purple-500/10 dark:text-purple-300'
               }`}
             >

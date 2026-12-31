@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Target, AlertTriangle, BookOpen, ArrowRight, Brain, Clock, BarChart3, LogIn, UserPlus, RefreshCw,
+  Target, AlertTriangle, BookOpen, Brain, Clock, BarChart3, LogIn, UserPlus, RefreshCw,
   FileText, Zap, Flame, Award, PlayCircle, FileCheck2, CalendarDays, FileSearch,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -15,7 +15,8 @@ import { fetchServerCompletedExams, getCompletedExams, mergeCompletedExams, type
 import { mockTopicTests } from '../data/attestatsiyaMocks';
 import { useXpProfile } from '../hooks/useXpProfile';
 import { primaryAction, secondaryAction } from '../components/app/actionStyles';
-import { ScoreRing, Panel, MetricRow, AchievementGrid, buildAchievements, StatStrip } from '../components/results/ResultsBlocks';
+import ScoreArch from '../components/results/ScoreArch';
+import { Panel, MetricRow, AchievementGrid, buildAchievements, StatStrip } from '../components/results/ResultsBlocks';
 import { authHref } from '../lib/authRedirect';
 
 const FETCH_TIMEOUT_MS = 10000;
@@ -104,7 +105,7 @@ export default function AttestatsiyaResults() {
   const { pathname, search } = useLocation();
 
   const heading = (
-    <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">Natija va tahlil</h1>
+    <h1 className="font-display text-4xl font-bold text-text-primary sm:text-5xl">Natija va tahlil</h1>
   );
   const wrap = (children: React.ReactNode) => (
     <div className="na-sans w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
@@ -119,7 +120,7 @@ export default function AttestatsiyaResults() {
   if (status === 'loading' || !course || course.loading || !course.summary) {
     return wrap(
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-busy="true" aria-label="Natijalar yuklanmoqda">
-        {[0, 1, 2].map((i) => <div key={i} className="h-48 rounded-2xl bg-surface-hover animate-pulse" />)}
+        {[0, 1, 2].map((i) => <div key={i} className="h-48 rounded-lg bg-surface-hover animate-pulse" />)}
       </div>
     );
   }
@@ -167,7 +168,7 @@ export default function AttestatsiyaResults() {
         <Panel title="Prognoz ball">
           {data.score !== null ? (
             <div className="flex flex-col items-center gap-3 text-center">
-              <ScoreRing score={data.score} />
+              <ScoreArch score={data.score} />
               {data.goal !== null && (
                 <p className={`text-sm font-bold ${data.score >= data.goal ? 'text-progress' : 'text-text-primary'}`}>
                   {data.score >= data.goal ? 'Maqsadga yetdingiz' : `Maqsad ${data.goal} ball — ${data.goal - data.score} ball qoldi`}
@@ -181,7 +182,7 @@ export default function AttestatsiyaResults() {
             <div className="space-y-3">
               <p className="text-sm text-text-secondary">Prognoz diagnostika natijasidan hisoblanadi.</p>
               <Link to={coursePath(slug, 'diagnostika')} className={primaryAction}>
-                Diagnostikani boshlash <ArrowRight className="w-4 h-4" aria-hidden />
+                Diagnostikani boshlash
               </Link>
             </div>
           )}
@@ -199,9 +200,9 @@ export default function AttestatsiyaResults() {
       </div>
 
       {data.domains.length > 0 && (
-        <section aria-labelledby="analysis-heading" className="rounded-2xl border border-border-card p-5 sm:p-6 space-y-4">
-          <h2 id="analysis-heading" className="flex items-center gap-2 text-base font-extrabold text-text-primary">
-            <BarChart3 className="w-4 h-4 text-progress" aria-hidden /> Bilim tahlili
+        <section aria-labelledby="analysis-heading" className="rounded-lg border border-border-card bg-surface p-5 sm:p-6 space-y-4">
+          <h2 id="analysis-heading" className="font-display text-xl font-bold text-text-primary">
+            Bilim tahlili
           </h2>
           <ul className="space-y-3">
             {[...data.domains].sort((a, b) => a.percentage - b.percentage).map((d) => (
@@ -211,7 +212,7 @@ export default function AttestatsiyaResults() {
                   <span className="font-bold text-text-secondary tabular-nums">{d.percentage}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-progress-track overflow-hidden" aria-hidden>
-                  <div className={`h-full rounded-full ${d.percentage >= 70 ? 'bg-progress' : d.percentage >= 50 ? 'bg-warning-amber' : 'bg-error-red'}`} style={{ width: `${d.percentage}%` }} />
+                  <div className={`h-full stitch ${d.percentage >= 70 ? 'bg-progress' : d.percentage >= 50 ? 'bg-warning-amber' : 'bg-error-red'}`} style={{ width: `${d.percentage}%` }} />
                 </div>
               </li>
             ))}
@@ -223,8 +224,8 @@ export default function AttestatsiyaResults() {
               </p>
               <div className="flex flex-wrap gap-2">
                 {weakDomains.map((d) => (
-                  <Link key={d.name} to={coursePath(slug, 'testlar')} className="inline-flex items-center gap-1.5 rounded-lg border border-error-red/25 bg-error-red/10 px-3 py-1.5 text-xs font-semibold text-error-red hover:bg-error-red/15">
-                    {domainLabel(d.name)} · {d.percentage}% <ArrowRight className="w-3 h-3" aria-hidden />
+                  <Link key={d.name} to={coursePath(slug, 'testlar')} className="inline-flex items-center gap-1.5 rounded-lg border border-error-red/25 tint-error-red px-3 py-1.5 text-xs font-semibold text-error-red hover:bg-error-red/15">
+                    {domainLabel(d.name)}: {d.percentage}%
                   </Link>
                 ))}
               </div>
@@ -250,9 +251,9 @@ export default function AttestatsiyaResults() {
 
 function NoResults({ slug }: { slug: string }) {
   return (
-    <section aria-labelledby="no-results-heading" className="flex flex-col items-center rounded-2xl border border-border-card px-6 py-10 text-center sm:py-12">
-      <FileSearch className="h-14 w-14 text-accent-blue" strokeWidth={1.5} aria-hidden />
-      <h2 id="no-results-heading" className="mt-4 text-2xl font-extrabold text-text-primary">Hozircha tahlil uchun maʼlumot yoʻq</h2>
+    <section aria-labelledby="no-results-heading" className="flex flex-col items-center rounded-lg border border-border-card bg-surface px-6 py-10 text-center sm:py-12">
+      <img src="/brand/mark.svg" alt="" className="h-16 w-16" aria-hidden />
+      <h2 id="no-results-heading" className="mt-4 text-2xl font-display font-bold text-text-primary">Hozircha tahlil uchun maʼlumot yoʻq</h2>
       <p className="mt-2 max-w-md text-[15px] leading-relaxed text-text-secondary">
         Diagnostikadan keyin bu yerda prognoz ball, kuchli va zaif mavzularingiz koʻrinadi.
       </p>
@@ -271,8 +272,8 @@ function NoResults({ slug }: { slug: string }) {
 /** Guest view: the header shows Kirish / Roʻyxatdan oʻtish too — both read the same session. */
 function GuestGate({ next }: { next: string }) {
   return (
-    <section className="max-w-lg rounded-2xl border border-border-card p-8 space-y-4">
-      <h2 className="text-xl font-extrabold text-text-primary">Natijalaringizni koʻrish uchun tizimga kiring</h2>
+    <section className="max-w-lg rounded-lg border border-border-card bg-surface p-8 space-y-4">
+      <h2 className="text-xl font-display font-bold text-text-primary">Natijalaringizni koʻrish uchun tizimga kiring</h2>
       <p className="text-[15px] text-text-secondary">Diagnostika va test natijalari hisobingizda saqlanadi. Kirganingizdan keyin shu sahifaga qaytasiz.</p>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Link to={authHref('login', next)} className={`${primaryAction} px-7 text-base`}><LogIn className="w-4 h-4" aria-hidden /> Kirish</Link>
@@ -284,7 +285,7 @@ function GuestGate({ next }: { next: string }) {
 
 function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
-    <section role="alert" className="max-w-md mx-auto rounded-2xl border border-border-card p-8 text-center space-y-4">
+    <section role="alert" className="max-w-md mx-auto rounded-lg border border-border-card bg-surface p-8 text-center space-y-4">
       <h2 className="text-lg font-extrabold text-text-primary">Maʼlumotlarni yuklab boʻlmadi</h2>
       <p className="text-sm text-text-secondary">Internet aloqasini tekshiring va qayta urinib koʻring.</p>
       <button type="button" onClick={onRetry} className={primaryAction}>

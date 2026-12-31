@@ -33,7 +33,7 @@ const SUBJECTS: Record<SubjectId, SubjectMeta> = {
   other: {
     id: 'other',
     label: 'Kurs',
-    teachers: 'Nur Academy oʻqituvchilari',
+    teachers: 'Sultan’s Academy oʻqituvchilari',
   },
 };
 

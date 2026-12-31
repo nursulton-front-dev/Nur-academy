@@ -3,7 +3,6 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   Play,
   ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   FileText,
   HelpCircle,
@@ -52,13 +51,13 @@ export default function AttestatsiyaLesson() {
 /** Locked by tier: the server returned no steps on purpose (lesson_access = 'locked_tier'). */
 function LockedLesson({ slug }: { slug: string }) {
   return (
-    <div className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 space-y-3 text-left" data-testid="lesson-locked">
+    <div className="max-w-xl mx-auto my-16 rounded-lg border border-border-card bg-surface p-6 space-y-3 text-left" data-testid="lesson-locked">
       <div className="flex items-center gap-2 text-text-primary">
         <Lock className="w-5 h-5 text-cta" aria-hidden />
-        <h1 className="text-xl font-extrabold">Bu dars Pro tarifda ochiladi</h1>
+        <h1 className="text-xl font-display font-bold">Bu dars Pro tarifda ochiladi</h1>
       </div>
       <p className="text-sm text-text-secondary">Free tarifda dastlabki 2 ta modul darslari ochiq. Qolgan modullar Pro tarifda.</p>
-      <Link to={coursePath(slug, 'obuna')} className="inline-flex rounded-xl bg-cta px-4 py-2.5 text-sm font-bold text-cta-ink">Pro tarif haqida</Link>
+      <Link to={coursePath(slug, 'obuna')} className="inline-flex rounded-md bg-cta px-4 py-2.5 text-sm font-bold text-cta-ink">Pro tarif haqida</Link>
     </div>
   );
 }
@@ -111,8 +110,8 @@ function StepModelLesson() {
   if (access === 'locked_tier') return <LockedLesson slug={slug} />;
   if (access === 'not_found' || access === 'error') {
     return (
-      <div role="alert" className="max-w-xl mx-auto my-16 rounded-2xl border border-border-card bg-surface p-6 text-left space-y-2">
-        <h1 className="text-xl font-extrabold text-text-primary">{access === 'error' ? 'Darsni yuklab bo‘lmadi' : 'Dars topilmadi'}</h1>
+      <div role="alert" className="max-w-xl mx-auto my-16 rounded-lg border border-border-card bg-surface p-6 text-left space-y-2">
+        <h1 className="text-xl font-display font-bold text-text-primary">{access === 'error' ? 'Darsni yuklab bo‘lmadi' : 'Dars topilmadi'}</h1>
         <Link to={coursePath(slug)} className="text-sm font-bold text-accent-blue underline">Kurs bosh sahifasiga qaytish</Link>
       </div>
     );
@@ -319,7 +318,7 @@ function LegacyLesson() {
   const parentModule = mockModules.find(m => m.id === lesson.moduleId);
 
   return (
-    <div className="space-y-6 transition-colors duration-250">
+    <div className="na-sans mx-auto my-6 w-full max-w-4xl space-y-6 rounded-lg border border-border-card bg-surface p-5 sm:my-8 sm:p-10">
       {/* Breadcrumbs / Parent Info */}
       <div className="flex items-center space-x-2 text-xs text-text-secondary pb-2 border-b border-border-card/50">
         <Link to={coursePath(slug)} className="hover:underline text-text-secondary">Attestatsiya</Link>
@@ -329,13 +328,13 @@ function LegacyLesson() {
 
       {/* Lesson Title */}
       <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-serif font-extrabold text-text-primary">
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-text-primary">
           {lesson.title}
         </h1>
       </div>
 
       {/* Video Block */}
-      <div className="aspect-video bg-primary-bg rounded-xl overflow-hidden relative group border border-border-card shadow-inner">
+      <div className="aspect-video bg-primary-bg rounded-md overflow-hidden relative group border border-border-card shadow-inner">
         {lesson.videoUrl && isPlaying ? (
           <video 
             src={lesson.videoUrl} 
@@ -351,7 +350,7 @@ function LegacyLesson() {
             {/* Play Button */}
             <button 
               onClick={() => setIsPlaying(true)}
-              className="z-10 w-16 h-16 sm:w-20 sm:h-20 bg-accent-blue hover:bg-opacity-95 text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform duration-200"
+              className="z-10 w-16 h-16 sm:w-20 sm:h-20 bg-accent-blue text-accent-ink rounded-full flex items-center justify-center shadow-lg transition-transform duration-200"
             >
               <Play className="w-8 h-8 sm:w-10 sm:h-10 fill-white translate-x-0.5" />
             </button>
@@ -366,10 +365,10 @@ function LegacyLesson() {
       </div>
 
       {/* Text Synopsis (Markdown renderer simulator) */}
-      <div className="bg-surface rounded-xl border border-border-card p-6 space-y-4">
+      <div className="bg-surface rounded-md border border-border-card p-6 space-y-4">
         <div className="flex items-center space-x-2 pb-3 border-b border-border-card/50 mb-4">
           <FileText className="w-5 h-5 text-accent-blue" />
-          <h2 className="font-serif font-bold text-lg text-text-primary">Dars konspekti</h2>
+          <h2 className="font-display font-bold text-lg text-text-primary">Dars konspekti</h2>
         </div>
 
         <div className="prose max-w-none text-text-primary text-sm sm:text-base leading-relaxed space-y-4">
@@ -378,30 +377,30 @@ function LegacyLesson() {
       </div>
 
       {/* Quiz Block */}
-      <div className="bg-surface rounded-xl border border-border-card p-6 shadow-sm space-y-6">
+      <div className="bg-surface rounded-md border border-border-card p-6 space-y-6">
         <div className="flex items-center justify-between pb-3 border-b border-border-card/50">
           <div className="flex items-center space-x-2.5">
-            <div className="p-2 bg-progress-soft dark:bg-border-card rounded-xl text-accent-blue">
+            <div className="p-2 bg-progress-soft dark:bg-border-card rounded-md text-accent-blue">
               <HelpCircle className="w-5 h-5" />
             </div>
             <div className="text-left">
-              <h2 className="font-serif font-bold text-lg text-text-primary">Bilimingizni sinab ko'ring (Kiber-kviz)</h2>
+              <h2 className="font-display font-bold text-lg text-text-primary">Bilimingizni sinab ko'ring (Kiber-kviz)</h2>
               <p className="text-xs text-text-secondary">Ushbu dars bo'yicha kichik savol-javob</p>
             </div>
           </div>
-          <div className="bg-progress-soft text-accent-blue dark:bg-border-card text-xs font-bold px-3 py-1.5 rounded-full flex items-center space-x-1">
+          <div className="bg-progress-soft text-accent-blue dark:bg-border-card text-xs font-bold px-3 py-1.5 rounded-sm flex items-center space-x-1">
             <span>Ball:</span>
-            <span className="font-mono text-xs font-extrabold">+10 ball / savol</span>
+            <span className="tabular-nums text-xs font-extrabold">+10 ball / savol</span>
           </div>
         </div>
 
         {isQuizPassed ? (
-          <div className="bg-green-500/10 border border-green-500/20 p-5 rounded-2xl flex flex-col items-center text-center space-y-3">
-            <div className="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center shadow-md shadow-green-500/20">
+          <div className="tint-green-500 border border-green-500/20 p-5 rounded-lg flex flex-col items-center text-center space-y-3">
+            <div className="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center shadow-green-500/20">
               <Check className="w-6 h-6 stroke-[3]" />
             </div>
             <div>
-              <h3 className="font-serif font-bold text-text-primary text-base">Kviz muvaffaqiyatli topshirildi!</h3>
+              <h3 className="font-display font-bold text-text-primary text-base">Kviz muvaffaqiyatli topshirildi!</h3>
               <p className="text-sm text-text-secondary mt-1">Siz ushbu darsdagi barcha savollarga to'g'ri javob berdingiz va darsni yakunladingiz. Keyingi darsga o'tishingiz mumkin.</p>
             </div>
           </div>
@@ -422,8 +421,8 @@ function LegacyLesson() {
             </div>
 
             {/* Question Text */}
-            <div className="bg-primary-bg/40 p-4 rounded-2xl border border-border-card/25 text-left">
-              <h3 className="font-serif font-bold text-text-primary text-base sm:text-lg">
+            <div className="bg-primary-bg/40 p-4 rounded-lg border border-border-card/25 text-left">
+              <h3 className="font-display font-bold text-text-primary text-base sm:text-lg">
                 {quizQuestions[currentQuizIndex].question}
               </h3>
             </div>
@@ -440,9 +439,9 @@ function LegacyLesson() {
                 let optionStyle = "border-border-card hover:bg-primary-bg/30 text-text-secondary bg-surface";
 
                 if (revealCorrect && isCorrectOpt) {
-                  optionStyle = "border-green-500 bg-green-500/10 text-green-700 dark:text-green-400 font-semibold shadow-sm";
+                  optionStyle = "border-green-500 tint-green-500 text-success-green font-semibold shadow-sm";
                 } else if (isWrongPick) {
-                  optionStyle = "border-red-500 bg-red-500/10 text-red-700 dark:text-red-400 font-semibold shadow-sm";
+                  optionStyle = "border-red-500 tint-red-500 text-error-red font-semibold shadow-sm";
                 } else if (locked) {
                   optionStyle = "border-border-card opacity-50 text-text-secondary bg-surface";
                 } else if (isSelected) {
@@ -456,14 +455,14 @@ function LegacyLesson() {
                     key={optIdx}
                     disabled={disabled}
                     onClick={() => handleOptionSelect(optIdx)}
-                    className={`w-full text-left p-4 rounded-xl border text-sm sm:text-base transition-all duration-200 active:scale-[0.99] flex items-center justify-between ${optionStyle} ${disabled ? '' : 'cursor-pointer'}`}
+                    className={`w-full text-left p-4 rounded-md border text-sm sm:text-base transition-all duration-200 flex items-center justify-between ${optionStyle} ${disabled ? '' : 'cursor-pointer'}`}
                   >
                     <span>{option}</span>
                     {revealCorrect && isCorrectOpt && (
-                      <span className="w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-xs shadow-sm"><Check className="w-3.5 h-3.5 stroke-[3]" /></span>
+                      <span className="w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center text-xs "><Check className="w-3.5 h-3.5 stroke-[3]" /></span>
                     )}
                     {isWrongPick && (
-                      <span className="w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center text-xs shadow-sm"><X className="w-3.5 h-3.5 stroke-[3]" /></span>
+                      <span className="w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center text-xs "><X className="w-3.5 h-3.5 stroke-[3]" /></span>
                     )}
                   </button>
                 );
@@ -477,7 +476,7 @@ function LegacyLesson() {
                 <div className="flex justify-end">
                   <button
                     onClick={handleRetryQuestion}
-                    className="inline-flex items-center space-x-2 bg-amber-500 text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-600 shadow-sm active:scale-95 transition-all cursor-pointer"
+                    className="inline-flex items-center space-x-2 bg-gold-accent text-surface px-5 py-2.5 rounded-md font-semibold text-sm  transition-all cursor-pointer"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Qayta urinish</span>
@@ -493,10 +492,9 @@ function LegacyLesson() {
                 <div className="flex justify-end">
                   <button
                     onClick={handleNextQuiz}
-                    className="inline-flex items-center space-x-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all cursor-pointer"
+                    className="inline-flex items-center space-x-2 bg-accent-blue text-accent-ink px-5 py-2.5 rounded-md font-semibold text-sm transition-all cursor-pointer"
                   >
                     <span>Tushundim, davom etish</span>
-                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -504,7 +502,7 @@ function LegacyLesson() {
 
             {/* Correct → auto advance */}
             {quizPhase === 'correct' && (
-              <p className="text-xs text-green-600 font-semibold text-right">
+              <p className="text-xs text-success-green font-semibold text-right">
                 {attemptCount >= 1 ? "Toʻgʻri! (ikkinchi urinishda) Keyingi savolga oʻtilmoqda…" : "Toʻgʻri! Keyingi savolga oʻtilmoqda…"}
               </p>
             )}
@@ -530,15 +528,14 @@ function LegacyLesson() {
           isQuizPassed ? (
             <Link
               to={coursePath(slug, `dars/${nextLesson.id}`)}
-              className="inline-flex items-center space-x-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all"
+              className="inline-flex items-center space-x-2 bg-accent-blue text-accent-ink px-5 py-2.5 rounded-md font-semibold text-sm transition-all"
             >
               <span>Keyingi dars</span>
-              <ArrowRight className="w-4 h-4" />
             </Link>
           ) : (
             <button
               onClick={() => alert("Iltimos, keyingi darsga o'tish uchun avval kiber-kviz savollariga to'g'ri javob bering!")}
-              className="inline-flex items-center space-x-2 bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 px-5 py-2.5 rounded-xl font-semibold text-sm cursor-not-allowed border border-border-card/30"
+              className="inline-flex items-center space-x-2 bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 px-5 py-2.5 rounded-md font-semibold text-sm cursor-not-allowed border border-border-card/30"
             >
               <Lock className="w-4 h-4 mr-1" />
               <span>Keyingi dars (Qulflangan)</span>
@@ -548,7 +545,7 @@ function LegacyLesson() {
           isQuizPassed ? (
             <Link
               to={coursePath(slug, 'testlar')}
-              className="inline-flex items-center space-x-2 bg-success-green text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-opacity-95 shadow-sm active:scale-95 transition-all"
+              className="inline-flex items-center space-x-2 bg-success-green text-surface px-5 py-2.5 rounded-md font-semibold text-sm transition-all"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Testlarni boshlash</span>
@@ -556,7 +553,7 @@ function LegacyLesson() {
           ) : (
             <button
               onClick={() => alert("Iltimos, testlarni boshlash uchun avval kiber-kviz savollariga to'g'ri javob bering!")}
-              className="inline-flex items-center space-x-2 bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 px-5 py-2.5 rounded-xl font-semibold text-sm cursor-not-allowed border border-border-card/30"
+              className="inline-flex items-center space-x-2 bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-500 px-5 py-2.5 rounded-md font-semibold text-sm cursor-not-allowed border border-border-card/30"
             >
               <Lock className="w-4 h-4 mr-1" />
               <span>Testlarni boshlash (Qulflangan)</span>

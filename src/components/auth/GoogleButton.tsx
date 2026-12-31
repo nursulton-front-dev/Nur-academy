@@ -40,7 +40,7 @@ export default function GoogleButton({ next, onError }: GoogleButtonProps) {
         type="button"
         onClick={handleClick}
         disabled={busy}
-        className="flex w-full items-center justify-center gap-3 rounded-xl border border-border-strong bg-surface py-3 text-[15px] font-semibold text-text-primary transition-colors hover:bg-surface-hover disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-3 rounded-md border border-border-strong bg-surface py-3 text-[15px] font-semibold text-text-primary transition-colors hover:bg-surface-hover disabled:opacity-60"
       >
         {busy ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <GoogleMark />}
         Google bilan kirish

@@ -73,7 +73,7 @@ const q2Res = runSqlJson(`SELECT id FROM public.question_bank WHERE course_id = 
 const TARIX_QIDS = q2Res.data.map(r => r.id);
 
 console.log(`\n===============================================================`);
-console.log(`Nur Academy: Real PostgreSQL Acceptance Test Suite`);
+console.log(`Sultan’s Academy: Real PostgreSQL Acceptance Test Suite`);
 console.log(`Target: PostgreSQL 16 (Port 5433, ${DB_NAME})`);
 console.log(`Course 1 questions available: ${ALL_50_QIDS.length}`);
 console.log(`Course 2 questions available: ${TARIX_QIDS.length}`);

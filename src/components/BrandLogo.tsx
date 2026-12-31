@@ -1,46 +1,31 @@
 import React from 'react';
+import { SITE_NAME } from '../lib/seo';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showText?: boolean;
   className?: string;
-  imgClassName?: string;
   textClassName?: string;
 }
 
 const SIZE_MAP = {
-  sm: { img: 'w-7 h-7', text: 'text-base' },
-  md: { img: 'w-9 h-9', text: 'text-xl' },
-  lg: { img: 'w-11 h-11', text: 'text-2xl' },
-  xl: { img: 'w-14 h-14', text: 'text-3xl' },
+  sm: { img: 'h-7 w-7', text: 'text-lg' },
+  md: { img: 'h-9 w-9', text: 'text-xl sm:text-[23px]' },
+  lg: { img: 'h-12 w-12', text: 'text-3xl' },
+  xl: { img: 'h-16 w-16', text: 'text-4xl' },
 };
 
-export function BrandLogo({
-  size = 'md',
-  showText = false,
-  className = '',
-  imgClassName = '',
-  textClassName = '',
-}: BrandLogoProps) {
-  const config = SIZE_MAP[size] || SIZE_MAP.md;
-
+/** Crowned pomegranate, with the wordmark beside it when showText is set. */
+export function BrandLogo({ size = 'md', showText = false, className = '', textClassName = '' }: BrandLogoProps) {
+  const config = SIZE_MAP[size];
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      <img
-        src="/assets/brand/branding/brand_mark.svg"
-        alt="Nur Academy"
-        width={44}
-        height={44}
-        className={`${config.img} object-contain shrink-0 transition-transform ${imgClassName}`}
-        loading="eager"
-      />
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <img src="/brand/mark.svg" alt={showText ? '' : SITE_NAME} width={48} height={48} className={`${config.img} shrink-0`} loading="eager" />
       {showText && (
-        <span
-          className={`font-serif font-extrabold tracking-tight text-text-primary ${config.text} ${textClassName}`}
-        >
-          Nur Academy
+        <span className={`brand-wordmark whitespace-nowrap font-bold leading-none text-text-primary ${config.text} ${textClassName}`}>
+          {SITE_NAME}
         </span>
       )}
-    </div>
+    </span>
   );
 }

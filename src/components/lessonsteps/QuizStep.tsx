@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, X, ArrowRight, RefreshCw, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
+import { Check, X, RefreshCw, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { LessonStep } from '../../lib/lessonStepsService';
 import { lessonQuizService } from '../../lib/lessonQuizService';
 import type { LessonSaveState } from '../../lib/exitNotes';
@@ -248,19 +248,19 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
     return (
       <div className="mx-auto w-full max-w-[560px] space-y-6 py-4">
         <div
-          className={`relative space-y-4 overflow-hidden rounded-3xl border-2 p-8 text-center ${
+          className={`relative space-y-4 overflow-hidden rounded-lg border-2 p-8 text-center ${
             passed ? 'border-progress/25 bg-progress-soft/60' : 'border-error-red/20 bg-error-soft/60'
           }`}
         >
           <div
-            className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl text-white ${
+            className={`mx-auto flex h-16 w-16 items-center justify-center rounded-lg text-surface ${
               passed ? 'bg-progress-strong' : 'bg-error-red'
             }`}
           >
             {passed ? <CheckCircle2 className="h-8 w-8 stroke-[2.5]" aria-hidden /> : <AlertTriangle className="h-8 w-8 stroke-[2.5]" aria-hidden />}
           </div>
           <div className="space-y-1.5">
-            <h3 className="text-xl font-extrabold text-text-primary">{passed ? 'Ajoyib natija!' : 'Qayta urinib koʻring'}</h3>
+            <h3 className="text-xl font-display font-bold text-text-primary">{passed ? 'Ajoyib natija!' : 'Qayta urinib koʻring'}</h3>
             <p className="text-sm text-text-secondary">
               Toʻgʻri javoblar: <span className="font-extrabold text-text-primary">{correctCount} / {questions.length}</span> ({scorePercent}%)
             </p>
@@ -274,7 +274,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
         <StepFooter back={back}>
           {passed ? (
             <button type="button" onClick={() => onComplete(true)} className={`${primaryAction} px-7 py-3.5`}>
-              Tushundim, keyingi qadam <ArrowRight className="h-4 w-4" aria-hidden />
+              Tushundim, keyingi qadam
             </button>
           ) : (
             <>
@@ -282,7 +282,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
                 <RefreshCw className="h-4 w-4" aria-hidden /> Qayta urinish
               </button>
               <button type="button" onClick={() => onComplete(false)} className={`${primaryAction} px-7 py-3.5`}>
-                Davom etish <ArrowRight className="h-4 w-4" aria-hidden />
+                Davom etish
               </button>
             </>
           )}
@@ -299,7 +299,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
       <p className="text-base font-bold text-warning-amber">
         Savol {index + 1} / {questions.length}
       </p>
-      <h3 id={questionId} className="mt-3 max-w-[40ch] text-2xl font-extrabold leading-snug tracking-tight text-text-primary sm:text-3xl lg:max-w-none lg:text-[2.125rem]">
+      <h3 id={questionId} className="mt-3 max-w-[40ch] text-2xl font-display font-bold leading-snug text-text-primary sm:text-3xl lg:max-w-none lg:text-[2.125rem]">
         {q.text}
       </h3>
 
@@ -318,9 +318,9 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
             disabled={phase !== 'answering'}
             placeholder="Javobingizni kiriting…"
             autoComplete="off"
-            className={`w-full rounded-xl border-2 bg-surface p-4 text-base text-text-primary outline-none transition-colors ${
+            className={`w-full rounded-md border-2 bg-surface p-4 text-base text-text-primary outline-none transition-colors ${
               phase === 'correct'
-                ? 'border-success-green bg-success-green/[0.06] font-semibold'
+                ? 'border-success-green tint-success-green font-semibold'
                 : phase === 'hint' || phase === 'explanation'
                 ? 'border-error-red bg-error-soft font-semibold'
                 : 'border-border-strong focus:border-progress focus:ring-4 focus:ring-progress/20'
@@ -349,7 +349,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
             let row = 'border-border-card bg-surface hover:border-progress/60 hover:bg-progress-soft/40';
             let dot = 'border-text-muted';
             if (revealCorrect && isCorrectOpt) {
-              row = 'border-success-green bg-success-green/10';
+              row = 'border-success-green tint-success-green';
               dot = 'border-success-green bg-success-green';
             } else if (isWrongPick) {
               row = 'border-error-red bg-error-soft';
@@ -366,7 +366,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
                 key={optIdx}
                 data-answer-option
                 data-selected={isSelected || undefined}
-                className={`group flex min-h-[72px] items-center gap-4 rounded-2xl border-2 px-5 py-4 transition-colors duration-150 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-progress/30 ${row} ${
+                className={`group flex min-h-[72px] items-center gap-4 rounded-lg border-2 px-5 py-4 transition-colors duration-150 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-progress/30 ${row} ${
                   disabled ? 'cursor-default' : 'cursor-pointer'
                 }`}
               >
@@ -415,7 +415,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
       {phase === 'explanation' && (
         <div className="mt-6">
           {serverExplanation ? (
-            <div className="rounded-xl border border-border-card bg-surface-muted p-4 text-text-primary">
+            <div className="rounded-md border border-border-card bg-surface-muted p-4 text-text-primary">
               <p className="mb-1 text-sm font-semibold">Tushuntirish:</p>
               <p className="max-w-[70ch] text-sm leading-relaxed text-text-secondary">{serverExplanation}</p>
             </div>
@@ -449,7 +449,7 @@ export default function QuizStep({ step, onComplete, back, onSaveStateChange }: 
         )}
         {phase === 'explanation' && (
           <button type="button" onClick={goNext} className={`${primaryAction} px-7 py-3.5 text-base`}>
-            Tushundim, davom etish <ArrowRight className="h-4 w-4" aria-hidden />
+            Tushundim, davom etish
           </button>
         )}
       </StepFooter>

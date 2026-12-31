@@ -1,5 +1,5 @@
 /**
- * Nur Academy - Auth Pages Redesign Verification Suite
+ * Sultan’s Academy - Auth Pages Redesign Verification Suite
  * Verifies split-screen auth layout, password strength estimator,
  * password matching, accessibility, and zero-regression security.
  */
@@ -22,7 +22,7 @@ function testAssert(condition, message) {
   console.log(`  ✓ ${message}`);
 }
 
-console.log('🧪 Starting Nur Academy Authentication Pages Verification Suite...\n');
+console.log('🧪 Starting Sultan’s Academy Authentication Pages Verification Suite...\n');
 
 // ── 1. PASSWORD STRENGTH ESTIMATOR TESTS ──
 console.log('--- 1. Password Strength Estimator Evaluation ---');

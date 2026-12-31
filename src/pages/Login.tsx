@@ -69,7 +69,7 @@ export default function Login() {
         </>
       }
     >
-      <Seo title="Tizimga kirish | Nur Academy" description="Nur Academy taʼlim platformasiga kirish." canonicalPath="/login" />
+      <Seo title="Tizimga kirish | Sultan’s Academy" description="Sultan’s Academy taʼlim platformasiga kirish." canonicalPath="/login" />
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5" aria-describedby={errors.form ? 'login-form-error' : undefined}>
         {errors.form && (

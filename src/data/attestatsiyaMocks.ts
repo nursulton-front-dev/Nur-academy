@@ -149,11 +149,11 @@ Kompyuter faqat raqamli elektron signallar bilan ishlaydi. Shuning uchun har qan
 * **ASCII kodlash** tizimida 1 ta belgi = **1 bayt** (8 bit).
 * **Unicode (UTF-16) kodlash** tizimida 1 ta belgi = **2 bayt** (16 bit).
 
-> **Savol:** \`"Nur Academy"\` matni xotirada qancha joy egallaydi?
+> **Savol:** \`"Sultan's Academy"\` matni xotirada qancha joy egallaydi?
 > **Yechish:**
-> 1. Belgilar sonini sanaymiz: \`N-u-r-[bo'shliq]-A-c-a-d-e-m-y\` = **11 ta belgi** (bo'shliq ham belgi hisoblanadi!).
-> 2. **ASCII tizimida:** 11 belgi × 1 bayt = **11 bayt** (yoki 88 bit).
-> 3. **Unicode tizimida:** 11 belgi × 2 bayt = **22 bayt** (yoki 176 bit).
+> 1. Belgilar sonini sanaymiz: \`S-u-l-t-a-n-'-s-[bo'shliq]-A-c-a-d-e-m-y\` = **16 ta belgi** (apostrof va bo'shliq ham belgi hisoblanadi!).
+> 2. **ASCII tizimida:** 16 belgi × 1 bayt = **16 bayt** (yoki 128 bit).
+> 3. **Unicode tizimida:** 16 belgi × 2 bayt = **32 bayt** (yoki 256 bit).
 
 ### 🌐 Masala 2: Internet tezligi va yuklash vaqti
 Internet tezligi odatda **bit/sekund (bps)** yoki **Megabit/sekund (Mbit/s)** larda o'lchanadi. Fayllar hajmi esa **Megabayt (MB)** larda bo'ladi.
@@ -350,7 +350,7 @@ Python - dinamik tiplashga ega yuqori darajali dasturlash tili.
 #### Asosiy ma'lumot turlari:
 * \`int\` — butun sonlar (masalan: 12)
 * \`float\` — haqiqiy sonlar (masalan: 3.14)
-* \`str\` — satr (masalan: "Nur Academy")
+* \`str\` — satr (masalan: "Sultan's Academy")
 * \`bool\` — mantiqiy (True/False)`
       },
       {

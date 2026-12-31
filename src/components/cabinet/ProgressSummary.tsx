@@ -1,5 +1,6 @@
 import React from 'react';
 import { Zap } from 'lucide-react';
+import Meter from '../app/Meter';
 import type { CourseSummary } from '../../lib/courseSummary';
 import { useXpProfile } from '../../hooks/useXpProfile';
 
@@ -18,22 +19,13 @@ export default function ProgressSummary({ items }: { items: SummaryItem[] }) {
   const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   return (
-    <section aria-labelledby="summary-heading" className="rounded-2xl border border-border-card bg-surface p-5 sm:p-6 space-y-5">
+    <section aria-labelledby="summary-heading" className="rounded-lg border border-border-card bg-surface p-6 space-y-5">
       <div className="space-y-3">
-        <h2 id="summary-heading" className="text-sm font-semibold text-text-secondary">
+        <h2 id="summary-heading" className="text-[15px] font-semibold text-text-secondary">
           Umumiy progress
         </h2>
-        <p className="text-4xl font-extrabold tracking-tight text-progress tabular-nums">{percent}%</p>
-        <div
-          className="h-2.5 rounded-full bg-progress-track overflow-hidden"
-          role="progressbar"
-          aria-label="Umumiy progress"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-        >
-          <div className="h-full rounded-full bg-progress transition-[width] duration-700" style={{ width: `${percent}%` }} />
-        </div>
+        <p className="font-display text-6xl font-bold leading-none text-text-primary tabular-nums">{percent}%</p>
+        <Meter value={percent} label="Umumiy progress" />
       </div>
 
       <dl className="space-y-2.5 text-sm">
@@ -50,7 +42,7 @@ export default function ProgressSummary({ items }: { items: SummaryItem[] }) {
             <dt className="text-text-secondary">Tajriba</dt>
             <dd className="inline-flex items-center gap-1 font-semibold text-text-primary tabular-nums">
               <Zap className="w-3.5 h-3.5 text-progress" aria-hidden />
-              {profile.xp} XP · {profile.level}-daraja
+              {profile.xp} XP, {profile.level}-daraja
             </dd>
           </div>
         )}
@@ -66,9 +58,7 @@ export default function ProgressSummary({ items }: { items: SummaryItem[] }) {
                   {item.summary ? `${item.summary.percent}%` : '—'}
                 </span>
               </div>
-              <div className="h-1.5 rounded-full bg-progress-track overflow-hidden" aria-hidden>
-                <div className="h-full rounded-full bg-progress" style={{ width: `${item.summary?.percent ?? 0}%` }} />
-              </div>
+              <Meter value={item.summary?.percent ?? 0} className="h-1.5" />
             </li>
           ))}
         </ul>

@@ -11,7 +11,7 @@ export function CFigure({ id }: { id: string }) {
   if (!fig) return null;
   const Phone = PHONE_CHARTS[id];
   return (
-    <figure id={id} className="not-prose scroll-mt-24 my-6 rounded-xl border border-border-card bg-primary-bg p-3 sm:p-4 space-y-3" data-testid={`figure-${id}`}>
+    <figure id={id} className="not-prose scroll-mt-24 my-6 rounded-md border border-border-card bg-primary-bg p-3 sm:p-4 space-y-3" data-testid={`figure-${id}`}>
       {Phone && (
         <div className="sm:hidden">
           <Phone />
@@ -36,7 +36,7 @@ export function CFigure({ id }: { id: string }) {
       )}
       <figcaption className="space-y-1">
         <p className="text-sm text-text-primary">
-          <span className="whitespace-nowrap font-mono text-xs font-bold text-accent-blue bg-accent-blue/10 px-1.5 py-0.5 rounded mr-2">{fig.id}</span>
+          <span className="whitespace-nowrap tabular-nums text-xs font-bold text-accent-blue tint-accent-blue px-1.5 py-0.5 rounded mr-2">{fig.id}</span>
           <strong>{fig.title}.</strong> {fig.alt}
         </p>
         <p className="text-xs text-text-secondary">{fig.note}</p>
@@ -52,8 +52,8 @@ export function CFigure({ id }: { id: string }) {
 
 function Example({ markdown }: { markdown: string }) {
   return (
-    <section className="not-prose my-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5 space-y-2" data-testid="worked-example">
-      <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Tahlil qilingan misol</p>
+    <section className="not-prose my-6 rounded-md border border-emerald-500/30 tint-emerald-500 p-4 sm:p-5 space-y-2" data-testid="worked-example">
+      <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Tahlil qilingan misol</p>
       <div className="text-text-primary text-base leading-relaxed space-y-2">{renderMarkdown(markdown)}</div>
     </section>
   );
@@ -61,8 +61,8 @@ function Example({ markdown }: { markdown: string }) {
 
 function Task({ markdown, answer }: { markdown: string; answer: string }) {
   return (
-    <section className="not-prose my-6 rounded-xl border border-accent-blue/30 bg-accent-blue/5 p-4 sm:p-5 space-y-3" data-testid="independent-task">
-      <p className="text-xs font-bold uppercase tracking-wider text-accent-blue">O‘zingiz bajaring</p>
+    <section className="not-prose my-6 rounded-md border border-accent-blue/30 tint-accent-blue p-4 sm:p-5 space-y-3" data-testid="independent-task">
+      <p className="text-xs font-bold text-accent-blue">O‘zingiz bajaring</p>
       <div className="text-text-primary text-base leading-relaxed space-y-2">{renderMarkdown(markdown)}</div>
       <details className="rounded-lg border border-border-card bg-surface p-3">
         <summary className="cursor-pointer text-sm font-bold text-text-primary">Javobni tekshirish</summary>
@@ -80,7 +80,7 @@ export function CBlockView({ block }: { block: CBlock }) {
       return <CFigure id={(block as { id: string }).id} />;
     case 'table':
       return (
-        <div className="not-prose my-6 rounded-xl border border-border-card bg-surface p-3 sm:p-4 overflow-x-auto">
+        <div className="not-prose my-6 rounded-md border border-border-card bg-surface p-3 sm:p-4 overflow-x-auto">
           <ClimateTable />
         </div>
       );

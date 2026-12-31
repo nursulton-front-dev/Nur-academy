@@ -19,7 +19,7 @@ interface ExitConfirmDialogProps {
 
 const TONE: Record<ExitNoteTone, { icon: React.ReactNode; cls: string }> = {
   info: { icon: <Clock className="h-5 w-5 shrink-0" aria-hidden />, cls: 'bg-surface-muted border-border-card' },
-  warning: { icon: <AlertCircle className="h-5 w-5 shrink-0 text-warning-amber" aria-hidden />, cls: 'bg-cta/10 border-cta/30' },
+  warning: { icon: <AlertCircle className="h-5 w-5 shrink-0 text-warning-amber" aria-hidden />, cls: 'tint-cta border-cta/30' },
   saving: { icon: <Loader2 className="h-5 w-5 shrink-0 animate-spin" aria-hidden />, cls: 'bg-surface-muted border-border-card' },
   saved: { icon: <CheckCircle2 className="h-5 w-5 shrink-0 text-progress-strong" aria-hidden />, cls: 'bg-progress-soft border-progress/30' },
   error: { icon: <AlertCircle className="h-5 w-5 shrink-0 text-error-red" aria-hidden />, cls: 'bg-error-soft border-error-red/30' },
@@ -57,7 +57,7 @@ export default function ExitConfirmDialog({ open, title, notes, onStay, onDismis
   };
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-slate-950/45 p-4 sm:items-center" onKeyDown={handleKeyDown}>
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-baxmal-deep/70 p-4 sm:items-center" onKeyDown={handleKeyDown}>
       {/* Clicking the backdrop is the same as staying. */}
       <div className="absolute inset-0" aria-hidden onClick={onStay} />
       <div
@@ -66,9 +66,9 @@ export default function ExitConfirmDialog({ open, title, notes, onStay, onDismis
         aria-modal="true"
         aria-labelledby="exit-dialog-title"
         aria-describedby={notes.length ? 'exit-dialog-notes' : undefined}
-        className="na-sans relative w-full max-w-md rounded-2xl border border-border-card bg-surface p-6 shadow-[0_24px_60px_-20px_rgba(6,73,71,0.45)] sm:p-7"
+        className="na-sans relative w-full max-w-md rounded-lg border border-border-card bg-surface p-6 shadow-[0_24px_60px_-20px_rgba(6,73,71,0.45)] sm:p-7"
       >
-        <h2 id="exit-dialog-title" className="text-xl font-extrabold tracking-tight text-text-primary">
+        <h2 id="exit-dialog-title" className="text-xl font-display font-bold text-text-primary">
           {title}
         </h2>
         {notes.length > 0 && (
@@ -77,7 +77,7 @@ export default function ExitConfirmDialog({ open, title, notes, onStay, onDismis
               <li
                 key={n.text}
                 data-tone={n.tone}
-                className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-[15px] leading-snug text-text-primary ${TONE[n.tone].cls}`}
+                className={`flex items-start gap-2.5 rounded-md border px-4 py-3 text-[15px] leading-snug text-text-primary ${TONE[n.tone].cls}`}
               >
                 {TONE[n.tone].icon}
                 <span>{n.text}</span>

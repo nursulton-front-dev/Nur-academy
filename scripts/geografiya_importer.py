@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Geografiya 2026 Course Importer & Staging Pipeline
-Nur Academy Lead Full-Stack Architect Implementation
+Sultan’s Academy Lead Full-Stack Architect Implementation
 
 Adheres strictly to Master Prompt specifications:
 - Reads Geografiya_2026_kurs_paket_draft.zip safely (zip-slip & bomb guards).

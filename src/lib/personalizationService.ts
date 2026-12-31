@@ -1,6 +1,6 @@
 /**
  * Personalization & Route Building Engine — Geografiya 2026
- * Nur Academy - Lead Full-Stack Architect
+ * Sultan’s Academy - Lead Full-Stack Architect
  *
  * Implements Phase 4:
  * - Deterministic S1-S10 classification (past <50%, o‘rta 50%..<80%, yuqori >=80%)

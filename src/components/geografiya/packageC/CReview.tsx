@@ -19,11 +19,11 @@ const formatDate = (iso: string) => {
 export default function CReview({ result, questions, restoredFromServer }: Props) {
   const byId = new Map(questions.map((q) => [q.id, q]));
   const tone = result.passed
-    ? 'bg-emerald-500/10 border-emerald-500/30'
-    : 'bg-amber-500/10 border-amber-500/30';
+    ? 'tint-emerald-500 border-emerald-500/30'
+    : 'tint-amber-500 border-amber-500/30';
   return (
     <section aria-labelledby="pilot-result-heading" className="space-y-4" data-testid="practice-result">
-      <div className={`p-5 rounded-2xl border ${tone} space-y-1`}>
+      <div className={`p-5 rounded-lg border ${tone} space-y-1`}>
         <h4 id="pilot-result-heading" className="font-bold text-base text-text-primary">
           Natija: <span data-testid="practice-score">{result.correct}/{result.total}</span> ({result.percent}%)
         </h4>
@@ -46,12 +46,12 @@ export default function CReview({ result, questions, restoredFromServer }: Props
           const chosen = r.userIndex !== null ? OPTION_CODES[r.userIndex] : null;
           const correct = r.correctIndex !== null ? OPTION_CODES[r.correctIndex] : null;
           return (
-            <li key={r.questionId} className="p-4 rounded-xl border border-border-card bg-primary-bg space-y-2">
+            <li key={r.questionId} className="p-4 rounded-md border border-border-card bg-primary-bg space-y-2">
               <div className="flex items-start gap-2">
                 {r.isCorrect ? (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" aria-label="To‘g‘ri" />
+                  <CheckCircle2 className="w-5 h-5 text-success-green shrink-0" aria-label="To‘g‘ri" />
                 ) : (
-                  <XCircle className="w-5 h-5 text-rose-500 shrink-0" aria-label="Noto‘g‘ri" />
+                  <XCircle className="w-5 h-5 text-error-red shrink-0" aria-label="Noto‘g‘ri" />
                 )}
                 <p className="text-sm text-text-primary whitespace-pre-line">
                   <span className="font-bold">{idx + 1}.</span> {q.stem}
@@ -64,7 +64,7 @@ export default function CReview({ result, questions, restoredFromServer }: Props
                 {correct && <> — {q.options[OPTION_CODES.indexOf(correct as 'A')].text}</>}
               </p>
               {!r.isCorrect && chosen && byOption[chosen] && (
-                <p className="text-sm text-rose-600 dark:text-rose-400">
+                <p className="text-sm text-error-red">
                   <strong>{chosen} nega noto‘g‘ri:</strong> {byOption[chosen]}
                 </p>
               )}

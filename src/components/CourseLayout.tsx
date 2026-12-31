@@ -110,7 +110,7 @@ export default function CourseLayout() {
     <CourseProvider value={contextValue}>
       <Seo title={seo.title} description={seo.description} rawTitle={seo.rawTitle} canonicalPath={base} />
       {/* AppShell: viewport-locked; only <main> scrolls. */}
-      <div className="h-dvh overflow-hidden flex flex-col bg-surface font-sans">
+      <div className="h-dvh overflow-hidden flex flex-col bg-primary-bg font-sans">
         <AppTopbar
           homeHref={base}
           onMenuClick={isLesson ? undefined : () => setDrawerOpen((v) => !v)}
@@ -119,15 +119,15 @@ export default function CourseLayout() {
           menuButtonRef={menuButtonRef}
         />
 
-        <div className="flex flex-1 min-h-0">
+        <div className="naqsh flex min-h-0 flex-1">
           {!isLesson && (
-            <aside className="na-sans hidden md:block w-64 shrink-0 border-r border-border-card bg-surface overflow-y-auto h-full">
+            <aside className="na-sans hidden md:block w-[17rem] shrink-0 border-r border-border-card bg-surface overflow-y-auto h-full">
               {sidebar}
             </aside>
           )}
 
           {drawerOpen && !isLesson && (
-            <div className="md:hidden fixed inset-0 z-50 bg-slate-950/45" aria-hidden={false}>
+            <div className="md:hidden fixed inset-0 z-50 bg-baxmal-deep/70" aria-hidden={false}>
               <div
                 ref={drawerRef}
                 id={DRAWER_ID}
@@ -135,7 +135,7 @@ export default function CourseLayout() {
                 aria-modal="true"
                 aria-label="Kurs menyusi"
                 onKeyDown={trapFocus}
-                className="na-sans w-[min(18rem,86vw)] h-full bg-surface border-r border-border-card overflow-y-auto shadow-2xl"
+                className="na-sans w-[min(18rem,86vw)] h-full bg-surface border-r border-border-card overflow-y-auto shadow-[0_24px_60px_-20px_rgba(43,6,20,0.55)]"
               >
                 <div className="flex justify-end p-2">
                   <button
@@ -155,7 +155,7 @@ export default function CourseLayout() {
             </div>
           )}
 
-          <main id="main-content" className={`flex-1 min-w-0 overflow-y-auto ${isLesson ? 'bg-surface-hover' : 'bg-surface'}`}>
+          <main id="main-content" className="min-w-0 flex-1 overflow-y-auto">
             <Outlet />
           </main>
         </div>

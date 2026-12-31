@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, PlayCircle, Loader2, LogIn } from 'lucide-react';
+import { PlayCircle, Loader2, LogIn } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { enrollmentService } from '../lib/enrollmentService';
 import { coursePath, type CourseMeta } from '../lib/courses';
@@ -66,7 +66,7 @@ export default function CourseStartButton({
   };
 
   const label = !user ? 'Kirish va boshlash' : enrolled ? 'Davom ettirish' : 'Kursga yozilish';
-  const Icon = !user ? LogIn : enrolled ? ArrowRight : PlayCircle;
+  const Icon = user ? PlayCircle : LogIn;
 
   return (
     <button
@@ -75,7 +75,7 @@ export default function CourseStartButton({
       disabled={busy}
       className={
         className ||
-        'w-full inline-flex items-center justify-center gap-2 bg-accent-blue text-white px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-accent-blue/95 transition-all active:scale-[0.98] disabled:opacity-60'
+        'w-full inline-flex items-center justify-center gap-2 bg-accent-blue text-accent-ink px-4 py-2.5 rounded-md text-sm font-bold hover:bg-accent-blue/95 transition-all disabled:opacity-60'
       }
     >
       {busy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> : <Icon className="w-4 h-4" aria-hidden />}

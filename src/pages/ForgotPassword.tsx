@@ -82,7 +82,7 @@ export default function ForgotPassword() {
         }
         footer={backToLogin}
       >
-        <Seo title="Parolni tiklash | Nur Academy" description="Parolni tiklash havolasi yuborildi." noindex />
+        <Seo title="Parolni tiklash | Sultan’s Academy" description="Parolni tiklash havolasi yuborildi." noindex />
         <div className="space-y-4">
           <MailCheck className="h-10 w-10 text-accent-blue" aria-hidden />
           {formError && <FormAlert tone="error">{formError}</FormAlert>}
@@ -110,7 +110,7 @@ export default function ForgotPassword() {
       description="Hisobingiz pochtasini kiriting — parolni yangilash havolasini yuboramiz."
       footer={backToLogin}
     >
-      <Seo title="Parolni tiklash | Nur Academy" description="Nur Academy hisobingiz parolini tiklash." noindex />
+      <Seo title="Parolni tiklash | Sultan’s Academy" description="Sultan’s Academy hisobingiz parolini tiklash." noindex />
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {formError && <FormAlert tone="error">{formError}</FormAlert>}
         <TextField

@@ -31,7 +31,7 @@ const MIME = {
 
 async function runBrowserScenario() {
   console.log(`\n===============================================================`);
-  console.log(`Nur Academy: Browser Scenario & Marketing Accuracy Test`);
+  console.log(`Sultan’s Academy: Browser Scenario & Marketing Accuracy Test`);
   console.log(`===============================================================\n`);
 
   // 1. Start static server

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Target, Lightbulb, ArrowRight, RefreshCw, BookOpen, XCircle, CheckCircle2, ListChecks, ChevronDown } from 'lucide-react';
+import { Target, Lightbulb, RefreshCw, BookOpen, XCircle, CheckCircle2, ListChecks, ChevronDown } from 'lucide-react';
 import { DomainResult } from '../lib/diagnosticService';
 import { domainLabel } from '../lib/domains';
+import { primaryAction, secondaryAction } from './app/actionStyles';
+import ScoreArch from './results/ScoreArch';
 import { AIMentorBlock } from './AIMentorBlock';
 
 export interface WrongAnswerReview {
@@ -37,11 +39,17 @@ interface DiagnosticResultViewProps {
   answerReview?: AnswerReviewItem[]; // full per-question breakdown (correct + wrong)
 }
 
+const BAND = {
+  strong: 'var(--color-success-green)',
+  mid: 'var(--color-progress)',
+  weak: 'var(--color-error-red)',
+};
+
 // Domain bar color by performance band.
 function barColor(percentage: number): string {
-  if (percentage >= 70) return '#4CAF82'; // green
-  if (percentage >= 40) return '#3B7DD8'; // blue
-  return '#E0735C'; // terracotta
+  if (percentage >= 70) return BAND.strong;
+  if (percentage >= 40) return BAND.mid;
+  return BAND.weak;
 }
 
 // Highest attestation level reachable at the current score.
@@ -70,29 +78,24 @@ export default function DiagnosticResultView({
   const correctCount = answerReview?.filter((a) => a.isCorrect).length ?? 0;
 
   return (
-    <div className="space-y-8 max-w-4xl mx-auto py-8 px-4 text-left font-sans">
+    <div className="space-y-8 na-sans mx-auto max-w-4xl px-4 py-8 text-left">
       {/* Score banner */}
-      <div className="bg-gradient-to-br from-accent-blue/15 via-accent-blue/5 to-surface border border-border-card rounded-[32px] p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-center gap-6 shadow-sm relative overflow-hidden">
-        <div className="absolute -top-16 -right-16 w-56 h-56 bg-accent-blue/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="flex flex-col items-center justify-between gap-6 rounded-lg border border-border-card bg-surface p-6 sm:flex-row sm:p-8">
         <div className="space-y-3 text-center sm:text-left relative z-10">
-          <span className="inline-flex items-center gap-1.5 text-[9px] bg-emerald-500/10 text-emerald-600 px-3 py-1 rounded-full font-bold border border-emerald-500/20 uppercase tracking-widest w-fit mx-auto sm:mx-0">
-            <Sparkles className="w-3.5 h-3.5" />
-            Diagnostika yakunlandi
-          </span>
-          <h1 className="font-serif font-extrabold text-2xl sm:text-3xl text-text-primary">Sizning natijangiz</h1>
+          <h1 className="font-display font-bold text-4xl text-text-primary sm:text-5xl">Diagnostika natijasi</h1>
           {finishedAt && (
-            <p className="text-xs text-text-secondary">
+            <p className="text-base text-text-secondary">
               Topshirilgan sana: {new Date(finishedAt).toLocaleDateString('uz-UZ')}
             </p>
           )}
           {/* Goal prognosis */}
           <div className="space-y-1.5 pt-1">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-blue bg-accent-blue/10 px-3 py-1.5 rounded-full">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-blue tint-accent-blue px-3 py-1.5 rounded-sm">
               <Target className="w-3.5 h-3.5" />
               <span>Erishish mumkin: {achievableLevel(totalScore)}</span>
             </div>
             {goalScore != null && (
-              <p className={`text-sm font-bold ${meetsGoal ? 'text-emerald-600' : 'text-orange-500'}`}>
+              <p className={`text-sm font-bold ${meetsGoal ? 'text-success-green' : 'text-warning-amber'}`}>
                 {meetsGoal
                   ? 'Maqsadingizga erishdingiz!'
                   : `Maqsadingizgacha ${pointsToGoal} ball qoldi`}
@@ -101,31 +104,28 @@ export default function DiagnosticResultView({
           </div>
         </div>
 
-        <div className="w-32 h-32 rounded-full border-4 border-accent-blue flex flex-col items-center justify-center bg-surface shadow-md shrink-0 relative z-10">
-          <span className="text-4xl font-serif font-extrabold text-text-primary">{totalScore}</span>
-          <span className="text-[10px] font-bold text-text-secondary uppercase border-t border-border-card pt-1 mt-1">/ 100 ball</span>
-        </div>
+        <ScoreArch score={totalScore} />
       </div>
 
       {/* Domain breakdown */}
-      <div className="bg-surface border border-border-card rounded-[28px] p-6 sm:p-8 shadow-sm text-left space-y-5">
+      <div className="bg-surface border border-border-card rounded-lg p-6 sm:p-8 text-left space-y-5">
         <div className="flex items-center space-x-2 pb-3 border-b border-border-card/50">
           <BookOpen className="w-5 h-5 text-accent-blue" />
-          <h3 className="font-serif font-bold text-lg text-text-primary">Bo‘limlar bo‘yicha tahlil</h3>
+          <h3 className="font-display font-bold text-2xl text-text-primary">Bo‘limlar bo‘yicha tahlil</h3>
         </div>
 
         <div className="space-y-4">
           {domainResults.map((d) => (
             <div key={d.name} className="space-y-1.5">
-              <div className="flex justify-between items-center text-xs gap-3">
+              <div className="flex justify-between items-center gap-3 text-[15px]">
                 <span className="font-semibold text-text-primary truncate">{domainLabel(d.name)}</span>
                 <span className="font-bold text-text-secondary shrink-0">
-                  {d.correct} / {d.total} · <span className="text-text-primary">{d.percentage}%</span>
+                  {d.correct} / {d.total}, <span className="text-text-primary">{d.percentage}%</span>
                 </span>
               </div>
-              <div className="w-full h-2.5 bg-border-card/40 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 overflow-hidden bg-progress-track">
                 <div
-                  className="h-full rounded-full transition-all duration-700 ease-out"
+                  className="stitch h-full transition-all duration-700 ease-out"
                   style={{ width: `${Math.max(3, d.percentage)}%`, backgroundColor: barColor(d.percentage) }}
                 />
               </div>
@@ -134,28 +134,28 @@ export default function DiagnosticResultView({
         </div>
 
         {/* Legend */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-[10px] font-semibold text-text-secondary">
-          <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{ backgroundColor: '#4CAF82' }} /> ≥ 70% kuchli</span>
-          <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{ backgroundColor: '#3B7DD8' }} /> 40–70% oʻrtacha</span>
-          <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded" style={{ backgroundColor: '#E0735C' }} /> &lt; 40% zaif</span>
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-xs font-semibold text-text-secondary">
+          <span className="flex items-center gap-1.5"><span className="h-3 w-3" style={{ backgroundColor: BAND.strong }} /> ≥ 70% kuchli</span>
+          <span className="flex items-center gap-1.5"><span className="h-3 w-3" style={{ backgroundColor: BAND.mid }} /> 40–70% oʻrtacha</span>
+          <span className="flex items-center gap-1.5"><span className="h-3 w-3" style={{ backgroundColor: BAND.weak }} /> &lt; 40% zaif</span>
         </div>
       </div>
 
-      {/* Recommendation — accent-blue tint (#EAF1FB/#C5DAF5 equivalent, theme-safe) */}
-      <div className="bg-accent-blue/[0.06] border border-accent-blue/25 rounded-[24px] p-6 shadow-sm text-left space-y-3">
+      {/* Recommendation */}
+      <div className="tint-accent-blue border border-accent-blue/25 rounded-lg p-6 text-left space-y-3">
         <div className="flex items-center space-x-2">
           <Lightbulb className="w-5 h-5 text-accent-blue" />
-          <h3 className="font-serif font-bold text-base text-text-primary">Tavsiya</h3>
+          <h3 className="font-display font-bold text-2xl text-text-primary">Tavsiya</h3>
         </div>
         <p className="text-sm text-text-secondary leading-relaxed">{recommendation}</p>
       </div>
 
       {/* Wrong-answer review with AI Mentor (fresh completion only) */}
       {wrongAnswers && wrongAnswers.length > 0 && (
-        <div className="bg-surface border border-border-card rounded-[24px] p-6 shadow-sm text-left space-y-4">
+        <div className="bg-surface border border-border-card rounded-lg p-6 text-left space-y-4">
           <div className="flex items-center space-x-2">
-            <XCircle className="w-5 h-5 text-rose-500" />
-            <h3 className="font-serif font-bold text-base text-text-primary">Xatolar ustida ishlash</h3>
+            <XCircle className="w-5 h-5 text-error-red" />
+            <h3 className="font-display font-bold text-2xl text-text-primary">Xatolar ustida ishlash</h3>
           </div>
           <div className="space-y-5">
             {wrongAnswers.map((w) => (
@@ -170,14 +170,14 @@ export default function DiagnosticResultView({
 
       {/* Full per-question answer review (collapsible) */}
       {answerReview && answerReview.length > 0 && (
-        <div className="bg-surface border border-border-card rounded-[24px] shadow-sm text-left overflow-hidden">
+        <div className="bg-surface border border-border-card rounded-lg text-left overflow-hidden">
           <button
             onClick={() => setReviewOpen((v) => !v)}
             className="w-full flex items-center justify-between gap-3 p-6 cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <div className="flex items-center gap-2 min-w-0">
               <ListChecks className="w-5 h-5 text-accent-blue shrink-0" />
-              <h3 className="font-serif font-bold text-base text-text-primary truncate">Javoblar tahlili</h3>
+              <h3 className="font-display font-bold text-2xl text-text-primary truncate">Javoblar tahlili</h3>
               <span className="text-xs font-bold text-text-secondary shrink-0">
                 ({correctCount} / {answerReview.length} to‘g‘ri)
               </span>
@@ -188,12 +188,12 @@ export default function DiagnosticResultView({
           {reviewOpen && (
             <div className="px-4 sm:px-6 pb-6 space-y-4">
               {answerReview.map((q, idx) => (
-                <div key={q.questionId} className="border border-border-card/60 rounded-2xl p-4 space-y-3">
+                <div key={q.questionId} className="border border-border-card bg-surface/60 rounded-lg p-4 space-y-3">
                   <div className="flex items-start gap-2.5">
                     {q.isCorrect ? (
-                      <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4.5 h-4.5 text-success-green shrink-0 mt-0.5" />
                     ) : (
-                      <XCircle className="w-4.5 h-4.5 text-rose-500 shrink-0 mt-0.5" />
+                      <XCircle className="w-4.5 h-4.5 text-error-red shrink-0 mt-0.5" />
                     )}
                     <p className="text-sm font-semibold text-text-primary leading-snug">
                       <span className="text-text-secondary">{idx + 1}. </span>{q.questionText}
@@ -202,11 +202,11 @@ export default function DiagnosticResultView({
 
                   {q.isInput ? (
                     <div className="pl-7 space-y-1.5 text-sm">
-                      <p className={q.isCorrect ? 'text-emerald-600' : 'text-rose-600'}>
+                      <p className={q.isCorrect ? 'text-success-green' : 'text-error-red'}>
                         Sizning javobingiz: <strong>{q.userAnswerText || '—'}</strong>
                       </p>
                       {!q.isCorrect && (
-                        <p className="text-emerald-600">To‘g‘ri javob: <strong>{q.correctAnswerText || '—'}</strong></p>
+                        <p className="text-success-green">To‘g‘ri javob: <strong>{q.correctAnswerText || '—'}</strong></p>
                       )}
                     </div>
                   ) : (
@@ -215,14 +215,14 @@ export default function DiagnosticResultView({
                         const isCorrectOpt = oi === q.correctAnswerIndex;
                         const isUserOpt = oi === q.userAnswerIndex;
                         let cls = 'border-border-card text-text-secondary';
-                        if (isCorrectOpt) cls = 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold';
-                        else if (isUserOpt && !q.isCorrect) cls = 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold';
+                        if (isCorrectOpt) cls = 'border-emerald-500/40 tint-emerald-500 text-success-green font-semibold';
+                        else if (isUserOpt && !q.isCorrect) cls = 'border-rose-500/40 tint-rose-500 text-error-red font-semibold';
                         return (
                           <div key={oi} className={`flex items-center gap-2.5 text-sm px-3 py-2 rounded-lg border ${cls}`}>
-                            <span className="text-[10px] font-bold uppercase shrink-0">{String.fromCharCode(65 + oi)}</span>
+                            <span className="text-xs font-bold shrink-0">{String.fromCharCode(65 + oi)}</span>
                             <span className="leading-snug">{opt}</span>
-                            {isCorrectOpt && <CheckCircle2 className="w-4 h-4 ml-auto shrink-0 text-emerald-500" />}
-                            {isUserOpt && !q.isCorrect && <XCircle className="w-4 h-4 ml-auto shrink-0 text-rose-500" />}
+                            {isCorrectOpt && <CheckCircle2 className="w-4 h-4 ml-auto shrink-0 text-success-green" />}
+                            {isUserOpt && !q.isCorrect && <XCircle className="w-4 h-4 ml-auto shrink-0 text-error-red" />}
                           </div>
                         );
                       })}
@@ -244,7 +244,7 @@ export default function DiagnosticResultView({
           <button
             onClick={onRetake}
             disabled={retaking}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-border-card hover:bg-primary-bg text-text-primary px-6 py-3.5 rounded-xl text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className={`${secondaryAction} w-full px-6 sm:w-auto`}
           >
             <RefreshCw className="w-4 h-4" />
             <span>{retaking ? 'Boshlanmoqda...' : 'Qayta topshirish'}</span>
@@ -252,7 +252,7 @@ export default function DiagnosticResultView({
         ) : (
           <Link
             to="/attestatsiya/diagnostika"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-border-card hover:bg-primary-bg text-text-primary px-6 py-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
+            className={`${secondaryAction} w-full px-6 sm:w-auto`}
           >
             <RefreshCw className="w-4 h-4" />
             <span>Qayta topshirish</span>
@@ -261,10 +261,9 @@ export default function DiagnosticResultView({
 
         <Link
           to="/attestatsiya"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent-blue hover:bg-accent-blue/95 text-white px-8 py-3.5 rounded-xl text-xs font-bold shadow-md shadow-accent-blue/20 transition-all active:scale-97 cursor-pointer"
+          className={`${primaryAction} w-full sm:w-auto`}
         >
           <span>Darslarga o‘tish</span>
-          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>

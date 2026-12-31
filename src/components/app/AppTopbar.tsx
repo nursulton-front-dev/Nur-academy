@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Menu, Search } from 'lucide-react';
+import { SITE_NAME } from '../../lib/seo';
 import { BrandLogo } from '../BrandLogo';
 import HeaderUserControls from './HeaderUserControls';
 
@@ -37,7 +38,7 @@ export default function AppTopbar({
   };
 
   return (
-    <header className="na-sans sticky top-0 z-40 flex-shrink-0 border-b border-border-card bg-surface">
+    <header className="baxmal na-sans sticky top-0 z-40 flex-shrink-0">
       <div className="flex min-h-16 w-full flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 sm:gap-x-4 sm:px-6 md:flex-nowrap">
         <div className="flex min-w-0 shrink-0 items-center gap-1.5">
           {onMenuClick && (
@@ -47,15 +48,14 @@ export default function AppTopbar({
               onClick={onMenuClick}
               aria-expanded={menuOpen}
               aria-controls={menuControls}
-              className="rounded-xl p-2.5 text-text-primary hover:bg-surface-hover md:hidden"
+              className="rounded-md p-2.5 text-text-primary hover:bg-surface-hover md:hidden"
               aria-label={menuOpen ? 'Kurs menyusini yopish' : 'Kurs menyusini ochish'}
             >
               <Menu className="h-5 w-5" aria-hidden />
             </button>
           )}
-          <Link to={homeHref} className="flex items-center gap-2.5" aria-label="Nur Academy — kurs bosh sahifasi">
-            <BrandLogo size="md" showText={false} />
-            <span className="brand-wordmark hidden text-xl font-extrabold tracking-tight text-text-primary lg:inline">Nur Academy</span>
+          <Link to={homeHref} className="flex items-center" aria-label={`${SITE_NAME} — kurs bosh sahifasi`}>
+            <BrandLogo showText textClassName="hidden lg:inline" />
           </Link>
         </div>
 
@@ -68,7 +68,7 @@ export default function AppTopbar({
               onChange={(e) => setSearchVal(e.target.value)}
               placeholder="Kurslarni qidirish…"
               aria-label="Kurslar katalogidan qidirish"
-              className="w-full rounded-full border border-border-card bg-surface-hover py-2 pl-10 pr-4 text-sm text-text-primary placeholder:text-text-secondary outline-none focus:border-accent-blue focus:bg-surface focus:ring-3 focus:ring-accent-blue/20"
+              className="w-full rounded-md border border-border-card bg-baxmal-deep/60 py-2.5 pl-10 pr-4 text-sm text-text-primary placeholder:text-text-secondary outline-none focus:border-zar focus:ring-2 focus:ring-zar/30"
             />
           </form>
         </div>
@@ -76,7 +76,7 @@ export default function AppTopbar({
         <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1 md:ml-0">
           <Link
             to="/courses"
-            className="rounded-xl p-2.5 text-text-secondary hover:bg-surface-hover hover:text-text-primary md:hidden"
+            className="rounded-md p-2.5 text-text-secondary hover:bg-surface-hover hover:text-text-primary md:hidden"
             aria-label="Kurslarni qidirish"
           >
             <Search className="h-5 w-5" aria-hidden />
@@ -84,6 +84,7 @@ export default function AppTopbar({
           <HeaderUserControls compact />
         </div>
       </div>
+      <div className="jiyak" aria-hidden />
     </header>
   );
 }

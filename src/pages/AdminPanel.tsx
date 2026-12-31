@@ -85,12 +85,12 @@ interface OverviewStats {
 
 function StatCard({ icon: Icon, label, value, color }: { icon: any; label: string; value: string | number; color: string }) {
   return (
-    <div className="bg-surface border border-border-card rounded-2xl p-5 space-y-2">
+    <div className="bg-surface border border-border-card rounded-lg p-5 space-y-2">
       <div className={`w-10 h-10 rounded-full flex items-center justify-center ${color}`}>
         <Icon className="w-5 h-5" />
       </div>
-      <p className="text-2xl font-serif font-extrabold text-text-primary">{value}</p>
-      <p className="text-[10px] font-bold text-text-secondary uppercase tracking-widest">{label}</p>
+      <p className="text-2xl font-display font-bold text-text-primary">{value}</p>
+      <p className="text-xs font-bold text-text-secondary ">{label}</p>
     </div>
   );
 }
@@ -392,7 +392,7 @@ export default function AdminPanel() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
         <AlertTriangle className="w-16 h-16 text-warning-amber mx-auto mb-4" />
-        <h2 className="text-xl font-serif font-extrabold text-text-primary mb-2">Ruxsat yo'q</h2>
+        <h2 className="text-xl font-display font-bold text-text-primary mb-2">Ruxsat yo'q</h2>
         <p className="text-text-secondary">Sizda admin huquqi yo'q.</p>
       </div>
     );
@@ -412,7 +412,7 @@ export default function AdminPanel() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div>
-        <h1 className="text-2xl font-serif font-extrabold text-text-primary">Admin Panel</h1>
+        <h1 className="text-4xl font-display font-bold text-text-primary">Admin Panel</h1>
         <p className="text-sm text-text-secondary mt-1">Platforma boshqaruvi</p>
       </div>
 
@@ -422,9 +422,9 @@ export default function AdminPanel() {
           <button
             key={t.id}
             onClick={() => setActiveTab(t.id)}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               activeTab === t.id
-                ? 'bg-accent-blue text-white shadow-md'
+                ? 'bg-accent-blue text-accent-ink '
                 : 'bg-surface border border-border-card text-text-secondary hover:bg-surface-hover'
             }`}
           >
@@ -438,16 +438,16 @@ export default function AdminPanel() {
       {activeTab === 'overview' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard icon={Users} label="Foydalanuvchilar" value={stats.totalUsers} color="bg-accent-blue/10 text-accent-blue" />
-            <StatCard icon={Award} label="Pro obunachi" value={stats.proUsers} color="bg-purple-500/10 text-purple-500" />
-            <StatCard icon={BookOpen} label="Kursga yozilgan" value={stats.enrolledUsers} color="bg-success-green/10 text-success-green" />
-            <StatCard icon={HelpCircle} label="Savollar" value={stats.totalQuestions} color="bg-warning-amber/10 text-warning-amber" />
+            <StatCard icon={Users} label="Foydalanuvchilar" value={stats.totalUsers} color="tint-accent-blue text-accent-blue" />
+            <StatCard icon={Award} label="Pro obunachi" value={stats.proUsers} color="tint-purple-500 text-purple-500" />
+            <StatCard icon={BookOpen} label="Kursga yozilgan" value={stats.enrolledUsers} color="tint-success-green text-success-green" />
+            <StatCard icon={HelpCircle} label="Savollar" value={stats.totalQuestions} color="tint-warning-amber text-warning-amber" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard icon={ClipboardList} label="Imtihon topshirildi" value={stats.finishedExams} color="bg-accent-blue/10 text-accent-blue" />
-            <StatCard icon={BarChart3} label="O'rtacha ball" value={stats.avgExamScore != null ? `${stats.avgExamScore}%` : '—'} color="bg-success-green/10 text-success-green" />
-            <StatCard icon={TrendingUp} label="Diagnostika tugandi" value={stats.finishedDiagnostics} color="bg-purple-500/10 text-purple-500" />
-            <StatCard icon={CheckSquare} label="Dars tugatildi" value={stats.completedLessons} color="bg-warning-amber/10 text-warning-amber" />
+            <StatCard icon={ClipboardList} label="Imtihon topshirildi" value={stats.finishedExams} color="tint-accent-blue text-accent-blue" />
+            <StatCard icon={BarChart3} label="O'rtacha ball" value={stats.avgExamScore != null ? `${stats.avgExamScore}%` : '—'} color="tint-success-green text-success-green" />
+            <StatCard icon={TrendingUp} label="Diagnostika tugandi" value={stats.finishedDiagnostics} color="tint-purple-500 text-purple-500" />
+            <StatCard icon={CheckSquare} label="Dars tugatildi" value={stats.completedLessons} color="tint-warning-amber text-warning-amber" />
           </div>
         </div>
       )}
@@ -456,23 +456,23 @@ export default function AdminPanel() {
       {activeTab === 'questions' && (
         <div className="space-y-4">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">Savollar bazasi</h3>
+            <h3 className="text-sm font-bold text-text-secondary ">Savollar bazasi</h3>
             <button
               onClick={() => setShowQuestionForm(!showQuestionForm)}
-              className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-blue/95 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-blue/95 text-accent-ink px-4 py-2.5 rounded-md text-xs font-bold transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Yangi savol
             </button>
           </div>
 
           {showQuestionForm && (
-            <div className="bg-surface border border-border-card rounded-[24px] p-6 space-y-4">
+            <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
               <h4 className="text-sm font-bold text-text-primary">Yangi savol qo'shish</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-[10px] font-bold text-text-secondary uppercase">Bo'lim</label>
+                  <label className="text-xs font-bold text-text-secondary ">Bo'lim</label>
                   <select value={newQuestion.domain} onChange={e => setNewQuestion(p => ({ ...p, domain: e.target.value }))}
-                    className="w-full mt-1 px-3 py-2.5 rounded-xl border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue">
+                    className="w-full mt-1 px-3 py-2.5 rounded-md border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue">
                     <option value="">Tanlang</option>
                     <option value="Axborot va raqamli savodxonlik">Axborot va raqamli savodxonlik</option>
                     <option value="Kompyuter savodxonligi">Kompyuter savodxonligi</option>
@@ -485,29 +485,29 @@ export default function AdminPanel() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-text-secondary uppercase">Qiyinlik</label>
+                  <label className="text-xs font-bold text-text-secondary ">Qiyinlik</label>
                   <select value={newQuestion.difficulty} onChange={e => setNewQuestion(p => ({ ...p, difficulty: e.target.value }))}
-                    className="w-full mt-1 px-3 py-2.5 rounded-xl border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue">
+                    className="w-full mt-1 px-3 py-2.5 rounded-md border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue">
                     <option value="easy">Oson</option>
                     <option value="medium">O'rtacha</option>
                     <option value="hard">Qiyin</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-text-secondary uppercase">Subdomain</label>
+                  <label className="text-xs font-bold text-text-secondary ">Subdomain</label>
                   <input type="text" value={newQuestion.subdomain} onChange={e => setNewQuestion(p => ({ ...p, subdomain: e.target.value }))}
                     placeholder="Masalan: Python OOP"
-                    className="w-full mt-1 px-3 py-2.5 rounded-xl border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue" />
+                    className="w-full mt-1 px-3 py-2.5 rounded-md border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue" />
                 </div>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-text-secondary uppercase">Savol matni</label>
+                <label className="text-xs font-bold text-text-secondary ">Savol matni</label>
                 <textarea value={newQuestion.question_text} onChange={e => setNewQuestion(p => ({ ...p, question_text: e.target.value }))}
                   rows={3}
-                  className="w-full mt-1 px-3 py-2.5 rounded-xl border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue resize-none" />
+                  className="w-full mt-1 px-3 py-2.5 rounded-md border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue resize-none" />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-bold text-text-secondary uppercase">Javob variantlari (belgilang to'g'risini)</label>
+                <label className="text-xs font-bold text-text-secondary ">Javob variantlari (belgilang to'g'risini)</label>
                 {newQuestion.options.map((opt, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <input type="radio" name="correct" checked={opt.is_correct} onChange={() => {
@@ -516,30 +516,30 @@ export default function AdminPanel() {
                     <input type="text" value={opt.text} onChange={e => {
                       setNewQuestion(p => ({ ...p, options: p.options.map((o, j) => j === i ? { ...o, text: e.target.value } : o) }));
                     }} placeholder={`${String.fromCharCode(65 + i)} variant`}
-                      className="flex-1 px-3 py-2 rounded-xl border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue" />
+                      className="flex-1 px-3 py-2 rounded-md border border-border-card bg-surface text-sm text-text-primary focus:outline-none focus:border-accent-blue" />
                   </div>
                 ))}
               </div>
               <div className="flex gap-3">
-                <button onClick={() => setShowQuestionForm(false)} className="px-4 py-2.5 rounded-xl border border-border-card text-xs font-bold text-text-secondary hover:bg-surface-hover cursor-pointer">
+                <button onClick={() => setShowQuestionForm(false)} className="px-4 py-2.5 rounded-md border border-border-card bg-surface text-xs font-bold text-text-secondary hover:bg-surface-hover cursor-pointer">
                   Bekor qilish
                 </button>
-                <button onClick={handleAddQuestion} className="px-6 py-2.5 rounded-xl bg-accent-blue text-white text-xs font-bold shadow-md hover:bg-accent-blue/95 cursor-pointer">
+                <button onClick={handleAddQuestion} className="px-6 py-2.5 rounded-md bg-accent-blue text-accent-ink text-xs font-bold hover:bg-accent-blue/95 cursor-pointer">
                   Saqlash
                 </button>
               </div>
             </div>
           )}
 
-          <div className="bg-surface border border-border-card rounded-[24px] overflow-hidden">
+          <div className="bg-surface border border-border-card rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border-card bg-primary-bg">
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">ID</th>
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Bo'lim</th>
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Qiyinlik</th>
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Turi</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">ID</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Bo'lim</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Qiyinlik</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Turi</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -548,10 +548,10 @@ export default function AdminPanel() {
                       <td className="py-3 px-4 font-mono text-xs text-text-secondary">{q.id.slice(0, 8)}...</td>
                       <td className="py-3 px-4 text-text-primary">{q.domain}</td>
                       <td className="py-3 px-4">
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
-                          q.difficulty === 'easy' ? 'bg-success-green/10 text-success-green' :
-                          q.difficulty === 'hard' ? 'bg-error-red/10 text-error-red' :
-                          'bg-warning-amber/10 text-warning-amber'
+                        <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${
+                          q.difficulty === 'easy' ? 'tint-success-green text-success-green' :
+                          q.difficulty === 'hard' ? 'tint-error-red text-error-red' :
+                          'tint-warning-amber text-warning-amber'
                         }`}>{q.difficulty}</span>
                       </td>
                       <td className="py-3 px-4 text-text-secondary">{q.question_type}</td>
@@ -567,7 +567,7 @@ export default function AdminPanel() {
       {/* ─── MODULES ─── */}
       {activeTab === 'modules' && (
         <div className="space-y-4">
-          <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">Kurs modullari</h3>
+          <h3 className="text-sm font-bold text-text-secondary ">Kurs modullari</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
               { name: 'Axborot va raqamli savodxonlik', questions: questions.filter(q => q.domain === 'Axborot va raqamli savodxonlik').length },
@@ -579,14 +579,14 @@ export default function AdminPanel() {
               { name: 'Kiberxavfsizlik', questions: questions.filter(q => q.domain === 'Kiberxavfsizlik').length },
               { name: 'Pedagogika va metodika', questions: questions.filter(q => q.domain === 'Pedagogika va metodika').length },
             ].map(mod => (
-              <div key={mod.name} className="bg-surface border border-border-card rounded-2xl p-5 flex items-center justify-between">
+              <div key={mod.name} className="bg-surface border border-border-card rounded-lg p-5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-accent-blue/10 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-full tint-accent-blue flex items-center justify-center">
                     <BookOpen className="w-4 h-4 text-accent-blue" />
                   </div>
                   <span className="text-sm font-medium text-text-primary">{mod.name}</span>
                 </div>
-                <span className="text-xs font-bold text-text-secondary bg-primary-bg px-3 py-1 rounded-full">
+                <span className="text-xs font-bold text-text-secondary bg-primary-bg px-3 py-1 rounded-sm">
                   {mod.questions} savol
                 </span>
               </div>
@@ -606,7 +606,7 @@ export default function AdminPanel() {
         return (
         <div className="space-y-4">
           {actionError && (
-            <div className="flex items-start gap-2 bg-error-red/10 border border-error-red/30 text-error-red rounded-xl px-4 py-3 text-sm">
+            <div className="flex items-start gap-2 tint-error-red border border-error-red/30 text-error-red rounded-md px-4 py-3 text-sm">
               <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
               <span>{actionError}</span>
             </div>
@@ -621,31 +621,31 @@ export default function AdminPanel() {
                 placeholder="Ism bo'yicha qidirish..."
                 value={userSearch}
                 onChange={e => setUserSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 bg-surface border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors"
+                className="w-full pl-9 pr-4 py-2.5 bg-surface border border-border-card rounded-md text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors"
               />
             </div>
             <select
               value={tierFilter}
               onChange={e => setTierFilter(e.target.value as 'all' | 'free' | 'pro')}
-              className="px-3 py-2.5 bg-surface border border-border-card rounded-xl text-sm text-text-primary focus:outline-none focus:border-accent-blue transition-colors cursor-pointer"
+              className="px-3 py-2.5 bg-surface border border-border-card rounded-md text-sm text-text-primary focus:outline-none focus:border-accent-blue transition-colors cursor-pointer"
             >
               <option value="all">Barcha obunalar</option>
               <option value="free">Free</option>
               <option value="pro">Pro</option>
             </select>
           </div>
-          <p className="text-[11px] text-text-secondary">{filteredUsers.length} / {users.length} foydalanuvchi</p>
+          <p className="text-xs text-text-secondary">{filteredUsers.length} / {users.length} foydalanuvchi</p>
 
-          <div className="bg-surface border border-border-card rounded-[24px] overflow-hidden">
+          <div className="bg-surface border border-border-card rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border-card bg-primary-bg">
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Ism</th>
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Obuna</th>
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">XP</th>
-                    <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Huquq</th>
-                    <th className="text-right py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Amallar</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Ism</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Obuna</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">XP</th>
+                    <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Huquq</th>
+                    <th className="text-right py-3 px-4 text-xs font-bold text-text-secondary ">Amallar</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -657,37 +657,37 @@ export default function AdminPanel() {
                       <tr key={u.id} className="border-b border-border-card/40 hover:bg-surface-hover">
                         <td className="py-3 px-4">
                           <div className="font-medium text-text-primary">{u.full_name || 'Noma\'lum'}</div>
-                          <div className="text-[10px] text-text-secondary font-mono">{u.id.slice(0, 12)}...</div>
+                          <div className="text-xs text-text-secondary font-mono">{u.id.slice(0, 12)}...</div>
                         </td>
                         <td className="py-3 px-4">
-                          <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
-                            isPro ? 'bg-purple-500/10 text-purple-500' : 'bg-primary-bg text-text-secondary'
+                          <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${
+                            isPro ? 'tint-purple-500 text-purple-500' : 'bg-primary-bg text-text-secondary'
                           }`}>{u.subscription_tier || 'free'}</span>
                         </td>
                         <td className="py-3 px-4 text-text-secondary font-mono text-xs">{u.xp ?? 0}</td>
                         <td className="py-3 px-4">
                           {u.is_admin ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-accent-blue/10 text-accent-blue">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold tint-accent-blue text-accent-blue">
                               <ShieldCheck className="w-3 h-3" /> Admin
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-primary-bg text-text-secondary">
+                            <span className="px-2 py-0.5 rounded-md text-xs font-bold bg-primary-bg text-text-secondary">
                               {u.role || 'user'}
                             </span>
                           )}
                         </td>
                         <td className="py-3 px-4">
                           {isSelf ? (
-                            <span className="block text-right text-[10px] text-text-secondary italic">Siz</span>
+                            <span className="block text-right text-xs text-text-secondary italic">Siz</span>
                           ) : (
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => handleSetTier(u, isPro ? 'free' : 'pro')}
                                 disabled={busy}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                                   isPro
                                     ? 'border border-border-card text-text-secondary hover:bg-surface-hover'
-                                    : 'bg-purple-500/10 text-purple-500 hover:bg-purple-500/20'
+                                    : 'tint-purple-500 text-purple-500 hover:bg-purple-500/20'
                                 }`}
                               >
                                 {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Crown className="w-3.5 h-3.5" />}
@@ -696,7 +696,7 @@ export default function AdminPanel() {
                               <button
                                 onClick={() => { setActionError(null); setDeleteTarget(u); }}
                                 disabled={busy}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-error-red hover:bg-error-red/10 transition-all cursor-pointer disabled:opacity-50"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-error-red hover:bg-error-red/10 transition-all cursor-pointer disabled:opacity-50"
                               >
                                 <Trash2 className="w-3.5 h-3.5" /> O'chirish
                               </button>
@@ -717,13 +717,13 @@ export default function AdminPanel() {
       {/* ─── DELETE CONFIRMATION MODAL ─── */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-          <div className="bg-surface border border-border-card rounded-[24px] p-6 max-w-md w-full space-y-4 shadow-2xl">
+          <div className="bg-surface border border-border-card rounded-lg p-6 max-w-md w-full space-y-4 shadow-[0_24px_60px_-20px_rgba(43,6,20,0.55)]">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-error-red/10 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full tint-error-red flex items-center justify-center">
                   <AlertTriangle className="w-5 h-5 text-error-red" />
                 </div>
-                <h3 className="text-lg font-serif font-extrabold text-text-primary">Aniqmisiz?</h3>
+                <h3 className="text-lg font-display font-bold text-text-primary">Aniqmisiz?</h3>
               </div>
               <button onClick={() => setDeleteTarget(null)} disabled={deleting} className="text-text-secondary hover:text-text-primary cursor-pointer disabled:opacity-50">
                 <X className="w-5 h-5" />
@@ -734,11 +734,11 @@ export default function AdminPanel() {
               ma'lumotlari (progress, konspektlar, diagnostika, imtihonlar, XP, ro'yxatlar) butunlay o'chiriladi.
               Bu amalni qaytarib bo'lmaydi.
             </p>
-            <p className="text-[11px] text-text-secondary bg-primary-bg rounded-lg px-3 py-2">
+            <p className="text-xs text-text-secondary bg-primary-bg rounded-lg px-3 py-2">
               Eslatma: foydalanuvchining login (auth) akkaunti Supabase Dashboard orqali alohida o'chiriladi.
             </p>
             {actionError && (
-              <div className="flex items-start gap-2 bg-error-red/10 border border-error-red/30 text-error-red rounded-xl px-3 py-2 text-xs">
+              <div className="flex items-start gap-2 tint-error-red border border-error-red/30 text-error-red rounded-md px-3 py-2 text-xs">
                 <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                 <span>{actionError}</span>
               </div>
@@ -747,14 +747,14 @@ export default function AdminPanel() {
               <button
                 onClick={() => setDeleteTarget(null)}
                 disabled={deleting}
-                className="px-4 py-2.5 rounded-xl border border-border-card text-xs font-bold text-text-secondary hover:bg-surface-hover cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-md border border-border-card bg-surface text-xs font-bold text-text-secondary hover:bg-surface-hover cursor-pointer disabled:opacity-50"
               >
                 Bekor qilish
               </button>
               <button
                 onClick={() => handleDeleteUser(deleteTarget)}
                 disabled={deleting}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-error-red text-white text-xs font-bold shadow-md hover:bg-error-red/90 cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-error-red text-surface text-xs font-bold hover:bg-error-red/90 cursor-pointer disabled:opacity-50"
               >
                 {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 O'chirish
@@ -768,17 +768,17 @@ export default function AdminPanel() {
       {activeTab === 'analytics' && (
         <div className="space-y-6">
           {/* Recent exam attempts */}
-          <div className="bg-surface border border-border-card rounded-[24px] p-6 space-y-4">
-            <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">So'nggi imtihonlar</h3>
+          <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
+            <h3 className="text-sm font-bold text-text-secondary ">So'nggi imtihonlar</h3>
             {recentExams.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border-card">
-                      <th className="text-left py-2 text-[10px] font-bold text-text-secondary uppercase">Foydalanuvchi</th>
-                      <th className="text-left py-2 text-[10px] font-bold text-text-secondary uppercase">Imtihon</th>
-                      <th className="text-right py-2 text-[10px] font-bold text-text-secondary uppercase">Ball</th>
-                      <th className="text-right py-2 text-[10px] font-bold text-text-secondary uppercase">Sana</th>
+                      <th className="text-left py-2 text-xs font-bold text-text-secondary ">Foydalanuvchi</th>
+                      <th className="text-left py-2 text-xs font-bold text-text-secondary ">Imtihon</th>
+                      <th className="text-right py-2 text-xs font-bold text-text-secondary ">Ball</th>
+                      <th className="text-right py-2 text-xs font-bold text-text-secondary ">Sana</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -806,16 +806,16 @@ export default function AdminPanel() {
           </div>
 
           {/* Recent diagnostics */}
-          <div className="bg-surface border border-border-card rounded-[24px] p-6 space-y-4">
-            <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">So'nggi diagnostikalar</h3>
+          <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
+            <h3 className="text-sm font-bold text-text-secondary ">So'nggi diagnostikalar</h3>
             {recentDiagnostics.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border-card">
-                      <th className="text-left py-2 text-[10px] font-bold text-text-secondary uppercase">Foydalanuvchi</th>
-                      <th className="text-right py-2 text-[10px] font-bold text-text-secondary uppercase">Ball</th>
-                      <th className="text-right py-2 text-[10px] font-bold text-text-secondary uppercase">Sana</th>
+                      <th className="text-left py-2 text-xs font-bold text-text-secondary ">Foydalanuvchi</th>
+                      <th className="text-right py-2 text-xs font-bold text-text-secondary ">Ball</th>
+                      <th className="text-right py-2 text-xs font-bold text-text-secondary ">Sana</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -836,17 +836,17 @@ export default function AdminPanel() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Tier breakdown */}
-            <div className="bg-surface border border-border-card rounded-[24px] p-6 space-y-4">
-              <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">Obuna bo'linmasi</h3>
+            <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
+              <h3 className="text-sm font-bold text-text-secondary ">Obuna bo'linmasi</h3>
               {tierBreakdown.map(t => (
                 <div key={t.tier} className="flex items-center justify-between">
-                  <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
-                    t.tier === 'pro' ? 'bg-purple-500/10 text-purple-500' : 'bg-primary-bg text-text-secondary'
+                  <span className={`px-3 py-1 rounded-sm text-xs font-bold ${
+                    t.tier === 'pro' ? 'tint-purple-500 text-purple-500' : 'bg-primary-bg text-text-secondary'
                   }`}>{t.tier}</span>
                   <div className="flex items-center gap-3">
                     <div className="w-32 bg-primary-bg rounded-full h-2 overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${t.tier === 'pro' ? 'bg-purple-500' : 'bg-accent-blue'}`}
+                        className={`h-full stitch ${t.tier === 'pro' ? 'bg-purple-500' : 'bg-accent-blue'}`}
                         style={{ width: `${Math.round(t.count / stats.totalUsers * 100)}%` }}
                       />
                     </div>
@@ -857,8 +857,8 @@ export default function AdminPanel() {
             </div>
 
             {/* Top XP users */}
-            <div className="bg-surface border border-border-card rounded-[24px] p-6 space-y-3">
-              <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">Top foydalanuvchilar (XP)</h3>
+            <div className="bg-surface border border-border-card rounded-lg p-6 space-y-3">
+              <h3 className="text-sm font-bold text-text-secondary ">Top foydalanuvchilar (XP)</h3>
               {topXpUsers.map((u, i) => (
                 <div key={u.id} className="flex items-center gap-3">
                   <span className="w-6 text-center text-xs font-bold text-text-secondary">{i + 1}</span>
@@ -884,10 +884,10 @@ export default function AdminPanel() {
           {(() => {
             const active = campaigns.find(c => c.is_active && new Date(c.ends_at) > new Date());
             return active ? (
-              <div className="bg-accent-blue/8 border border-accent-blue/30 rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="tint-accent-blue border border-accent-blue/30 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-green-500/10 text-green-500 text-[10px] font-bold uppercase">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm tint-green-500 text-success-green text-xs font-bold ">
                       <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
                       Faol
                     </span>
@@ -901,14 +901,14 @@ export default function AdminPanel() {
                 <button
                   onClick={() => handleStopCampaign(active.id)}
                   disabled={stoppingId === active.id}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-error-red/50 text-error-red text-xs font-bold hover:bg-error-red/10 transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-error-red/50 text-error-red text-xs font-bold hover:bg-error-red/10 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {stoppingId === active.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <StopCircle className="w-3.5 h-3.5" />}
                   To'xtatish
                 </button>
               </div>
             ) : (
-              <div className="bg-surface border border-border-card rounded-[24px] p-5 flex items-center gap-3">
+              <div className="bg-surface border border-border-card rounded-lg p-5 flex items-center gap-3">
                 <span className="w-2 h-2 rounded-full bg-text-secondary" />
                 <p className="text-sm text-text-secondary">Hozirda faol aksiya yo'q.</p>
               </div>
@@ -916,37 +916,37 @@ export default function AdminPanel() {
           })()}
 
           {/* Launch form */}
-          <div className="bg-surface border border-border-card rounded-[24px] p-6 space-y-4">
-            <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">Yangi aksiya boshlash</h3>
+          <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
+            <h3 className="text-sm font-bold text-text-secondary ">Yangi aksiya boshlash</h3>
             {campaignError && (
               <p className="text-xs text-error-red">{campaignError}</p>
             )}
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-text-secondary uppercase tracking-wider block mb-1">Sarlavha</label>
+                <label className="text-xs font-semibold text-text-secondary block mb-1">Sarlavha</label>
                 <input
                   type="text"
                   placeholder="masalan: 24 soatlik maxsus taklif"
                   value={campaignForm.title}
                   onChange={e => setCampaignForm(f => ({ ...f, title: e.target.value }))}
-                  className="w-full px-4 py-2.5 bg-primary-bg border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors"
+                  className="w-full px-4 py-2.5 bg-primary-bg border border-border-card rounded-md text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-text-secondary uppercase tracking-wider block mb-1">Xabar (banner matni)</label>
+                <label className="text-xs font-semibold text-text-secondary block mb-1">Xabar (banner matni)</label>
                 <textarea
                   rows={3}
                   placeholder="Foydalanuvchiga ko'rsatiladigan matn..."
                   value={campaignForm.message}
                   onChange={e => setCampaignForm(f => ({ ...f, message: e.target.value }))}
-                  className="w-full px-4 py-2.5 bg-primary-bg border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors resize-none"
+                  className="w-full px-4 py-2.5 bg-primary-bg border border-border-card rounded-md text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors resize-none"
                 />
               </div>
             </div>
             <button
               onClick={handleLaunchCampaign}
               disabled={campaignSaving || !campaignForm.title.trim() || !campaignForm.message.trim()}
-              className="inline-flex items-center gap-2 bg-accent-blue text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-accent-blue/90 transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-accent-blue text-accent-ink px-5 py-2.5 rounded-md text-sm font-bold hover:bg-accent-blue/90 transition-colors cursor-pointer disabled:opacity-50"
             >
               {campaignSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
               Aksiyani boshlash (24 soat)
@@ -955,17 +955,17 @@ export default function AdminPanel() {
 
           {/* Campaign history */}
           {campaigns.length > 0 && (
-            <div className="bg-surface border border-border-card rounded-[24px] overflow-hidden">
+            <div className="bg-surface border border-border-card rounded-lg overflow-hidden">
               <div className="px-6 py-4 border-b border-border-card">
-                <h3 className="text-sm font-bold text-text-secondary uppercase tracking-widest">Tarix</h3>
+                <h3 className="text-sm font-bold text-text-secondary ">Tarix</h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border-card bg-primary-bg">
-                      <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Sarlavha</th>
-                      <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Tugadi</th>
-                      <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Holat</th>
+                      <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Sarlavha</th>
+                      <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Tugadi</th>
+                      <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Holat</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -976,18 +976,18 @@ export default function AdminPanel() {
                         <tr key={c.id} className="border-b border-border-card/40">
                           <td className="py-3 px-4">
                             <p className="font-medium text-text-primary">{c.title}</p>
-                            <p className="text-[11px] text-text-secondary line-clamp-1 mt-0.5">{c.message}</p>
+                            <p className="text-xs text-text-secondary line-clamp-1 mt-0.5">{c.message}</p>
                           </td>
                           <td className="py-3 px-4 text-xs text-text-secondary">
                             {new Date(c.ends_at).toLocaleString('uz-UZ')}
                           </td>
                           <td className="py-3 px-4">
                             {isRunning ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-green-500/10 text-green-500 text-[10px] font-bold uppercase">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm tint-green-500 text-success-green text-xs font-bold ">
                                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />Faol
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-full bg-primary-bg text-text-secondary text-[10px] font-bold uppercase">
+                              <span className="px-2 py-0.5 rounded-sm bg-primary-bg text-text-secondary text-xs font-bold ">
                                 {expired ? 'Tugagan' : 'To\'xtatilgan'}
                               </span>
                             )}
@@ -1017,7 +1017,7 @@ export default function AdminPanel() {
               <select
                 value={feedbackTypeFilter}
                 onChange={e => setFeedbackTypeFilter(e.target.value)}
-                className="px-3 py-2 bg-surface border border-border-card rounded-xl text-sm text-text-primary focus:outline-none focus:border-accent-blue cursor-pointer"
+                className="px-3 py-2 bg-surface border border-border-card rounded-md text-sm text-text-primary focus:outline-none focus:border-accent-blue cursor-pointer"
               >
                 <option value="all">Barcha turlar</option>
                 <option value="review">Umumiy fikr</option>
@@ -1027,7 +1027,7 @@ export default function AdminPanel() {
               <select
                 value={feedbackStatusFilter}
                 onChange={e => setFeedbackStatusFilter(e.target.value)}
-                className="px-3 py-2 bg-surface border border-border-card rounded-xl text-sm text-text-primary focus:outline-none focus:border-accent-blue cursor-pointer"
+                className="px-3 py-2 bg-surface border border-border-card rounded-md text-sm text-text-primary focus:outline-none focus:border-accent-blue cursor-pointer"
               >
                 <option value="all">Barcha statuslar</option>
                 <option value="new">Yangi</option>
@@ -1037,21 +1037,21 @@ export default function AdminPanel() {
             </div>
 
             {filtered.length === 0 ? (
-              <div className="bg-surface border border-border-card rounded-[24px] p-8 text-center">
+              <div className="bg-surface border border-border-card rounded-lg p-8 text-center">
                 <p className="text-sm text-text-secondary">Fikrlar yo'q</p>
               </div>
             ) : (
-              <div className="bg-surface border border-border-card rounded-[24px] overflow-hidden">
+              <div className="bg-surface border border-border-card rounded-lg overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border-card bg-primary-bg">
-                        <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Foydalanuvchi</th>
-                        <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Tur</th>
-                        <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Xabar</th>
-                        <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Reyting</th>
-                        <th className="text-left py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Sana</th>
-                        <th className="text-right py-3 px-4 text-[10px] font-bold text-text-secondary uppercase">Status</th>
+                        <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Foydalanuvchi</th>
+                        <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Tur</th>
+                        <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Xabar</th>
+                        <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Reyting</th>
+                        <th className="text-left py-3 px-4 text-xs font-bold text-text-secondary ">Sana</th>
+                        <th className="text-right py-3 px-4 text-xs font-bold text-text-secondary ">Status</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1059,19 +1059,19 @@ export default function AdminPanel() {
                         <tr key={f.id} className="border-b border-border-card/40 hover:bg-surface-hover">
                           <td className="py-3 px-4">
                             <p className="font-medium text-text-primary text-xs">{(f.profiles as any)?.full_name || 'Noma\'lum'}</p>
-                            <p className="text-[10px] text-text-secondary font-mono">{f.user_id.slice(0, 10)}…</p>
+                            <p className="text-xs text-text-secondary font-mono">{f.user_id.slice(0, 10)}…</p>
                           </td>
                           <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
-                              f.type === 'review' ? 'bg-accent-blue/10 text-accent-blue' :
-                              f.type === 'bug' ? 'bg-error-red/10 text-error-red' :
-                              'bg-purple-500/10 text-purple-500'
+                            <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${
+                              f.type === 'review' ? 'tint-accent-blue text-accent-blue' :
+                              f.type === 'bug' ? 'tint-error-red text-error-red' :
+                              'tint-purple-500 text-purple-500'
                             }`}>{f.type}</span>
                           </td>
                           <td className="py-3 px-4 max-w-[240px]">
                             <p className="text-xs text-text-primary line-clamp-2">{f.message}</p>
                             {(f.courses as any)?.title && (
-                              <p className="text-[10px] text-text-secondary mt-0.5">{(f.courses as any).title}</p>
+                              <p className="text-xs text-text-secondary mt-0.5">{(f.courses as any).title}</p>
                             )}
                           </td>
                           <td className="py-3 px-4">
@@ -1088,14 +1088,14 @@ export default function AdminPanel() {
                           </td>
                           <td className="py-3 px-4 text-right">
                             {f.status === 'reviewed' ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-green-500/10 text-green-500">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold tint-green-500 text-success-green">
                                 <CheckSquare className="w-3 h-3" />Ko'rilgan
                               </span>
                             ) : (
                               <button
                                 onClick={() => handleMarkReviewed(f.id)}
                                 disabled={markingId === f.id}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold border border-border-card text-text-secondary hover:bg-surface-hover cursor-pointer disabled:opacity-50"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold border border-border-card bg-surface text-text-secondary hover:bg-surface-hover cursor-pointer disabled:opacity-50"
                               >
                                 {markingId === f.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <CheckSquare className="w-3 h-3" />}
                                 Ko'rildi

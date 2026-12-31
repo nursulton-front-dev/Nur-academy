@@ -1,6 +1,6 @@
 /**
  * Geografiya 2026 Course Service
- * Nur Academy - Lead Full-Stack Architect
+ * Sultan’s Academy - Lead Full-Stack Architect
  *
  * Implements Phase 2 & 4 specifications:
  * - Module & Lesson access with sanitized Markdown & asset linking

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   Clock,
@@ -64,12 +63,12 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
   if (!lesson) {
     return (
       <div className="max-w-4xl mx-auto py-16 px-4 text-center space-y-4">
-        <AlertTriangle className="w-12 h-12 text-amber-500 mx-auto" />
+        <AlertTriangle className="w-12 h-12 text-warning-amber mx-auto" />
         <h3 className="text-xl font-bold text-text-primary">Dars topilmadi: {lessonId}</h3>
         <p className="text-xs text-text-secondary">Ushbu dars Geografiya kursi dasturida mavjud emas.</p>
         <button
           onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG))}
-          className="px-5 py-2.5 rounded-xl bg-accent-blue text-white text-xs font-bold"
+          className="px-5 py-2.5 rounded-md bg-accent-blue text-accent-ink text-xs font-bold"
         >
           Kurs bosh sahifasiga qaytish
         </button>
@@ -90,7 +89,7 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
         </button>
 
         <div className="flex items-center gap-3">
-          <span className="text-xs text-text-secondary font-mono">
+          <span className="text-xs text-text-secondary tabular-nums">
             {lesson.id}
           </span>
         </div>
@@ -98,11 +97,11 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
 
       {/* Lesson Header */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-xs text-accent-blue font-bold uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs text-accent-blue font-bold ">
           <Layers className="w-4 h-4" />
           <span>{lesson.moduleTitle}</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-extrabold text-text-primary leading-tight">
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-text-primary leading-tight">
           {lesson.title}
         </h1>
 
@@ -124,8 +123,8 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
       </div>
 
       {lesson.archivedA && (
-        <div role="note" className="flex gap-3 p-4 rounded-xl border border-amber-500/40 bg-amber-500/10 text-sm text-text-primary">
-          <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+        <div role="note" className="flex gap-3 p-4 rounded-md border border-amber-500/40 tint-amber-500 text-sm text-text-primary">
+          <AlertTriangle className="w-5 h-5 text-warning-amber shrink-0" />
           <span>
             Bu dars A paketining avvalgi versiyasi. {lesson.moduleId} moduli endi C paketi darslari bilan o‘qitiladi;
             shu ID dagi C darsi boshqa mazmunga ega bo‘lishi mumkin. Bu yerdagi natijalar faqat shu A darsiga tegishli.
@@ -135,8 +134,8 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
 
       {/* Lesson Linked Assets (if any from manifest) */}
       {lesson.assets && lesson.assets.length > 0 && (
-        <div className="space-y-3 bg-surface border border-border-card rounded-2xl p-5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-secondary">
+        <div className="space-y-3 bg-surface border border-border-card rounded-lg p-5">
+          <div className="flex items-center gap-2 text-xs font-bold text-text-secondary">
             <ImageIcon className="w-4 h-4 text-accent-blue" />
             <span>Mavzuga oid ko‘rgazmali materiallar</span>
           </div>
@@ -145,7 +144,7 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
             {lesson.assets.map((asset) => (
               <div
                 key={asset.assetId}
-                className="group relative bg-primary-bg border border-border-card rounded-xl overflow-hidden p-3 space-y-2 hover:border-accent-blue/50 transition-all cursor-pointer"
+                className="group relative bg-primary-bg border border-border-card rounded-md overflow-hidden p-3 space-y-2 hover:border-accent-blue/50 transition-all cursor-pointer"
                 onClick={() => setZoomAsset(asset)}
               >
                 <div className="h-44 w-full flex items-center justify-center overflow-hidden rounded-lg bg-black/5 dark:bg-white/5 relative">
@@ -154,14 +153,14 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
                     alt={asset.altText}
                     className="max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-105"
                   />
-                  <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-2 right-2 p-1.5 rounded-lg bg-baxmal-deep/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
                 </div>
 
                 <div>
                   <p className="text-xs font-bold text-text-primary">{asset.title}</p>
-                  <p className="text-[10px] text-text-secondary mt-0.5 line-clamp-1">{asset.altText}</p>
+                  <p className="text-xs text-text-secondary mt-0.5 line-clamp-1">{asset.altText}</p>
                 </div>
               </div>
             ))}
@@ -170,7 +169,7 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
       )}
 
       {/* Lesson Markdown Body */}
-      <div className="bg-surface border border-border-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <div className="bg-surface border border-border-card rounded-lg p-6 sm:p-8 space-y-4">
         {/* renderMarkdown returns React elements (as in AttestatsiyaLesson); passing them as an HTML
             string printed "[object Object]" instead of the lesson text in every Geografiya lesson. */}
         <div
@@ -206,7 +205,6 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
             className="inline-flex items-center gap-2 text-xs font-bold text-accent-blue hover:text-accent-blue/80 transition-colors cursor-pointer"
           >
             Keyingi dars: {nextLesson.id}
-            <ArrowRight className="w-4 h-4" />
           </button>
         ) : <div />}
       </div>
@@ -214,29 +212,29 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
       {/* Image Zoom Modal */}
       {zoomAsset && (
         <div
-          className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[120] bg-black/80 flex items-center justify-center p-4"
           onClick={() => setZoomAsset(null)}
         >
           <div
-            className="bg-surface border border-border-card rounded-2xl max-w-4xl w-full p-6 space-y-4 text-left relative"
+            className="bg-surface border border-border-card rounded-lg max-w-4xl w-full p-6 space-y-4 text-left relative"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-center">
               <div>
-                <span className="font-mono text-xs font-bold text-accent-blue bg-accent-blue/10 px-2 py-0.5 rounded">
+                <span className="tabular-nums text-xs font-bold text-accent-blue tint-accent-blue px-2 py-0.5 rounded">
                   {zoomAsset.assetId}
                 </span>
                 <h3 className="text-base font-bold text-text-primary mt-1">{zoomAsset.title}</h3>
               </div>
               <button
                 onClick={() => setZoomAsset(null)}
-                className="p-1.5 rounded-lg border border-border-card hover:bg-surface-hover text-text-secondary cursor-pointer"
+                className="p-1.5 rounded-lg border border-border-card bg-surface hover:bg-surface-hover text-text-secondary cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="max-h-[70vh] flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-xl p-2">
+            <div className="max-h-[70vh] flex items-center justify-center bg-black/5 dark:bg-white/5 rounded-md p-2">
               <img
                 src={zoomAsset.url}
                 alt={zoomAsset.altText}
@@ -246,7 +244,7 @@ function ALessonView({ lessonId }: GeografiyaLessonViewProps) {
 
             <div className="text-xs text-text-secondary space-y-1">
               <p><strong>Izoh:</strong> {zoomAsset.altText}</p>
-              <p className="text-[10px] text-amber-500"><strong>Litsenziya:</strong> {zoomAsset.licenseStatus}</p>
+              <p className="text-xs text-warning-amber"><strong>Litsenziya:</strong> {zoomAsset.licenseStatus}</p>
             </div>
           </div>
         </div>

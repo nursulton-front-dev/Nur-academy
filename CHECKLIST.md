@@ -1,4 +1,4 @@
-# Nur Academy Tizimini Tekshirish Chek-listi (Checklist)
+# Sultan’s Academy Tizimini Tekshirish Chek-listi (Checklist)
 
 Ushbu hujjat Supabase SQL skripti qo'llanilgandan so'ng platformaning barcha qismlari (ma'lumotlar bazasi, RLS xavfsizligi, autentifikatsiya va routerlar) to'g'ri ishlashini tekshirish uchun mo'ljallangan.
 

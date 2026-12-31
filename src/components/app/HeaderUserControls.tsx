@@ -27,25 +27,25 @@ export default function HeaderUserControls({ compact = false }: { compact?: bool
   const next = returnPathFor(pathname, search);
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5">
+    <div className="flex items-center justify-end gap-1.5 sm:gap-2.5">
       <ThemeToggle />
       {appUser.status === 'loading' && (
         <span className="flex items-center gap-2" aria-busy="true" aria-label="Hisob tekshirilmoqda">
-          <span className="hidden sm:block h-8 w-24 rounded-full bg-surface-hover" />
-          <span className="h-9 w-9 rounded-full bg-surface-hover" />
+          <span className="hidden sm:block h-8 w-24 rounded-sm bg-surface-hover" />
+          <span className="h-9 w-9 rounded-sm bg-surface-hover" />
         </span>
       )}
       {appUser.status === 'guest' && !onAuthPage && (
         <>
           <Link
             to={authHref('login', next)}
-            className="rounded-xl px-3 py-2 text-sm font-bold text-text-primary hover:bg-surface-hover"
+            className="rounded-md px-3 py-2 text-sm font-bold text-text-primary hover:bg-surface-hover"
           >
             Kirish
           </Link>
           <Link
             to={authHref('signup', next)}
-            className={`${compact ? 'hidden sm:inline-flex' : 'inline-flex'} rounded-xl bg-cta px-3.5 py-2 text-sm font-bold text-cta-ink hover:bg-cta-hover`}
+            className={`${compact ? 'hidden sm:inline-flex' : 'inline-flex'} rounded-md bg-cta px-3.5 py-2 text-sm font-bold text-cta-ink hover:bg-cta-hover`}
           >
             Roʻyxatdan oʻtish
           </Link>
@@ -75,16 +75,16 @@ function NotificationsButton() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="rounded-xl p-2 text-text-secondary hover:bg-surface-hover hover:text-text-primary"
+        className="rounded-md p-2 text-text-secondary hover:bg-surface-hover hover:text-text-primary"
         aria-label="Bildirishnomalar"
       >
         <Bell className="h-5 w-5" aria-hidden />
       </button>
       {open && (
-        <div role="dialog" aria-label="Bildirishnomalar" className="absolute right-0 z-50 mt-2.5 w-72 rounded-2xl border border-border-card bg-surface p-6 text-center shadow-[0_18px_40px_-12px_rgba(21,40,39,0.25)]">
+        <div role="dialog" aria-label="Bildirishnomalar" className="absolute right-0 z-50 mt-2.5 w-72 paper rounded-lg border border-border-card bg-surface p-6 text-center shadow-[0_18px_40px_-12px_rgba(43,6,20,0.45)]">
           <BellOff className="mx-auto h-5 w-5 text-text-secondary" aria-hidden />
           <p className="mt-3 text-sm font-bold text-text-primary">Hozircha bildirishnomalar yoʻq</p>
-          <p className="mt-1 text-xs text-text-secondary">Yangi xabarlar shu yerda koʻrinadi.</p>
+          <p className="mt-1 text-sm text-text-secondary">Yangi xabarlar shu yerda koʻrinadi.</p>
         </div>
       )}
     </div>
@@ -129,10 +129,11 @@ function ProfileMenu({ initials, name, email }: { initials: string; name: string
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`Profil: ${name}`}
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-blue text-xs font-bold text-white"
+        className="flex h-9 w-9 items-center justify-center mehrob bg-zar pt-1.5 text-xs font-bold text-baxmal-deep"
       >
         {initials}
       </button>
+      <div className="paper contents">
       <ExitConfirmDialog
         open={draftWarning !== null}
         title="Tizimdan chiqasizmi?"
@@ -144,11 +145,12 @@ function ProfileMenu({ initials, name, email }: { initials: string; name: string
         }}
         onLeave={() => handleSignOut(true)}
       />
+      </div>
       {open && (
-        <div role="menu" aria-label="Profil" className="absolute right-0 z-50 mt-2.5 w-64 rounded-2xl border border-border-card bg-surface p-2 shadow-[0_18px_40px_-12px_rgba(21,40,39,0.25)]">
+        <div role="menu" aria-label="Profil" className="absolute right-0 z-50 mt-2.5 w-64 paper rounded-lg border border-border-card bg-surface p-2 shadow-[0_18px_40px_-12px_rgba(43,6,20,0.45)]">
           <div className="border-b border-border-card px-3 pb-3 pt-2">
             <p className="truncate text-sm font-bold text-text-primary">{name}</p>
-            {email && <p className="mt-0.5 truncate text-xs text-text-secondary">{email}</p>}
+            {email && <p className="mt-0.5 truncate text-sm text-text-secondary">{email}</p>}
           </div>
           <div className="py-1.5">
             <Link role="menuitem" to="/dashboard" onClick={close} className={item}>

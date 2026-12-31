@@ -203,19 +203,19 @@ export default function Lesson() {
 
   return (
     <div className="bg-primary-bg pb-20">
-      <div className="bg-surface border-b border-border-card sticky top-16 z-10 shadow-sm">
+      <div className="bg-surface border-b border-border-card sticky top-16 z-10 ">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center space-x-4">
-          <Link to={`/courses/${lesson.course_id}`} className="text-text-secondary hover:text-text-primary p-2 border border-border-card rounded-lg hover:bg-surface-hover transition-colors">
+          <Link to={`/courses/${lesson.course_id}`} className="text-text-secondary hover:text-text-primary p-2 border border-border-card bg-surface rounded-lg hover:bg-surface-hover transition-colors">
             <ArrowLeft className="w-5 h-5" />
           </Link>
-          <h1 className="text-xl font-serif font-bold text-text-primary truncate">{lesson.title}</h1>
+          <h1 className="text-xl font-display font-bold text-text-primary truncate">{lesson.title}</h1>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Video Player */}
         {ytId ? (
-          <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-lg mb-8 outline outline-1 outline-border-card">
+          <div className="aspect-video bg-black rounded-md overflow-hidden shadow-lg mb-8 outline outline-1 outline-border-card">
             <iframe
               className="w-full h-full"
               src={`https://www.youtube.com/embed/${ytId}`}
@@ -225,14 +225,14 @@ export default function Lesson() {
             ></iframe>
           </div>
         ) : (
-          <div className="aspect-video bg-surface-muted rounded-xl flex items-center justify-center border border-border-card mb-8">
+          <div className="aspect-video bg-surface-muted rounded-md flex items-center justify-center border border-border-card mb-8">
             <p className="text-text-secondary">Video mavjud emas</p>
           </div>
         )}
 
         {/* Content */}
-        <div className="bg-surface p-8 rounded-xl border border-border-card mb-8">
-          <h2 className="text-2xl font-serif font-bold text-text-primary mb-6">Dars matni</h2>
+        <div className="bg-surface p-8 rounded-md border border-border-card mb-8">
+          <h2 className="text-2xl font-display font-bold text-text-primary mb-6">Dars matni</h2>
           <div className="prose prose-blue max-w-none text-text-secondary whitespace-pre-wrap leading-relaxed">
             {lesson.content || "Matn kiritilmagan"}
           </div>
@@ -240,10 +240,10 @@ export default function Lesson() {
 
         {/* Quiz Section */}
         {questions.length > 0 && !quizFinished && (
-          <div className="bg-surface p-8 rounded-xl border border-border-card mb-8">
+          <div className="bg-surface p-8 rounded-md border border-border-card mb-8">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-serif font-bold text-text-primary">Bilimni sinash</h2>
-              <span className="text-sm font-medium text-text-secondary bg-surface-muted px-3 py-1 rounded-full">
+              <h2 className="text-2xl font-display font-bold text-text-primary">Bilimni sinash</h2>
+              <span className="text-sm font-medium text-text-secondary bg-surface-muted px-3 py-1 rounded-sm">
                 {currentQuestionIndex + 1} / {questions.length}
               </span>
             </div>
@@ -256,15 +256,15 @@ export default function Lesson() {
               <div className="space-y-3">
                 {questions[currentQuestionIndex].answers.map(answer => {
                   const isSelected = selectedAnswerId === answer.id;
-                  let btnClass = "w-full text-left p-4 rounded-xl border text-sm md:text-base transition-all duration-200 flex items-center justify-between";
+                  let btnClass = "w-full text-left p-4 rounded-md border text-sm md:text-base transition-all duration-200 flex items-center justify-between";
                   let icon = null;
 
                   if (isAnswered) {
                     if (answer.id === correctAnswerId) {
-                      btnClass += " border-success-green bg-success-green/10 text-success-green font-medium";
+                      btnClass += " border-success-green tint-success-green text-success-green font-medium";
                       icon = <CheckCircle2 className="w-5 h-5 text-success-green" />;
                     } else if (isSelected) {
-                      btnClass += " border-error-red bg-error-red/10 text-error-red font-medium";
+                      btnClass += " border-error-red tint-error-red text-error-red font-medium";
                       icon = <XCircle className="w-5 h-5 text-error-red" />;
                     } else {
                       btnClass += " border-border-card opacity-50";
@@ -294,7 +294,7 @@ export default function Lesson() {
               <div className="flex justify-end border-t border-border-card pt-6">
                 <button
                   onClick={handleNextQuestion}
-                  className="bg-accent-blue text-white px-8 py-2.5 rounded-lg font-medium hover:bg-opacity-90 transition-all shadow-sm"
+                  className="bg-accent-blue text-accent-ink px-8 py-2.5 rounded-lg font-medium hover:bg-opacity-90 transition-all "
                 >
                   Keyingisi
                 </button>
@@ -305,11 +305,11 @@ export default function Lesson() {
 
         {/* Quiz Result */}
         {quizFinished && (
-          <div className="bg-surface p-10 rounded-xl border border-border-card mb-8 text-center">
-            <div className="w-20 h-20 bg-accent-blue/10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="bg-surface p-10 rounded-md border border-border-card mb-8 text-center">
+            <div className="w-20 h-20 tint-accent-blue rounded-full flex items-center justify-center mx-auto mb-6">
               <Trophy className="w-10 h-10 text-accent-blue" />
             </div>
-            <h2 className="text-3xl font-serif font-bold text-text-primary mb-2">Test yakunlandi!</h2>
+            <h2 className="text-3xl font-display font-bold text-text-primary mb-2">Test yakunlandi!</h2>
             <p className="text-lg text-text-secondary mb-8">
               Siz {questions.length} ta savoldan {score} tasiga toʻgʻri javob berdingiz.
             </p>
@@ -317,7 +317,7 @@ export default function Lesson() {
             <button
               disabled={savingProgress}
               onClick={() => navigate(`/courses/${lesson?.course_id}`)}
-              className="bg-success-green text-white px-8 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all shadow-sm disabled:opacity-70 inline-flex items-center space-x-2"
+              className="bg-success-green text-surface px-8 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all disabled:opacity-70 inline-flex items-center space-x-2"
             >
               <CheckCircle2 className="w-5 h-5" />
               <span>{savingProgress ? 'Saqlanmoqda...' : 'Kursga qaytish'}</span>
@@ -331,7 +331,7 @@ export default function Lesson() {
             <button
               onClick={finishWithoutQuiz}
               disabled={savingProgress}
-              className="bg-accent-blue text-white px-8 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all shadow-sm disabled:opacity-70 inline-flex items-center space-x-2"
+              className="bg-accent-blue text-accent-ink px-8 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all disabled:opacity-70 inline-flex items-center space-x-2"
             >
               <span>{savingProgress ? 'Saqlanmoqda...' : 'Darsni tugatish'}</span>
               <CheckCircle2 className="w-5 h-5" />

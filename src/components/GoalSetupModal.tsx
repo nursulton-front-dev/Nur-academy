@@ -24,20 +24,18 @@ export default function GoalSetupModal({ isOpen, onClose, onSave }: GoalSetupMod
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-surface border border-border-card rounded-[28px] max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 text-left relative overflow-hidden transform scale-100 transition-all">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-baxmal-deep/70 animate-fadeIn">
+      <div className="bg-surface border border-border-card rounded-lg max-w-lg w-full p-6 sm:p-8 shadow-[0_24px_60px_-20px_rgba(43,6,20,0.55)] space-y-6 text-left relative overflow-hidden transform scale-100 transition-all">
         
         {/* Decorative elements */}
-        <div className="absolute -top-12 -right-12 w-36 h-36 bg-accent-blue/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none" />
 
         <div className="flex justify-between items-start">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-accent-blue/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-md tint-accent-blue flex items-center justify-center">
               <Target className="w-5.5 h-5.5 text-accent-blue" />
             </div>
             <div>
-              <h3 className="font-serif font-extrabold text-lg text-text-primary">Attestatsiya maqsadi</h3>
+              <h3 className="font-display font-bold text-lg text-text-primary">Attestatsiya maqsadi</h3>
               <p className="text-xs text-text-secondary">O‘zingiz uchun maqsad ballni tanlang</p>
             </div>
           </div>
@@ -65,9 +63,9 @@ export default function GoalSetupModal({ isOpen, onClose, onSave }: GoalSetupMod
               <button
                 key={option.value}
                 onClick={() => setSelectedGoal(option.value)}
-                className={`w-full text-left p-4.5 rounded-2xl border transition-all flex items-start space-x-4 cursor-pointer group ${
+                className={`w-full text-left p-4.5 rounded-lg border transition-all flex items-start space-x-4 cursor-pointer group ${
                   isSelected 
-                    ? 'bg-accent-blue/10 border-accent-blue shadow-[0_0_12px_rgba(59,130,246,0.12)]' 
+                    ? 'tint-accent-blue border-accent-blue shadow-[0_0_12px_rgba(59,130,246,0.12)]' 
                     : 'bg-primary-bg/50 border-border-card hover:bg-surface-hover hover:border-accent-blue/35'
                 }`}
               >
@@ -90,14 +88,14 @@ export default function GoalSetupModal({ isOpen, onClose, onSave }: GoalSetupMod
         <div className="flex gap-3 pt-4 border-t border-border-card/45">
           <button
             onClick={onClose}
-            className="flex-1 border border-border-card hover:bg-surface-hover text-text-primary py-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
+            className="flex-1 border border-border-card bg-surface hover:bg-surface-hover text-text-primary py-3.5 rounded-md text-xs font-bold transition-all cursor-pointer"
           >
             Bekor qilish
           </button>
           <button
             onClick={handleSave}
             disabled={selectedGoal === null}
-            className="flex-1 bg-accent-blue hover:bg-accent-blue/95 disabled:opacity-50 disabled:cursor-not-allowed text-white py-3.5 rounded-xl text-xs font-bold shadow-md shadow-accent-blue/10 transition-all active:scale-97 cursor-pointer"
+            className="flex-1 bg-accent-blue hover:bg-accent-blue/95 disabled:opacity-50 disabled:cursor-not-allowed text-accent-ink py-3.5 rounded-md text-xs font-bold shadow-accent-blue/10 transition-all cursor-pointer"
           >
             Maqsadni belgilash
           </button>

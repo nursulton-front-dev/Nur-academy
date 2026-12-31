@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { SITE_NAME, DEFAULT_OG_IMAGE, DEFAULT_SEO, absoluteUrl } from '../lib/seo';
 
 interface SeoProps {
-  /** Page <title>. A " — Nur Academy" suffix is added unless `rawTitle`. */
+  /** Page <title>. A " — Sultan’s Academy" suffix is added unless `rawTitle`. */
   title?: string;
   description?: string;
   /** OG/Twitter image (absolute URL or site-relative path). */

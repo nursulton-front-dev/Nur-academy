@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, ArrowRight, RefreshCw, AlertCircle, Loader2 } from 'lucide-react';
+import { Lock, RefreshCw, AlertCircle, Loader2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { coursePath } from '../../lib/courses';
@@ -113,14 +113,12 @@ export default function AIMentorRecommendationCard({ slug, courseId, currentLess
   }, [load]);
 
   return (
-    <section aria-labelledby="mentor-heading" aria-busy={state.kind === 'loading'} className="rounded-2xl border border-border-card bg-surface p-5 sm:p-6 flex flex-col gap-4">
+    <section aria-labelledby="mentor-heading" aria-busy={state.kind === 'loading'} className="rounded-lg border border-border-card bg-surface p-5 sm:p-6 flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-progress-soft flex items-center justify-center shrink-0">
-          <img src="/assets/brand/icons/ai_mentor.svg" alt="" className="w-5 h-5" />
-        </div>
+        <img src="/brand/mentor.svg" alt="" className="h-11 w-11 shrink-0" />
         <div className="min-w-0">
-          <h2 id="mentor-heading" className="text-base font-extrabold text-text-primary">AI Mentor tavsiyasi</h2>
-          <p className="text-xs text-text-secondary">Natijalaringiz asosida shaxsiy koʻrsatma</p>
+          <h2 id="mentor-heading" className="font-display text-xl font-bold leading-tight text-text-primary">AI Mentor tavsiyasi</h2>
+          <p className="text-sm text-text-secondary">Natijalaringiz asosida shaxsiy koʻrsatma</p>
         </div>
       </div>
 
@@ -139,7 +137,7 @@ export default function AIMentorRecommendationCard({ slug, courseId, currentLess
               AI Mentor diagnostika va test natijalaringizni tahlil qilib, har kuni nimani takrorlashni tavsiya qiladi. Bu imkoniyat Pro tarifida.
             </p>
             <Link to={coursePath(slug, 'obuna')} className={textAction}>
-              Pro tarif haqida <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+              Pro tarif haqida
             </Link>
           </div>
         )}
@@ -147,7 +145,7 @@ export default function AIMentorRecommendationCard({ slug, courseId, currentLess
         {state.kind === 'error' && (
           <div role="alert" className="space-y-3">
             <p className="flex items-start gap-2 text-sm text-text-primary leading-relaxed">
-              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-orange-600" aria-hidden />
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-warning-amber" aria-hidden />
               {state.message}
             </p>
             <button type="button" onClick={load} className={textAction}>
@@ -164,7 +162,7 @@ export default function AIMentorRecommendationCard({ slug, courseId, currentLess
               <div className="flex flex-wrap gap-x-4 gap-y-2">
                 {state.links.map((link) => (
                   <Link key={link.href + link.label} to={link.href} className={textAction}>
-                    {link.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+                    {link.label}
                   </Link>
                 ))}
               </div>

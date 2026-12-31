@@ -110,8 +110,8 @@ export default function Signup() {
       }
     >
       <Seo
-        title="Roʻyxatdan oʻtish | Nur Academy"
-        description="Nur Academy platformasida roʻyxatdan oʻting va attestatsiyaga tayyorgarlikni boshlang."
+        title="Roʻyxatdan oʻtish | Sultan’s Academy"
+        description="Sultan’s Academy platformasida roʻyxatdan oʻting va attestatsiyaga tayyorgarlikni boshlang."
         canonicalPath="/signup"
       />
       <form onSubmit={handleSubmit} noValidate className="space-y-5">

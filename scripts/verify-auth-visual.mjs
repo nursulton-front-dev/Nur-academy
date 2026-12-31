@@ -57,7 +57,7 @@ const anchors = (page) =>
   page.evaluate(() => {
     const r = (el) => (el ? (({ left, top, width }) => ({ left: Math.round(left), top: Math.round(top), width: Math.round(width) }))(el.getBoundingClientRect()) : null);
     return {
-      logo: r(document.querySelector('header a[aria-label^="Nur Academy"] img')),
+      logo: r(document.querySelector('header a[aria-label^="Sultan’s Academy"] img')),
       title: r(document.querySelector('main h1')),
       firstInput: r(document.querySelector('main form input')),
       submit: r(document.querySelector('main form button[type="submit"]')),

@@ -154,7 +154,7 @@ export function FormAlert({ tone, children, id }: { tone: 'error' | 'success' | 
     info: 'border-border-card bg-surface-hover text-text-primary',
   } as const;
   return (
-    <div id={id} role={tone === 'error' ? 'alert' : 'status'} className={`rounded-xl border px-4 py-3 text-sm leading-relaxed ${tones[tone]}`}>
+    <div id={id} role={tone === 'error' ? 'alert' : 'status'} className={`rounded-md border px-4 py-3 text-sm leading-relaxed ${tones[tone]}`}>
       {children}
     </div>
   );

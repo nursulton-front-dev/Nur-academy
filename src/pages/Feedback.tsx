@@ -53,7 +53,7 @@ export default function Feedback() {
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-16 font-sans">
       <Seo
         title="Fikr bildirish"
-        description="Nur Academy haqida fikringizni bildiring: umumiy fikr, xato yoki taklif."
+        description="Sultan’s Academy haqida fikringizni bildiring: umumiy fikr, xato yoki taklif."
         canonicalPath="/feedback"
       />
       {children}
@@ -73,19 +73,19 @@ export default function Feedback() {
   if (!user) {
     return (
       <Shell>
-        <div className="bg-surface border border-border-card rounded-2xl p-8 sm:p-10 text-center space-y-5 shadow-xs">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-accent-blue/10 text-accent-blue flex items-center justify-center">
+        <div className="bg-surface border border-border-card rounded-lg p-8 sm:p-10 text-center space-y-5 ">
+          <div className="w-14 h-14 mx-auto rounded-lg tint-accent-blue text-accent-blue flex items-center justify-center">
             <MessageSquare className="w-7 h-7" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-2xl font-serif font-extrabold text-text-primary">Fikr bildirish</h1>
+            <h1 className="text-2xl font-display font-bold text-text-primary">Fikr bildirish</h1>
             <p className="text-text-secondary text-sm max-w-md mx-auto leading-relaxed">
               Fikr qoldirish uchun tizimga kiring — bu bizga platformani yaxshilashga yordam beradi.
             </p>
           </div>
           <Link
             to="/login?next=/feedback"
-            className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-hover text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-xs"
+            className="inline-flex items-center gap-2 bg-accent-blue hover:bg-accent-hover text-accent-ink px-6 py-3 rounded-md text-xs font-bold transition-all "
           >
             <LogIn className="w-4 h-4" />
             Kirish
@@ -98,17 +98,17 @@ export default function Feedback() {
   if (done) {
     return (
       <Shell>
-        <div className="bg-surface border border-border-card rounded-2xl p-8 sm:p-10 text-center space-y-4 shadow-xs">
-          <div className="w-14 h-14 mx-auto rounded-full bg-success-green/10 flex items-center justify-center">
+        <div className="bg-surface border border-border-card rounded-lg p-8 sm:p-10 text-center space-y-4 ">
+          <div className="w-14 h-14 mx-auto rounded-full tint-success-green flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7 text-success-green" />
           </div>
           <div>
-            <p className="text-xl font-serif font-extrabold text-text-primary">Rahmat!</p>
+            <p className="text-xl font-display font-bold text-text-primary">Rahmat!</p>
             <p className="text-sm text-text-secondary mt-1">Fikringiz qabul qilindi.</p>
           </div>
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 bg-accent-blue hover:bg-accent-hover text-white rounded-xl text-xs font-bold transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 bg-accent-blue hover:bg-accent-hover text-accent-ink rounded-md text-xs font-bold transition-colors "
           >
             Mening kurslarim
           </Link>
@@ -119,9 +119,9 @@ export default function Feedback() {
 
   return (
     <Shell>
-      <div className="bg-surface border border-border-card rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="bg-surface border border-border-card rounded-lg p-6 sm:p-8 space-y-6 ">
         <div className="space-y-1">
-          <h1 className="text-2xl font-serif font-extrabold text-text-primary">Fikr bildirish</h1>
+          <h1 className="text-2xl font-display font-bold text-text-primary">Fikr bildirish</h1>
           <p className="text-sm text-text-secondary">
             Fikr va takliflaringiz platformani yaxshilashga yordam beradi.
           </p>
@@ -135,9 +135,9 @@ export default function Feedback() {
                 key={t}
                 type="button"
                 onClick={() => setType(t)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-md text-xs font-bold border transition-all cursor-pointer ${
                   type === t
-                    ? 'bg-accent-blue/10 border-accent-blue text-accent-blue'
+                    ? 'tint-accent-blue border-accent-blue text-accent-blue'
                     : 'border-border-card text-text-secondary hover:border-accent-blue/50'
                 }`}
               >
@@ -148,7 +148,7 @@ export default function Feedback() {
 
           {/* Rating */}
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Baholash (ixtiyoriy)</p>
+            <p className="text-xs font-semibold text-text-secondary ">Baholash (ixtiyoriy)</p>
             <div className="flex gap-1.5">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
@@ -171,7 +171,7 @@ export default function Feedback() {
 
           {/* Message */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+            <label className="text-xs font-semibold text-text-secondary ">
               Xabar <span className="text-error-red">*</span>
             </label>
             <textarea
@@ -180,7 +180,7 @@ export default function Feedback() {
               onChange={(e) => setMessage(e.target.value)}
               rows={5}
               placeholder="Fikringizni yozing..."
-              className="w-full px-4 py-3 bg-primary-bg border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors resize-none"
+              className="w-full px-4 py-3 bg-primary-bg border border-border-card rounded-md text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors resize-none"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function Feedback() {
           <button
             type="submit"
             disabled={submitting || !message.trim()}
-            className="w-full flex items-center justify-center gap-2 bg-accent-blue text-white py-3 rounded-xl text-sm font-bold hover:bg-accent-blue/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 bg-accent-blue text-accent-ink py-3 rounded-md text-sm font-bold hover:bg-accent-blue/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {submitting ? (
               <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

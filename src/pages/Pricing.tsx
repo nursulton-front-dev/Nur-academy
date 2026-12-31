@@ -7,8 +7,7 @@ import {
   Award, 
   CreditCard,
   CheckCircle2,
-  Lock,
-  ArrowRight
+  Lock
 } from 'lucide-react';
 import { subscriptionService, SubscriptionTier, getTierLimits, PRO_PRICE_UZS, PRO_BILLING_PERIOD, UNLIMITED_THRESHOLD } from '../lib/subscription';
 import { useProStatus } from '../hooks/useProStatus';
@@ -89,13 +88,13 @@ export default function Pricing() {
   const openProInfo = () => setSelectedPlan({ id: 'pro', title: 'Pro', price: `${proPrice} / ${PRO_BILLING_PERIOD}` });
 
   const currentBadge = (
-    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-progress-soft px-2.5 py-0.5 text-xs font-bold text-progress-strong">
+    <span className="mt-1 inline-flex items-center gap-1 rounded-sm bg-progress-soft px-2.5 py-0.5 text-sm font-bold text-progress-strong">
       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Joriy tarif
     </span>
   );
 
   return (
-    <AppPage className="na-sans text-left">
+    <AppPage className="na-sans !max-w-5xl text-left">
       <ScreenHeader
         title="Obuna"
         summary={[
@@ -104,7 +103,7 @@ export default function Pricing() {
         ]}
       />
 
-      <div className="max-w-4xl overflow-hidden rounded-2xl border border-border-card bg-surface">
+      <div className="overflow-hidden rounded-lg border border-border-card bg-surface">
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">Free va Pro tariflarini solishtirish</caption>
           <colgroup>
@@ -116,12 +115,12 @@ export default function Pricing() {
             <tr className="border-b border-border-card align-top">
               <th scope="col" className="px-3 py-3 align-bottom text-sm font-semibold text-text-secondary sm:px-5">Imkoniyat</th>
               <th scope="col" className="px-2 py-4 text-center sm:px-4">
-                <span className="block text-lg font-extrabold text-text-primary">Free</span>
+                <span className="block font-display text-2xl font-bold text-text-primary">Free</span>
                 <span className="block text-sm font-semibold text-text-secondary">0 soʻm</span>
                 {user && !tierLoading && !isPro && currentBadge}
               </th>
-              <th scope="col" className="bg-progress-soft/60 px-2 py-4 text-center sm:px-4">
-                <span className="block text-lg font-extrabold text-text-primary">Pro</span>
+              <th scope="col" className="baxmal zardozi relative px-2 py-4 [--zardozi-strength:0.35] text-center sm:px-4">
+                <span className="block font-display text-2xl font-bold text-zar">Pro</span>
                 <span className="block text-sm font-semibold text-text-secondary">
                   {proPrice} <span className="whitespace-nowrap">/ {PRO_BILLING_PERIOD}</span>
                 </span>
@@ -181,17 +180,17 @@ export default function Pricing() {
 
       {/* ───────────────────── CHECKOUT MODAL ───────────────────── */}
       {selectedPlan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-surface border border-border-card rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-6 text-left relative overflow-hidden transition-colors duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-baxmal-deep/70 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-surface border border-border-card rounded-lg max-w-md w-full p-6 sm:p-7 shadow-[0_24px_60px_-20px_rgba(43,6,20,0.55)] space-y-6 text-left relative overflow-hidden transition-colors duration-200">
             
             <div className="flex justify-between items-start">
               <div className="flex items-center space-x-2.5">
-                <div className="w-9 h-9 rounded-xl bg-accent-blue/10 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-md tint-accent-blue flex items-center justify-center">
                   <CreditCard className="w-5 h-5 text-accent-blue" />
                 </div>
                 <div>
-                  <h3 className="font-serif font-extrabold text-base text-text-primary">Pro tarif haqida ma’lumot</h3>
-                  <p className="text-[10px] text-text-secondary">Onlayn to‘lov tizimlari ulanmoqda</p>
+                  <h3 className="font-display font-bold text-xl text-text-primary">Pro tarif haqida ma’lumot</h3>
+                  <p className="text-sm text-text-secondary">Onlayn to‘lov tizimlari ulanmoqda</p>
                 </div>
               </div>
               <button 
@@ -204,15 +203,15 @@ export default function Pricing() {
             </div>
 
             <div className="space-y-4">
-              <div className="bg-primary-bg p-4 rounded-2xl border border-border-card/50 flex justify-between items-center text-xs">
+              <div className="bg-primary-bg p-4 rounded-lg border border-border-card/50 flex justify-between items-center text-sm">
                 <div>
                   <p className="font-bold text-text-primary">Tarif: {selectedPlan.title}</p>
-                  <p className="text-[10px] text-text-secondary mt-0.5">To‘liq attestatsiya paketi</p>
+                  <p className="text-sm text-text-secondary mt-0.5">To‘liq attestatsiya paketi</p>
                 </div>
-                <span className="font-serif font-extrabold text-text-primary text-sm">{selectedPlan.price}</span>
+                <span className="font-display font-bold text-text-primary text-sm">{selectedPlan.price}</span>
               </div>
 
-              <div className="bg-accent-blue/5 border border-accent-blue/20 rounded-2xl p-4 text-xs space-y-2 text-text-secondary leading-relaxed">
+              <div className="tint-accent-blue border border-accent-blue/20 rounded-lg p-4 text-sm space-y-2 text-text-secondary leading-relaxed">
                 <p className="font-bold text-text-primary flex items-center gap-1.5 text-accent-blue">
                   <Sparkles className="w-4 h-4" />
                   <span>Onlayn to‘lov tizimlari ulanmoqda</span>
@@ -228,7 +227,7 @@ export default function Pricing() {
               <div className="pt-2 flex gap-3">
                 <button
                   onClick={() => setSelectedPlan(null)}
-                  className="flex-1 border border-border-card hover:bg-surface-hover text-text-primary py-3 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                  className="flex-1 border border-border-card bg-surface hover:bg-surface-hover text-text-primary py-3 rounded-md text-sm font-bold transition-all cursor-pointer"
                 >
                   Yopish
                 </button>
@@ -240,7 +239,6 @@ export default function Pricing() {
                   className={`${primaryAction} flex-1 py-3`}
                 >
                   <span>Murojaat qilish</span>
-                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>

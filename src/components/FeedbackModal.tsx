@@ -54,13 +54,13 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="bg-surface border border-border-card rounded-[24px] w-full max-w-md shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-baxmal-deep/70 px-4" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="bg-surface border border-border-card rounded-lg w-full max-w-md shadow-[0_24px_60px_-20px_rgba(43,6,20,0.55)] overflow-hidden">
 
         {/* Header */}
         <div className="flex items-start justify-between px-6 pt-6 pb-4">
           <div className="space-y-1">
-            <h2 className="text-lg font-serif font-extrabold text-text-primary">
+            <h2 className="text-lg font-display font-bold text-text-primary">
               Fikr bildiring va bonusga ega bo‘ling
             </h2>
             <p className="text-xs text-text-secondary">
@@ -74,10 +74,10 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
 
         {/* Timer strip */}
         {!expired && (
-          <div className="mx-6 mb-4 flex items-center gap-2 bg-accent-blue/8 border border-accent-blue/20 rounded-xl px-4 py-2.5">
+          <div className="mx-6 mb-4 flex items-center gap-2 tint-accent-blue border border-accent-blue/20 rounded-md px-4 py-2.5">
             <Clock className="w-4 h-4 text-accent-blue shrink-0" />
             <span className="text-xs text-text-secondary">Aksiya tugashiga:</span>
-            <span className="font-mono text-sm font-bold text-accent-blue tabular-nums ml-auto">
+            <span className="tabular-nums text-sm font-bold text-accent-blue tabular-nums ml-auto">
               {hh}:{mm}:{ss}
             </span>
           </div>
@@ -86,18 +86,18 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
         {done ? (
           /* Thank-you screen */
           <div className="px-6 pb-8 flex flex-col items-center gap-4 text-center">
-            <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+            <div className="w-16 h-16 rounded-full tint-green-500 flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8 text-success-green" />
             </div>
             <div>
-              <p className="text-lg font-serif font-extrabold text-text-primary">Rahmat!</p>
+              <p className="text-lg font-display font-bold text-text-primary">Rahmat!</p>
               <p className="text-sm text-text-secondary mt-1">
                 Fikringiz qabul qilindi.
               </p>
             </div>
             <button
               onClick={onClose}
-              className="mt-2 px-6 py-2.5 bg-accent-blue text-white rounded-xl text-sm font-bold hover:bg-accent-blue/90 transition-colors cursor-pointer"
+              className="mt-2 px-6 py-2.5 bg-accent-blue text-accent-ink rounded-md text-sm font-bold hover:bg-accent-blue/90 transition-colors cursor-pointer"
             >
               Yopish
             </button>
@@ -112,9 +112,9 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
                   key={t}
                   type="button"
                   onClick={() => setType(t)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold border transition-all cursor-pointer ${
                     type === t
-                      ? 'bg-accent-blue/10 border-accent-blue text-accent-blue'
+                      ? 'tint-accent-blue border-accent-blue text-accent-blue'
                       : 'border-border-card text-text-secondary hover:border-accent-blue/50'
                   }`}
                 >
@@ -125,7 +125,7 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
 
             {/* Rating */}
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Baholash (ixtiyoriy)</p>
+              <p className="text-xs font-semibold text-text-secondary ">Baholash (ixtiyoriy)</p>
               <div className="flex gap-1.5">
                 {[1, 2, 3, 4, 5].map(n => (
                   <button
@@ -150,7 +150,7 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
 
             {/* Message */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
+              <label className="text-xs font-semibold text-text-secondary ">
                 Xabar <span className="text-error-red">*</span>
               </label>
               <textarea
@@ -159,7 +159,7 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
                 onChange={e => setMessage(e.target.value)}
                 rows={4}
                 placeholder="Fikringizni yozing..."
-                className="w-full px-4 py-3 bg-primary-bg border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors resize-none"
+                className="w-full px-4 py-3 bg-primary-bg border border-border-card rounded-md text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-blue transition-colors resize-none"
               />
             </div>
 
@@ -170,7 +170,7 @@ export default function FeedbackModal({ campaign, courseId, onClose }: Props) {
             <button
               type="submit"
               disabled={submitting || !message.trim()}
-              className="w-full flex items-center justify-center gap-2 bg-accent-blue text-white py-3 rounded-xl text-sm font-bold hover:bg-accent-blue/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 bg-accent-blue text-accent-ink py-3 rounded-md text-sm font-bold hover:bg-accent-blue/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {submitting ? (
                 <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

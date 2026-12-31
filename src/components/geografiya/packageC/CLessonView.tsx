@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, ListTree, Target } from 'lucide-react';
+import { ArrowLeft, Clock, ListTree, Target } from 'lucide-react';
 import { coursePath, GEOGRAFIYA_SLUG } from '../../../lib/courses';
 import { CLesson, getCLessons, hasServerPractice } from '../../../lib/geografiyaPackageC';
 import { CBlockView } from './CBlocks';
@@ -31,15 +31,15 @@ export default function CLessonView({ lesson }: { lesson: CLesson }) {
 
       <article aria-labelledby="dars-title" className="space-y-6" data-testid="dars">
         <header className="space-y-3">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-blue">Dars · {lesson.sourceId}</p>
-          <h1 id="dars-title" className="text-3xl sm:text-4xl font-serif font-extrabold leading-tight text-text-primary">{lesson.title}</h1>
+          <p className="text-xs font-bold text-accent-blue">Dars · {lesson.sourceId}</p>
+          <h1 id="dars-title" className="text-3xl sm:text-4xl font-display font-bold leading-tight text-text-primary">{lesson.title}</h1>
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-text-secondary">
             {lesson.duration && (
               <span className="inline-flex items-center gap-1.5"><Clock className="w-4 h-4" aria-hidden /> {lesson.duration} daqiqa</span>
             )}
             <span>{lesson.specPoint}</span>
           </div>
-          <p className="flex gap-2 rounded-xl bg-accent-blue/5 border border-accent-blue/20 p-3 text-base text-text-primary">
+          <p className="flex gap-2 rounded-md tint-accent-blue border border-accent-blue/20 p-3 text-base text-text-primary">
             <Target className="w-5 h-5 text-accent-blue shrink-0 mt-0.5" aria-hidden />
             <span><strong>Dars maqsadi:</strong> {lesson.objective}</span>
           </p>
@@ -57,13 +57,13 @@ export default function CLessonView({ lesson }: { lesson: CLesson }) {
       <CMaterials lesson={lesson} />
 
       <section aria-labelledby="mashq-heading" className="space-y-3" data-testid="mashq">
-        <h2 id="mashq-heading" className="text-xl font-serif font-extrabold text-text-primary">Mashq</h2>
+        <h2 id="mashq-heading" className="text-xl font-display font-bold text-text-primary">Mashq</h2>
         {hasServerPractice(lesson) ? (
           <div key={lesson.lessonKey}>
             <CPractice lesson={lesson} />
           </div>
         ) : (
-          <p className="rounded-xl border border-dashed border-border-card p-4 text-base text-text-secondary" data-testid="practice-review">
+          <p className="rounded-md border border-dashed border-border-card p-4 text-base text-text-secondary" data-testid="practice-review">
             Bu dars mashqi tayyorlanmoqda: {draftCount} ta savol o‘qituvchi tekshiruvida. Hozircha keyingi darsni o‘qishda davom eting.
           </p>
         )}
@@ -76,8 +76,8 @@ export default function CLessonView({ lesson }: { lesson: CLesson }) {
           </button>
         ) : <span />}
         {next && (
-          <button type="button" onClick={() => go(next.lessonKey)} data-testid="next-lesson" className="inline-flex items-center gap-2 rounded-xl bg-accent-blue/10 px-4 py-2.5 text-sm font-bold text-accent-blue hover:bg-accent-blue/15">
-            Keyingi dars: {next.sourceId}. {next.title} <ArrowRight className="w-4 h-4" aria-hidden />
+          <button type="button" onClick={() => go(next.lessonKey)} data-testid="next-lesson" className="inline-flex items-center gap-2 rounded-md tint-accent-blue px-4 py-2.5 text-sm font-bold text-accent-blue hover:bg-accent-blue/15">
+            Keyingi dars: {next.sourceId}. {next.title}
           </button>
         )}
       </nav>

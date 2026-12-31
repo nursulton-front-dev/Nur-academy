@@ -1,21 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  Award,
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  Compass,
-  FileCheck2,
-  Flame,
-  Layers,
-  Lock,
-  PlayCircle,
-  RefreshCw,
-  Target,
-  TrendingUp,
-  ArrowRight
-} from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
+import Meter from '../app/Meter';
+import { primaryAction, secondaryAction, textAction } from '../app/actionStyles';
+import SubjectCover from '../subject/SubjectCover';
 import { coursePath, GEOGRAFIYA_SLUG } from '../../lib/courses';
 import { geografiyaService, SectionBreakdown } from '../../lib/geografiyaService';
 import { personalizationService, RouteStep, ReadinessEvaluation } from '../../lib/personalizationService';
@@ -79,109 +67,70 @@ export default function GeografiyaDashboardView() {
   // Next available lesson
   const nextStep = route.find((r) => r.status === 'available') || route[0];
 
+  const nextLesson = nextStep ? allLessons.find((l) => l.id === nextStep.lessonId) : undefined;
+
   return (
-    <div className="space-y-8 max-w-6xl mx-auto px-4 py-6 text-left font-sans">
-      {/* Course info banner */}
-      <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              Kurs spetsifikatsiya (Toshkent, 2026) asosida tayyorlangan
-            </span>
-          </div>
-          <p className="text-xs text-text-secondary leading-relaxed">
-            8 modul, 34 dars, har darsda 12 ta mashq, 4 ta Oddiy mock (22 savol) va 3 ta Real mock (50 savol, 90 daqiqa). Maqsad — ketma-ket ikki Real mockda 86+ ball.
-          </p>
-        </div>
-      </div>
-
-      {/* Hero Card */}
-      <div className="bg-surface border border-border-card rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div className="space-y-2 max-w-xl">
-          <div className="flex items-center gap-2 text-xs font-bold text-accent-blue uppercase tracking-wider">
-            <Compass className="w-4 h-4" />
-            <span>Nur Academy • Attestatsiya 2026</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-serif font-extrabold text-text-primary">
-            Geografiya attestatsiyasi
-          </h1>
-          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-            {readiness?.descriptionUz || 'Tayyorgarlik darajangizni aniqlash uchun boshlang‘ich Real mock A sinovidan boshlang.'}
-          </p>
-          {readiness?.observedRange && (
-            <p className="text-xs font-mono font-bold text-accent-blue">
-              Kuzatilgan oraliq: {readiness.observedRange.min} – {readiness.observedRange.max} ball
+    <div className="na-sans text-left">
+      <div className="baxmal zardozi relative [--zardozi-strength:0.24]">
+        <div className="mx-auto flex max-w-[1280px] items-stretch gap-8 px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+          <div className="min-w-0 flex-1 pb-14">
+            <h1 className="font-display text-4xl font-bold leading-[1.1] sm:text-5xl">Geografiya attestatsiyasi</h1>
+            <p className="mt-3 max-w-prose text-base leading-relaxed text-text-secondary">
+              {readiness?.descriptionUz || 'Tayyorgarlik darajangizni aniqlash uchun boshlang‘ich Real mock A sinovidan boshlang.'}
             </p>
-          )}
-          <p className="text-[10px] text-text-secondary italic">
-            {readiness?.disclaimer}
-          </p>
+            {readiness?.observedRange && (
+              <p className="mt-2 text-base font-bold text-zar tabular-nums">
+                Kuzatilgan oraliq: {readiness.observedRange.min} – {readiness.observedRange.max} ball
+              </p>
+            )}
+            <div className="mt-6 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
+              <button type="button" onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, 'imtihon/A'))} className={primaryAction}>
+                Diagnostikadan boshlash (A)
+              </button>
+              {nextStep && (
+                <button
+                  type="button"
+                  onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, `dars/${nextStep.lessonId}`))}
+                  className={`${secondaryAction} py-3 text-left`}
+                >
+                  Davom etish: {nextLesson ? `${nextLesson.packageC?.sourceId ?? nextLesson.id}. ${nextLesson.title}` : nextStep.lessonId}
+                </button>
+              )}
+              <a href="#mundarija" data-testid="toc-link" className={`${textAction} px-1 py-2`}>
+                Kurs mundarijasi
+              </a>
+            </div>
+            {readiness?.disclaimer && <p className="mt-5 max-w-prose text-sm text-text-secondary">{readiness.disclaimer}</p>}
+          </div>
+          <SubjectCover subject="geografiya" layout="arch" className="hidden w-64 shrink-0 !bg-transparent [&>span:first-child]:hidden lg:block" />
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <a
-            href="#mundarija"
-            data-testid="toc-link"
-            className="px-6 py-3.5 rounded-xl border border-accent-blue/40 text-accent-blue text-xs font-bold hover:bg-accent-blue/10 transition-all flex items-center justify-center gap-2"
-          >
-            <Layers className="w-4 h-4" />
-            Kurs mundarijasi
-          </a>
-          <button
-            onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, 'imtihon/A'))}
-            className="px-6 py-3.5 rounded-xl bg-accent-blue text-white text-xs font-bold hover:bg-accent-blue/90 shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <PlayCircle className="w-4 h-4" />
-            Diagnostikadan boshlash (A)
-          </button>
-          {nextStep && (
-            <button
-              onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, `dars/${nextStep.lessonId}`))}
-              className="px-5 py-3.5 rounded-xl border border-border-card text-text-primary text-xs font-bold hover:bg-surface-hover transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <BookOpen className="w-4 h-4" />
-              Davom etish: {(() => { const l = allLessons.find((x) => x.id === nextStep.lessonId); return l ? `${l.packageC?.sourceId ?? l.id}. ${l.title}` : nextStep.lessonId; })()}
-            </button>
-          )}
-        </div>
+        <div className="sharafa" aria-hidden />
       </div>
 
-      {/* Progress & Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-surface border border-border-card rounded-2xl p-4 space-y-1">
-          <p className="text-[10px] uppercase font-bold text-text-secondary">O‘zlashtirish</p>
-          <p className="text-2xl font-serif font-extrabold text-accent-blue">{progressPercent}%</p>
-          <p className="text-[11px] text-text-secondary">{doneCount} / {totalLessons} dars yakunlangan</p>
-        </div>
-
-        <div className="bg-surface border border-border-card rounded-2xl p-4 space-y-1">
-          <p className="text-[10px] uppercase font-bold text-text-secondary">Modullar</p>
-          <p className="text-2xl font-serif font-extrabold text-emerald-500">8 ta</p>
-          <p className="text-[11px] text-text-secondary">O‘quv rejasi to‘liq</p>
-        </div>
-
-        <div className="bg-surface border border-border-card rounded-2xl p-4 space-y-1">
-          <p className="text-[10px] uppercase font-bold text-text-secondary">Oddiy mocklar</p>
-          <p className="text-2xl font-serif font-extrabold text-purple-500">4 ta</p>
-          <p className="text-[11px] text-text-secondary">Har 2 moduldan so‘ng</p>
-        </div>
-
-        <div className="bg-surface border border-border-card rounded-2xl p-4 space-y-1">
-          <p className="text-[10px] uppercase font-bold text-text-secondary">Real mocklar</p>
-          <p className="text-2xl font-serif font-extrabold text-amber-500">A / B / C</p>
-          <p className="text-[11px] text-text-secondary">50 savol / 90 daqiqa</p>
-        </div>
-      </div>
+      <div className="mx-auto w-full max-w-[1280px] space-y-8 px-4 pb-14 pt-7 sm:px-6 lg:px-8">
+        <section aria-label="Kurs progressi" className="grid gap-6 rounded-lg border border-border-card bg-surface p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:items-center">
+          <div>
+            <div className="flex items-end justify-between gap-3">
+              <p className="font-display text-6xl font-bold leading-none tabular-nums text-text-primary">{progressPercent}%</p>
+              <p className="text-[15px] font-semibold tabular-nums text-text-secondary">{doneCount} / {totalLessons} dars yakunlangan</p>
+            </div>
+            <Meter value={progressPercent} label="Kurs progressi" className="mt-3 h-2.5" />
+          </div>
+          <div className="space-y-2 md:border-l md:border-border-card md:pl-6">
+            <p className="text-[15px] font-bold text-text-primary">Kurs spetsifikatsiya (Toshkent, 2026) asosida tayyorlangan</p>
+            <p className="text-[15px] leading-relaxed text-text-secondary">
+              8 modul, 34 dars, har darsda 12 ta mashq, 4 ta Oddiy mock (22 savol) va 3 ta Real mock (50 savol, 90 daqiqa). Maqsad — ketma-ket ikki Real mockda 86+ ball.
+            </p>
+          </div>
+        </section>
 
       {/* Modules & Lessons Curriculum (table of contents) */}
       <section id="mundarija" aria-labelledby="mundarija-heading" className="space-y-4 scroll-mt-24" data-testid="toc">
         <div className="flex items-center justify-between border-b border-border-card pb-2">
-          <h2 id="mundarija-heading" className="text-base font-serif font-bold text-text-primary uppercase tracking-wider flex items-center gap-2">
-            <Layers className="w-5 h-5 text-accent-blue" />
+          <h2 id="mundarija-heading" className="font-display text-2xl font-bold text-text-primary">
             Kurs mundarijasi ({modules.length} modul, {totalLessons} dars)
           </h2>
-          <span className="text-xs text-text-secondary font-mono">
+          <span className="text-xs text-text-secondary tabular-nums">
             {doneCount} / {totalLessons} dars
           </span>
         </div>
@@ -195,24 +144,22 @@ export default function GeografiyaDashboardView() {
             return (
               <div
                 key={mod.id}
-                className="bg-surface border border-border-card rounded-2xl p-5 space-y-3"
+                className="bg-surface border border-border-card rounded-lg p-5 space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold ${
-                        isCompleted
-                          ? 'bg-emerald-500/15 text-emerald-500'
-                          : 'bg-accent-blue/10 text-accent-blue'
+                      className={`mehrob flex h-11 w-9 shrink-0 items-center justify-center pt-1.5 font-display text-base font-bold ${
+                        isCompleted ? 'bg-zar text-baxmal-deep' : 'bg-baxmal text-zar'
                       }`}
                     >
                       {mod.id}
                     </span>
-                    <h3 className="text-sm font-bold text-text-primary">
+                    <h3 className="text-lg font-bold text-text-primary">
                       {mod.title}
                     </h3>
                   </div>
-                  <span className="text-xs font-bold text-text-secondary font-mono">
+                  <span className="text-xs font-bold text-text-secondary tabular-nums">
                     {modDone} / {modLessons.length}
                   </span>
                 </div>
@@ -224,22 +171,22 @@ export default function GeografiyaDashboardView() {
                       <button
                         key={l.id}
                         onClick={() => navigate(coursePath(GEOGRAFIYA_SLUG, `dars/${l.id}`))}
-                        className={`text-left p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                        className={`text-left p-3 rounded-md border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
                           isLessonDone
-                            ? 'bg-emerald-500/5 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                            ? 'border-success-green/40 tint-success-green text-success-green'
                             : 'bg-primary-bg/60 border-border-card text-text-secondary hover:border-accent-blue/40 hover:text-text-primary'
                         }`}
                       >
-                        <div className="flex items-center justify-between text-[11px] font-mono font-bold">
+                        <div className="flex items-center justify-between text-xs tabular-nums font-bold">
                           <span>{l.packageC?.sourceId ?? l.id}</span>
-                          {isLessonDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
+                          {isLessonDone && <CheckCircle2 className="w-3.5 h-3.5 text-success-green" />}
                         </div>
-                        <p className="text-sm font-medium text-text-primary leading-snug">
+                        <p className="text-[15px] font-semibold leading-snug text-text-primary">
                           {l.title}
                         </p>
                         {l.packageC && (
-                          <span className="text-[11px] text-text-secondary">
-                            {l.packageC.practice.status === 'server' ? 'Dars · mashq bor' : 'Dars · mashq tekshiruvda'}
+                          <span className="text-xs text-text-secondary">
+                            {l.packageC.practice.status === 'server' ? 'Mashq bor' : 'Mashq tekshiruvda'}
                           </span>
                         )}
                       </button>
@@ -264,6 +211,7 @@ export default function GeografiyaDashboardView() {
           })}
         </div>
       </section>
+      </div>
     </div>
   );
 }

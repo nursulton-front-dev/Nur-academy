@@ -6,6 +6,7 @@ import { upcomingCourses } from '../data/upcomingCourses';
 import { fetchPublishedCourses, type CourseMeta } from '../lib/courses';
 import { useAuth } from '../contexts/AuthContext';
 import { enrollmentService } from '../lib/enrollmentService';
+import PageBand from '../components/app/PageBand';
 import AvailableCourseCard from '../components/catalog/AvailableCourseCard';
 import { useCourseVolumes } from '../hooks/useCourseVolume';
 import UpcomingCourseCard from '../components/catalog/UpcomingCourseCard';
@@ -114,21 +115,14 @@ export default function CourseCatalog() {
   }, [loading, hash]);
 
   return (
-    <div className="na-sans bg-surface min-h-[calc(100dvh-4rem)]">
+    <div className="na-sans">
       <Seo
         title="Kurslar katalogi — attestatsiyaga tayyorgarlik"
         description="Informatika attestatsiyasiga tayyorlaning. Geografiya va ona tili boʻyicha rejalashtirilgan kurslar bilan tanishing."
         canonicalPath="/courses"
       />
-      <div className="mx-auto w-full max-w-[1120px] px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-8 sm:space-y-10">
-        <header className="space-y-4">
-          <div className="space-y-1.5">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight">Kurslar katalogi</h1>
-            <p className="text-sm sm:text-base text-text-secondary">
-              Attestatsiyaga tayyorgarlik kurslari — ochiq va tayyorlanayotgan yoʻnalishlar.
-            </p>
-          </div>
-          <form role="search" onSubmit={(e) => e.preventDefault()} className="relative max-w-xl">
+      <PageBand width="max-w-[1120px]" title="Kurslar katalogi" lead="Attestatsiyaga tayyorgarlik kurslari: ochiq va tayyorlanayotgan yoʻnalishlar.">
+          <form role="search" onSubmit={(e) => e.preventDefault()} className="paper relative max-w-xl rounded-md">
             <label htmlFor="catalog-search" className="sr-only">Kurslarni qidirish</label>
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary pointer-events-none" aria-hidden />
             <input
@@ -138,7 +132,7 @@ export default function CourseCatalog() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoComplete="off"
-              className="w-full pl-10 pr-11 py-3 bg-surface border border-border-card rounded-xl text-sm text-text-primary placeholder:text-text-secondary focus:ring-2 focus:ring-progress/30 focus:border-progress outline-none transition-[border-color,box-shadow] [&::-webkit-search-cancel-button]:hidden"
+              className="w-full pl-10 pr-11 py-3 bg-surface border border-zar rounded-md text-[15px] text-text-primary placeholder:text-text-secondary focus:ring-2 focus:ring-progress/30 focus:border-progress outline-none transition-[border-color,box-shadow] [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -154,12 +148,12 @@ export default function CourseCatalog() {
           <p className="sr-only" aria-live="polite">
             {loading ? '' : `${filtered.length} ta ochiq kurs, ${upcoming.length} ta rejadagi kurs topildi`}
           </p>
-        </header>
-
-        {loading && <div className="h-72 rounded-2xl bg-surface-hover animate-pulse" aria-label="Kurslar yuklanmoqda" />}
+      </PageBand>
+      <div className="mx-auto w-full max-w-[1120px] space-y-12 px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+        {loading && <div className="h-72 rounded-lg bg-surface-hover animate-pulse" aria-label="Kurslar yuklanmoqda" />}
 
         {loadError && (
-          <div role="alert" className="rounded-2xl border border-border-card p-8 text-center space-y-3">
+          <div role="alert" className="border border-border-card bg-surface p-8 text-center space-y-3">
             <h2 className="text-lg font-extrabold text-text-primary">Ochiq kurslarni yuklab boʻlmadi</h2>
             <p className="text-sm text-text-secondary">Internet aloqasini tekshirib, qayta urinib koʻring.</p>
             <button type="button" onClick={() => setAttempt((n) => n + 1)} className={primaryAction}>
@@ -169,7 +163,7 @@ export default function CourseCatalog() {
         )}
 
         {nothingFound && (
-          <div className="rounded-2xl border border-dashed border-border-card p-10 text-center space-y-2">
+          <div className="border border-border-card bg-surface p-10 text-center space-y-2">
             <h2 className="text-lg font-extrabold text-text-primary">Hech narsa topilmadi</h2>
             <p className="text-sm text-text-secondary max-w-md mx-auto">
               “{query}” boʻyicha ochiq yoki rejadagi kurs yoʻq. Boshqa soʻz bilan qidirib koʻring.
@@ -179,7 +173,7 @@ export default function CourseCatalog() {
 
         {!loading && filtered.length > 0 && (
           <section aria-labelledby="open-courses-heading" className="space-y-4">
-            <h2 id="open-courses-heading" className="text-lg font-extrabold text-text-primary">Ochiq kurslar</h2>
+            <h2 id="open-courses-heading" className="font-display text-3xl font-bold text-text-primary">Ochiq kurslar</h2>
             {filtered.map((course) => (
               <React.Fragment key={course.id}>
                 <AvailableCourseCard
@@ -194,7 +188,7 @@ export default function CourseCatalog() {
         )}
 
         {!loading && q && filtered.length === 0 && upcoming.length > 0 && (
-          <p className="rounded-xl bg-surface-hover px-4 py-3 text-sm text-text-secondary">
+          <p className="border-l-4 border-zar bg-surface px-4 py-3 text-sm text-text-secondary">
             Bu yoʻnalishda kurs hali ochilmagan — quyida u haqidagi maʼlumot.
           </p>
         )}
@@ -202,7 +196,7 @@ export default function CourseCatalog() {
         {upcoming.length > 0 && (
           <section id="rejadagi-kurslar" aria-labelledby="upcoming-heading" className="space-y-4 scroll-mt-20">
             <div className="space-y-1">
-              <h2 id="upcoming-heading" className="text-2xl font-extrabold text-text-primary">Rejadagi kurslar</h2>
+              <h2 id="upcoming-heading" className="font-display text-3xl font-bold text-text-primary">Rejadagi kurslar</h2>
               <p className="text-sm text-text-secondary">
                 Bu yoʻnalishlar tayyorlanmoqda. Kursga yozilish ochilgach, shu yerda eʼlon qilinadi.
               </p>

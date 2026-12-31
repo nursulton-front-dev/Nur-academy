@@ -1,29 +1,16 @@
 import React from 'react';
 
-/**
- * Note card with three key points and a pencil — for "Mening konspektlarim".
- * Theme-token colours; decorative (aria-hidden).
- */
+/** Own notes: a bound notebook with an embroidered cover. Decorative (aria-hidden). */
 export default function NotesIllustration({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 128 128" className={className} aria-hidden focusable="false">
-      <rect x="8" y="8" width="112" height="112" rx="28" fill="var(--color-progress-soft)" />
-      <rect x="28" y="22" width="64" height="84" rx="10" fill="var(--color-surface)" stroke="var(--color-progress-strong)" strokeWidth="2.5" />
-      {[44, 64, 84].map((y, i) => (
-        <g key={y}>
-          <circle cx="42" cy={y} r="7" fill={i === 0 ? 'var(--color-cta)' : 'var(--color-progress)'} />
-          <text x="42" y={y + 3.5} textAnchor="middle" fontSize="9" fontWeight="700" fill={i === 0 ? 'var(--color-cta-ink)' : 'var(--color-surface)'}>
-            {i + 1}
-          </text>
-          <path d={`M54 ${y - 2}h26M54 ${y + 4}h18`} stroke="var(--color-border-strong)" strokeWidth="2.5" strokeLinecap="round" />
-        </g>
-      ))}
-      {/* pencil */}
-      <g transform="rotate(40 96 86)">
-        <rect x="90" y="56" width="12" height="44" rx="3" fill="var(--color-cta)" />
-        <path d="M90 100l6 12 6-12z" fill="var(--color-surface)" stroke="var(--color-progress-strong)" strokeWidth="2" strokeLinejoin="round" />
-        <rect x="90" y="56" width="12" height="7" rx="2" fill="var(--color-progress-strong)" />
-      </g>
+      <path d="M36 20h64v88H36z" fill="var(--baxmal)" />
+      <path d="M24 20h12v88H24z" fill="var(--anor)" />
+      <path d="M30 26v76" stroke="var(--zar)" strokeWidth="2.5" strokeDasharray="5 4" />
+      <path d="M42 26h52v76H42z" fill="none" stroke="var(--zar)" strokeWidth="1.500" />
+      <path d="M52 92V62c0-9 9-12 16-20 7 8 16 11 16 20v30z" fill="var(--color-surface)" stroke="var(--zar)" strokeWidth="2.5" />
+      <path d="M60 68h16M60 76h16M60 84h10" stroke="var(--color-border-strong)" strokeWidth="2.5" />
+      <path d="M84 20h8v34l-4-4-4 4z" fill="var(--zar)" />
     </svg>
   );
 }

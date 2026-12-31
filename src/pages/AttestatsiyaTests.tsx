@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  ArrowRight,
   Calculator,
   CheckCircle2,
   ChevronDown,
@@ -54,7 +53,7 @@ export default function AttestatsiyaTests() {
 
       {/* The unlock rule is the same for every locked test, so it is stated once. */}
       {lockedCount > 0 && (
-        <p className="mb-4 flex items-center gap-3 rounded-xl bg-progress-soft px-4 py-3 text-[15px] text-text-primary">
+        <p className="mb-4 flex items-center gap-3 rounded-md bg-progress-soft px-4 py-3 text-[15px] text-text-primary">
           <Info className="h-5 w-5 shrink-0 text-progress" aria-hidden />
           Keyingi test tegishli modul yakunlangach ochiladi.
         </p>
@@ -89,15 +88,15 @@ const TopicTestCard: React.FC<TopicTestCardProps> = ({ test, done, onStart }) =>
 
   return (
     <li
-      className={`rounded-2xl border bg-surface px-4 py-3.5 transition-colors ${
+      className={`rounded-lg border bg-surface px-4 py-3.5 transition-colors ${
         locked ? 'border-border-card' : 'border-progress/40 bg-progress-soft/40 hover:border-progress/70'
       }`}
     >
       <div className="flex items-center gap-3.5">
         <span
           aria-hidden
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-            locked ? 'bg-surface-muted text-text-secondary' : 'bg-surface text-progress-strong shadow-[0_1px_2px_rgba(21,40,39,0.08)]'
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${
+            locked ? 'bg-surface-muted text-text-secondary' : 'bg-surface text-progress-strong shadow-[0_1px_2px_rgba(43,6,20,0.08)]'
           }`}
         >
           <Icon className="h-5 w-5" />
@@ -126,7 +125,7 @@ const TopicTestCard: React.FC<TopicTestCardProps> = ({ test, done, onStart }) =>
           </p>
         </div>
         {locked ? (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-surface-muted px-3 py-2 text-sm font-semibold text-text-secondary">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-surface-muted px-3 py-2 text-sm font-semibold text-text-secondary">
             <Lock className="h-4 w-4" aria-hidden /> Yopiq
           </span>
         ) : (
@@ -136,7 +135,7 @@ const TopicTestCard: React.FC<TopicTestCardProps> = ({ test, done, onStart }) =>
             aria-label={`${test.title}: ${done ? 'qayta topshirish' : 'boshlash'}`}
             className={`${done ? secondaryAction : primaryAction} shrink-0 px-4 py-2.5`}
           >
-            {done ? 'Qayta topshirish' : 'Boshlash'} <ArrowRight className="h-4 w-4" aria-hidden />
+            {done ? 'Qayta topshirish' : 'Boshlash'}
           </button>
         )}
       </div>

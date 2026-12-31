@@ -80,10 +80,10 @@ function CourseHome() {
   if (!course || course.loading) {
     return (
       <div className="na-sans px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5" aria-busy="true" aria-label="Kurs yuklanmoqda">
-        <div className="h-36 rounded-2xl bg-surface-hover animate-pulse" />
+        <div className="h-36 rounded-lg bg-surface-hover animate-pulse" />
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <div className="h-56 rounded-2xl bg-surface-hover animate-pulse" />
-          <div className="h-56 rounded-2xl bg-surface-hover animate-pulse" />
+          <div className="h-56 rounded-lg bg-surface-hover animate-pulse" />
+          <div className="h-56 rounded-lg bg-surface-hover animate-pulse" />
         </div>
       </div>
     );
@@ -105,46 +105,45 @@ function CourseHome() {
   const subject = resolveSubject({ id: courseId, slug, title });
 
   return (
-    <div className="na-sans w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5 sm:space-y-6">
-      {campaign && user && (
-        <CampaignBanner campaign={campaign} onCtaClick={() => setShowFeedbackModal(true)} />
-      )}
-      {showFeedbackModal && campaign && (
-        <FeedbackModal campaign={campaign} courseId={courseId || null} onClose={() => setShowFeedbackModal(false)} />
-      )}
+    <div className="na-sans">
+      <CourseBanner subject={subject} title={title} moduleCount={summary.moduleCount} lessonCount={summary.totalLessons}>
+        <NextLessonCard
+          slug={slug}
+          nextLesson={summary.nextLesson}
+          completedLessons={summary.completedLessons}
+          isFinished={summary.isFinished}
+        />
+      </CourseBanner>
 
-      {streakAtRisk > 0 && (
-        <div className="rounded-xl border border-orange-200 dark:border-orange-500/25 bg-orange-50 dark:bg-orange-500/10 px-4 py-3 flex items-center gap-3">
-          <Flame className="w-5 h-5 shrink-0 text-orange-600" aria-hidden />
-          <p className="text-sm font-semibold text-orange-800 dark:text-orange-200">
-            {streakAtRisk} kunlik seriyangiz uzilishi mumkin — bugun kamida bitta dars yoki test bajaring.
-          </p>
-        </div>
-      )}
+      <div className="mx-auto w-full max-w-[1280px] space-y-6 px-4 pb-14 pt-7 sm:px-6 lg:px-8">
+        {campaign && user && (
+          <CampaignBanner campaign={campaign} onCtaClick={() => setShowFeedbackModal(true)} />
+        )}
+        {showFeedbackModal && campaign && (
+          <FeedbackModal campaign={campaign} courseId={courseId || null} onClose={() => setShowFeedbackModal(false)} />
+        )}
 
-      <CourseBanner subject={subject} title={title} moduleCount={summary.moduleCount} lessonCount={summary.totalLessons} />
+        {streakAtRisk > 0 && (
+          <div className="flex items-center gap-3 border-l-4 border-zar bg-surface px-4 py-3">
+            <Flame className="h-5 w-5 shrink-0 text-anor dark:text-zar" aria-hidden />
+            <p className="text-[15px] font-semibold text-text-primary">
+              {streakAtRisk} kunlik seriyangiz uzilishi mumkin — bugun kamida bitta dars yoki test bajaring.
+            </p>
+          </div>
+        )}
 
-      {/* Two independent columns: the module list starts right under the lesson
-          card, whatever the height of the progress / mentor column. */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start">
-        <div className="flex min-w-0 flex-col gap-5">
-          <NextLessonCard
-            slug={slug}
-            nextLesson={summary.nextLesson}
-            completedLessons={summary.completedLessons}
-            isFinished={summary.isFinished}
-          />
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <ModulesSection slug={slug} modules={modules} />
-        </div>
-        <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-4">
-          <ProgressGoalPanel
-            percent={summary.percent}
-            completedLessons={summary.completedLessons}
-            totalLessons={summary.totalLessons}
-            weeklyDone={weeklyDone}
-            weeklyGoal={WEEKLY_LESSON_GOAL}
-          />
-          <AIMentorRecommendationCard slug={slug} courseId={courseId} currentLessonId={summary.nextLesson?.lesson.id} />
+          <div className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-5">
+            <ProgressGoalPanel
+              percent={summary.percent}
+              completedLessons={summary.completedLessons}
+              totalLessons={summary.totalLessons}
+              weeklyDone={weeklyDone}
+              weeklyGoal={WEEKLY_LESSON_GOAL}
+            />
+            <AIMentorRecommendationCard slug={slug} courseId={courseId} currentLessonId={summary.nextLesson?.lesson.id} />
+          </div>
         </div>
       </div>
     </div>

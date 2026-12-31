@@ -104,32 +104,32 @@ export default function GeografiyaAdminTab() {
   return (
     <div className="space-y-6 text-left">
       {/* Header Banner */}
-      <div className="bg-surface border border-border-card rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-surface border border-border-card rounded-lg p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+            <span className="px-2.5 py-0.5 rounded-sm text-xs font-bold tint-amber-500 text-warning-amber border border-amber-500/20">
               Staging / Qoralama
             </span>
             <span className="text-xs text-text-secondary font-mono">
               SHA256: 35b646c4...313222ee
             </span>
           </div>
-          <h2 className="text-xl font-serif font-extrabold text-text-primary">
+          <h2 className="text-xl font-display font-bold text-text-primary">
             Geografiya 2026 — Kontent va Sifat Boshqaruvi
           </h2>
           <p className="text-xs text-text-secondary mt-1">
-            23 ta fayl, 8 modul, 33 dars, 560 savol. Ommaviy nashr: <strong className="text-red-500">0 ta (Bloklangan)</strong>. Barcha savollar: <strong className="text-amber-500">Tuzatish kerak (Needs correction)</strong>.
+            23 ta fayl, 8 modul, 33 dars, 560 savol. Ommaviy nashr: <strong className="text-error-red">0 ta (Bloklangan)</strong>. Barcha savollar: <strong className="text-warning-amber">Tuzatish kerak (Needs correction)</strong>.
           </p>
         </div>
 
         <div className="flex gap-2">
-          <div className="px-4 py-2 rounded-xl bg-primary-bg border border-border-card text-center">
-            <p className="text-[10px] uppercase font-bold text-text-secondary">P0/P1 Muammolar</p>
-            <p className="text-lg font-bold text-red-500">{CONTENT_ISSUES.length} ta</p>
+          <div className="px-4 py-2 rounded-md bg-primary-bg border border-border-card text-center">
+            <p className="text-xs font-bold text-text-secondary">P0/P1 Muammolar</p>
+            <p className="text-lg font-bold text-error-red">{CONTENT_ISSUES.length} ta</p>
           </div>
-          <div className="px-4 py-2 rounded-xl bg-primary-bg border border-border-card text-center">
-            <p className="text-[10px] uppercase font-bold text-text-secondary">Sifat holati</p>
-            <p className="text-lg font-bold text-amber-500">0% Ready</p>
+          <div className="px-4 py-2 rounded-md bg-primary-bg border border-border-card text-center">
+            <p className="text-xs font-bold text-text-secondary">Sifat holati</p>
+            <p className="text-lg font-bold text-warning-amber">0% Ready</p>
           </div>
         </div>
       </div>
@@ -185,13 +185,13 @@ export default function GeografiyaAdminTab() {
       {/* 1. CONTENT ISSUES TAB */}
       {activeSubTab === 'issues' && (
         <div className="space-y-4">
-          <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-xs text-amber-600 dark:text-amber-400">
+          <div className="tint-amber-500 border border-amber-500/30 rounded-md p-4 text-xs text-warning-amber">
             <strong>Holat:</strong> Avvalgi shablon bank (560 savol) to‘liq almashtirildi: 646 ta yangi savol, skript-auditda 0 ta xato (audit.py). Quyida faqat metodist qo‘lda tasdiqlashi kerak bo‘lgan bandlar qoldi (batafsil: kurs/geografiya/07_Hisobot.md).
           </div>
 
-          <div className="overflow-x-auto border border-border-card rounded-2xl bg-surface">
+          <div className="overflow-x-auto border border-border-card rounded-lg bg-surface">
             <table className="w-full text-xs text-left">
-              <thead className="bg-primary-bg/60 border-b border-border-card text-text-secondary font-bold uppercase">
+              <thead className="bg-primary-bg/60 border-b border-border-card text-text-secondary font-bold ">
                 <tr>
                   <th className="py-3 px-4">Daraja</th>
                   <th className="py-3 px-4">ID / Xatolik kodi</th>
@@ -204,10 +204,10 @@ export default function GeografiyaAdminTab() {
                   <tr key={issue.issue_id} className="hover:bg-primary-bg/30 transition-colors">
                     <td className="py-3 px-4">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold ${
                           issue.severity === 'P0'
-                            ? 'bg-red-500/15 text-red-500 border border-red-500/30'
-                            : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+                            ? 'tint-red-500 text-error-red border border-red-500/30'
+                            : 'tint-amber-500 text-warning-amber border border-amber-500/30'
                         }`}
                       >
                         {issue.severity}
@@ -215,7 +215,7 @@ export default function GeografiyaAdminTab() {
                     </td>
                     <td className="py-3 px-4">
                       <p className="font-bold text-text-primary">{issue.error_code}</p>
-                      <p className="text-[10px] text-text-secondary font-mono">{issue.issue_id}</p>
+                      <p className="text-xs text-text-secondary font-mono">{issue.issue_id}</p>
                     </td>
                     <td className="py-3 px-4 font-mono text-text-secondary">
                       {issue.entity_id}
@@ -239,7 +239,7 @@ export default function GeografiyaAdminTab() {
               <select
                 value={selectedPool}
                 onChange={(e) => setSelectedPool(e.target.value)}
-                className="bg-surface border border-border-card text-text-primary text-xs rounded-xl px-3 py-2 cursor-pointer"
+                className="bg-surface border border-border-card text-text-primary text-xs rounded-md px-3 py-2 cursor-pointer"
               >
                 <option value="all">Barcha pullar ({sanitizedQuestions.length})</option>
                 <option value="Real mock">Real mock (150)</option>
@@ -250,7 +250,7 @@ export default function GeografiyaAdminTab() {
               <select
                 value={selectedSection}
                 onChange={(e) => setSelectedSection(e.target.value)}
-                className="bg-surface border border-border-card text-text-primary text-xs rounded-xl px-3 py-2 cursor-pointer"
+                className="bg-surface border border-border-card text-text-primary text-xs rounded-md px-3 py-2 cursor-pointer"
               >
                 <option value="all">Barcha bo‘limlar (S1–S10)</option>
                 {Object.entries(GEOGRAFIYA_SECTIONS).map(([num, title]) => (
@@ -268,7 +268,7 @@ export default function GeografiyaAdminTab() {
                 placeholder="Savol ID yoki matni..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-surface border border-border-card rounded-xl pl-8 pr-3 py-2 text-xs text-text-primary focus:outline-none focus:border-accent-blue"
+                className="w-full bg-surface border border-border-card rounded-md pl-8 pr-3 py-2 text-xs text-text-primary focus:outline-none focus:border-accent-blue"
               />
             </div>
           </div>
@@ -281,18 +281,18 @@ export default function GeografiyaAdminTab() {
             {filteredQuestions.slice(0, 50).map((q) => (
               <div
                 key={q.id}
-                className="bg-surface border border-border-card rounded-xl p-4 space-y-2 hover:border-accent-blue/40 transition-colors"
+                className="bg-surface border border-border-card rounded-md p-4 space-y-2 hover:border-accent-blue/40 transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-accent-blue bg-accent-blue/10 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-accent-blue tint-accent-blue px-2 py-0.5 rounded">
                       {q.source_id}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">
+                    <span className="text-xs font-bold text-text-secondary">
                       {q.pool} • Var: {q.variant} • Bo‘lim: S{q.section} • Dars: {q.lesson_id}
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                  <span className="px-2 py-0.5 rounded text-xs font-bold tint-amber-500 text-warning-amber border border-amber-500/20">
                     Needs correction
                   </span>
                 </div>
@@ -305,7 +305,7 @@ export default function GeografiyaAdminTab() {
                   {q.options.map((opt: any) => (
                     <div
                       key={opt.code}
-                      className="px-3 py-1.5 rounded-lg bg-primary-bg/70 border border-border-card/40 text-[11px] text-text-secondary flex gap-2"
+                      className="px-3 py-1.5 rounded-lg bg-primary-bg/70 border border-border-card/40 text-xs text-text-secondary flex gap-2"
                     >
                       <span className="font-bold text-text-primary">{opt.code})</span>
                       <span>{opt.text}</span>
@@ -330,24 +330,24 @@ export default function GeografiyaAdminTab() {
             {(stagingData.assets as any[]).map((a) => (
               <div
                 key={a.asset_id}
-                className="bg-surface border border-border-card rounded-2xl p-4 space-y-3"
+                className="bg-surface border border-border-card rounded-lg p-4 space-y-3"
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="font-mono text-xs font-bold text-accent-blue bg-accent-blue/10 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-accent-blue tint-accent-blue px-2 py-0.5 rounded">
                       {a.asset_id}
                     </span>
                     <h4 className="text-sm font-bold text-text-primary mt-1">{a.title}</h4>
-                    <p className="text-[10px] text-text-secondary mt-0.5">
+                    <p className="text-xs text-text-secondary mt-0.5">
                       Darslar: <span className="font-mono font-bold text-text-primary">{a.target_lessons.join(', ')}</span>
                     </p>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-primary-bg text-text-secondary border border-border-card">
+                  <span className="text-xs px-2 py-0.5 rounded bg-primary-bg text-text-secondary border border-border-card">
                     {a.method}
                   </span>
                 </div>
 
-                <div className="h-44 rounded-xl overflow-hidden bg-primary-bg border border-border-card/40 flex items-center justify-center relative">
+                <div className="h-44 rounded-md overflow-hidden bg-primary-bg border border-border-card/40 flex items-center justify-center relative">
                   <img
                     src={`/images/geografiya/${a.file}`}
                     alt={a.alt_text}
@@ -355,9 +355,9 @@ export default function GeografiyaAdminTab() {
                   />
                 </div>
 
-                <div className="text-[11px] space-y-1 text-text-secondary">
+                <div className="text-xs space-y-1 text-text-secondary">
                   <p><strong>Alt matn:</strong> {a.alt_text}</p>
-                  <p className="text-[10px] text-amber-500"><strong>Litsenziya:</strong> {a.license_status}</p>
+                  <p className="text-xs text-warning-amber"><strong>Litsenziya:</strong> {a.license_status}</p>
                 </div>
               </div>
             ))}
@@ -368,8 +368,8 @@ export default function GeografiyaAdminTab() {
       {/* 4. RELEASE MANAGEMENT TAB */}
       {activeSubTab === 'release' && (
         <div className="space-y-6">
-          <div className="bg-surface border border-border-card rounded-2xl p-6 space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-text-secondary">
+          <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
+            <h3 className="text-sm font-bold text-text-secondary">
               Relizni ommaviy nashr qilish nazorati (Publish Gate)
             </h3>
             <p className="text-xs text-text-secondary leading-relaxed">
@@ -377,31 +377,31 @@ export default function GeografiyaAdminTab() {
             </p>
 
             <div className="space-y-2.5">
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-md tint-emerald-500 border border-emerald-500/20 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-success-green shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-emerald-600 dark:text-emerald-400">646 ta savol skript-auditdan o‘tdi (metodist tasdig‘i hali yo‘q)</p>
+                  <p className="font-bold text-success-green">646 ta savol skript-auditdan o‘tdi (metodist tasdig‘i hali yo‘q)</p>
                   <p className="text-text-secondary text-[13px]">Real mock A/B/C: 10 bo‘lim kvotasi va 8/35/7 kognitiv balans; takror va o‘xshash savollar yo‘q; har bir xato variantga izoh; to‘g‘ri javob eng uzun variant bo‘lib qolmasligi tekshirildi.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-md tint-emerald-500 border border-emerald-500/20 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-success-green shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-emerald-600 dark:text-emerald-400">Hisob savollari tanlab qayta hisoblandi (to‘liq tekshiruv metodistga qoladi)</p>
+                  <p className="font-bold text-success-green">Hisob savollari tanlab qayta hisoblandi (to‘liq tekshiruv metodistga qoladi)</p>
                   <p className="text-text-secondary text-[13px]">Masshtab, azimut, vaqt, Quyosh balandligi, bosim, aholi o‘sishi, klimatogrammalar: namunaviy hisoblar kalitlarga mos chiqdi.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-md tint-emerald-500 border border-emerald-500/20 text-xs">
+                <CheckCircle2 className="w-4 h-4 text-success-green shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-emerald-600 dark:text-emerald-400">15 ta rasm kod bilan yaratildi</p>
+                  <p className="font-bold text-success-green">15 ta rasm kod bilan yaratildi</p>
                   <p className="text-text-secondary text-[13px]">Natural Earth (public domain), stat.uz va 1991–2020 iqlim me’yorlari; Antarktida va Yevrosiyo to‘liq ko‘rsatilgan.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs">
-                <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-3 rounded-md tint-amber-500 border border-amber-500/20 text-xs">
+                <AlertTriangle className="w-4 h-4 text-warning-amber shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-amber-500">Metodistning qo‘lda tasdig‘i kutilmoqda ({CONTENT_ISSUES.length} band)</p>
+                  <p className="font-bold text-warning-amber">Metodistning qo‘lda tasdig‘i kutilmoqda ({CONTENT_ISSUES.length} band)</p>
                   <p className="text-text-secondary text-[13px]">«Tekshirish bandlari» bo‘limiga qarang. Server tekshiruvi uchun supabase/migrations/20261206120000_geografiya_question_bank.sql migratsiyasini qo‘llang.</p>
                 </div>
               </div>
@@ -415,7 +415,7 @@ export default function GeografiyaAdminTab() {
 
               <button
                 disabled
-                className="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 text-xs font-bold cursor-not-allowed flex items-center gap-2"
+                className="px-5 py-2.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 text-xs font-bold cursor-not-allowed flex items-center gap-2"
               >
                 <Lock className="w-3.5 h-3.5" />
                 Kursni nashr qilish (Bloklangan)

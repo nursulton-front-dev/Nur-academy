@@ -13,7 +13,6 @@ import {
   Target,
   Repeat,
   FileText,
-  ArrowRight,
 } from 'lucide-react';
 import { learningEngineService, ErrorRecord } from '../lib/learningEngine';
 import { useProStatus } from '../hooks/useProStatus';
@@ -58,15 +57,15 @@ export default function ErrorNotebook() {
   if (isLocked) {
     return (
       <AppPage className="na-sans text-left">
-        <h1 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight text-text-primary sm:text-[2.5rem]">Xatolar daftari</h1>
+        <h1 className="mb-5 text-3xl font-display font-bold leading-tight text-text-primary sm:text-[2.5rem]">Xatolar daftari</h1>
         <section
           aria-labelledby="notebook-pro-title"
-          className="flex max-w-3xl flex-col items-start gap-5 rounded-2xl border border-border-card bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+          className="flex max-w-3xl flex-col items-start gap-5 rounded-lg border border-border-card bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7"
         >
           <NotebookIllustration className="h-24 w-24 shrink-0 sm:h-32 sm:w-32" />
           <div className="min-w-0">
-            <p className="text-sm font-bold uppercase tracking-wider text-warning-amber">Pro imkoniyat</p>
-            <h2 id="notebook-pro-title" className="mt-1 text-xl font-extrabold text-text-primary sm:text-2xl">
+            <p className="text-sm font-bold text-warning-amber">Pro imkoniyat</p>
+            <h2 id="notebook-pro-title" className="mt-1 text-xl font-display font-bold text-text-primary sm:text-2xl">
               Xatolaringiz bir joyda va takrorlash rejasi bilan
             </h2>
             <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary">
@@ -130,9 +129,9 @@ export default function ErrorNotebook() {
         title="Xatolar daftari"
         description="Darslar, mavzu testlari va mock imtihonlardagi xatolaringiz va ularni takrorlash navbati."
         action={
-          <div className="bg-amber-500/10 text-amber-600 dark:text-amber-400 px-4 py-2 rounded-xl border border-amber-500/20 flex items-center space-x-2 shrink-0">
-            <span className="text-lg font-serif font-extrabold">{reviewQueue.length}</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">Takrorlashga tayyor</span>
+          <div className="tint-amber-500 text-warning-amber px-4 py-2 rounded-md border border-amber-500/20 flex items-center space-x-2 shrink-0">
+            <span className="text-lg font-display font-bold">{reviewQueue.length}</span>
+            <span className="text-xs font-bold text-text-secondary">Takrorlashga tayyor</span>
           </div>
         }
       />
@@ -140,20 +139,20 @@ export default function ErrorNotebook() {
 
       {/* 1. TOP STATS (Eng ko'p xato qilingan mavzular) */}
       {errors.length > 0 && (
-        <div className="bg-surface border border-border-card rounded-2xl p-6 shadow-xs space-y-4">
+        <div className="bg-surface border border-border-card rounded-lg p-6 space-y-4">
           <div className="flex items-center space-x-2">
             <TrendingUp className="w-5 h-5 text-accent-blue" />
-            <h3 className="font-serif font-bold text-base text-text-primary">Eng ko‘p xato qilingan bo‘limlar</h3>
+            <h3 className="font-display font-bold text-base text-text-primary">Eng ko‘p xato qilingan bo‘limlar</h3>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {sortedStats.map(([topic, count], idx) => (
-              <div key={idx} className="bg-primary-bg p-4 rounded-xl border border-border-card flex justify-between items-center">
+              <div key={idx} className="bg-primary-bg p-4 rounded-md border border-border-card flex justify-between items-center">
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-text-primary truncate">{topic}</p>
-                  <p className="text-[10px] text-text-secondary">Faol xatolar soni</p>
+                  <p className="text-xs text-text-secondary">Faol xatolar soni</p>
                 </div>
-                <span className="text-base font-serif font-extrabold text-rose-500 bg-rose-500/10 px-2 py-0.5 rounded-lg">{count} ta</span>
+                <span className="text-base font-display font-bold text-error-red tint-rose-500 px-2 py-0.5 rounded-lg">{count} ta</span>
               </div>
             ))}
             {sortedStats.length === 0 && (
@@ -167,11 +166,11 @@ export default function ErrorNotebook() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         
         {/* Tabs */}
-        <div className="flex bg-primary-bg p-1 rounded-xl border border-border-card/40">
+        <div className="flex bg-primary-bg p-1 rounded-md border border-border-card/40">
           <button
             onClick={() => { setActiveTab('queue'); setSolvingId(null); }}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'queue' ? 'bg-surface text-accent-blue shadow-sm' : 'text-text-secondary hover:text-text-primary'
+              activeTab === 'queue' ? 'bg-surface text-accent-blue ' : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             Bugun takrorlash ({reviewQueue.length})
@@ -179,7 +178,7 @@ export default function ErrorNotebook() {
           <button
             onClick={() => { setActiveTab('all'); setSolvingId(null); }}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'all' ? 'bg-surface text-accent-blue shadow-sm' : 'text-text-secondary hover:text-text-primary'
+              activeTab === 'all' ? 'bg-surface text-accent-blue ' : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             Barcha xatolar ({errors.length})
@@ -191,7 +190,7 @@ export default function ErrorNotebook() {
           <select
             value={selectedTopic}
             onChange={(e) => setSelectedTopic(e.target.value)}
-            className="w-full pl-3 pr-8 py-2 bg-surface border border-border-card rounded-xl text-xs font-semibold text-text-primary focus:outline-none appearance-none cursor-pointer"
+            className="w-full pl-3 pr-8 py-2 bg-surface border border-border-card rounded-md text-xs font-semibold text-text-primary focus:outline-none appearance-none cursor-pointer"
           >
             {topicsList.map((topic, idx) => (
               <option key={idx} value={topic}>{topic === 'All' ? 'Barcha mavzular' : topic}</option>
@@ -211,17 +210,17 @@ export default function ErrorNotebook() {
           return (
             <div 
               key={record.questionId}
-              className={`bg-surface border rounded-2xl p-5.5 transition-all shadow-xs ${
+              className={`bg-surface border rounded-lg p-5.5 transition-all ${
                 isSolving 
-                  ? 'border-accent-blue shadow-sm' 
+                  ? 'border-accent-blue ' 
                   : isMastered
-                    ? 'border-emerald-500/20 bg-emerald-500/[0.02]'
+                    ? 'border-emerald-500/20 tint-emerald-500'
                     : 'border-border-card hover:border-accent-blue/30'
               }`}
             >
               
               {/* Header stats bar */}
-              <div className="flex justify-between items-start gap-4 pb-3 border-b border-border-card/50 text-[10px] text-text-secondary font-bold uppercase tracking-wider">
+              <div className="flex justify-between items-start gap-4 pb-3 border-b border-border-card/50 text-xs text-text-secondary font-bold ">
                 <div className="flex flex-wrap gap-2">
                   <span className="text-accent-blue">Mavzu: {record.topic}</span>
                   <span>•</span>
@@ -230,7 +229,7 @@ export default function ErrorNotebook() {
                 <div className="flex gap-2">
                   <span>Takrorlash soni: {record.reviewCount}</span>
                   {isMastered && (
-                    <span className="text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">O'zlashtirildi</span>
+                    <span className="text-success-green tint-emerald-500 px-2 py-0.5 rounded">O'zlashtirildi</span>
                   )}
                 </div>
               </div>
@@ -255,9 +254,9 @@ export default function ErrorNotebook() {
                               key={idx}
                               onClick={() => setSelectedOption(idx)}
                               disabled={reviewResult !== null}
-                              className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition-all flex items-center space-x-3 cursor-pointer group ${
+                              className={`w-full text-left p-3.5 rounded-md border text-xs sm:text-sm transition-all flex items-center space-x-3 cursor-pointer group ${
                                 isSelected 
-                                  ? 'bg-accent-blue/15 border-accent-blue font-semibold' 
+                                  ? 'tint-accent-blue border-accent-blue font-semibold' 
                                   : 'bg-primary-bg/50 border-border-card hover:bg-surface-hover'
                               }`}
                             >
@@ -276,35 +275,35 @@ export default function ErrorNotebook() {
                           value={calcInput}
                           onChange={(e) => setCalcInput(e.target.value)}
                           placeholder="Javobingizni yozing..."
-                          className="w-full px-4 py-2.5 bg-primary-bg border border-border-card rounded-xl text-xs font-semibold text-text-primary focus:ring-2 focus:ring-accent-blue outline-none transition-all"
+                          className="w-full px-4 py-2.5 bg-primary-bg border border-border-card rounded-md text-xs font-semibold text-text-primary focus:ring-2 focus:ring-accent-blue outline-none transition-all"
                         />
                       </div>
                     )}
 
                     {/* Result and explanation box */}
                     {reviewResult && (
-                      <div className={`p-4 rounded-xl border text-xs sm:text-sm space-y-2 ${
+                      <div className={`p-4 rounded-md border text-xs sm:text-sm space-y-2 ${
                         reviewResult.isCorrect 
-                          ? 'bg-emerald-500/5 border-emerald-500/20 text-text-primary' 
-                          : 'bg-rose-500/5 border-rose-500/20 text-text-primary'
+                          ? 'tint-emerald-500 border-emerald-500/20 text-text-primary' 
+                          : 'tint-rose-500 border-rose-500/20 text-text-primary'
                       }`}>
                         <div className="flex items-center space-x-2 font-bold">
                           {reviewResult.isCorrect ? (
                             <>
-                              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                              <span className="text-emerald-500">To'g'ri javob berdingiz!</span>
+                              <CheckCircle2 className="w-4 h-4 text-success-green" />
+                              <span className="text-success-green">To'g'ri javob berdingiz!</span>
                             </>
                           ) : (
                             <>
-                              <XCircle className="w-4 h-4 text-rose-500" />
-                              <span className="text-rose-500">Noto'g'ri. To'g'ri javob: {
+                              <XCircle className="w-4 h-4 text-error-red" />
+                              <span className="text-error-red">Noto'g'ri. To'g'ri javob: {
                                 record.options ? record.options[record.correctAnswer] : record.correctAnswer
                               }</span>
                             </>
                           )}
                         </div>
                         {record.explanation && (
-                          <div className="pt-2 border-t border-border-card/30 text-[11px] text-text-secondary leading-relaxed">
+                          <div className="pt-2 border-t border-border-card/30 text-xs text-text-secondary leading-relaxed">
                             <span className="font-bold text-text-primary block mb-1">Izoh (Tushuntirish):</span>
                             {record.explanation}
                           </div>
@@ -317,7 +316,7 @@ export default function ErrorNotebook() {
                       {reviewResult ? (
                         <button
                           onClick={() => setSolvingId(null)}
-                          className="bg-primary-bg border border-border-card hover:bg-surface-hover text-text-primary px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                          className="bg-primary-bg border border-border-card hover:bg-surface-hover text-text-primary px-5 py-2.5 rounded-md text-xs font-bold transition-all cursor-pointer"
                         >
                           Yopish
                         </button>
@@ -325,14 +324,14 @@ export default function ErrorNotebook() {
                         <>
                           <button
                             onClick={() => setSolvingId(null)}
-                            className="border border-border-card hover:bg-surface-hover text-text-primary px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                            className="border border-border-card bg-surface hover:bg-surface-hover text-text-primary px-5 py-2.5 rounded-md text-xs font-bold transition-all cursor-pointer"
                           >
                             Bekor qilish
                           </button>
                           <button
                             onClick={() => handleCheckAnswer(record)}
                             disabled={record.options ? selectedOption === null : calcInput.trim() === ''}
-                            className="bg-accent-blue hover:bg-accent-blue/95 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-md transition-all active:scale-97 cursor-pointer"
+                            className="bg-accent-blue hover:bg-accent-blue/95 disabled:opacity-50 text-accent-ink px-6 py-2.5 rounded-md text-xs font-bold transition-all cursor-pointer"
                           >
                             Tekshirish
                           </button>
@@ -344,14 +343,14 @@ export default function ErrorNotebook() {
                 ) : (
                   /* Standard view card actions */
                   <div className="flex justify-between items-center pt-2 border-t border-border-card/40">
-                    <span className="text-[10px] text-text-secondary italic">
+                    <span className="text-xs text-text-secondary italic">
                       Navbatdagi takrorlash: {new Date(record.nextReviewAt).toLocaleDateString('uz-UZ')}
                     </span>
                     
                     {!isMastered && (
                       <button
                         onClick={() => handleStartSolve(record)}
-                        className="inline-flex items-center space-x-1.5 bg-accent-blue/10 hover:bg-accent-blue/15 text-accent-blue px-4.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-97 cursor-pointer"
+                        className="inline-flex items-center space-x-1.5 tint-accent-blue hover:bg-accent-blue/15 text-accent-blue px-4.5 py-2 rounded-md text-xs font-bold transition-all cursor-pointer"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         <span>Qayta ishlash</span>
@@ -384,7 +383,6 @@ export default function ErrorNotebook() {
               </Link>
               <Link to={coursePath(slug, 'imtihon')} className={secondaryAction}>
                 Mock imtihonlar
-                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
           </EmptyState>

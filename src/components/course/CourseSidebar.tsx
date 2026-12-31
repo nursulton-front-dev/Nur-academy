@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   BookOpen,
+  Check,
   CheckCircle2,
   Lock,
   ChevronDown,
@@ -33,16 +34,16 @@ function NavItem({ to, icon, label, active, badge, onNavigate }: NavItemProps) {
       to={to}
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
-      className={`relative flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors ${
+      className={`relative flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
         active
-          ? 'bg-progress-soft text-progress-strong font-semibold before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-progress'
+          ? 'bg-baxmal font-semibold text-zar'
           : 'text-text-primary hover:bg-surface-hover'
       }`}
     >
       <span className="shrink-0" aria-hidden>{icon}</span>
       <span className="flex-1 na-wrap">{label}</span>
       {badge != null && badge > 0 && (
-        <span className="text-[10px] font-bold bg-orange-500/15 text-orange-700 dark:text-orange-300 px-1.5 py-0.5 rounded-full shrink-0">
+        <span className="shrink-0 rounded-sm bg-zar px-1.5 py-0.5 text-xs font-bold text-baxmal-deep">
           {badge}
         </span>
       )}
@@ -52,7 +53,7 @@ function NavItem({ to, icon, label, active, badge, onNavigate }: NavItemProps) {
 
 function SectionLabel({ children, trailing }: { children: React.ReactNode; trailing?: React.ReactNode }) {
   return (
-    <p className="px-3 text-sm font-semibold text-text-secondary mb-1.5 flex justify-between items-center">
+    <p className="mb-1.5 flex px-3 text-sm font-semibold text-text-secondary justify-between items-center">
       <span>{children}</span>
       {trailing}
     </p>
@@ -98,7 +99,7 @@ export default function CourseSidebar({
     <nav aria-label="Kurs menyusi" className="flex flex-col gap-5 p-3">
       <div>
         <SectionLabel>Kurs</SectionLabel>
-        <p className="px-3 mb-2 text-sm font-extrabold text-text-primary leading-snug na-wrap">
+        <p className="na-wrap mb-3 px-3 font-display text-xl font-bold leading-tight text-text-primary">
           {title || (loading ? '…' : 'Kurs')}
         </p>
         <div className="space-y-0.5">
@@ -118,7 +119,7 @@ export default function CourseSidebar({
       <div>
         <SectionLabel
           trailing={
-            <span className="text-[10px] bg-progress-soft text-progress-strong px-1.5 py-0.5 rounded-full tabular-nums">
+            <span className="text-sm tabular-nums">
               {loading ? '…' : modules.length}
             </span>
           }
@@ -220,7 +221,7 @@ function ModuleItem({
         aria-controls={isLocked ? undefined : lessonsId}
         aria-disabled={isLocked || undefined}
         aria-describedby={isLocked && showLockedHint ? hintId : undefined}
-        className={`w-full flex items-start gap-2 px-3 py-2 rounded-lg text-[13px] font-medium text-left transition-colors ${
+        className={`w-full flex items-start gap-2 rounded-md px-3 py-2 text-sm font-medium text-left transition-colors ${
           isCurrent
             ? 'bg-progress-soft text-progress-strong font-semibold'
             : isLocked
@@ -229,16 +230,16 @@ function ModuleItem({
         }`}
       >
         <span
-          className={`mt-px w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${
+          className={`mehrob -mt-0.5 flex h-7 w-6 shrink-0 items-center justify-center pt-1 text-xs font-bold ${
             isCurrent
-              ? 'bg-progress text-white dark:text-slate-950'
+              ? 'bg-baxmal text-zar'
               : isCompleted
-                ? 'bg-progress-soft text-progress-strong'
-                : 'bg-primary-bg text-text-secondary border border-border-card'
+                ? 'bg-zar text-baxmal-deep'
+                : 'bg-surface-muted text-text-secondary'
           }`}
           aria-hidden
         >
-          {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5" /> : number}
+          {isCompleted ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : number}
         </span>
         <span className="flex-1 min-w-0 na-wrap leading-snug">
           {moduleDisplayTitle(module.title)}
@@ -254,7 +255,7 @@ function ModuleItem({
       </button>
 
       {isLocked && showLockedHint && (
-        <p id={hintId} role="status" className="mx-3 mt-1 mb-1.5 rounded-md bg-surface-hover px-2.5 py-1.5 text-[11px] leading-snug text-text-secondary">
+        <p id={hintId} role="status" className="mx-3 mt-1 mb-1.5 rounded-md bg-surface-hover px-2.5 py-1.5 text-xs leading-snug text-text-secondary">
           Bu modul oldingi modul darslari yakunlangach ochiladi.
         </p>
       )}
@@ -271,12 +272,12 @@ function ModuleItem({
             ) : locked ? (
               <Lock className="w-3 h-3 text-text-secondary" />
             ) : (
-              <PlayCircle className="w-3.5 h-3.5 text-cta" />
+              <PlayCircle className="w-3.5 h-3.5 text-gold-accent" />
             );
 
             if (locked) {
               return (
-                <li key={lesson.id} className="flex items-start gap-1.5 px-2 py-1 text-[12px] text-text-secondary">
+                <li key={lesson.id} className="flex items-start gap-1.5 px-2 py-1 text-[13px] text-text-secondary">
                   <span className="mt-0.5 shrink-0" aria-hidden>{icon}</span>
                   <span className="na-wrap">
                     {lesson.title}
@@ -291,7 +292,7 @@ function ModuleItem({
                   to={href}
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-start gap-1.5 px-2 py-1 rounded-md text-[12px] font-medium transition-colors ${
+                  className={`flex items-start gap-1.5 px-2 py-1 rounded-md text-[13px] font-medium transition-colors ${
                     active ? 'bg-progress-soft text-progress-strong font-semibold' : 'text-text-primary hover:bg-surface-hover'
                   }`}
                 >

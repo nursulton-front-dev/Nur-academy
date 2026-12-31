@@ -178,7 +178,7 @@ export default function AttestatsiyaLanding() {
         <p className="text-sm text-slate-500 dark:text-slate-400">{courseError}</p>
         <button
           onClick={() => window.location.reload()}
-          className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors"
+          className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-md text-xs font-bold transition-colors"
         >
           Qayta urinish
         </button>
@@ -192,19 +192,19 @@ export default function AttestatsiyaLanding() {
       <div className="flex-1 min-w-0 space-y-6">
         {/* 1. HERO */}
         <section
-          className="rounded-2xl border px-8 py-10 relative overflow-hidden flex flex-col justify-center min-h-[320px] lg:min-h-[360px] bg-gradient-to-br from-blue-50 to-white dark:from-surface dark:via-surface-muted dark:to-primary-bg border-blue-100 dark:border-white/10 shadow-sm dark:shadow-none"
+          className="rounded-lg border px-8 py-10 relative overflow-hidden flex flex-col justify-center min-h-[320px] lg:min-h-[360px] bg-gradient-to-br from-blue-50 to-white dark:from-surface dark:via-surface-muted dark:to-primary-bg border-blue-100 dark:border-white/10 shadow-sm dark:shadow-none"
         >
-          <div className="absolute right-0 bottom-0 w-[400px] h-[400px] bg-blue-500/20 rounded-full blur-[100px] pointer-events-none z-0 hidden dark:block" />
+          <div className="absolute right-0 bottom-0 w-[400px] h-[400px] tint-blue-500 rounded-full blur-[100px] pointer-events-none z-0 hidden dark:block" />
           <img src="/images/hero-education-tech.png" alt="" className="absolute right-4 bottom-0 w-[460px] max-w-[50%] object-contain hidden lg:block z-0" />
           
           <div className="relative z-10 w-full lg:w-[65%] space-y-5">
             <span
-              className="inline-flex items-center gap-2 text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400"
+              className="inline-flex items-center gap-2 text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide bg-blue-50 text-blue-600 dark:text-blue-400"
             >
               <ShieldCheck className="w-4 h-4" />
               Attestatsiya dasturi asosida
             </span>
-            <h1 className="text-3xl lg:text-4xl leading-tight font-extrabold text-slate-900 dark:text-white max-w-[560px]">
+            <h1 className="text-3xl lg:text-4xl leading-tight font-display font-bold text-slate-900 dark:text-white max-w-[560px]">
               Informatika oʻqituvchilari attestatsiyasi
             </h1>
             <p className="text-sm leading-relaxed max-w-[520px] text-slate-600 dark:text-slate-400">
@@ -214,7 +214,7 @@ export default function AttestatsiyaLanding() {
             <button
               onClick={() => handleEnterCourse(continueLessonId)}
               disabled={entering}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm transition-all cursor-pointer disabled:opacity-60 bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md font-bold text-sm transition-all cursor-pointer disabled:opacity-60 bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20"
             >
               <span>{entering ? 'Yuklanmoqda...' : hasProgress ? 'Davom etish' : 'Boshlash'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -225,9 +225,9 @@ export default function AttestatsiyaLanding() {
         {/* 2. METRICS STRIP (5 cards) */}
         <section className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-5 gap-4">
           {/* Qoldi */}
-          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-2xl p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
+          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-lg p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-blue-100 dark:bg-blue-500/15">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-blue-100">
                    <Target className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </div>
                 <span className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-semibold truncate">Qoldi</span>
@@ -241,10 +241,10 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* Zaif mavzu */}
-          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-2xl p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
+          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-lg p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-red-100 dark:bg-red-500/15">
-                   <LineChart className="w-4 h-4 text-red-600 dark:text-red-400" />
+                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-red-100">
+                   <LineChart className="w-4 h-4 text-error-red" />
                 </div>
                 <span className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-semibold truncate">Zaif mavzu</span>
              </div>
@@ -257,10 +257,10 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* Kunlik seriya */}
-          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-2xl p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
+          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-lg p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-amber-100 dark:bg-amber-500/15">
-                   <Flame className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-amber-100">
+                   <Flame className="w-4 h-4 text-warning-amber" />
                 </div>
                 <span className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-semibold truncate">Kunlik seriya</span>
              </div>
@@ -273,10 +273,10 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* Haftalik progress */}
-          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-2xl p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
+          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-lg p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-emerald-100 dark:bg-emerald-500/15">
-                   <CalendarDays className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-emerald-100">
+                   <CalendarDays className="w-4 h-4 text-success-green" />
                 </div>
                 <span className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-semibold truncate">Haftalik progress</span>
              </div>
@@ -289,9 +289,9 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* Keyingi yutuq */}
-          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-2xl p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
+          <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-lg p-4 shadow-sm dark:shadow-none flex flex-col gap-2 relative overflow-hidden h-[112px]">
              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-purple-100 dark:bg-purple-500/15">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 bg-purple-100">
                    <Trophy className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                 </div>
                 <span className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 font-semibold truncate">Keyingi yutuq</span>
@@ -301,7 +301,7 @@ export default function AttestatsiyaLanding() {
                   100 <span className="text-sm font-normal text-slate-500 dark:text-slate-400">ball</span>
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 truncate">
-                   <span className="inline-block px-1.5 py-0.5 bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 font-bold rounded mr-1">Lv.2</span> 
+                   <span className="inline-block px-1.5 py-0.5 bg-purple-100 text-purple-600 dark:text-purple-400 font-bold rounded mr-1">Lv.2</span> 
                 </p>
              </div>
           </div>
@@ -310,7 +310,7 @@ export default function AttestatsiyaLanding() {
         {/* 3. CARDS: Davom Eting + AI Mentor */}
         <section className={`grid grid-cols-1 ${hasProgress ? 'lg:grid-cols-[1.05fr_0.95fr]' : ''} gap-5 items-stretch`}>
           {hasProgress && (
-            <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-2xl p-6 shadow-sm dark:shadow-none flex flex-col h-full min-h-[220px]">
+            <div className="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-lg p-6 shadow-sm dark:shadow-none flex flex-col h-full min-h-[220px]">
               <div className="flex flex-col gap-1 mb-2">
                  <p className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest">Davom eting</p>
                  <p className="text-sm text-slate-600 dark:text-slate-400 truncate">{continueModuleTitle}</p>
@@ -335,7 +335,7 @@ export default function AttestatsiyaLanding() {
               <button
                 onClick={() => handleEnterCourse(continueLessonId)}
                 disabled={entering}
-                className="w-full inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm transition-all cursor-pointer disabled:opacity-60 bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20"
+                className="w-full inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-md font-bold text-sm transition-all cursor-pointer disabled:opacity-60 bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20"
               >
                 <span>Darsni davom ettirish</span>
                 <ArrowRight className="w-4 h-4" />
@@ -361,7 +361,7 @@ export default function AttestatsiyaLanding() {
               return (
                 <div
                   key={mod.id}
-                  className={`flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all ${
+                  className={`flex items-center gap-4 px-5 py-4 rounded-lg border transition-all ${
                     isLocked
                       ? 'bg-slate-50 dark:bg-surface/50 border-slate-200 dark:border-white/5 opacity-60'
                       : isCurrent
@@ -373,7 +373,7 @@ export default function AttestatsiyaLanding() {
                 >
                   <div className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800">
                     {isCompleted ? (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                      <CheckCircle2 className="w-5 h-5 text-success-green" />
                     ) : isCurrent ? (
                       <span className="w-3 h-3 rounded-full animate-pulse bg-blue-600 dark:bg-blue-400" />
                     ) : (
@@ -395,7 +395,7 @@ export default function AttestatsiyaLanding() {
                     </p>
                   </div>
                   {isCurrent ? (
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide bg-blue-100 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400">
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide bg-blue-100 text-blue-700 dark:text-blue-400">
                       Hozirgi
                     </span>
                   ) : !isLocked ? (
@@ -414,7 +414,7 @@ export default function AttestatsiyaLanding() {
           <h3 className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide px-1">Holat</h3>
           
           {/* 1. Maqsadgacha Progress */}
-          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-2xl p-5 shadow-sm dark:shadow-none space-y-4">
+          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-lg p-5 shadow-sm dark:shadow-none space-y-4">
              <div className="flex items-center gap-2">
                <Target className="w-4 h-4 text-blue-500" />
                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Maqsadgacha</span>
@@ -429,16 +429,16 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* 2. Kunlik seriya Status */}
-          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-2xl p-5 shadow-sm dark:shadow-none space-y-2">
+          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-lg p-5 shadow-sm dark:shadow-none space-y-2">
              <div className="flex items-center gap-2 mb-2">
-               <Flame className="w-4 h-4 text-amber-500" />
+               <Flame className="w-4 h-4 text-warning-amber" />
                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Kunlik seriya</p>
              </div>
              <p className="text-lg font-bold text-slate-900 dark:text-white">{stat.streak || 1} kun</p>
           </div>
 
           {/* 3. Haftalik yutuq */}
-          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-2xl p-5 shadow-sm dark:shadow-none space-y-4">
+          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-lg p-5 shadow-sm dark:shadow-none space-y-4">
              <div className="flex items-center gap-2">
                <Trophy className="w-4 h-4 text-amber-400" />
                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Haftalik yutuq</span>
@@ -452,9 +452,9 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* 4. Bu hafta (Dars progress) */}
-          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-2xl p-5 shadow-sm dark:shadow-none space-y-4">
+          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-lg p-5 shadow-sm dark:shadow-none space-y-4">
              <div className="flex items-center gap-2">
-               <CalendarDays className="w-4 h-4 text-emerald-500" />
+               <CalendarDays className="w-4 h-4 text-success-green" />
                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Bu hafta</span>
              </div>
              <div>
@@ -466,7 +466,7 @@ export default function AttestatsiyaLanding() {
           </div>
 
           {/* 5. Keyingi yutuq */}
-          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-2xl p-5 shadow-sm dark:shadow-none space-y-4">
+          <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-lg p-5 shadow-sm dark:shadow-none space-y-4">
              <div className="flex items-center gap-2">
                <Hexagon className="w-4 h-4 text-purple-500" />
                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Keyingi yutuq</span>
@@ -475,13 +475,13 @@ export default function AttestatsiyaLanding() {
                 <p className="text-[13px] font-bold text-slate-900 dark:text-white">
                   Yangi daraja: 100 ball
                 </p>
-                <span className="inline-block px-2 py-0.5 bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 font-bold text-[10px] uppercase rounded-full">Lv.2</span>
+                <span className="inline-block px-2 py-0.5 bg-purple-100 text-purple-600 dark:text-purple-400 font-bold text-[10px] uppercase rounded-full">Lv.2</span>
              </div>
           </div>
 
           {/* Diagnostic link if needed */}
           {stat.score == null && (
-             <div className="bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 rounded-2xl p-4 text-center mt-2">
+             <div className="bg-blue-50 border border-blue-100 dark:border-blue-500/20 rounded-lg p-4 text-center mt-2">
                 <Link to="/attestatsiya/diagnostika" className="text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline">
                   Diagnostikadan o‘tish →
                 </Link>
@@ -506,7 +506,7 @@ export default function AttestatsiyaLanding() {
 
 function RailProgressCard({ title, value, percent, colorClass }: { title: string; value: string; percent: number; colorClass: string }) {
   return (
-    <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-2xl p-4 shadow-sm dark:shadow-none space-y-3">
+    <div className="bg-white dark:bg-surface-muted border border-slate-200 dark:border-white/5 rounded-lg p-4 shadow-sm dark:shadow-none space-y-3">
       <div className="flex justify-between items-center gap-2">
          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide truncate">{title}</span>
          <span className="text-sm font-semibold text-slate-900 dark:text-white shrink-0">{value}</span>

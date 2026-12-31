@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   NotebookPen,
   Pencil,
-  ArrowRight,
   Check,
   X,
   Loader2,
@@ -147,7 +146,7 @@ export default function Konspektlar() {
 
       <PageContent>
         {error && (
-          <div className="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-5 text-sm font-medium text-rose-600 dark:text-rose-400">
+          <div className="rounded-lg border border-rose-500/30 tint-rose-500 p-5 text-sm font-medium text-error-red">
             Konspektlarni yuklab boʻlmadi. Sahifani yangilab koʻring.
           </div>
         )}
@@ -156,11 +155,11 @@ export default function Konspektlar() {
         {!error && totalNotes === 0 && (
           <section
             aria-labelledby="notes-empty-title"
-            className="flex max-w-3xl flex-col items-start gap-4 rounded-2xl border border-border-card bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+            className="flex max-w-3xl flex-col items-start gap-4 rounded-lg border border-border-card bg-surface p-5 sm:flex-row sm:items-center sm:gap-7 sm:p-7"
           >
             <NotesIllustration className="h-16 w-16 shrink-0 sm:h-28 sm:w-28" />
             <div className="min-w-0">
-              <h2 id="notes-empty-title" className="text-xl font-extrabold text-text-primary sm:text-2xl">
+              <h2 id="notes-empty-title" className="text-xl font-display font-bold text-text-primary sm:text-2xl">
                 Hali konspekt yoʻq
               </h2>
               <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary">
@@ -197,10 +196,10 @@ export default function Konspektlar() {
                   className="w-1.5 h-5 rounded-full bg-accent-blue"
                   aria-hidden
                 />
-                <h2 className="text-base sm:text-lg font-serif font-extrabold text-text-primary">
+                <h2 className="text-base sm:text-lg font-display font-bold text-text-primary">
                   {group.title}
                 </h2>
-                <span className="text-[11px] font-bold text-text-secondary bg-primary-bg border border-border-card px-2 py-0.5 rounded-md">
+                <span className="text-xs font-bold text-text-secondary bg-primary-bg border border-border-card px-2 py-0.5 rounded-md">
                   {group.lessons.length}
                 </span>
               </div>
@@ -217,20 +216,20 @@ export default function Konspektlar() {
                   return (
                     <article
                       key={lessonId}
-                      className="rounded-2xl border border-border-card bg-surface p-5 sm:p-6 shadow-xs hover:border-accent-blue/30 transition-all flex flex-col"
+                      className="rounded-lg border border-border-card bg-surface p-5 sm:p-6 hover:border-accent-blue/30 transition-all flex flex-col"
                     >
                       {/* Card header */}
                       <div className="flex items-start justify-between gap-3 mb-4">
                         <div className="flex items-start gap-3 min-w-0">
-                          <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                          <span className="w-9 h-9 rounded-md flex items-center justify-center shrink-0 tint-amber-500 text-warning-amber">
                             <NotebookPen className="w-4.5 h-4.5" />
                           </span>
                           <div className="min-w-0">
-                            <h3 className="font-serif font-bold text-text-primary leading-snug">
+                            <h3 className="font-display font-bold text-text-primary leading-snug">
                               {title}
                             </h3>
                             {updated && (
-                              <p className="text-[11px] text-text-secondary mt-0.5">
+                              <p className="text-xs text-text-secondary mt-0.5">
                                 Yangilangan: {updated}
                               </p>
                             )}
@@ -243,7 +242,7 @@ export default function Konspektlar() {
                         <div className="space-y-3">
                           {FACT_KEYS.map((key, i) => (
                             <div key={key} className="flex gap-3 items-start">
-                              <span className="mt-2 w-6 h-6 shrink-0 rounded-lg bg-accent-blue/10 text-accent-blue text-xs font-bold flex items-center justify-center">
+                              <span className="mt-2 w-6 h-6 shrink-0 rounded-lg tint-accent-blue text-accent-blue text-xs font-bold flex items-center justify-center">
                                 {i + 1}
                               </span>
                               <textarea
@@ -253,7 +252,7 @@ export default function Konspektlar() {
                                 }
                                 rows={2}
                                 placeholder={`${i + 1}-faktni yozing…`}
-                                className="flex-1 p-3 rounded-xl border border-border-card bg-surface text-sm text-text-primary outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue transition-all resize-y"
+                                className="flex-1 p-3 rounded-md border border-border-card bg-surface text-sm text-text-primary outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue transition-all resize-y"
                               />
                             </div>
                           ))}
@@ -261,7 +260,7 @@ export default function Konspektlar() {
                             <button
                               onClick={() => saveEdit(lessonId)}
                               disabled={isSaving}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-accent-blue hover:bg-accent-hover shadow-xs transition-all active:scale-[0.98] disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold text-accent-ink bg-accent-blue hover:bg-accent-hover transition-all disabled:opacity-50"
                             >
                               {isSaving ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -273,7 +272,7 @@ export default function Konspektlar() {
                             <button
                               onClick={cancelEdit}
                               disabled={isSaving}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold border border-border-card text-text-secondary hover:bg-surface-hover transition-colors"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold border border-border-card bg-surface text-text-secondary hover:bg-surface-hover transition-colors"
                             >
                               <X className="w-4 h-4" />
                               Bekor qilish
@@ -284,7 +283,7 @@ export default function Konspektlar() {
                         <ul className="space-y-2.5 flex-grow">
                           {visibleFacts.map((fact, i) => (
                             <li key={i} className="flex gap-3 items-start">
-                              <span className="mt-0.5 w-6 h-6 shrink-0 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs font-bold flex items-center justify-center">
+                              <span className="mt-0.5 w-6 h-6 shrink-0 rounded-lg tint-amber-500 text-warning-amber text-xs font-bold flex items-center justify-center">
                                 {i + 1}
                               </span>
                               <p className="text-sm text-text-primary leading-relaxed">{fact}</p>
@@ -298,17 +297,16 @@ export default function Konspektlar() {
                         <div className="flex items-center gap-2 pt-4 mt-4 border-t border-border-card">
                           <button
                             onClick={() => startEdit(lessonId, note)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 hover:bg-amber-500/15 transition-colors"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tint-amber-500 text-warning-amber hover:bg-amber-500/15 transition-colors"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                             Tahrirlash
                           </button>
                           <Link
                             to={coursePath(slug, `dars/${lessonId}`)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-border-card text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors ml-auto"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-border-card bg-surface text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors ml-auto"
                           >
                             Darsga oʻtish
-                            <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
                       )}
@@ -322,7 +320,7 @@ export default function Konspektlar() {
         {/* Footer hint when notes exist */}
         {!error && totalNotes > 0 && (
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-text-secondary pt-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <Sparkles className="w-3.5 h-3.5 text-warning-amber" />
             Har darsdan keyin 3 ta faktni yozib boring — takrorlash osonlashadi.
           </p>
         )}

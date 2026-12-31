@@ -1,4 +1,4 @@
--- Supabase Schema for Nur Academy and Attestatsiya Section
+-- Supabase Schema for Sultan’s Academy and Attestatsiya Section
 
 -- =========================================================================
 -- DROP EXISTING TRIGGERS AND FUNCTIONS TO AVOID DUPLICATION IF RE-RUN
