@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Clock, ListTree, Target } from 'lucide-react';
-import { coursePath, GEOGRAFIYA_SLUG } from '../../../lib/courses';
+import { coursePath, GEOGRAFIYA_COURSE_ID, GEOGRAFIYA_SLUG } from '../../../lib/courses';
 import { CLesson, getCLessons, hasServerPractice } from '../../../lib/geografiyaPackageC';
 import { CBlockView } from './CBlocks';
 import CMaterials from './CMaterials';
 import CPractice from './CPractice';
+import LessonMentor from '../../mentor/LessonMentor';
 
 /**
  * Package C lesson page. Order is the learning order: «Dars» (title + lecture, figures beside
@@ -53,6 +54,8 @@ export default function CLessonView({ lesson }: { lesson: CLesson }) {
         </div>
         <p className="text-xs text-text-secondary">Qoralama: C paketi mualliflik matni, o‘qituvchining mazmuniy ko‘rigi hali o‘tkazilmagan.</p>
       </article>
+
+      <LessonMentor slug={GEOGRAFIYA_SLUG} courseId={GEOGRAFIYA_COURSE_ID} lessonId={lesson.lessonKey} />
 
       <CMaterials lesson={lesson} />
 

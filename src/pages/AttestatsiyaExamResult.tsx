@@ -283,7 +283,7 @@ export default function AttestatsiyaExamResult() {
 
                   {/* AI Mentor — only for wrong answers, only for Pro subscribers */}
                   {!isCorrect && q.question_id && tier === 'pro' && (
-                    <AIMentorBlock questionId={q.question_id} userAnswerIndex={selectedAnswer ?? 0} />
+                    <AIMentorBlock questionId={q.question_id} userAnswerIndex={typeof selectedAnswer === 'number' ? selectedAnswer : -1} />
                   )}
                 </div>
               );

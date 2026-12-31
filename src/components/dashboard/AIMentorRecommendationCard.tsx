@@ -4,6 +4,7 @@ import { Lock, RefreshCw, AlertCircle, Loader2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { coursePath } from '../../lib/courses';
+import { hasMentorAccess } from '../../lib/mentorService';
 import { textAction } from '../app/actionStyles';
 
 interface ActionLink {
@@ -67,11 +68,7 @@ export default function AIMentorRecommendationCard({ slug, courseId, currentLess
     }
     settle({ kind: 'loading' });
     try {
-      const { data: profile } = await withTimeout(
-        supabase.from('profiles').select('subscription_tier').eq('id', user.id).maybeSingle(),
-        MENTOR_TIMEOUT_MS
-      );
-      if ((profile?.subscription_tier as string | undefined) !== 'pro') {
+      if (!(await withTimeout(hasMentorAccess(user.id), MENTOR_TIMEOUT_MS))) {
         settle({ kind: 'locked' });
         return;
       }

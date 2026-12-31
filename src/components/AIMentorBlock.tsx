@@ -1,20 +1,26 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Sparkles, RefreshCw, Lightbulb, AlertCircle, Lock } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { RefreshCw, AlertCircle, Lock } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import { ATTESTATSIYA_SLUG, coursePath } from '../lib/courses';
+import { hasMentorAccess } from '../lib/mentorService';
+import ReportAnswer from './mentor/ReportAnswer';
 
 type MentorMode = 'hint' | 'explanation';
+/** Who wrote the text: the model, the course author, or the ready-made hint of the section. */
+type MentorSource = 'ai' | 'author' | 'section';
 
 interface AIMentorBlockProps {
   questionId: string;
+  /** -1 when the question was left blank or the answer was typed. */
   userAnswerIndex: number;
   mode?: MentorMode;
 }
 
 type FetchState = 'loading' | 'ready' | 'error' | 'hidden' | 'locked';
 
-function AvatarCircle({ hint }: { hint?: boolean }) {
+function AvatarCircle() {
   return (
     <img src="/brand/mentor.svg" alt="" className="h-9 w-9 shrink-0" />
   );
@@ -55,13 +61,18 @@ function ErrorFallback({ onRetry }: { onRetry: () => void }) {
 }
 
 export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation' }: AIMentorBlockProps) {
-  const isHint = mode === 'hint';
   const { user } = useAuth();
+  const { slug } = useParams<{ slug: string }>();
   const [state, setState] = useState<FetchState>('loading');
   const [explanation, setExplanation] = useState('');
   const [displayed, setDisplayed] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [cached, setCached] = useState(false);
+  const [source, setSource] = useState<MentorSource>('ai');
+  const [requestId, setRequestId] = useState<string | null>(null);
+  // The server answers with a hint while the answer is still closed to this learner.
+  const [servedMode, setServedMode] = useState<MentorMode>(mode);
+  const isHint = servedMode === 'hint';
   const [reloadKey, setReloadKey] = useState(0); // bumped by the manual retry button
 
   /* Typewriter effect */
@@ -96,6 +107,7 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
       setState('loading');
       setDisplayed('');
       setIsTyping(false);
+      setServedMode(mode);
 
       // AI Mentor is a Pro-only feature. Free or signed-out users never trigger
       // the explanation — they get an upgrade teaser instead.
@@ -103,14 +115,9 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
         if (!cancelled) setState('locked');
         return;
       }
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('subscription_tier')
-        .eq('id', user.id)
-        .maybeSingle();
+      const open = await hasMentorAccess(user.id);
       if (cancelled) return;
-      const isPro = ((profile?.subscription_tier as string | undefined) ?? 'free') === 'pro';
-      if (!isPro) {
+      if (!open) {
         setState('locked');
         return;
       }
@@ -123,13 +130,23 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
           if (cancelled) return;
           if (error) throw error;
 
-          const text = (data as { explanation?: string; cached?: boolean })?.explanation?.trim();
+          const reply = (data ?? {}) as {
+            explanation?: string | null;
+            cached?: boolean;
+            mode?: MentorMode;
+            source?: MentorSource;
+            request_id?: string;
+          };
+          const text = reply.explanation?.trim();
           if (!text) {
             setState('hidden');
             return;
           }
           setExplanation(text);
-          setCached((data as { cached?: boolean })?.cached ?? false);
+          setCached(reply.cached ?? false);
+          setServedMode(reply.mode ?? mode);
+          setSource(reply.source ?? 'ai');
+          setRequestId(reply.request_id ?? null);
           setState('ready');
           return; // success — stop
         } catch (err) {
@@ -167,9 +184,6 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
           <div className="flex-1 space-y-2">
             <div className="flex items-center gap-2">
               <span className="text-sm font-display font-bold text-text-primary">AI Mentor tushuntirishi</span>
-              <span className="text-xs font-bold px-2 py-0.5 rounded-md tint-gold-accent text-text-primary border border-gold-accent/50">
-                PRO
-              </span>
             </div>
             <p className="text-xs text-text-secondary leading-relaxed">
               {isHint
@@ -178,7 +192,7 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
             </p>
             <div className="pt-1">
               <Link
-                to="/kurs/attestatsiya/obuna"
+                to={coursePath(slug ?? ATTESTATSIYA_SLUG, 'obuna')}
                 className="inline-flex items-center gap-1.5 bg-accent-blue hover:bg-accent-hover text-accent-ink px-4 py-2 rounded-md text-xs font-bold transition-colors "
               >
                 <span>Pro tarifga o‘tish</span>
@@ -195,20 +209,11 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2.5">
-          <AvatarCircle hint={isHint} />
-          <span className="text-sm font-semibold text-text-primary">
-            {isHint ? 'AI Mentor maslahati' : 'AI Mentor'}
+          <AvatarCircle />
+          <span className="text-base font-semibold text-text-primary">
+            {source === 'author' ? 'Muallif izohi' : isHint ? 'Maslahat' : 'AI Mentor tushuntirishi'}
           </span>
         </div>
-        <span
-          className={`text-xs font-bold px-2.5 py-0.5 rounded-md border ${
-            isHint
-              ? 'tint-amber-500 text-warning-amber border-amber-500/20'
-              : 'tint-accent-blue text-accent-blue border-accent-blue/20'
-          }`}
-        >
-          {isHint ? 'MASLAHAT' : 'TUSHUNTIRISH'}
-        </span>
       </div>
 
       {/* Body */}
@@ -226,12 +231,17 @@ export function AIMentorBlock({ questionId, userAnswerIndex, mode = 'explanation
       ) : state === 'error' ? (
         <ErrorFallback onRetry={() => setReloadKey((k) => k + 1)} />
       ) : (
-        <p className="text-xs sm:text-sm leading-relaxed text-text-primary whitespace-pre-line">
+        <p className="max-w-[70ch] text-[15px] leading-relaxed text-text-primary whitespace-pre-line">
           {displayed}
           {isTyping && (
             <span className="inline-block w-[2px] h-[14px] bg-accent-blue ml-0.5 align-middle animate-pulse" />
           )}
         </p>
+      )}
+      {state === 'ready' && !isTyping && source === 'ai' && requestId && (
+        <div className="mt-3">
+          <ReportAnswer requestId={requestId} question={`Savol ${questionId}`} answer={explanation} />
+        </div>
       )}
     </div>
   );

@@ -10,6 +10,7 @@ import { useCourseContext } from '../../contexts/CourseContext';
 import { secondaryAction } from '../app/actionStyles';
 import QuizStep from './QuizStep';
 import LessonNotes from './LessonNotes';
+import LessonMentor from '../mentor/LessonMentor';
 import ExitConfirmDialog from '../app/ExitConfirmDialog';
 import { TextStep, CommonMistakesStep, SummaryStep, VideoStep } from './StepComponents';
 
@@ -236,6 +237,11 @@ export default function StepLesson({
           </div>
         )}
       </section>
+
+      {/* Not on quiz steps: there the mentor helps through hints, one per wrong try. */}
+      {course && current && current.step_type !== 'quiz' && (
+        <LessonMentor slug={slug} courseId={course.courseId} lessonId={lessonId} />
+      )}
 
       <ExitConfirmDialog
         open={exitOpen}

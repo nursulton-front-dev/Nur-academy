@@ -1,222 +1,92 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// Supabase Edge Function: daily-recommendation
+// One plan per learner, course and day. The rules in dailyPlan.ts choose the steps; the model only words them.
 
-const GROQ_API_KEY = Deno.env.get('GROQ_API_KEY')!;
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+import { profileById } from '../_shared/ai/courses/index.ts';
+import { buildDailyPlan, planText, toPercents } from '../_shared/ai/dailyPlan.ts';
+import { isLatinUzbek, toPlainText } from '../_shared/ai/guard.ts';
+import { complete } from '../_shared/ai/provider.ts';
+import { dailyPlanMessages, PROMPT_VERSION } from '../_shared/ai/prompts.ts';
+import { closeCall, guarded, json, openSession, reserveCall, serveAi, tashkentDate, type AiDeps } from '../_shared/ai/runtime.ts';
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+const DAY_MS = 86_400_000;
 
-// Tier that unlocks the AI Mentor (mirror of subscription.ts hasAiMentor flag).
-const PRO_TIERS = ['pro'];
+export function handleDailyRecommendation(req: Request, deps?: AiDeps): Promise<Response> {
+  return guarded('daily-recommendation', req, async () => {
+    const session = await openSession(req, deps);
+    if (session instanceof Response) return session;
+    if (!session.isPro && !session.isAdmin) return json({ locked: true });
+    const { admin, userId, now } = session;
 
-// Domain code → Uzbek label (mirror of src/lib/domains.ts).
-const DOMAIN_LABELS: Record<string, string> = {
-  axborot_savodxonlik: 'Axborot va raqamli savodxonlik',
-  kompyuter_office: 'Kompyuter tizimlari va Office',
-  mantiq_sanoq: 'Mantiq va sanoq sistemalari',
-  dasturlash_mb: "Dasturlash va ma'lumotlar bazasi",
-  grafika_veb: 'Grafika va veb-texnologiyalar',
-  tarmoqlar: 'Tarmoqlar',
-  xavfsizlik: 'Xavfsizlik va raqamli xizmatlar',
-  pedagogika: 'Pedagogika va metodika',
-};
+    const body = await req.json().catch(() => ({}));
+    const profile = profileById(body?.course_id);
+    if (!profile || profile.status !== 'live') return json({ error: 'Bu kurs uchun AI Mentor hali yoqilmagan' }, 404);
+    const courseId = profile.courseId as string;
+    const currentLesson = typeof body?.current_lesson === 'string' ? body.current_lesson.slice(0, 80) : null;
 
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    const today = tashkentDate(now);
+    const { data: saved } = await admin
+      .from('ai_daily_recommendations')
+      .select('recommendation, action_links')
+      .eq('user_id', userId)
+      .eq('course_id', courseId)
+      .eq('rec_date', today)
+      .maybeSingle();
+    if (saved) return json({ recommendation: saved.recommendation, action_links: saved.action_links ?? [], cached: true });
+
+    const finished = (table: string, columns: string) =>
+      admin
+        .from(table)
+        .select(columns)
+        .eq('user_id', userId)
+        .eq('course_id', courseId)
+        .not('finished_at', 'is', null)
+        .order('finished_at', { ascending: false })
+        .limit(20);
+    const [{ data: diagnostics }, { data: exams }, { data: enrollment }] = await Promise.all([
+      finished('diagnostic_attempts', 'total_score, results_by_domain, finished_at'),
+      finished('exam_attempts', 'total_score, domain_scores, finished_at, exam_id_text, mock_exam_id'),
+      admin.from('enrollments').select('goal_score').eq('user_id', userId).eq('course_id', courseId).maybeSingle(),
+    ]);
+
+    // Topic tests ("t1") and lesson practice cover one section and say nothing about the whole.
+    // deno-lint-ignore no-explicit-any
+    const mocks = (exams ?? []).filter((e: any) => e.mock_exam_id || !/^(t\d+|lesson:.+)$/.test(e.exam_id_text ?? ''));
+    const diagnostic = diagnostics?.[0];
+    const mock = mocks[0];
+    const newest = mock && (!diagnostic || mock.finished_at > diagnostic.finished_at) ? mock : diagnostic;
+
+    const plan = buildDailyPlan(profile, {
+      goal: Number(enrollment?.goal_score ?? 70),
+      score: newest ? Number(newest.total_score ?? 0) : null,
+      domainPercent: toPercents(newest?.domain_scores ?? newest?.results_by_domain),
+      currentLesson,
+      mockExamCount: mocks.length,
+      daysSinceMockExam: mock ? Math.floor((now.getTime() - new Date(mock.finished_at).getTime()) / DAY_MS) : null,
+    });
+    const links = plan.steps.map(({ label, href }) => ({ label, href }));
+
+    const startedAt = Date.now();
+    const booked = await reserveCall(session, { task: 'daily_plan', courseId, promptVersion: PROMPT_VERSION });
+    if (booked.ok === false) return json({ recommendation: planText(plan), action_links: links, cached: false, source: 'rules' });
+
+    const result = await complete(session.ai, { messages: dailyPlanMessages(profile, plan), maxTokens: 260 }, session.fetchFn);
+    const words = result.ok ? toPlainText(result.text) : '';
+    const usable = result.ok && isLatinUzbek(words);
+    await closeCall(session, booked.id, {
+      status: !result.ok ? 'model_failed' : usable ? 'answered' : 'guard_rejected',
+      detail: result.ok !== false ? undefined : `${result.reason} ${result.detail ?? ''}`,
+      startedAt,
+      ...(result.ok ? result : {}),
+    });
+    // The rule-based text is not saved, so the next visit can still get the model's wording.
+    if (!usable) return json({ recommendation: planText(plan), action_links: links, cached: false, source: 'rules' });
+
+    const { error } = await admin
+      .from('ai_daily_recommendations')
+      .upsert({ user_id: userId, course_id: courseId, rec_date: today, recommendation: words, action_links: links }, { onConflict: 'user_id,course_id,rec_date' });
+    if (error) console.error('[daily-recommendation] save failed:', error.message ?? error);
+    return json({ recommendation: words, action_links: links, cached: false, source: 'ai' });
   });
 }
 
-async function callGroq(systemPrompt: string, userPrompt: string): Promise<string | null> {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${GROQ_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt },
-          ],
-          // Lower temperature → sticks to the real stats, less invention.
-          temperature: 0.5,
-          max_tokens: 260,
-        }),
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-      if (!res.ok) {
-        console.error(`Groq attempt ${attempt + 1} failed:`, await res.text());
-        await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
-        continue;
-      }
-      const data = await res.json();
-      const text = data.choices?.[0]?.message?.content?.trim();
-      if (text) return text;
-    } catch (err) {
-      console.error(`Groq attempt ${attempt + 1} error:`, err);
-      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
-    }
-  }
-  return null;
-}
-
-serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-
-  try {
-    const authHeader = req.headers.get('Authorization') ?? '';
-    const body = await req.json().catch(() => ({}));
-    const courseId: string | null = body?.course_id ?? null;
-    const currentLesson: string | null = body?.current_lesson ?? null;
-
-    // Identify the caller from their JWT (never trust a user_id from the body).
-    const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      global: { headers: { Authorization: authHeader } },
-    });
-    const {
-      data: { user },
-    } = await userClient.auth.getUser();
-    if (!user) return json({ error: 'Unauthorized' }, 401);
-
-    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-
-    // 1. Gate on subscription tier — FREE never reaches Groq. Also pull XP for
-    //    context (used to praise progress in the recommendation).
-    const { data: profile } = await admin
-      .from('profiles')
-      .select('subscription_tier, xp')
-      .eq('id', user.id)
-      .maybeSingle();
-    const tier = (profile?.subscription_tier as string) ?? 'free';
-    if (!PRO_TIERS.includes(tier)) {
-      return json({ locked: true });
-    }
-    const xp = (profile?.xp as number) ?? 0;
-
-    // 2. Serve today's cached recommendation if it exists.
-    const today = new Date().toISOString().slice(0, 10);
-    const { data: existing } = await admin
-      .from('ai_daily_recommendations')
-      .select('recommendation, action_links')
-      .eq('user_id', user.id)
-      .eq('rec_date', today)
-      .maybeSingle();
-    if (existing) {
-      return json({
-        recommendation: existing.recommendation,
-        action_links: existing.action_links ?? [],
-        cached: true,
-      });
-    }
-
-    // 3. Gather context: latest diagnostic + goal.
-    let attemptQuery = admin
-      .from('diagnostic_attempts')
-      .select('total_score, results_by_domain')
-      .eq('user_id', user.id)
-      .not('finished_at', 'is', null)
-      .order('finished_at', { ascending: false })
-      .limit(1);
-    if (courseId) attemptQuery = attemptQuery.eq('course_id', courseId);
-    const { data: attempt } = await attemptQuery.maybeSingle();
-
-    let enrollQuery = admin.from('enrollments').select('goal_score').eq('user_id', user.id);
-    if (courseId) enrollQuery = enrollQuery.eq('course_id', courseId);
-    const { data: enrollment } = await enrollQuery.maybeSingle();
-
-    const goal = (enrollment?.goal_score as number) ?? 70;
-    const score = (attempt?.total_score as number) ?? null;
-    const rbd = (attempt?.results_by_domain as Record<string, { percentage: number }>) ?? {};
-
-    const domainsSorted = Object.entries(rbd)
-      .map(([code, v]) => ({ code, pct: v?.percentage ?? 0 }))
-      .sort((a, b) => a.pct - b.pct);
-    const weak = domainsSorted.slice(0, 2);
-    const weakLabels = weak.map((w) => DOMAIN_LABELS[w.code] ?? w.code);
-    // Strongest domain (highest %) → used to praise the student honestly.
-    const strongLabels = domainsSorted.length
-      ? [DOMAIN_LABELS[domainsSorted[domainsSorted.length - 1].code] ?? domainsSorted[domainsSorted.length - 1].code]
-      : [];
-
-    // Activity signal: how many mock exams finished + how recently. Drives the
-    // praise ("zoʻr sur'at") vs nudge ("qaytib keling") tone. No course filter —
-    // exam_attempts has no course_id column.
-    const { data: recentExams } = await admin
-      .from('exam_attempts')
-      .select('finished_at')
-      .eq('user_id', user.id)
-      .not('finished_at', 'is', null)
-      .order('finished_at', { ascending: false })
-      .limit(10);
-    const examCount = recentExams?.length ?? 0;
-    const lastFinished = recentExams?.[0]?.finished_at as string | undefined;
-    const lastActiveDays = lastFinished
-      ? Math.floor((Date.now() - new Date(lastFinished).getTime()) / 86_400_000)
-      : null;
-
-    // 4. Generate the recommendation.
-    const systemPrompt = `Sen oʻzbek informatika oʻqituvchilariga attestatsiyaga tayyorgarlikda yordam beruvchi gʻamxoʻr va ilhomlantiruvchi AI mentorsan.
-Bugun uchun QISQA (3-4 jumla), ANIQ va shaxsiy tavsiya yoz. Quyidagi tuzilishga amal qil:
-1) MAQTOV — oʻquvchi nimada kuchli yoki qanday yutuqqa erishganini ayt (real maʼlumotga tayan: kuchli mavzu, XP yoki faollik).
-2) NIMANI YAXSHILASH — eng zaif mavzuni muloyim koʻrsat.
-3) BUGUNGI ANIQ QADAM — aynan nima qilishni ayt (qaysi test yoki mavzu), taxminiy vaqt bilan (masalan "15 daqiqa") va mos bitta emoji bilan yakunla.
-
-QOIDALAR:
-- FAQAT berilgan real maʼlumotlarga tayan. Raqam yoki faktni OʻYLAB TOPMA. Maʼlumot yetishmasa, umumiy ammo aniq maslahat ber.
-- Doʻstona, ragʻbatlantiruvchi ohang; quruq umumiy gaplardan saqlan.
-- JAVOB FAQAT OʻZBEK TILIDA (lotin yozuvi).`;
-
-    const userPrompt = `Oʻquvchi statistikasi:
-- Diagnostika bali: ${score ?? "nomaʼlum"} / 100 (maqsad: ${goal})
-- Eng kuchli mavzu: ${strongLabels.length ? strongLabels[0] : "aniqlanmagan"}
-- Eng zaif mavzu(lar): ${weakLabels.length ? weakLabels.join(', ') : "aniqlanmagan"}
-- Toʻplangan XP: ${xp}
-- Tugatilgan mock imtihonlar: ${examCount}${lastActiveDays !== null ? `, oxirgi faollik: ${lastActiveDays} kun oldin` : ''}
-- Tugallanmagan dars: ${currentLesson ?? "yoʻq"}
-
-Shu real maʼlumotlarga asoslanib, bugungi shaxsiy tavsiyani yoz.`;
-
-    let recommendation = await callGroq(systemPrompt, userPrompt);
-    if (!recommendation) {
-      const praise = strongLabels.length
-        ? `"${strongLabels[0]}" boʻyicha kuchlisiz! `
-        : xp > 0
-          ? `${xp} XP toʻpladingiz — zoʻr sur'at! `
-          : '';
-      recommendation = weakLabels.length
-        ? `${praise}Bugun "${weakLabels[0]}" mavzusiga eʼtibor qarating — shu boʻlim testlarini ishlang. 15 daqiqa yetadi 💪`
-        : `${praise}Bugun bitta mavzu testini ishlab, bilimingizni mustahkamlang. Har kuni izchil mashq — attestatsiyada katta natija beradi! 💪`;
-    }
-
-    // 5. Deterministic action links (valid in-app routes, not LLM-generated).
-    const actionLinks: Array<{ label: string; href: string }> = [];
-    if (weakLabels.length) {
-      actionLinks.push({ label: `${weakLabels[0]} — mashq`, href: '/attestatsiya/testlar' });
-    }
-    actionLinks.push({ label: 'Mock imtihon', href: '/attestatsiya/imtihon' });
-
-    // 6. Cache for the rest of the day.
-    await admin.from('ai_daily_recommendations').upsert(
-      { user_id: user.id, rec_date: today, recommendation, action_links: actionLinks },
-      { onConflict: 'user_id,rec_date' },
-    );
-
-    return json({ recommendation, action_links: actionLinks, cached: false });
-  } catch (err) {
-    console.error('daily-recommendation error:', err);
-    return json({ error: String(err) }, 500);
-  }
-});
+serveAi(handleDailyRecommendation);
